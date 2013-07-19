@@ -1,0 +1,1481 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		9503B200173A15750036350D /* NSObject+UINavigationController_KeyboardDismiss.m in Sources */ = {isa = PBXBuildFile; fileRef = 9503B1FF173A15750036350D /* NSObject+UINavigationController_KeyboardDismiss.m */; };
+		951E238A1785CB7F004FF468 /* bg_action_cell.png in Resources */ = {isa = PBXBuildFile; fileRef = 951E23881785CB7F004FF468 /* bg_action_cell.png */; };
+		951E238B1785CB7F004FF468 /* bg_action_cell@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 951E23891785CB7F004FF468 /* bg_action_cell@2x.png */; };
+		952EB20F178DF3DA00FBA3D6 /* Social.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 952EB20E178DF3DA00FBA3D6 /* Social.framework */; settings = {ATTRIBUTES = (Weak, ); }; };
+		952EB211178DF3E800FBA3D6 /* Accounts.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 952EB210178DF3E800FBA3D6 /* Accounts.framework */; settings = {ATTRIBUTES = (Weak, ); }; };
+		952EB213178DF41B00FBA3D6 /* FacebookSDK.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 952EB212178DF41B00FBA3D6 /* FacebookSDK.framework */; };
+		952EB215178DFEFF00FBA3D6 /* FacebookSDKResources.bundle in Resources */ = {isa = PBXBuildFile; fileRef = 952EB214178DFEFF00FBA3D6 /* FacebookSDKResources.bundle */; };
+		952EB217178DFF6300FBA3D6 /* AdSupport.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 952EB216178DFF6300FBA3D6 /* AdSupport.framework */; settings = {ATTRIBUTES = (Weak, ); }; };
+		952EB219178DFFAD00FBA3D6 /* libsqlite3.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 952EB218178DFFAD00FBA3D6 /* libsqlite3.dylib */; settings = {ATTRIBUTES = (Weak, ); }; };
+		953415AD178CBD9300876379 /* CustomAlertView.m in Sources */ = {isa = PBXBuildFile; fileRef = 953415AC178CBD9300876379 /* CustomAlertView.m */; };
+		9534646E15E6E06A002112BA /* Accelerate.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9534646D15E6E06A002112BA /* Accelerate.framework */; };
+		9537DF9615AC92D300C655F4 /* Security.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9537DF9515AC92D300C655F4 /* Security.framework */; settings = {ATTRIBUTES = (Weak, ); }; };
+		9537DF9D15AC968500C655F4 /* CFNetwork.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9537DF9C15AC968500C655F4 /* CFNetwork.framework */; };
+		9542BC2C1741F87D0075FC56 /* VoteView_iPhone.m in Sources */ = {isa = PBXBuildFile; fileRef = 9542BC2A1741F87D0075FC56 /* VoteView_iPhone.m */; };
+		9542BC2D1741F87D0075FC56 /* VoteView_iPhone.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9542BC2B1741F87D0075FC56 /* VoteView_iPhone.xib */; };
+		9542BC31174249190075FC56 /* CellVote.m in Sources */ = {isa = PBXBuildFile; fileRef = 9542BC2F174249190075FC56 /* CellVote.m */; };
+		9542BC32174249190075FC56 /* CellVote.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9542BC30174249190075FC56 /* CellVote.xib */; };
+		9545B9261587606A001DEEDD /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9545B9251587606A001DEEDD /* QuartzCore.framework */; };
+		95460E4E174F28750064A5A9 /* volume_off.png in Resources */ = {isa = PBXBuildFile; fileRef = 95460E4A174F28750064A5A9 /* volume_off.png */; };
+		95460E4F174F28750064A5A9 /* volume_off@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 95460E4B174F28750064A5A9 /* volume_off@2x.png */; };
+		95460E50174F28750064A5A9 /* volume_on.png in Resources */ = {isa = PBXBuildFile; fileRef = 95460E4C174F28750064A5A9 /* volume_on.png */; };
+		95460E51174F28750064A5A9 /* volume_on@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 95460E4D174F28750064A5A9 /* volume_on@2x.png */; };
+		9560B96C1787E48800FC85BB /* button_big_bg.png in Resources */ = {isa = PBXBuildFile; fileRef = 9560B96A1787E48800FC85BB /* button_big_bg.png */; };
+		9560B96D1787E48800FC85BB /* button_big_bg@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 9560B96B1787E48800FC85BB /* button_big_bg@2x.png */; };
+		956788661580D7E1003BF279 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 956788651580D7E1003BF279 /* UIKit.framework */; };
+		956788681580D7E1003BF279 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 956788671580D7E1003BF279 /* Foundation.framework */; };
+		9567886A1580D7E1003BF279 /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 956788691580D7E1003BF279 /* CoreGraphics.framework */; };
+		956B5B01176CC33A0033E6C0 /* voting-progress-blue.png in Resources */ = {isa = PBXBuildFile; fileRef = 956B5AFB176CC33A0033E6C0 /* voting-progress-blue.png */; };
+		956B5B02176CC33A0033E6C0 /* voting-progress-blue@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 956B5AFC176CC33A0033E6C0 /* voting-progress-blue@2x.png */; };
+		956B5B03176CC33A0033E6C0 /* voting-progress-green.png in Resources */ = {isa = PBXBuildFile; fileRef = 956B5AFD176CC33A0033E6C0 /* voting-progress-green.png */; };
+		956B5B04176CC33A0033E6C0 /* voting-progress-green@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 956B5AFE176CC33A0033E6C0 /* voting-progress-green@2x.png */; };
+		956B5B05176CC33A0033E6C0 /* voting-progress-red.png in Resources */ = {isa = PBXBuildFile; fileRef = 956B5AFF176CC33A0033E6C0 /* voting-progress-red.png */; };
+		956B5B06176CC33A0033E6C0 /* voting-progress-red@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 956B5B00176CC33A0033E6C0 /* voting-progress-red@2x.png */; };
+		956B5B09176CC7390033E6C0 /* voting-progress-white.png in Resources */ = {isa = PBXBuildFile; fileRef = 956B5B07176CC7390033E6C0 /* voting-progress-white.png */; };
+		956B5B0A176CC7390033E6C0 /* voting-progress-white@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 956B5B08176CC7390033E6C0 /* voting-progress-white@2x.png */; };
+		958039B9171AE39F00FA850D /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 958039B6171AE39F00FA850D /* main.m */; };
+		95803ACE171AE62B00FA850D /* bar-button-arrow.png in Resources */ = {isa = PBXBuildFile; fileRef = 958039C1171AE62A00FA850D /* bar-button-arrow.png */; };
+		95803ACF171AE62B00FA850D /* bar-button-arrow@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 958039C2171AE62A00FA850D /* bar-button-arrow@2x.png */; };
+		95803AD0171AE62B00FA850D /* bar-button-bg-left.png in Resources */ = {isa = PBXBuildFile; fileRef = 958039C3171AE62A00FA850D /* bar-button-bg-left.png */; };
+		95803AD1171AE62B00FA850D /* bar-button-bg-left@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 958039C4171AE62A00FA850D /* bar-button-bg-left@2x.png */; };
+		95803AD2171AE62B00FA850D /* bar-button-bg-right.png in Resources */ = {isa = PBXBuildFile; fileRef = 958039C5171AE62A00FA850D /* bar-button-bg-right.png */; };
+		95803AD3171AE62B00FA850D /* bar-button-bg-right@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 958039C6171AE62A00FA850D /* bar-button-bg-right@2x.png */; };
+		95803AD4171AE62B00FA850D /* bar-button-close.png in Resources */ = {isa = PBXBuildFile; fileRef = 958039C7171AE62A00FA850D /* bar-button-close.png */; };
+		95803AD5171AE62B00FA850D /* bar-button-close@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 958039C8171AE62A00FA850D /* bar-button-close@2x.png */; };
+		95803AD6171AE62B00FA850D /* bar-button-done.png in Resources */ = {isa = PBXBuildFile; fileRef = 958039C9171AE62A00FA850D /* bar-button-done.png */; };
+		95803AD7171AE62B00FA850D /* bar-button-done@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 958039CA171AE62A00FA850D /* bar-button-done@2x.png */; };
+		95803AD8171AE62B00FA850D /* bar-button-settings.png in Resources */ = {isa = PBXBuildFile; fileRef = 958039CB171AE62A00FA850D /* bar-button-settings.png */; };
+		95803AD9171AE62B00FA850D /* bar-button-settings@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 958039CC171AE62A00FA850D /* bar-button-settings@2x.png */; };
+		95803ADA171AE62B00FA850D /* bar-button-share.png in Resources */ = {isa = PBXBuildFile; fileRef = 958039CD171AE62A00FA850D /* bar-button-share.png */; };
+		95803ADB171AE62B00FA850D /* bar-button-share@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 958039CE171AE62A00FA850D /* bar-button-share@2x.png */; };
+		95803ADC171AE62B00FA850D /* bar-button-star-gray.png in Resources */ = {isa = PBXBuildFile; fileRef = 958039CF171AE62A00FA850D /* bar-button-star-gray.png */; };
+		95803ADD171AE62B00FA850D /* bar-button-star-gray@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 958039D0171AE62A00FA850D /* bar-button-star-gray@2x.png */; };
+		95803ADE171AE62B00FA850D /* bar-button-star-yellow.png in Resources */ = {isa = PBXBuildFile; fileRef = 958039D1171AE62A00FA850D /* bar-button-star-yellow.png */; };
+		95803ADF171AE62B00FA850D /* bar-button-star-yellow@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 958039D2171AE62A00FA850D /* bar-button-star-yellow@2x.png */; };
+		95803AE4171AE62B00FA850D /* bg_slider.png in Resources */ = {isa = PBXBuildFile; fileRef = 958039D7171AE62A00FA850D /* bg_slider.png */; };
+		95803AE5171AE62B00FA850D /* bg_slider@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 958039D8171AE62A00FA850D /* bg_slider@2x.png */; };
+		95803AEA171AE62B00FA850D /* button-start.png in Resources */ = {isa = PBXBuildFile; fileRef = 958039DD171AE62A00FA850D /* button-start.png */; };
+		95803AEB171AE62B00FA850D /* button-start@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 958039DE171AE62A00FA850D /* button-start@2x.png */; };
+		95803AEE171AE62B00FA850D /* button_big_mic_off.png in Resources */ = {isa = PBXBuildFile; fileRef = 958039E1171AE62A00FA850D /* button_big_mic_off.png */; };
+		95803AEF171AE62B00FA850D /* button_big_mic_off@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 958039E2171AE62A00FA850D /* button_big_mic_off@2x.png */; };
+		95803AF2171AE62B00FA850D /* button_big_mic_on.png in Resources */ = {isa = PBXBuildFile; fileRef = 958039E5171AE62A00FA850D /* button_big_mic_on.png */; };
+		95803AF3171AE62B00FA850D /* button_big_mic_on@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 958039E6171AE62A00FA850D /* button_big_mic_on@2x.png */; };
+		95803AFE171AE62B00FA850D /* button_mid_bg.png in Resources */ = {isa = PBXBuildFile; fileRef = 958039F1171AE62B00FA850D /* button_mid_bg.png */; };
+		95803AFF171AE62B00FA850D /* button_mid_bg@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 958039F2171AE62B00FA850D /* button_mid_bg@2x.png */; };
+		95803B00171AE62B00FA850D /* button_mid_pause.png in Resources */ = {isa = PBXBuildFile; fileRef = 958039F3171AE62B00FA850D /* button_mid_pause.png */; };
+		95803B01171AE62B00FA850D /* button_mid_pause@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 958039F4171AE62B00FA850D /* button_mid_pause@2x.png */; };
+		95803B02171AE62B00FA850D /* button_mid_pause_sel.png in Resources */ = {isa = PBXBuildFile; fileRef = 958039F5171AE62B00FA850D /* button_mid_pause_sel.png */; };
+		95803B03171AE62B00FA850D /* button_mid_pause_sel@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 958039F6171AE62B00FA850D /* button_mid_pause_sel@2x.png */; };
+		95803B04171AE62B00FA850D /* button_mid_play.png in Resources */ = {isa = PBXBuildFile; fileRef = 958039F7171AE62B00FA850D /* button_mid_play.png */; };
+		95803B05171AE62B00FA850D /* button_mid_play@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 958039F8171AE62B00FA850D /* button_mid_play@2x.png */; };
+		95803B06171AE62B00FA850D /* button_mid_play_sel.png in Resources */ = {isa = PBXBuildFile; fileRef = 958039F9171AE62B00FA850D /* button_mid_play_sel.png */; };
+		95803B07171AE62B00FA850D /* button_mid_play_sel@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 958039FA171AE62B00FA850D /* button_mid_play_sel@2x.png */; };
+		95803B08171AE62B00FA850D /* button_small_bg.png in Resources */ = {isa = PBXBuildFile; fileRef = 958039FB171AE62B00FA850D /* button_small_bg.png */; };
+		95803B09171AE62B00FA850D /* button_small_bg@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 958039FC171AE62B00FA850D /* button_small_bg@2x.png */; };
+		95803B0A171AE62B00FA850D /* button_small_fwd.png in Resources */ = {isa = PBXBuildFile; fileRef = 958039FD171AE62B00FA850D /* button_small_fwd.png */; };
+		95803B0B171AE62B00FA850D /* button_small_fwd@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 958039FE171AE62B00FA850D /* button_small_fwd@2x.png */; };
+		95803B0C171AE62B00FA850D /* button_small_fwd_sel.png in Resources */ = {isa = PBXBuildFile; fileRef = 958039FF171AE62B00FA850D /* button_small_fwd_sel.png */; };
+		95803B0D171AE62B00FA850D /* button_small_fwd_sel@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A00171AE62B00FA850D /* button_small_fwd_sel@2x.png */; };
+		95803B0E171AE62B00FA850D /* button_small_rewind.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A01171AE62B00FA850D /* button_small_rewind.png */; };
+		95803B0F171AE62B00FA850D /* button_small_rewind@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A02171AE62B00FA850D /* button_small_rewind@2x.png */; };
+		95803B10171AE62B00FA850D /* button_small_rewind_sel.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A03171AE62B00FA850D /* button_small_rewind_sel.png */; };
+		95803B11171AE62B00FA850D /* button_small_rewind_sel@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A04171AE62B00FA850D /* button_small_rewind_sel@2x.png */; };
+		95803B22171AE62B00FA850D /* cells60_single.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A15171AE62B00FA850D /* cells60_single.png */; };
+		95803B23171AE62B00FA850D /* cells60_single@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A16171AE62B00FA850D /* cells60_single@2x.png */; };
+		95803B28171AE62B00FA850D /* checkmark.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A1B171AE62B00FA850D /* checkmark.png */; };
+		95803B29171AE62B00FA850D /* checkmark@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A1C171AE62B00FA850D /* checkmark@2x.png */; };
+		95803B2A171AE62B00FA850D /* Default-568h@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A1D171AE62B00FA850D /* Default-568h@2x.png */; };
+		95803B2B171AE62B00FA850D /* Default-Landscape.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A1E171AE62B00FA850D /* Default-Landscape.png */; };
+		95803B2C171AE62B00FA850D /* Default-Landscape@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A1F171AE62B00FA850D /* Default-Landscape@2x.png */; };
+		95803B2D171AE62B00FA850D /* Default-Portrait.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A20171AE62B00FA850D /* Default-Portrait.png */; };
+		95803B2E171AE62B00FA850D /* Default-Portrait@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A21171AE62B00FA850D /* Default-Portrait@2x.png */; };
+		95803B2F171AE62B00FA850D /* Default.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A22171AE62B00FA850D /* Default.png */; };
+		95803B30171AE62B00FA850D /* Default@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A23171AE62B00FA850D /* Default@2x.png */; };
+		95803B31171AE62B00FA850D /* Icon-72.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A24171AE62B00FA850D /* Icon-72.png */; };
+		95803B32171AE62B00FA850D /* Icon-72@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A25171AE62B00FA850D /* Icon-72@2x.png */; };
+		95803B33171AE62B00FA850D /* Icon.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A26171AE62B00FA850D /* Icon.png */; };
+		95803B34171AE62B00FA850D /* Icon@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A27171AE62B00FA850D /* Icon@2x.png */; };
+		95803B35171AE62B00FA850D /* icon_conference.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A28171AE62B00FA850D /* icon_conference.png */; };
+		95803B36171AE62B00FA850D /* icon_conference@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A29171AE62B00FA850D /* icon_conference@2x.png */; };
+		95803B37171AE62B00FA850D /* icon_dictaphone.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A2A171AE62B00FA850D /* icon_dictaphone.png */; };
+		95803B38171AE62B00FA850D /* icon_dictaphone@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A2B171AE62B00FA850D /* icon_dictaphone@2x.png */; };
+		95803B39171AE62B00FA850D /* icon_dropbox.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A2C171AE62B00FA850D /* icon_dropbox.png */; };
+		95803B3A171AE62B00FA850D /* icon_dropbox@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A2D171AE62B00FA850D /* icon_dropbox@2x.png */; };
+		95803B3B171AE62B00FA850D /* icon_ffd.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A2E171AE62B00FA850D /* icon_ffd.png */; };
+		95803B3C171AE62B00FA850D /* icon_ffd@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A2F171AE62B00FA850D /* icon_ffd@2x.png */; };
+		95803B3D171AE62B00FA850D /* icon_listen.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A30171AE62B00FA850D /* icon_listen.png */; };
+		95803B3E171AE62B00FA850D /* icon_listen@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A31171AE62B00FA850D /* icon_listen@2x.png */; };
+		95803B3F171AE62B00FA850D /* icon_listen_speak.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A32171AE62B00FA850D /* icon_listen_speak.png */; };
+		95803B40171AE62B00FA850D /* icon_listen_speak@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A33171AE62B00FA850D /* icon_listen_speak@2x.png */; };
+		95803B41171AE62B00FA850D /* icon_mic_off.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A34171AE62B00FA850D /* icon_mic_off.png */; };
+		95803B42171AE62B00FA850D /* icon_mic_off@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A35171AE62B00FA850D /* icon_mic_off@2x.png */; };
+		95803B43171AE62B00FA850D /* icon_mic_on.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A36171AE62B00FA850D /* icon_mic_on.png */; };
+		95803B44171AE62B00FA850D /* icon_mic_on@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A37171AE62B00FA850D /* icon_mic_on@2x.png */; };
+		95803B45171AE62B00FA850D /* icon_online.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A38171AE62B00FA850D /* icon_online.png */; };
+		95803B46171AE62B00FA850D /* icon_online@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A39171AE62B00FA850D /* icon_online@2x.png */; };
+		95803B47171AE62B00FA850D /* icon_pause.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A3A171AE62B00FA850D /* icon_pause.png */; };
+		95803B48171AE62B00FA850D /* icon_pause@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A3B171AE62B00FA850D /* icon_pause@2x.png */; };
+		95803B49171AE62B00FA850D /* icon_play.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A3C171AE62B00FA850D /* icon_play.png */; };
+		95803B4A171AE62B00FA850D /* icon_play@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A3D171AE62B00FA850D /* icon_play@2x.png */; };
+		95803B4D171AE62B00FA850D /* icon_rew.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A40171AE62B00FA850D /* icon_rew.png */; };
+		95803B4E171AE62B00FA850D /* icon_rew@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A41171AE62B00FA850D /* icon_rew@2x.png */; };
+		95803B4F171AE62B00FA850D /* icon_speak.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A42171AE62B00FA850D /* icon_speak.png */; };
+		95803B50171AE62B00FA850D /* icon_speak@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A43171AE62B00FA850D /* icon_speak@2x.png */; };
+		95803B51171AE62B00FA850D /* icon_store.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A44171AE62B00FA850D /* icon_store.png */; };
+		95803B52171AE62B00FA850D /* icon_store@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A45171AE62B00FA850D /* icon_store@2x.png */; };
+		95803B53171AE62B00FA850D /* icon_stream.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A46171AE62B00FA850D /* icon_stream.png */; };
+		95803B54171AE62B00FA850D /* icon_stream@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A47171AE62B00FA850D /* icon_stream@2x.png */; };
+		95803B57171AE62B00FA850D /* LevelMeter-blue.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A4A171AE62B00FA850D /* LevelMeter-blue.png */; };
+		95803B58171AE62B00FA850D /* LevelMeter-blue@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A4B171AE62B00FA850D /* LevelMeter-blue@2x.png */; };
+		95803B59171AE62B00FA850D /* LevelMeter-gray.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A4C171AE62B00FA850D /* LevelMeter-gray.png */; };
+		95803B5A171AE62B00FA850D /* LevelMeter-gray@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A4D171AE62B00FA850D /* LevelMeter-gray@2x.png */; };
+		95803B5B171AE62B00FA850D /* LevelMeter-green.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A4E171AE62B00FA850D /* LevelMeter-green.png */; };
+		95803B5C171AE62B00FA850D /* LevelMeter-green@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A4F171AE62B00FA850D /* LevelMeter-green@2x.png */; };
+		95803B5D171AE62B00FA850D /* LevelMeter-mask.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A50171AE62B00FA850D /* LevelMeter-mask.png */; };
+		95803B5E171AE62B00FA850D /* LevelMeter-mask@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A51171AE62B00FA850D /* LevelMeter-mask@2x.png */; };
+		95803B63171AE62B00FA850D /* messages_sendView_bg.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A56171AE62B00FA850D /* messages_sendView_bg.png */; };
+		95803B64171AE62B00FA850D /* messages_sendView_bg@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A57171AE62B00FA850D /* messages_sendView_bg@2x.png */; };
+		95803B65171AE62B00FA850D /* messages_sendView_button.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A58171AE62B00FA850D /* messages_sendView_button.png */; };
+		95803B66171AE62B00FA850D /* messages_sendView_button@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A59171AE62B00FA850D /* messages_sendView_button@2x.png */; };
+		95803B69171AE62B00FA850D /* navbar.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A5C171AE62B00FA850D /* navbar.png */; };
+		95803B6A171AE62B00FA850D /* navbar@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A5D171AE62B00FA850D /* navbar@2x.png */; };
+		95803B6D171AE62B00FA850D /* progress_end.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A60171AE62B00FA850D /* progress_end.png */; };
+		95803B6E171AE62B00FA850D /* progress_end@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A61171AE62B00FA850D /* progress_end@2x.png */; };
+		95803B6F171AE62B00FA850D /* progress_start.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A62171AE62B00FA850D /* progress_start.png */; };
+		95803B70171AE62B00FA850D /* progress_start@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A63171AE62B00FA850D /* progress_start@2x.png */; };
+		95803B71171AE62B00FA850D /* route.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A64171AE62B00FA850D /* route.png */; };
+		95803B72171AE62B00FA850D /* route@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A65171AE62B00FA850D /* route@2x.png */; };
+		95803B73171AE62B00FA850D /* screen.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A66171AE62B00FA850D /* screen.png */; };
+		95803B74171AE62B00FA850D /* screen@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A67171AE62B00FA850D /* screen@2x.png */; };
+		95803B77171AE62B00FA850D /* slider_maximum.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A6A171AE62B00FA850D /* slider_maximum.png */; };
+		95803B78171AE62B00FA850D /* slider_maximum@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A6B171AE62B00FA850D /* slider_maximum@2x.png */; };
+		95803B79171AE62B00FA850D /* slider_minimum.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A6C171AE62B00FA850D /* slider_minimum.png */; };
+		95803B7A171AE62B00FA850D /* slider_minimum@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A6D171AE62B00FA850D /* slider_minimum@2x.png */; };
+		95803B7B171AE62B00FA850D /* slider_minimum_white.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A6E171AE62B00FA850D /* slider_minimum_white.png */; };
+		95803B7C171AE62B00FA850D /* slider_minimum_white@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A6F171AE62B00FA850D /* slider_minimum_white@2x.png */; };
+		95803B7D171AE62B00FA850D /* star_gray.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A70171AE62B00FA850D /* star_gray.png */; };
+		95803B7E171AE62B00FA850D /* star_gray@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A71171AE62B00FA850D /* star_gray@2x.png */; };
+		95803B7F171AE62B00FA850D /* star_yellow.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A72171AE62B00FA850D /* star_yellow.png */; };
+		95803B80171AE62B00FA850D /* star_yellow@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A73171AE62B00FA850D /* star_yellow@2x.png */; };
+		95803B81171AE62B00FA850D /* thumb.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A74171AE62B00FA850D /* thumb.png */; };
+		95803B82171AE62B00FA850D /* thumb@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A75171AE62B00FA850D /* thumb@2x.png */; };
+		95803B83171AE62B00FA850D /* volume_down.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A76171AE62B00FA850D /* volume_down.png */; };
+		95803B84171AE62B00FA850D /* volume_down@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A77171AE62B00FA850D /* volume_down@2x.png */; };
+		95803B85171AE62B00FA850D /* volume_up.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A78171AE62B00FA850D /* volume_up.png */; };
+		95803B86171AE62B00FA850D /* volume_up@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 95803A79171AE62B00FA850D /* volume_up@2x.png */; };
+		95803B8D171AE62B00FA850D /* MainWindow-iPad.xib in Resources */ = {isa = PBXBuildFile; fileRef = 95803A81171AE62B00FA850D /* MainWindow-iPad.xib */; };
+		95803B8E171AE62B00FA850D /* RootView_iPad.m in Sources */ = {isa = PBXBuildFile; fileRef = 95803A83171AE62B00FA850D /* RootView_iPad.m */; };
+		95803B8F171AE62B00FA850D /* RootView_iPad.xib in Resources */ = {isa = PBXBuildFile; fileRef = 95803A84171AE62B00FA850D /* RootView_iPad.xib */; };
+		95803B90171AE62B00FA850D /* SpeakermateAppDelegate_iPad.m in Sources */ = {isa = PBXBuildFile; fileRef = 95803A86171AE62B00FA850D /* SpeakermateAppDelegate_iPad.m */; };
+		95803B91171AE62B00FA850D /* FirstView_iPhone.m in Sources */ = {isa = PBXBuildFile; fileRef = 95803A89171AE62B00FA850D /* FirstView_iPhone.m */; };
+		95803B92171AE62B00FA850D /* FirstView_iPhone.xib in Resources */ = {isa = PBXBuildFile; fileRef = 95803A8A171AE62B00FA850D /* FirstView_iPhone.xib */; };
+		95803B93171AE62B00FA850D /* MainWindow.xib in Resources */ = {isa = PBXBuildFile; fileRef = 95803A8B171AE62B00FA850D /* MainWindow.xib */; };
+		95803B94171AE62B00FA850D /* MessageView_iPhone.m in Sources */ = {isa = PBXBuildFile; fileRef = 95803A8D171AE62B00FA850D /* MessageView_iPhone.m */; };
+		95803B95171AE62B00FA850D /* MessageView_iPhone.xib in Resources */ = {isa = PBXBuildFile; fileRef = 95803A8E171AE62B00FA850D /* MessageView_iPhone.xib */; };
+		95803B96171AE62B00FA850D /* RootView_iPhone.m in Sources */ = {isa = PBXBuildFile; fileRef = 95803A90171AE62B00FA850D /* RootView_iPhone.m */; };
+		95803B97171AE62B00FA850D /* RootView_iPhone.xib in Resources */ = {isa = PBXBuildFile; fileRef = 95803A91171AE62B00FA850D /* RootView_iPhone.xib */; };
+		95803B98171AE62B00FA850D /* SavedDataView_iPhone.m in Sources */ = {isa = PBXBuildFile; fileRef = 95803A93171AE62B00FA850D /* SavedDataView_iPhone.m */; };
+		95803B99171AE62B00FA850D /* SavedDataView_iPhone.xib in Resources */ = {isa = PBXBuildFile; fileRef = 95803A94171AE62B00FA850D /* SavedDataView_iPhone.xib */; };
+		95803B9A171AE62B00FA850D /* SecondView_iPhone.m in Sources */ = {isa = PBXBuildFile; fileRef = 95803A96171AE62B00FA850D /* SecondView_iPhone.m */; };
+		95803B9B171AE62B00FA850D /* SecondView_iPhone.xib in Resources */ = {isa = PBXBuildFile; fileRef = 95803A97171AE62B00FA850D /* SecondView_iPhone.xib */; };
+		95803B9C171AE62B00FA850D /* SettingsView_iPhone.m in Sources */ = {isa = PBXBuildFile; fileRef = 95803A99171AE62B00FA850D /* SettingsView_iPhone.m */; };
+		95803B9D171AE62B00FA850D /* SettingsView_iPhone.xib in Resources */ = {isa = PBXBuildFile; fileRef = 95803A9A171AE62B00FA850D /* SettingsView_iPhone.xib */; };
+		95803B9E171AE62B00FA850D /* SpeakermateAppDelegate_iPhone.m in Sources */ = {isa = PBXBuildFile; fileRef = 95803A9C171AE62B00FA850D /* SpeakermateAppDelegate_iPhone.m */; };
+		95803B9F171AE62B00FA850D /* StoreView_iPhone.m in Sources */ = {isa = PBXBuildFile; fileRef = 95803A9E171AE62B00FA850D /* StoreView_iPhone.m */; };
+		95803BA0171AE62B00FA850D /* StoreView_iPhone.xib in Resources */ = {isa = PBXBuildFile; fileRef = 95803A9F171AE62B00FA850D /* StoreView_iPhone.xib */; };
+		95803BA1171AE62B00FA850D /* AudioController.m in Sources */ = {isa = PBXBuildFile; fileRef = 95803AA2171AE62B00FA850D /* AudioController.m */; };
+		95803BA2171AE62B00FA850D /* AudioPlayer.mm in Sources */ = {isa = PBXBuildFile; fileRef = 95803AA4171AE62B00FA850D /* AudioPlayer.mm */; };
+		95803BA3171AE62B00FA850D /* CellAction.m in Sources */ = {isa = PBXBuildFile; fileRef = 95803AA7171AE62B00FA850D /* CellAction.m */; };
+		95803BA4171AE62B00FA850D /* CellAction.xib in Resources */ = {isa = PBXBuildFile; fileRef = 95803AA8171AE62B00FA850D /* CellAction.xib */; };
+		95803BA5171AE62B00FA850D /* CellMessage.m in Sources */ = {isa = PBXBuildFile; fileRef = 95803AAA171AE62B00FA850D /* CellMessage.m */; };
+		95803BA6171AE62B00FA850D /* CellMessage.xib in Resources */ = {isa = PBXBuildFile; fileRef = 95803AAB171AE62B00FA850D /* CellMessage.xib */; };
+		95803BA7171AE62B00FA850D /* CellRecords.m in Sources */ = {isa = PBXBuildFile; fileRef = 95803AAD171AE62B00FA850D /* CellRecords.m */; };
+		95803BA8171AE62B00FA850D /* CellRecords.xib in Resources */ = {isa = PBXBuildFile; fileRef = 95803AAE171AE62B00FA850D /* CellRecords.xib */; };
+		95803BA9171AE62B00FA850D /* CellRoot.m in Sources */ = {isa = PBXBuildFile; fileRef = 95803AB0171AE62B00FA850D /* CellRoot.m */; };
+		95803BAA171AE62B00FA850D /* CellRoot.xib in Resources */ = {isa = PBXBuildFile; fileRef = 95803AB1171AE62B00FA850D /* CellRoot.xib */; };
+		95803BAB171AE62B00FA850D /* CellSettings.m in Sources */ = {isa = PBXBuildFile; fileRef = 95803AB3171AE62B00FA850D /* CellSettings.m */; };
+		95803BAC171AE62B00FA850D /* CellSettings.xib in Resources */ = {isa = PBXBuildFile; fileRef = 95803AB4171AE62B00FA850D /* CellSettings.xib */; };
+		95803BAD171AE62B00FA850D /* CellSetup.m in Sources */ = {isa = PBXBuildFile; fileRef = 95803AB6171AE62B00FA850D /* CellSetup.m */; };
+		95803BAE171AE62B00FA850D /* CellSetup.xib in Resources */ = {isa = PBXBuildFile; fileRef = 95803AB7171AE62B00FA850D /* CellSetup.xib */; };
+		95803BAF171AE62B00FA850D /* CellStore.m in Sources */ = {isa = PBXBuildFile; fileRef = 95803AB9171AE62B00FA850D /* CellStore.m */; };
+		95803BB0171AE62B00FA850D /* CellStore.xib in Resources */ = {isa = PBXBuildFile; fileRef = 95803ABA171AE62B00FA850D /* CellStore.xib */; };
+		95803BB1171AE62B00FA850D /* CircularBuffer.m in Sources */ = {isa = PBXBuildFile; fileRef = 95803ABC171AE62B00FA850D /* CircularBuffer.m */; };
+		95803BB2171AE62B00FA850D /* GCDAsyncSocket.m in Sources */ = {isa = PBXBuildFile; fileRef = 95803ABF171AE62B00FA850D /* GCDAsyncSocket.m */; };
+		95803BB3171AE62B00FA850D /* GCDAsyncUdpSocket.m in Sources */ = {isa = PBXBuildFile; fileRef = 95803AC1171AE62B00FA850D /* GCDAsyncUdpSocket.m */; };
+		95803BB4171AE62B00FA850D /* Connect.m in Sources */ = {isa = PBXBuildFile; fileRef = 95803AC3171AE62B00FA850D /* Connect.m */; };
+		95803BB5171AE62B00FA850D /* CustomHeader.m in Sources */ = {isa = PBXBuildFile; fileRef = 95803AC5171AE62B00FA850D /* CustomHeader.m */; };
+		95803BB6171AE62B00FA850D /* CustomHeaderMessages.m in Sources */ = {isa = PBXBuildFile; fileRef = 95803AC7171AE62B00FA850D /* CustomHeaderMessages.m */; };
+		95803BB7171AE62B00FA850D /* DropboxSDK.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 95803AC9171AE62B00FA850D /* DropboxSDK.framework */; };
+		95803BB8171AE62B00FA850D /* MBProgressHUD.m in Sources */ = {isa = PBXBuildFile; fileRef = 95803ACB171AE62B00FA850D /* MBProgressHUD.m */; };
+		95803BB9171AE62B00FA850D /* Reachability.m in Sources */ = {isa = PBXBuildFile; fileRef = 95803ACD171AE62B00FA850D /* Reachability.m */; };
+		9582CB99177BD2C200B53353 /* icon_facebook.png in Resources */ = {isa = PBXBuildFile; fileRef = 9582CB97177BD2C200B53353 /* icon_facebook.png */; };
+		9582CB9A177BD2C200B53353 /* icon_facebook@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 9582CB98177BD2C200B53353 /* icon_facebook@2x.png */; };
+		9582CB9D177C667B00B53353 /* small_button.png in Resources */ = {isa = PBXBuildFile; fileRef = 9582CB9B177C667900B53353 /* small_button.png */; };
+		9582CB9E177C667B00B53353 /* small_button@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 9582CB9C177C667A00B53353 /* small_button@2x.png */; };
+		958F66B31771EA48002A9F44 /* VoteView_iPad.m in Sources */ = {isa = PBXBuildFile; fileRef = 958F66B11771EA47002A9F44 /* VoteView_iPad.m */; };
+		958F66B41771EA48002A9F44 /* VoteView_iPad.xib in Resources */ = {isa = PBXBuildFile; fileRef = 958F66B21771EA48002A9F44 /* VoteView_iPad.xib */; };
+		958FCA8F172802B900BA0A9D /* SavedDataView_iPad.m in Sources */ = {isa = PBXBuildFile; fileRef = 958FCA8D172802B900BA0A9D /* SavedDataView_iPad.m */; };
+		958FCA90172802B900BA0A9D /* SavedDataView_iPad.xib in Resources */ = {isa = PBXBuildFile; fileRef = 958FCA8E172802B900BA0A9D /* SavedDataView_iPad.xib */; };
+		959248AE1729214B005A9B09 /* AudioView_iPad.m in Sources */ = {isa = PBXBuildFile; fileRef = 959248AC1729214B005A9B09 /* AudioView_iPad.m */; };
+		959248AF1729214B005A9B09 /* AudioView_iPad.xib in Resources */ = {isa = PBXBuildFile; fileRef = 959248AD1729214B005A9B09 /* AudioView_iPad.xib */; };
+		959660A5172535ED00420BC6 /* SettingsView_iPad.m in Sources */ = {isa = PBXBuildFile; fileRef = 959660A3172535ED00420BC6 /* SettingsView_iPad.m */; };
+		959660A6172535ED00420BC6 /* SettingsView_iPad.xib in Resources */ = {isa = PBXBuildFile; fileRef = 959660A4172535ED00420BC6 /* SettingsView_iPad.xib */; };
+		9596FC171751DFBC00C19B06 /* PasswordView_iPad.m in Sources */ = {isa = PBXBuildFile; fileRef = 9596FC151751DFBC00C19B06 /* PasswordView_iPad.m */; };
+		9596FC181751DFBC00C19B06 /* PasswordView_iPad.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9596FC161751DFBC00C19B06 /* PasswordView_iPad.xib */; };
+		959F6909174B643D00DDC69F /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 959F690B174B643D00DDC69F /* Localizable.strings */; };
+		95A2200F15F5C166007F5CE1 /* MediaPlayer.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 95A2200E15F5C166007F5CE1 /* MediaPlayer.framework */; };
+		95A3E4B51755BE3D0048CABE /* VoteResultView_iPhone.m in Sources */ = {isa = PBXBuildFile; fileRef = 95A3E4B31755BE3D0048CABE /* VoteResultView_iPhone.m */; };
+		95A3E4B61755BE3D0048CABE /* VoteResultView_iPhone.xib in Resources */ = {isa = PBXBuildFile; fileRef = 95A3E4B41755BE3D0048CABE /* VoteResultView_iPhone.xib */; };
+		95A3E4C21755C1790048CABE /* CellVoteResult.m in Sources */ = {isa = PBXBuildFile; fileRef = 95A3E4C01755C1790048CABE /* CellVoteResult.m */; };
+		95A3E4C31755C1790048CABE /* CellVoteResult.xib in Resources */ = {isa = PBXBuildFile; fileRef = 95A3E4C11755C1790048CABE /* CellVoteResult.xib */; };
+		95A4AB501710C9BD00BB8583 /* MessageUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 95A4AB4F1710C9BD00BB8583 /* MessageUI.framework */; };
+		95A6F5E015CE95C2001C62D9 /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 95A6F5DF15CE95C2001C62D9 /* AVFoundation.framework */; };
+		95A6F5E215CE95CB001C62D9 /* CoreAudio.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 95A6F5E115CE95CB001C62D9 /* CoreAudio.framework */; };
+		95A6F5FA15CEC465001C62D9 /* AudioToolbox.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 95A6F5F915CEC465001C62D9 /* AudioToolbox.framework */; };
+		95AA8051171B4DCD0083E7F2 /* SetupView_iPad.m in Sources */ = {isa = PBXBuildFile; fileRef = 95AA804F171B4DCD0083E7F2 /* SetupView_iPad.m */; };
+		95AA8052171B4DCD0083E7F2 /* SetupView_iPad.xib in Resources */ = {isa = PBXBuildFile; fileRef = 95AA8050171B4DCD0083E7F2 /* SetupView_iPad.xib */; };
+		95CB253D178B10AB0036BFE9 /* speakermate_128.png in Resources */ = {isa = PBXBuildFile; fileRef = 95CB253C178B10AB0036BFE9 /* speakermate_128.png */; };
+		95CBEAE11725D247005D2DED /* StoreView_iPad.m in Sources */ = {isa = PBXBuildFile; fileRef = 95CBEADF1725D247005D2DED /* StoreView_iPad.m */; };
+		95CBEAE21725D247005D2DED /* StoreView_iPad.xib in Resources */ = {isa = PBXBuildFile; fileRef = 95CBEAE01725D247005D2DED /* StoreView_iPad.xib */; };
+		95CD3FA217316BBB00F815C7 /* MessageView_iPad.m in Sources */ = {isa = PBXBuildFile; fileRef = 95CD3FA017316BBA00F815C7 /* MessageView_iPad.m */; };
+		95CD3FA317316BBB00F815C7 /* MessageView_iPad.xib in Resources */ = {isa = PBXBuildFile; fileRef = 95CD3FA117316BBA00F815C7 /* MessageView_iPad.xib */; };
+		95D21A1E1763ECD900D63706 /* VoteDetailsView_iPhone.m in Sources */ = {isa = PBXBuildFile; fileRef = 95D21A1C1763ECD900D63706 /* VoteDetailsView_iPhone.m */; };
+		95D21A1F1763ECD900D63706 /* VoteDetailsView_iPhone.xib in Resources */ = {isa = PBXBuildFile; fileRef = 95D21A1D1763ECD900D63706 /* VoteDetailsView_iPhone.xib */; };
+		95D21A231763F5A500D63706 /* CellVoteDetails.m in Sources */ = {isa = PBXBuildFile; fileRef = 95D21A211763F5A500D63706 /* CellVoteDetails.m */; };
+		95D21A241763F5A500D63706 /* CellVoteDetails.xib in Resources */ = {isa = PBXBuildFile; fileRef = 95D21A221763F5A500D63706 /* CellVoteDetails.xib */; };
+		95D2B70517853B1300C922E7 /* button_big_record_off.png in Resources */ = {isa = PBXBuildFile; fileRef = 95D2B70117853B1300C922E7 /* button_big_record_off.png */; };
+		95D2B70617853B1300C922E7 /* button_big_record_off@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 95D2B70217853B1300C922E7 /* button_big_record_off@2x.png */; };
+		95D2B70717853B1300C922E7 /* button_big_record_on.png in Resources */ = {isa = PBXBuildFile; fileRef = 95D2B70317853B1300C922E7 /* button_big_record_on.png */; };
+		95D2B70817853B1300C922E7 /* button_big_record_on@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 95D2B70417853B1300C922E7 /* button_big_record_on@2x.png */; };
+		95D500801778626E00108E18 /* JSONKit.m in Sources */ = {isa = PBXBuildFile; fileRef = 95D5007F1778626E00108E18 /* JSONKit.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		95DBC09515B17E870032AF06 /* SystemConfiguration.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 95DBC09415B17E870032AF06 /* SystemConfiguration.framework */; };
+		95DF16EC15F6592700668D6B /* CoreMIDI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 95DF16EB15F6592700668D6B /* CoreMIDI.framework */; };
+		95E6D7BF1772FE8500C8B7C0 /* cell60_plain.png in Resources */ = {isa = PBXBuildFile; fileRef = 95E6D7BD1772FE8500C8B7C0 /* cell60_plain.png */; };
+		95E6D7C01772FE8500C8B7C0 /* cell60_plain@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 95E6D7BE1772FE8500C8B7C0 /* cell60_plain@2x.png */; };
+		95E6D7C417733A7A00C8B7C0 /* VoteResultView_iPad.m in Sources */ = {isa = PBXBuildFile; fileRef = 95E6D7C217733A7900C8B7C0 /* VoteResultView_iPad.m */; };
+		95E6D7C517733A7A00C8B7C0 /* VoteResultView_iPad.xib in Resources */ = {isa = PBXBuildFile; fileRef = 95E6D7C317733A7900C8B7C0 /* VoteResultView_iPad.xib */; };
+		95E6D7C91773402900C8B7C0 /* VoteDetailsView_iPad.m in Sources */ = {isa = PBXBuildFile; fileRef = 95E6D7C71773402800C8B7C0 /* VoteDetailsView_iPad.m */; };
+		95E6D7CA1773402900C8B7C0 /* VoteDetailsView_iPad.xib in Resources */ = {isa = PBXBuildFile; fileRef = 95E6D7C81773402900C8B7C0 /* VoteDetailsView_iPad.xib */; };
+		95EFEF73177CD90A006BD9F2 /* Sharing.m in Sources */ = {isa = PBXBuildFile; fileRef = 95EFEF72177CD90A006BD9F2 /* Sharing.m */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		9503B1FE173A15750036350D /* NSObject+UINavigationController_KeyboardDismiss.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "NSObject+UINavigationController_KeyboardDismiss.h"; sourceTree = "<group>"; };
+		9503B1FF173A15750036350D /* NSObject+UINavigationController_KeyboardDismiss.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "NSObject+UINavigationController_KeyboardDismiss.m"; sourceTree = "<group>"; };
+		951E23881785CB7F004FF468 /* bg_action_cell.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = bg_action_cell.png; sourceTree = "<group>"; };
+		951E23891785CB7F004FF468 /* bg_action_cell@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "bg_action_cell@2x.png"; sourceTree = "<group>"; };
+		952EB20E178DF3DA00FBA3D6 /* Social.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Social.framework; path = System/Library/Frameworks/Social.framework; sourceTree = SDKROOT; };
+		952EB210178DF3E800FBA3D6 /* Accounts.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Accounts.framework; path = System/Library/Frameworks/Accounts.framework; sourceTree = SDKROOT; };
+		952EB212178DF41B00FBA3D6 /* FacebookSDK.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = FacebookSDK.framework; path = ../../FacebookSDK/FacebookSDK.framework; sourceTree = "<group>"; };
+		952EB214178DFEFF00FBA3D6 /* FacebookSDKResources.bundle */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.plug-in"; name = FacebookSDKResources.bundle; path = ../../FacebookSDK/FacebookSDK.framework/Versions/A/Resources/FacebookSDKResources.bundle; sourceTree = "<group>"; };
+		952EB216178DFF6300FBA3D6 /* AdSupport.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AdSupport.framework; path = System/Library/Frameworks/AdSupport.framework; sourceTree = SDKROOT; };
+		952EB218178DFFAD00FBA3D6 /* libsqlite3.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libsqlite3.dylib; path = usr/lib/libsqlite3.dylib; sourceTree = SDKROOT; };
+		953415AB178CBD9200876379 /* CustomAlertView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CustomAlertView.h; sourceTree = "<group>"; };
+		953415AC178CBD9300876379 /* CustomAlertView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CustomAlertView.m; sourceTree = "<group>"; };
+		9534646D15E6E06A002112BA /* Accelerate.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Accelerate.framework; path = System/Library/Frameworks/Accelerate.framework; sourceTree = SDKROOT; };
+		9537DF9515AC92D300C655F4 /* Security.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Security.framework; path = System/Library/Frameworks/Security.framework; sourceTree = SDKROOT; };
+		9537DF9C15AC968500C655F4 /* CFNetwork.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CFNetwork.framework; path = System/Library/Frameworks/CFNetwork.framework; sourceTree = SDKROOT; };
+		9542BC291741F87D0075FC56 /* VoteView_iPhone.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = VoteView_iPhone.h; sourceTree = "<group>"; };
+		9542BC2A1741F87D0075FC56 /* VoteView_iPhone.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = VoteView_iPhone.m; sourceTree = "<group>"; };
+		9542BC2B1741F87D0075FC56 /* VoteView_iPhone.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = VoteView_iPhone.xib; sourceTree = "<group>"; };
+		9542BC2E174249190075FC56 /* CellVote.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CellVote.h; sourceTree = "<group>"; };
+		9542BC2F174249190075FC56 /* CellVote.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CellVote.m; sourceTree = "<group>"; };
+		9542BC30174249190075FC56 /* CellVote.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = CellVote.xib; sourceTree = "<group>"; };
+		9545B9251587606A001DEEDD /* QuartzCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = QuartzCore.framework; path = System/Library/Frameworks/QuartzCore.framework; sourceTree = SDKROOT; };
+		95460E4A174F28750064A5A9 /* volume_off.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = volume_off.png; sourceTree = "<group>"; };
+		95460E4B174F28750064A5A9 /* volume_off@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "volume_off@2x.png"; sourceTree = "<group>"; };
+		95460E4C174F28750064A5A9 /* volume_on.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = volume_on.png; sourceTree = "<group>"; };
+		95460E4D174F28750064A5A9 /* volume_on@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "volume_on@2x.png"; sourceTree = "<group>"; };
+		9560B96A1787E48800FC85BB /* button_big_bg.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = button_big_bg.png; sourceTree = "<group>"; };
+		9560B96B1787E48800FC85BB /* button_big_bg@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "button_big_bg@2x.png"; sourceTree = "<group>"; };
+		956788611580D7E1003BF279 /* Speakermate.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Speakermate.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		956788651580D7E1003BF279 /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
+		956788671580D7E1003BF279 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
+		956788691580D7E1003BF279 /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreGraphics.framework; path = System/Library/Frameworks/CoreGraphics.framework; sourceTree = SDKROOT; };
+		956B5AFB176CC33A0033E6C0 /* voting-progress-blue.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "voting-progress-blue.png"; sourceTree = "<group>"; };
+		956B5AFC176CC33A0033E6C0 /* voting-progress-blue@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "voting-progress-blue@2x.png"; sourceTree = "<group>"; };
+		956B5AFD176CC33A0033E6C0 /* voting-progress-green.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "voting-progress-green.png"; sourceTree = "<group>"; };
+		956B5AFE176CC33A0033E6C0 /* voting-progress-green@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "voting-progress-green@2x.png"; sourceTree = "<group>"; };
+		956B5AFF176CC33A0033E6C0 /* voting-progress-red.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "voting-progress-red.png"; sourceTree = "<group>"; };
+		956B5B00176CC33A0033E6C0 /* voting-progress-red@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "voting-progress-red@2x.png"; sourceTree = "<group>"; };
+		956B5B07176CC7390033E6C0 /* voting-progress-white.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "voting-progress-white.png"; sourceTree = "<group>"; };
+		956B5B08176CC7390033E6C0 /* voting-progress-white@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "voting-progress-white@2x.png"; sourceTree = "<group>"; };
+		958039B6171AE39F00FA850D /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = main.m; path = Speakermate/main.m; sourceTree = SOURCE_ROOT; };
+		958039B7171AE39F00FA850D /* Speakermate-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = "Speakermate-Info.plist"; path = "Speakermate/Speakermate-Info.plist"; sourceTree = SOURCE_ROOT; };
+		958039B8171AE39F00FA850D /* Speakermate-Prefix.pch */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = "Speakermate-Prefix.pch"; path = "Speakermate/Speakermate-Prefix.pch"; sourceTree = SOURCE_ROOT; };
+		958039C1171AE62A00FA850D /* bar-button-arrow.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "bar-button-arrow.png"; sourceTree = "<group>"; };
+		958039C2171AE62A00FA850D /* bar-button-arrow@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "bar-button-arrow@2x.png"; sourceTree = "<group>"; };
+		958039C3171AE62A00FA850D /* bar-button-bg-left.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "bar-button-bg-left.png"; sourceTree = "<group>"; };
+		958039C4171AE62A00FA850D /* bar-button-bg-left@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "bar-button-bg-left@2x.png"; sourceTree = "<group>"; };
+		958039C5171AE62A00FA850D /* bar-button-bg-right.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "bar-button-bg-right.png"; sourceTree = "<group>"; };
+		958039C6171AE62A00FA850D /* bar-button-bg-right@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "bar-button-bg-right@2x.png"; sourceTree = "<group>"; };
+		958039C7171AE62A00FA850D /* bar-button-close.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "bar-button-close.png"; sourceTree = "<group>"; };
+		958039C8171AE62A00FA850D /* bar-button-close@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "bar-button-close@2x.png"; sourceTree = "<group>"; };
+		958039C9171AE62A00FA850D /* bar-button-done.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "bar-button-done.png"; sourceTree = "<group>"; };
+		958039CA171AE62A00FA850D /* bar-button-done@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "bar-button-done@2x.png"; sourceTree = "<group>"; };
+		958039CB171AE62A00FA850D /* bar-button-settings.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "bar-button-settings.png"; sourceTree = "<group>"; };
+		958039CC171AE62A00FA850D /* bar-button-settings@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "bar-button-settings@2x.png"; sourceTree = "<group>"; };
+		958039CD171AE62A00FA850D /* bar-button-share.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "bar-button-share.png"; sourceTree = "<group>"; };
+		958039CE171AE62A00FA850D /* bar-button-share@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "bar-button-share@2x.png"; sourceTree = "<group>"; };
+		958039CF171AE62A00FA850D /* bar-button-star-gray.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "bar-button-star-gray.png"; sourceTree = "<group>"; };
+		958039D0171AE62A00FA850D /* bar-button-star-gray@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "bar-button-star-gray@2x.png"; sourceTree = "<group>"; };
+		958039D1171AE62A00FA850D /* bar-button-star-yellow.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "bar-button-star-yellow.png"; sourceTree = "<group>"; };
+		958039D2171AE62A00FA850D /* bar-button-star-yellow@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "bar-button-star-yellow@2x.png"; sourceTree = "<group>"; };
+		958039D7171AE62A00FA850D /* bg_slider.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = bg_slider.png; sourceTree = "<group>"; };
+		958039D8171AE62A00FA850D /* bg_slider@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "bg_slider@2x.png"; sourceTree = "<group>"; };
+		958039DD171AE62A00FA850D /* button-start.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "button-start.png"; sourceTree = "<group>"; };
+		958039DE171AE62A00FA850D /* button-start@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "button-start@2x.png"; sourceTree = "<group>"; };
+		958039E1171AE62A00FA850D /* button_big_mic_off.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = button_big_mic_off.png; sourceTree = "<group>"; };
+		958039E2171AE62A00FA850D /* button_big_mic_off@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "button_big_mic_off@2x.png"; sourceTree = "<group>"; };
+		958039E5171AE62A00FA850D /* button_big_mic_on.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = button_big_mic_on.png; sourceTree = "<group>"; };
+		958039E6171AE62A00FA850D /* button_big_mic_on@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "button_big_mic_on@2x.png"; sourceTree = "<group>"; };
+		958039F1171AE62B00FA850D /* button_mid_bg.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = button_mid_bg.png; sourceTree = "<group>"; };
+		958039F2171AE62B00FA850D /* button_mid_bg@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "button_mid_bg@2x.png"; sourceTree = "<group>"; };
+		958039F3171AE62B00FA850D /* button_mid_pause.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = button_mid_pause.png; sourceTree = "<group>"; };
+		958039F4171AE62B00FA850D /* button_mid_pause@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "button_mid_pause@2x.png"; sourceTree = "<group>"; };
+		958039F5171AE62B00FA850D /* button_mid_pause_sel.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = button_mid_pause_sel.png; sourceTree = "<group>"; };
+		958039F6171AE62B00FA850D /* button_mid_pause_sel@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "button_mid_pause_sel@2x.png"; sourceTree = "<group>"; };
+		958039F7171AE62B00FA850D /* button_mid_play.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = button_mid_play.png; sourceTree = "<group>"; };
+		958039F8171AE62B00FA850D /* button_mid_play@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "button_mid_play@2x.png"; sourceTree = "<group>"; };
+		958039F9171AE62B00FA850D /* button_mid_play_sel.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = button_mid_play_sel.png; sourceTree = "<group>"; };
+		958039FA171AE62B00FA850D /* button_mid_play_sel@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "button_mid_play_sel@2x.png"; sourceTree = "<group>"; };
+		958039FB171AE62B00FA850D /* button_small_bg.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = button_small_bg.png; sourceTree = "<group>"; };
+		958039FC171AE62B00FA850D /* button_small_bg@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "button_small_bg@2x.png"; sourceTree = "<group>"; };
+		958039FD171AE62B00FA850D /* button_small_fwd.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = button_small_fwd.png; sourceTree = "<group>"; };
+		958039FE171AE62B00FA850D /* button_small_fwd@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "button_small_fwd@2x.png"; sourceTree = "<group>"; };
+		958039FF171AE62B00FA850D /* button_small_fwd_sel.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = button_small_fwd_sel.png; sourceTree = "<group>"; };
+		95803A00171AE62B00FA850D /* button_small_fwd_sel@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "button_small_fwd_sel@2x.png"; sourceTree = "<group>"; };
+		95803A01171AE62B00FA850D /* button_small_rewind.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = button_small_rewind.png; sourceTree = "<group>"; };
+		95803A02171AE62B00FA850D /* button_small_rewind@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "button_small_rewind@2x.png"; sourceTree = "<group>"; };
+		95803A03171AE62B00FA850D /* button_small_rewind_sel.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = button_small_rewind_sel.png; sourceTree = "<group>"; };
+		95803A04171AE62B00FA850D /* button_small_rewind_sel@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "button_small_rewind_sel@2x.png"; sourceTree = "<group>"; };
+		95803A15171AE62B00FA850D /* cells60_single.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = cells60_single.png; sourceTree = "<group>"; };
+		95803A16171AE62B00FA850D /* cells60_single@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "cells60_single@2x.png"; sourceTree = "<group>"; };
+		95803A1B171AE62B00FA850D /* checkmark.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = checkmark.png; sourceTree = "<group>"; };
+		95803A1C171AE62B00FA850D /* checkmark@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "checkmark@2x.png"; sourceTree = "<group>"; };
+		95803A1D171AE62B00FA850D /* Default-568h@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default-568h@2x.png"; sourceTree = "<group>"; };
+		95803A1E171AE62B00FA850D /* Default-Landscape.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default-Landscape.png"; sourceTree = "<group>"; };
+		95803A1F171AE62B00FA850D /* Default-Landscape@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default-Landscape@2x.png"; sourceTree = "<group>"; };
+		95803A20171AE62B00FA850D /* Default-Portrait.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default-Portrait.png"; sourceTree = "<group>"; };
+		95803A21171AE62B00FA850D /* Default-Portrait@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default-Portrait@2x.png"; sourceTree = "<group>"; };
+		95803A22171AE62B00FA850D /* Default.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Default.png; sourceTree = "<group>"; };
+		95803A23171AE62B00FA850D /* Default@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default@2x.png"; sourceTree = "<group>"; };
+		95803A24171AE62B00FA850D /* Icon-72.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icon-72.png"; sourceTree = "<group>"; };
+		95803A25171AE62B00FA850D /* Icon-72@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icon-72@2x.png"; sourceTree = "<group>"; };
+		95803A26171AE62B00FA850D /* Icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Icon.png; sourceTree = "<group>"; };
+		95803A27171AE62B00FA850D /* Icon@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icon@2x.png"; sourceTree = "<group>"; };
+		95803A28171AE62B00FA850D /* icon_conference.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_conference.png; sourceTree = "<group>"; };
+		95803A29171AE62B00FA850D /* icon_conference@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "icon_conference@2x.png"; sourceTree = "<group>"; };
+		95803A2A171AE62B00FA850D /* icon_dictaphone.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_dictaphone.png; sourceTree = "<group>"; };
+		95803A2B171AE62B00FA850D /* icon_dictaphone@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "icon_dictaphone@2x.png"; sourceTree = "<group>"; };
+		95803A2C171AE62B00FA850D /* icon_dropbox.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_dropbox.png; sourceTree = "<group>"; };
+		95803A2D171AE62B00FA850D /* icon_dropbox@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "icon_dropbox@2x.png"; sourceTree = "<group>"; };
+		95803A2E171AE62B00FA850D /* icon_ffd.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_ffd.png; sourceTree = "<group>"; };
+		95803A2F171AE62B00FA850D /* icon_ffd@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "icon_ffd@2x.png"; sourceTree = "<group>"; };
+		95803A30171AE62B00FA850D /* icon_listen.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_listen.png; sourceTree = "<group>"; };
+		95803A31171AE62B00FA850D /* icon_listen@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "icon_listen@2x.png"; sourceTree = "<group>"; };
+		95803A32171AE62B00FA850D /* icon_listen_speak.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_listen_speak.png; sourceTree = "<group>"; };
+		95803A33171AE62B00FA850D /* icon_listen_speak@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "icon_listen_speak@2x.png"; sourceTree = "<group>"; };
+		95803A34171AE62B00FA850D /* icon_mic_off.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_mic_off.png; sourceTree = "<group>"; };
+		95803A35171AE62B00FA850D /* icon_mic_off@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "icon_mic_off@2x.png"; sourceTree = "<group>"; };
+		95803A36171AE62B00FA850D /* icon_mic_on.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_mic_on.png; sourceTree = "<group>"; };
+		95803A37171AE62B00FA850D /* icon_mic_on@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "icon_mic_on@2x.png"; sourceTree = "<group>"; };
+		95803A38171AE62B00FA850D /* icon_online.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_online.png; sourceTree = "<group>"; };
+		95803A39171AE62B00FA850D /* icon_online@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "icon_online@2x.png"; sourceTree = "<group>"; };
+		95803A3A171AE62B00FA850D /* icon_pause.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_pause.png; sourceTree = "<group>"; };
+		95803A3B171AE62B00FA850D /* icon_pause@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "icon_pause@2x.png"; sourceTree = "<group>"; };
+		95803A3C171AE62B00FA850D /* icon_play.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_play.png; sourceTree = "<group>"; };
+		95803A3D171AE62B00FA850D /* icon_play@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "icon_play@2x.png"; sourceTree = "<group>"; };
+		95803A40171AE62B00FA850D /* icon_rew.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_rew.png; sourceTree = "<group>"; };
+		95803A41171AE62B00FA850D /* icon_rew@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "icon_rew@2x.png"; sourceTree = "<group>"; };
+		95803A42171AE62B00FA850D /* icon_speak.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_speak.png; sourceTree = "<group>"; };
+		95803A43171AE62B00FA850D /* icon_speak@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "icon_speak@2x.png"; sourceTree = "<group>"; };
+		95803A44171AE62B00FA850D /* icon_store.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_store.png; sourceTree = "<group>"; };
+		95803A45171AE62B00FA850D /* icon_store@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "icon_store@2x.png"; sourceTree = "<group>"; };
+		95803A46171AE62B00FA850D /* icon_stream.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_stream.png; sourceTree = "<group>"; };
+		95803A47171AE62B00FA850D /* icon_stream@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "icon_stream@2x.png"; sourceTree = "<group>"; };
+		95803A4A171AE62B00FA850D /* LevelMeter-blue.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "LevelMeter-blue.png"; sourceTree = "<group>"; };
+		95803A4B171AE62B00FA850D /* LevelMeter-blue@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "LevelMeter-blue@2x.png"; sourceTree = "<group>"; };
+		95803A4C171AE62B00FA850D /* LevelMeter-gray.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "LevelMeter-gray.png"; sourceTree = "<group>"; };
+		95803A4D171AE62B00FA850D /* LevelMeter-gray@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "LevelMeter-gray@2x.png"; sourceTree = "<group>"; };
+		95803A4E171AE62B00FA850D /* LevelMeter-green.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "LevelMeter-green.png"; sourceTree = "<group>"; };
+		95803A4F171AE62B00FA850D /* LevelMeter-green@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "LevelMeter-green@2x.png"; sourceTree = "<group>"; };
+		95803A50171AE62B00FA850D /* LevelMeter-mask.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "LevelMeter-mask.png"; sourceTree = "<group>"; };
+		95803A51171AE62B00FA850D /* LevelMeter-mask@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "LevelMeter-mask@2x.png"; sourceTree = "<group>"; };
+		95803A56171AE62B00FA850D /* messages_sendView_bg.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = messages_sendView_bg.png; sourceTree = "<group>"; };
+		95803A57171AE62B00FA850D /* messages_sendView_bg@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "messages_sendView_bg@2x.png"; sourceTree = "<group>"; };
+		95803A58171AE62B00FA850D /* messages_sendView_button.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = messages_sendView_button.png; sourceTree = "<group>"; };
+		95803A59171AE62B00FA850D /* messages_sendView_button@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "messages_sendView_button@2x.png"; sourceTree = "<group>"; };
+		95803A5C171AE62B00FA850D /* navbar.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = navbar.png; sourceTree = "<group>"; };
+		95803A5D171AE62B00FA850D /* navbar@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "navbar@2x.png"; sourceTree = "<group>"; };
+		95803A60171AE62B00FA850D /* progress_end.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = progress_end.png; sourceTree = "<group>"; };
+		95803A61171AE62B00FA850D /* progress_end@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "progress_end@2x.png"; sourceTree = "<group>"; };
+		95803A62171AE62B00FA850D /* progress_start.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = progress_start.png; sourceTree = "<group>"; };
+		95803A63171AE62B00FA850D /* progress_start@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "progress_start@2x.png"; sourceTree = "<group>"; };
+		95803A64171AE62B00FA850D /* route.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = route.png; sourceTree = "<group>"; };
+		95803A65171AE62B00FA850D /* route@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "route@2x.png"; sourceTree = "<group>"; };
+		95803A66171AE62B00FA850D /* screen.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = screen.png; sourceTree = "<group>"; };
+		95803A67171AE62B00FA850D /* screen@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "screen@2x.png"; sourceTree = "<group>"; };
+		95803A6A171AE62B00FA850D /* slider_maximum.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = slider_maximum.png; sourceTree = "<group>"; };
+		95803A6B171AE62B00FA850D /* slider_maximum@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "slider_maximum@2x.png"; sourceTree = "<group>"; };
+		95803A6C171AE62B00FA850D /* slider_minimum.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = slider_minimum.png; sourceTree = "<group>"; };
+		95803A6D171AE62B00FA850D /* slider_minimum@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "slider_minimum@2x.png"; sourceTree = "<group>"; };
+		95803A6E171AE62B00FA850D /* slider_minimum_white.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = slider_minimum_white.png; sourceTree = "<group>"; };
+		95803A6F171AE62B00FA850D /* slider_minimum_white@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "slider_minimum_white@2x.png"; sourceTree = "<group>"; };
+		95803A70171AE62B00FA850D /* star_gray.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = star_gray.png; sourceTree = "<group>"; };
+		95803A71171AE62B00FA850D /* star_gray@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "star_gray@2x.png"; sourceTree = "<group>"; };
+		95803A72171AE62B00FA850D /* star_yellow.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = star_yellow.png; sourceTree = "<group>"; };
+		95803A73171AE62B00FA850D /* star_yellow@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "star_yellow@2x.png"; sourceTree = "<group>"; };
+		95803A74171AE62B00FA850D /* thumb.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = thumb.png; sourceTree = "<group>"; };
+		95803A75171AE62B00FA850D /* thumb@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "thumb@2x.png"; sourceTree = "<group>"; };
+		95803A76171AE62B00FA850D /* volume_down.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = volume_down.png; sourceTree = "<group>"; };
+		95803A77171AE62B00FA850D /* volume_down@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "volume_down@2x.png"; sourceTree = "<group>"; };
+		95803A78171AE62B00FA850D /* volume_up.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = volume_up.png; sourceTree = "<group>"; };
+		95803A79171AE62B00FA850D /* volume_up@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "volume_up@2x.png"; sourceTree = "<group>"; };
+		95803A81171AE62B00FA850D /* MainWindow-iPad.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = "MainWindow-iPad.xib"; sourceTree = "<group>"; };
+		95803A82171AE62B00FA850D /* RootView_iPad.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = RootView_iPad.h; sourceTree = "<group>"; };
+		95803A83171AE62B00FA850D /* RootView_iPad.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = RootView_iPad.m; sourceTree = "<group>"; };
+		95803A84171AE62B00FA850D /* RootView_iPad.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = RootView_iPad.xib; sourceTree = "<group>"; };
+		95803A85171AE62B00FA850D /* SpeakermateAppDelegate_iPad.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SpeakermateAppDelegate_iPad.h; sourceTree = "<group>"; };
+		95803A86171AE62B00FA850D /* SpeakermateAppDelegate_iPad.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SpeakermateAppDelegate_iPad.m; sourceTree = "<group>"; };
+		95803A88171AE62B00FA850D /* FirstView_iPhone.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FirstView_iPhone.h; sourceTree = "<group>"; };
+		95803A89171AE62B00FA850D /* FirstView_iPhone.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FirstView_iPhone.m; sourceTree = "<group>"; };
+		95803A8A171AE62B00FA850D /* FirstView_iPhone.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = FirstView_iPhone.xib; sourceTree = "<group>"; };
+		95803A8B171AE62B00FA850D /* MainWindow.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = MainWindow.xib; sourceTree = "<group>"; };
+		95803A8C171AE62B00FA850D /* MessageView_iPhone.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MessageView_iPhone.h; sourceTree = "<group>"; };
+		95803A8D171AE62B00FA850D /* MessageView_iPhone.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MessageView_iPhone.m; sourceTree = "<group>"; };
+		95803A8E171AE62B00FA850D /* MessageView_iPhone.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = MessageView_iPhone.xib; sourceTree = "<group>"; };
+		95803A8F171AE62B00FA850D /* RootView_iPhone.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = RootView_iPhone.h; sourceTree = "<group>"; };
+		95803A90171AE62B00FA850D /* RootView_iPhone.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = RootView_iPhone.m; sourceTree = "<group>"; };
+		95803A91171AE62B00FA850D /* RootView_iPhone.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = RootView_iPhone.xib; sourceTree = "<group>"; };
+		95803A92171AE62B00FA850D /* SavedDataView_iPhone.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SavedDataView_iPhone.h; sourceTree = "<group>"; };
+		95803A93171AE62B00FA850D /* SavedDataView_iPhone.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SavedDataView_iPhone.m; sourceTree = "<group>"; };
+		95803A94171AE62B00FA850D /* SavedDataView_iPhone.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = SavedDataView_iPhone.xib; sourceTree = "<group>"; };
+		95803A95171AE62B00FA850D /* SecondView_iPhone.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SecondView_iPhone.h; sourceTree = "<group>"; };
+		95803A96171AE62B00FA850D /* SecondView_iPhone.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SecondView_iPhone.m; sourceTree = "<group>"; };
+		95803A97171AE62B00FA850D /* SecondView_iPhone.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = SecondView_iPhone.xib; sourceTree = "<group>"; };
+		95803A98171AE62B00FA850D /* SettingsView_iPhone.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SettingsView_iPhone.h; sourceTree = "<group>"; };
+		95803A99171AE62B00FA850D /* SettingsView_iPhone.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SettingsView_iPhone.m; sourceTree = "<group>"; };
+		95803A9A171AE62B00FA850D /* SettingsView_iPhone.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = SettingsView_iPhone.xib; sourceTree = "<group>"; };
+		95803A9B171AE62B00FA850D /* SpeakermateAppDelegate_iPhone.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SpeakermateAppDelegate_iPhone.h; sourceTree = "<group>"; };
+		95803A9C171AE62B00FA850D /* SpeakermateAppDelegate_iPhone.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SpeakermateAppDelegate_iPhone.m; sourceTree = "<group>"; };
+		95803A9D171AE62B00FA850D /* StoreView_iPhone.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = StoreView_iPhone.h; sourceTree = "<group>"; };
+		95803A9E171AE62B00FA850D /* StoreView_iPhone.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = StoreView_iPhone.m; sourceTree = "<group>"; };
+		95803A9F171AE62B00FA850D /* StoreView_iPhone.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = StoreView_iPhone.xib; sourceTree = "<group>"; };
+		95803AA1171AE62B00FA850D /* AudioController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AudioController.h; sourceTree = "<group>"; };
+		95803AA2171AE62B00FA850D /* AudioController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AudioController.m; sourceTree = "<group>"; };
+		95803AA3171AE62B00FA850D /* AudioPlayer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AudioPlayer.h; sourceTree = "<group>"; };
+		95803AA4171AE62B00FA850D /* AudioPlayer.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = AudioPlayer.mm; sourceTree = "<group>"; };
+		95803AA6171AE62B00FA850D /* CellAction.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CellAction.h; sourceTree = "<group>"; };
+		95803AA7171AE62B00FA850D /* CellAction.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CellAction.m; sourceTree = "<group>"; };
+		95803AA8171AE62B00FA850D /* CellAction.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = CellAction.xib; sourceTree = "<group>"; };
+		95803AA9171AE62B00FA850D /* CellMessage.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CellMessage.h; sourceTree = "<group>"; };
+		95803AAA171AE62B00FA850D /* CellMessage.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CellMessage.m; sourceTree = "<group>"; };
+		95803AAB171AE62B00FA850D /* CellMessage.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = CellMessage.xib; sourceTree = "<group>"; };
+		95803AAC171AE62B00FA850D /* CellRecords.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CellRecords.h; sourceTree = "<group>"; };
+		95803AAD171AE62B00FA850D /* CellRecords.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CellRecords.m; sourceTree = "<group>"; };
+		95803AAE171AE62B00FA850D /* CellRecords.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = CellRecords.xib; sourceTree = "<group>"; };
+		95803AAF171AE62B00FA850D /* CellRoot.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CellRoot.h; sourceTree = "<group>"; };
+		95803AB0171AE62B00FA850D /* CellRoot.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CellRoot.m; sourceTree = "<group>"; };
+		95803AB1171AE62B00FA850D /* CellRoot.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = CellRoot.xib; sourceTree = "<group>"; };
+		95803AB2171AE62B00FA850D /* CellSettings.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CellSettings.h; sourceTree = "<group>"; };
+		95803AB3171AE62B00FA850D /* CellSettings.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CellSettings.m; sourceTree = "<group>"; };
+		95803AB4171AE62B00FA850D /* CellSettings.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = CellSettings.xib; sourceTree = "<group>"; };
+		95803AB5171AE62B00FA850D /* CellSetup.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CellSetup.h; sourceTree = "<group>"; };
+		95803AB6171AE62B00FA850D /* CellSetup.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CellSetup.m; sourceTree = "<group>"; };
+		95803AB7171AE62B00FA850D /* CellSetup.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = CellSetup.xib; sourceTree = "<group>"; };
+		95803AB8171AE62B00FA850D /* CellStore.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CellStore.h; sourceTree = "<group>"; };
+		95803AB9171AE62B00FA850D /* CellStore.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CellStore.m; sourceTree = "<group>"; };
+		95803ABA171AE62B00FA850D /* CellStore.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = CellStore.xib; sourceTree = "<group>"; };
+		95803ABB171AE62B00FA850D /* CircularBuffer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CircularBuffer.h; sourceTree = "<group>"; };
+		95803ABC171AE62B00FA850D /* CircularBuffer.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CircularBuffer.m; sourceTree = "<group>"; };
+		95803ABE171AE62B00FA850D /* GCDAsyncSocket.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GCDAsyncSocket.h; sourceTree = "<group>"; };
+		95803ABF171AE62B00FA850D /* GCDAsyncSocket.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = GCDAsyncSocket.m; sourceTree = "<group>"; };
+		95803AC0171AE62B00FA850D /* GCDAsyncUdpSocket.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GCDAsyncUdpSocket.h; sourceTree = "<group>"; };
+		95803AC1171AE62B00FA850D /* GCDAsyncUdpSocket.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = GCDAsyncUdpSocket.m; sourceTree = "<group>"; };
+		95803AC2171AE62B00FA850D /* Connect.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Connect.h; sourceTree = "<group>"; };
+		95803AC3171AE62B00FA850D /* Connect.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Connect.m; sourceTree = "<group>"; };
+		95803AC4171AE62B00FA850D /* CustomHeader.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CustomHeader.h; sourceTree = "<group>"; };
+		95803AC5171AE62B00FA850D /* CustomHeader.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CustomHeader.m; sourceTree = "<group>"; };
+		95803AC6171AE62B00FA850D /* CustomHeaderMessages.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CustomHeaderMessages.h; sourceTree = "<group>"; };
+		95803AC7171AE62B00FA850D /* CustomHeaderMessages.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CustomHeaderMessages.m; sourceTree = "<group>"; };
+		95803AC9171AE62B00FA850D /* DropboxSDK.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = DropboxSDK.framework; sourceTree = "<group>"; };
+		95803ACA171AE62B00FA850D /* MBProgressHUD.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MBProgressHUD.h; sourceTree = "<group>"; };
+		95803ACB171AE62B00FA850D /* MBProgressHUD.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MBProgressHUD.m; sourceTree = "<group>"; };
+		95803ACC171AE62B00FA850D /* Reachability.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Reachability.h; sourceTree = "<group>"; };
+		95803ACD171AE62B00FA850D /* Reachability.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Reachability.m; sourceTree = "<group>"; };
+		95808AD9176A5E630053600C /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/Localizable.strings; sourceTree = "<group>"; };
+		9582CB97177BD2C200B53353 /* icon_facebook.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_facebook.png; sourceTree = "<group>"; };
+		9582CB98177BD2C200B53353 /* icon_facebook@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "icon_facebook@2x.png"; sourceTree = "<group>"; };
+		9582CB9B177C667900B53353 /* small_button.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = small_button.png; sourceTree = "<group>"; };
+		9582CB9C177C667A00B53353 /* small_button@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "small_button@2x.png"; sourceTree = "<group>"; };
+		958F66B01771EA47002A9F44 /* VoteView_iPad.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = VoteView_iPad.h; sourceTree = "<group>"; };
+		958F66B11771EA47002A9F44 /* VoteView_iPad.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = VoteView_iPad.m; sourceTree = "<group>"; };
+		958F66B21771EA48002A9F44 /* VoteView_iPad.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = VoteView_iPad.xib; sourceTree = "<group>"; };
+		958FCA8C172802B900BA0A9D /* SavedDataView_iPad.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SavedDataView_iPad.h; sourceTree = "<group>"; };
+		958FCA8D172802B900BA0A9D /* SavedDataView_iPad.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SavedDataView_iPad.m; sourceTree = "<group>"; };
+		958FCA8E172802B900BA0A9D /* SavedDataView_iPad.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = SavedDataView_iPad.xib; sourceTree = "<group>"; };
+		959248AB1729214B005A9B09 /* AudioView_iPad.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AudioView_iPad.h; sourceTree = "<group>"; };
+		959248AC1729214B005A9B09 /* AudioView_iPad.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AudioView_iPad.m; sourceTree = "<group>"; };
+		959248AD1729214B005A9B09 /* AudioView_iPad.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = AudioView_iPad.xib; sourceTree = "<group>"; };
+		959660A2172535ED00420BC6 /* SettingsView_iPad.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SettingsView_iPad.h; sourceTree = "<group>"; };
+		959660A3172535ED00420BC6 /* SettingsView_iPad.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SettingsView_iPad.m; sourceTree = "<group>"; };
+		959660A4172535ED00420BC6 /* SettingsView_iPad.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = SettingsView_iPad.xib; sourceTree = "<group>"; };
+		9596FC141751DFBC00C19B06 /* PasswordView_iPad.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PasswordView_iPad.h; sourceTree = "<group>"; };
+		9596FC151751DFBC00C19B06 /* PasswordView_iPad.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PasswordView_iPad.m; sourceTree = "<group>"; };
+		9596FC161751DFBC00C19B06 /* PasswordView_iPad.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = PasswordView_iPad.xib; sourceTree = "<group>"; };
+		959F690A174B643D00DDC69F /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		95A2200E15F5C166007F5CE1 /* MediaPlayer.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MediaPlayer.framework; path = System/Library/Frameworks/MediaPlayer.framework; sourceTree = SDKROOT; };
+		95A3E4B21755BE3D0048CABE /* VoteResultView_iPhone.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = VoteResultView_iPhone.h; sourceTree = "<group>"; };
+		95A3E4B31755BE3D0048CABE /* VoteResultView_iPhone.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = VoteResultView_iPhone.m; sourceTree = "<group>"; };
+		95A3E4B41755BE3D0048CABE /* VoteResultView_iPhone.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = VoteResultView_iPhone.xib; sourceTree = "<group>"; };
+		95A3E4BF1755C1790048CABE /* CellVoteResult.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CellVoteResult.h; sourceTree = "<group>"; };
+		95A3E4C01755C1790048CABE /* CellVoteResult.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CellVoteResult.m; sourceTree = "<group>"; };
+		95A3E4C11755C1790048CABE /* CellVoteResult.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = CellVoteResult.xib; sourceTree = "<group>"; };
+		95A4AB4F1710C9BD00BB8583 /* MessageUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MessageUI.framework; path = System/Library/Frameworks/MessageUI.framework; sourceTree = SDKROOT; };
+		95A6F5DF15CE95C2001C62D9 /* AVFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AVFoundation.framework; path = System/Library/Frameworks/AVFoundation.framework; sourceTree = SDKROOT; };
+		95A6F5E115CE95CB001C62D9 /* CoreAudio.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreAudio.framework; path = System/Library/Frameworks/CoreAudio.framework; sourceTree = SDKROOT; };
+		95A6F5F915CEC465001C62D9 /* AudioToolbox.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AudioToolbox.framework; path = System/Library/Frameworks/AudioToolbox.framework; sourceTree = SDKROOT; };
+		95AA804E171B4DCD0083E7F2 /* SetupView_iPad.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SetupView_iPad.h; sourceTree = "<group>"; };
+		95AA804F171B4DCD0083E7F2 /* SetupView_iPad.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SetupView_iPad.m; sourceTree = "<group>"; };
+		95AA8050171B4DCD0083E7F2 /* SetupView_iPad.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = SetupView_iPad.xib; sourceTree = "<group>"; };
+		95CB253C178B10AB0036BFE9 /* speakermate_128.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = speakermate_128.png; sourceTree = "<group>"; };
+		95CBEADE1725D247005D2DED /* StoreView_iPad.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = StoreView_iPad.h; sourceTree = "<group>"; };
+		95CBEADF1725D247005D2DED /* StoreView_iPad.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = StoreView_iPad.m; sourceTree = "<group>"; };
+		95CBEAE01725D247005D2DED /* StoreView_iPad.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = StoreView_iPad.xib; sourceTree = "<group>"; };
+		95CD3F9F17316BBA00F815C7 /* MessageView_iPad.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MessageView_iPad.h; sourceTree = "<group>"; };
+		95CD3FA017316BBA00F815C7 /* MessageView_iPad.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MessageView_iPad.m; sourceTree = "<group>"; };
+		95CD3FA117316BBA00F815C7 /* MessageView_iPad.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = MessageView_iPad.xib; sourceTree = "<group>"; };
+		95D21A1B1763ECD900D63706 /* VoteDetailsView_iPhone.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = VoteDetailsView_iPhone.h; sourceTree = "<group>"; };
+		95D21A1C1763ECD900D63706 /* VoteDetailsView_iPhone.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = VoteDetailsView_iPhone.m; sourceTree = "<group>"; };
+		95D21A1D1763ECD900D63706 /* VoteDetailsView_iPhone.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = VoteDetailsView_iPhone.xib; sourceTree = "<group>"; };
+		95D21A201763F5A500D63706 /* CellVoteDetails.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CellVoteDetails.h; sourceTree = "<group>"; };
+		95D21A211763F5A500D63706 /* CellVoteDetails.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CellVoteDetails.m; sourceTree = "<group>"; };
+		95D21A221763F5A500D63706 /* CellVoteDetails.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = CellVoteDetails.xib; sourceTree = "<group>"; };
+		95D2B70117853B1300C922E7 /* button_big_record_off.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = button_big_record_off.png; sourceTree = "<group>"; };
+		95D2B70217853B1300C922E7 /* button_big_record_off@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "button_big_record_off@2x.png"; sourceTree = "<group>"; };
+		95D2B70317853B1300C922E7 /* button_big_record_on.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = button_big_record_on.png; sourceTree = "<group>"; };
+		95D2B70417853B1300C922E7 /* button_big_record_on@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "button_big_record_on@2x.png"; sourceTree = "<group>"; };
+		95D5007E1778626E00108E18 /* JSONKit.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = JSONKit.h; sourceTree = "<group>"; };
+		95D5007F1778626E00108E18 /* JSONKit.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = JSONKit.m; sourceTree = "<group>"; };
+		95DBC09415B17E870032AF06 /* SystemConfiguration.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SystemConfiguration.framework; path = System/Library/Frameworks/SystemConfiguration.framework; sourceTree = SDKROOT; };
+		95DF16EB15F6592700668D6B /* CoreMIDI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreMIDI.framework; path = System/Library/Frameworks/CoreMIDI.framework; sourceTree = SDKROOT; };
+		95E6D7BD1772FE8500C8B7C0 /* cell60_plain.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = cell60_plain.png; sourceTree = "<group>"; };
+		95E6D7BE1772FE8500C8B7C0 /* cell60_plain@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "cell60_plain@2x.png"; sourceTree = "<group>"; };
+		95E6D7C117733A7800C8B7C0 /* VoteResultView_iPad.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = VoteResultView_iPad.h; sourceTree = "<group>"; };
+		95E6D7C217733A7900C8B7C0 /* VoteResultView_iPad.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = VoteResultView_iPad.m; sourceTree = "<group>"; };
+		95E6D7C317733A7900C8B7C0 /* VoteResultView_iPad.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = VoteResultView_iPad.xib; sourceTree = "<group>"; };
+		95E6D7C61773402700C8B7C0 /* VoteDetailsView_iPad.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = VoteDetailsView_iPad.h; sourceTree = "<group>"; };
+		95E6D7C71773402800C8B7C0 /* VoteDetailsView_iPad.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = VoteDetailsView_iPad.m; sourceTree = "<group>"; };
+		95E6D7C81773402900C8B7C0 /* VoteDetailsView_iPad.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = VoteDetailsView_iPad.xib; sourceTree = "<group>"; };
+		95EFEF71177CD90A006BD9F2 /* Sharing.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Sharing.h; sourceTree = "<group>"; };
+		95EFEF72177CD90A006BD9F2 /* Sharing.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Sharing.m; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		9567885E1580D7E1003BF279 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				95803BB7171AE62B00FA850D /* DropboxSDK.framework in Frameworks */,
+				952EB219178DFFAD00FBA3D6 /* libsqlite3.dylib in Frameworks */,
+				952EB217178DFF6300FBA3D6 /* AdSupport.framework in Frameworks */,
+				952EB213178DF41B00FBA3D6 /* FacebookSDK.framework in Frameworks */,
+				952EB211178DF3E800FBA3D6 /* Accounts.framework in Frameworks */,
+				952EB20F178DF3DA00FBA3D6 /* Social.framework in Frameworks */,
+				95A4AB501710C9BD00BB8583 /* MessageUI.framework in Frameworks */,
+				95DF16EC15F6592700668D6B /* CoreMIDI.framework in Frameworks */,
+				95A2200F15F5C166007F5CE1 /* MediaPlayer.framework in Frameworks */,
+				9534646E15E6E06A002112BA /* Accelerate.framework in Frameworks */,
+				95A6F5FA15CEC465001C62D9 /* AudioToolbox.framework in Frameworks */,
+				95A6F5E215CE95CB001C62D9 /* CoreAudio.framework in Frameworks */,
+				95A6F5E015CE95C2001C62D9 /* AVFoundation.framework in Frameworks */,
+				95DBC09515B17E870032AF06 /* SystemConfiguration.framework in Frameworks */,
+				9537DF9D15AC968500C655F4 /* CFNetwork.framework in Frameworks */,
+				9537DF9615AC92D300C655F4 /* Security.framework in Frameworks */,
+				9545B9261587606A001DEEDD /* QuartzCore.framework in Frameworks */,
+				956788661580D7E1003BF279 /* UIKit.framework in Frameworks */,
+				956788681580D7E1003BF279 /* Foundation.framework in Frameworks */,
+				9567886A1580D7E1003BF279 /* CoreGraphics.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		956788561580D7E1003BF279 = {
+			isa = PBXGroup;
+			children = (
+				9567886B1580D7E1003BF279 /* Speakermate */,
+				956788641580D7E1003BF279 /* Frameworks */,
+				956788621580D7E1003BF279 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		956788621580D7E1003BF279 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				956788611580D7E1003BF279 /* Speakermate.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		956788641580D7E1003BF279 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				952EB218178DFFAD00FBA3D6 /* libsqlite3.dylib */,
+				952EB216178DFF6300FBA3D6 /* AdSupport.framework */,
+				952EB214178DFEFF00FBA3D6 /* FacebookSDKResources.bundle */,
+				952EB212178DF41B00FBA3D6 /* FacebookSDK.framework */,
+				952EB210178DF3E800FBA3D6 /* Accounts.framework */,
+				952EB20E178DF3DA00FBA3D6 /* Social.framework */,
+				95A4AB4F1710C9BD00BB8583 /* MessageUI.framework */,
+				95DF16EB15F6592700668D6B /* CoreMIDI.framework */,
+				95A2200E15F5C166007F5CE1 /* MediaPlayer.framework */,
+				9534646D15E6E06A002112BA /* Accelerate.framework */,
+				95A6F5F915CEC465001C62D9 /* AudioToolbox.framework */,
+				95A6F5E115CE95CB001C62D9 /* CoreAudio.framework */,
+				95A6F5DF15CE95C2001C62D9 /* AVFoundation.framework */,
+				95DBC09415B17E870032AF06 /* SystemConfiguration.framework */,
+				9537DF9C15AC968500C655F4 /* CFNetwork.framework */,
+				9537DF9515AC92D300C655F4 /* Security.framework */,
+				9545B9251587606A001DEEDD /* QuartzCore.framework */,
+				956788651580D7E1003BF279 /* UIKit.framework */,
+				956788671580D7E1003BF279 /* Foundation.framework */,
+				956788691580D7E1003BF279 /* CoreGraphics.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		9567886B1580D7E1003BF279 /* Speakermate */ = {
+			isa = PBXGroup;
+			children = (
+				958039C0171AE62A00FA850D /* images */,
+				95803A80171AE62B00FA850D /* iPad */,
+				95803A87171AE62B00FA850D /* iPhone */,
+				95803AA0171AE62B00FA850D /* Shared */,
+				9567886C1580D7E1003BF279 /* Supporting Files */,
+			);
+			name = Speakermate;
+			path = Conference;
+			sourceTree = "<group>";
+		};
+		9567886C1580D7E1003BF279 /* Supporting Files */ = {
+			isa = PBXGroup;
+			children = (
+				959F690B174B643D00DDC69F /* Localizable.strings */,
+				958039B6171AE39F00FA850D /* main.m */,
+				958039B7171AE39F00FA850D /* Speakermate-Info.plist */,
+				958039B8171AE39F00FA850D /* Speakermate-Prefix.pch */,
+			);
+			name = "Supporting Files";
+			sourceTree = "<group>";
+		};
+		958039C0171AE62A00FA850D /* images */ = {
+			isa = PBXGroup;
+			children = (
+				95CB253C178B10AB0036BFE9 /* speakermate_128.png */,
+				9560B96A1787E48800FC85BB /* button_big_bg.png */,
+				9560B96B1787E48800FC85BB /* button_big_bg@2x.png */,
+				951E23881785CB7F004FF468 /* bg_action_cell.png */,
+				951E23891785CB7F004FF468 /* bg_action_cell@2x.png */,
+				9582CB9B177C667900B53353 /* small_button.png */,
+				9582CB9C177C667A00B53353 /* small_button@2x.png */,
+				9582CB97177BD2C200B53353 /* icon_facebook.png */,
+				9582CB98177BD2C200B53353 /* icon_facebook@2x.png */,
+				95E6D7BD1772FE8500C8B7C0 /* cell60_plain.png */,
+				95E6D7BE1772FE8500C8B7C0 /* cell60_plain@2x.png */,
+				956B5B07176CC7390033E6C0 /* voting-progress-white.png */,
+				956B5B08176CC7390033E6C0 /* voting-progress-white@2x.png */,
+				956B5AFB176CC33A0033E6C0 /* voting-progress-blue.png */,
+				956B5AFC176CC33A0033E6C0 /* voting-progress-blue@2x.png */,
+				956B5AFD176CC33A0033E6C0 /* voting-progress-green.png */,
+				956B5AFE176CC33A0033E6C0 /* voting-progress-green@2x.png */,
+				956B5AFF176CC33A0033E6C0 /* voting-progress-red.png */,
+				956B5B00176CC33A0033E6C0 /* voting-progress-red@2x.png */,
+				95460E4A174F28750064A5A9 /* volume_off.png */,
+				95460E4B174F28750064A5A9 /* volume_off@2x.png */,
+				95460E4C174F28750064A5A9 /* volume_on.png */,
+				95460E4D174F28750064A5A9 /* volume_on@2x.png */,
+				958039C1171AE62A00FA850D /* bar-button-arrow.png */,
+				958039C2171AE62A00FA850D /* bar-button-arrow@2x.png */,
+				958039C3171AE62A00FA850D /* bar-button-bg-left.png */,
+				958039C4171AE62A00FA850D /* bar-button-bg-left@2x.png */,
+				958039C5171AE62A00FA850D /* bar-button-bg-right.png */,
+				958039C6171AE62A00FA850D /* bar-button-bg-right@2x.png */,
+				958039C7171AE62A00FA850D /* bar-button-close.png */,
+				958039C8171AE62A00FA850D /* bar-button-close@2x.png */,
+				958039C9171AE62A00FA850D /* bar-button-done.png */,
+				958039CA171AE62A00FA850D /* bar-button-done@2x.png */,
+				958039CB171AE62A00FA850D /* bar-button-settings.png */,
+				958039CC171AE62A00FA850D /* bar-button-settings@2x.png */,
+				958039CD171AE62A00FA850D /* bar-button-share.png */,
+				958039CE171AE62A00FA850D /* bar-button-share@2x.png */,
+				958039CF171AE62A00FA850D /* bar-button-star-gray.png */,
+				958039D0171AE62A00FA850D /* bar-button-star-gray@2x.png */,
+				958039D1171AE62A00FA850D /* bar-button-star-yellow.png */,
+				958039D2171AE62A00FA850D /* bar-button-star-yellow@2x.png */,
+				958039D7171AE62A00FA850D /* bg_slider.png */,
+				958039D8171AE62A00FA850D /* bg_slider@2x.png */,
+				958039DD171AE62A00FA850D /* button-start.png */,
+				958039DE171AE62A00FA850D /* button-start@2x.png */,
+				95D2B70117853B1300C922E7 /* button_big_record_off.png */,
+				95D2B70217853B1300C922E7 /* button_big_record_off@2x.png */,
+				95D2B70317853B1300C922E7 /* button_big_record_on.png */,
+				95D2B70417853B1300C922E7 /* button_big_record_on@2x.png */,
+				958039E1171AE62A00FA850D /* button_big_mic_off.png */,
+				958039E2171AE62A00FA850D /* button_big_mic_off@2x.png */,
+				958039E5171AE62A00FA850D /* button_big_mic_on.png */,
+				958039E6171AE62A00FA850D /* button_big_mic_on@2x.png */,
+				958039F1171AE62B00FA850D /* button_mid_bg.png */,
+				958039F2171AE62B00FA850D /* button_mid_bg@2x.png */,
+				958039F3171AE62B00FA850D /* button_mid_pause.png */,
+				958039F4171AE62B00FA850D /* button_mid_pause@2x.png */,
+				958039F5171AE62B00FA850D /* button_mid_pause_sel.png */,
+				958039F6171AE62B00FA850D /* button_mid_pause_sel@2x.png */,
+				958039F7171AE62B00FA850D /* button_mid_play.png */,
+				958039F8171AE62B00FA850D /* button_mid_play@2x.png */,
+				958039F9171AE62B00FA850D /* button_mid_play_sel.png */,
+				958039FA171AE62B00FA850D /* button_mid_play_sel@2x.png */,
+				958039FB171AE62B00FA850D /* button_small_bg.png */,
+				958039FC171AE62B00FA850D /* button_small_bg@2x.png */,
+				958039FD171AE62B00FA850D /* button_small_fwd.png */,
+				958039FE171AE62B00FA850D /* button_small_fwd@2x.png */,
+				958039FF171AE62B00FA850D /* button_small_fwd_sel.png */,
+				95803A00171AE62B00FA850D /* button_small_fwd_sel@2x.png */,
+				95803A01171AE62B00FA850D /* button_small_rewind.png */,
+				95803A02171AE62B00FA850D /* button_small_rewind@2x.png */,
+				95803A03171AE62B00FA850D /* button_small_rewind_sel.png */,
+				95803A04171AE62B00FA850D /* button_small_rewind_sel@2x.png */,
+				95803A15171AE62B00FA850D /* cells60_single.png */,
+				95803A16171AE62B00FA850D /* cells60_single@2x.png */,
+				95803A1B171AE62B00FA850D /* checkmark.png */,
+				95803A1C171AE62B00FA850D /* checkmark@2x.png */,
+				95803A1D171AE62B00FA850D /* Default-568h@2x.png */,
+				95803A1E171AE62B00FA850D /* Default-Landscape.png */,
+				95803A1F171AE62B00FA850D /* Default-Landscape@2x.png */,
+				95803A20171AE62B00FA850D /* Default-Portrait.png */,
+				95803A21171AE62B00FA850D /* Default-Portrait@2x.png */,
+				95803A22171AE62B00FA850D /* Default.png */,
+				95803A23171AE62B00FA850D /* Default@2x.png */,
+				95803A24171AE62B00FA850D /* Icon-72.png */,
+				95803A25171AE62B00FA850D /* Icon-72@2x.png */,
+				95803A26171AE62B00FA850D /* Icon.png */,
+				95803A27171AE62B00FA850D /* Icon@2x.png */,
+				95803A28171AE62B00FA850D /* icon_conference.png */,
+				95803A29171AE62B00FA850D /* icon_conference@2x.png */,
+				95803A2A171AE62B00FA850D /* icon_dictaphone.png */,
+				95803A2B171AE62B00FA850D /* icon_dictaphone@2x.png */,
+				95803A2C171AE62B00FA850D /* icon_dropbox.png */,
+				95803A2D171AE62B00FA850D /* icon_dropbox@2x.png */,
+				95803A2E171AE62B00FA850D /* icon_ffd.png */,
+				95803A2F171AE62B00FA850D /* icon_ffd@2x.png */,
+				95803A30171AE62B00FA850D /* icon_listen.png */,
+				95803A31171AE62B00FA850D /* icon_listen@2x.png */,
+				95803A32171AE62B00FA850D /* icon_listen_speak.png */,
+				95803A33171AE62B00FA850D /* icon_listen_speak@2x.png */,
+				95803A34171AE62B00FA850D /* icon_mic_off.png */,
+				95803A35171AE62B00FA850D /* icon_mic_off@2x.png */,
+				95803A36171AE62B00FA850D /* icon_mic_on.png */,
+				95803A37171AE62B00FA850D /* icon_mic_on@2x.png */,
+				95803A38171AE62B00FA850D /* icon_online.png */,
+				95803A39171AE62B00FA850D /* icon_online@2x.png */,
+				95803A3A171AE62B00FA850D /* icon_pause.png */,
+				95803A3B171AE62B00FA850D /* icon_pause@2x.png */,
+				95803A3C171AE62B00FA850D /* icon_play.png */,
+				95803A3D171AE62B00FA850D /* icon_play@2x.png */,
+				95803A40171AE62B00FA850D /* icon_rew.png */,
+				95803A41171AE62B00FA850D /* icon_rew@2x.png */,
+				95803A42171AE62B00FA850D /* icon_speak.png */,
+				95803A43171AE62B00FA850D /* icon_speak@2x.png */,
+				95803A44171AE62B00FA850D /* icon_store.png */,
+				95803A45171AE62B00FA850D /* icon_store@2x.png */,
+				95803A46171AE62B00FA850D /* icon_stream.png */,
+				95803A47171AE62B00FA850D /* icon_stream@2x.png */,
+				95803A4A171AE62B00FA850D /* LevelMeter-blue.png */,
+				95803A4B171AE62B00FA850D /* LevelMeter-blue@2x.png */,
+				95803A4C171AE62B00FA850D /* LevelMeter-gray.png */,
+				95803A4D171AE62B00FA850D /* LevelMeter-gray@2x.png */,
+				95803A4E171AE62B00FA850D /* LevelMeter-green.png */,
+				95803A4F171AE62B00FA850D /* LevelMeter-green@2x.png */,
+				95803A50171AE62B00FA850D /* LevelMeter-mask.png */,
+				95803A51171AE62B00FA850D /* LevelMeter-mask@2x.png */,
+				95803A56171AE62B00FA850D /* messages_sendView_bg.png */,
+				95803A57171AE62B00FA850D /* messages_sendView_bg@2x.png */,
+				95803A58171AE62B00FA850D /* messages_sendView_button.png */,
+				95803A59171AE62B00FA850D /* messages_sendView_button@2x.png */,
+				95803A5C171AE62B00FA850D /* navbar.png */,
+				95803A5D171AE62B00FA850D /* navbar@2x.png */,
+				95803A60171AE62B00FA850D /* progress_end.png */,
+				95803A61171AE62B00FA850D /* progress_end@2x.png */,
+				95803A62171AE62B00FA850D /* progress_start.png */,
+				95803A63171AE62B00FA850D /* progress_start@2x.png */,
+				95803A64171AE62B00FA850D /* route.png */,
+				95803A65171AE62B00FA850D /* route@2x.png */,
+				95803A66171AE62B00FA850D /* screen.png */,
+				95803A67171AE62B00FA850D /* screen@2x.png */,
+				95803A6A171AE62B00FA850D /* slider_maximum.png */,
+				95803A6B171AE62B00FA850D /* slider_maximum@2x.png */,
+				95803A6C171AE62B00FA850D /* slider_minimum.png */,
+				95803A6D171AE62B00FA850D /* slider_minimum@2x.png */,
+				95803A6E171AE62B00FA850D /* slider_minimum_white.png */,
+				95803A6F171AE62B00FA850D /* slider_minimum_white@2x.png */,
+				95803A70171AE62B00FA850D /* star_gray.png */,
+				95803A71171AE62B00FA850D /* star_gray@2x.png */,
+				95803A72171AE62B00FA850D /* star_yellow.png */,
+				95803A73171AE62B00FA850D /* star_yellow@2x.png */,
+				95803A74171AE62B00FA850D /* thumb.png */,
+				95803A75171AE62B00FA850D /* thumb@2x.png */,
+				95803A76171AE62B00FA850D /* volume_down.png */,
+				95803A77171AE62B00FA850D /* volume_down@2x.png */,
+				95803A78171AE62B00FA850D /* volume_up.png */,
+				95803A79171AE62B00FA850D /* volume_up@2x.png */,
+			);
+			name = images;
+			path = Speakermate/images;
+			sourceTree = SOURCE_ROOT;
+		};
+		95803A80171AE62B00FA850D /* iPad */ = {
+			isa = PBXGroup;
+			children = (
+				95803A81171AE62B00FA850D /* MainWindow-iPad.xib */,
+				95803A85171AE62B00FA850D /* SpeakermateAppDelegate_iPad.h */,
+				95803A86171AE62B00FA850D /* SpeakermateAppDelegate_iPad.m */,
+				95803A82171AE62B00FA850D /* RootView_iPad.h */,
+				95803A83171AE62B00FA850D /* RootView_iPad.m */,
+				95803A84171AE62B00FA850D /* RootView_iPad.xib */,
+				95AA804E171B4DCD0083E7F2 /* SetupView_iPad.h */,
+				95AA804F171B4DCD0083E7F2 /* SetupView_iPad.m */,
+				95AA8050171B4DCD0083E7F2 /* SetupView_iPad.xib */,
+				959660A2172535ED00420BC6 /* SettingsView_iPad.h */,
+				959660A3172535ED00420BC6 /* SettingsView_iPad.m */,
+				959660A4172535ED00420BC6 /* SettingsView_iPad.xib */,
+				95CBEADE1725D247005D2DED /* StoreView_iPad.h */,
+				95CBEADF1725D247005D2DED /* StoreView_iPad.m */,
+				95CBEAE01725D247005D2DED /* StoreView_iPad.xib */,
+				958FCA8C172802B900BA0A9D /* SavedDataView_iPad.h */,
+				958FCA8D172802B900BA0A9D /* SavedDataView_iPad.m */,
+				958FCA8E172802B900BA0A9D /* SavedDataView_iPad.xib */,
+				959248AB1729214B005A9B09 /* AudioView_iPad.h */,
+				959248AC1729214B005A9B09 /* AudioView_iPad.m */,
+				959248AD1729214B005A9B09 /* AudioView_iPad.xib */,
+				95CD3F9F17316BBA00F815C7 /* MessageView_iPad.h */,
+				95CD3FA017316BBA00F815C7 /* MessageView_iPad.m */,
+				95CD3FA117316BBA00F815C7 /* MessageView_iPad.xib */,
+				9596FC141751DFBC00C19B06 /* PasswordView_iPad.h */,
+				9596FC151751DFBC00C19B06 /* PasswordView_iPad.m */,
+				9596FC161751DFBC00C19B06 /* PasswordView_iPad.xib */,
+				958F66B01771EA47002A9F44 /* VoteView_iPad.h */,
+				958F66B11771EA47002A9F44 /* VoteView_iPad.m */,
+				958F66B21771EA48002A9F44 /* VoteView_iPad.xib */,
+				95E6D7C117733A7800C8B7C0 /* VoteResultView_iPad.h */,
+				95E6D7C217733A7900C8B7C0 /* VoteResultView_iPad.m */,
+				95E6D7C317733A7900C8B7C0 /* VoteResultView_iPad.xib */,
+				95E6D7C61773402700C8B7C0 /* VoteDetailsView_iPad.h */,
+				95E6D7C71773402800C8B7C0 /* VoteDetailsView_iPad.m */,
+				95E6D7C81773402900C8B7C0 /* VoteDetailsView_iPad.xib */,
+			);
+			name = iPad;
+			path = Speakermate/iPad;
+			sourceTree = SOURCE_ROOT;
+		};
+		95803A87171AE62B00FA850D /* iPhone */ = {
+			isa = PBXGroup;
+			children = (
+				95803A9B171AE62B00FA850D /* SpeakermateAppDelegate_iPhone.h */,
+				95803A9C171AE62B00FA850D /* SpeakermateAppDelegate_iPhone.m */,
+				95803A88171AE62B00FA850D /* FirstView_iPhone.h */,
+				95803A89171AE62B00FA850D /* FirstView_iPhone.m */,
+				95803A8A171AE62B00FA850D /* FirstView_iPhone.xib */,
+				95803A95171AE62B00FA850D /* SecondView_iPhone.h */,
+				95803A96171AE62B00FA850D /* SecondView_iPhone.m */,
+				95803A97171AE62B00FA850D /* SecondView_iPhone.xib */,
+				95803A8B171AE62B00FA850D /* MainWindow.xib */,
+				95803A8C171AE62B00FA850D /* MessageView_iPhone.h */,
+				95803A8D171AE62B00FA850D /* MessageView_iPhone.m */,
+				95803A8E171AE62B00FA850D /* MessageView_iPhone.xib */,
+				95803A8F171AE62B00FA850D /* RootView_iPhone.h */,
+				95803A90171AE62B00FA850D /* RootView_iPhone.m */,
+				95803A91171AE62B00FA850D /* RootView_iPhone.xib */,
+				95803A92171AE62B00FA850D /* SavedDataView_iPhone.h */,
+				95803A93171AE62B00FA850D /* SavedDataView_iPhone.m */,
+				95803A94171AE62B00FA850D /* SavedDataView_iPhone.xib */,
+				95803A98171AE62B00FA850D /* SettingsView_iPhone.h */,
+				95803A99171AE62B00FA850D /* SettingsView_iPhone.m */,
+				95803A9A171AE62B00FA850D /* SettingsView_iPhone.xib */,
+				95803A9D171AE62B00FA850D /* StoreView_iPhone.h */,
+				95803A9E171AE62B00FA850D /* StoreView_iPhone.m */,
+				95803A9F171AE62B00FA850D /* StoreView_iPhone.xib */,
+				9542BC291741F87D0075FC56 /* VoteView_iPhone.h */,
+				9542BC2A1741F87D0075FC56 /* VoteView_iPhone.m */,
+				9542BC2B1741F87D0075FC56 /* VoteView_iPhone.xib */,
+				95A3E4B21755BE3D0048CABE /* VoteResultView_iPhone.h */,
+				95A3E4B31755BE3D0048CABE /* VoteResultView_iPhone.m */,
+				95A3E4B41755BE3D0048CABE /* VoteResultView_iPhone.xib */,
+				95D21A1B1763ECD900D63706 /* VoteDetailsView_iPhone.h */,
+				95D21A1C1763ECD900D63706 /* VoteDetailsView_iPhone.m */,
+				95D21A1D1763ECD900D63706 /* VoteDetailsView_iPhone.xib */,
+			);
+			name = iPhone;
+			path = Speakermate/iPhone;
+			sourceTree = SOURCE_ROOT;
+		};
+		95803AA0171AE62B00FA850D /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				953415AB178CBD9200876379 /* CustomAlertView.h */,
+				953415AC178CBD9300876379 /* CustomAlertView.m */,
+				95EFEF71177CD90A006BD9F2 /* Sharing.h */,
+				95EFEF72177CD90A006BD9F2 /* Sharing.m */,
+				95D5007E1778626E00108E18 /* JSONKit.h */,
+				95D5007F1778626E00108E18 /* JSONKit.m */,
+				95803AA1171AE62B00FA850D /* AudioController.h */,
+				95803AA2171AE62B00FA850D /* AudioController.m */,
+				95803AA3171AE62B00FA850D /* AudioPlayer.h */,
+				95803AA4171AE62B00FA850D /* AudioPlayer.mm */,
+				95803AA5171AE62B00FA850D /* Cells */,
+				95803ABB171AE62B00FA850D /* CircularBuffer.h */,
+				95803ABC171AE62B00FA850D /* CircularBuffer.m */,
+				95803ABD171AE62B00FA850D /* CocoaAsyncSocket */,
+				95803AC2171AE62B00FA850D /* Connect.h */,
+				95803AC3171AE62B00FA850D /* Connect.m */,
+				95803AC4171AE62B00FA850D /* CustomHeader.h */,
+				95803AC5171AE62B00FA850D /* CustomHeader.m */,
+				95803AC6171AE62B00FA850D /* CustomHeaderMessages.h */,
+				95803AC7171AE62B00FA850D /* CustomHeaderMessages.m */,
+				95803AC8171AE62B00FA850D /* dropbox */,
+				95803ACA171AE62B00FA850D /* MBProgressHUD.h */,
+				95803ACB171AE62B00FA850D /* MBProgressHUD.m */,
+				95803ACC171AE62B00FA850D /* Reachability.h */,
+				95803ACD171AE62B00FA850D /* Reachability.m */,
+				9503B1FE173A15750036350D /* NSObject+UINavigationController_KeyboardDismiss.h */,
+				9503B1FF173A15750036350D /* NSObject+UINavigationController_KeyboardDismiss.m */,
+			);
+			name = Shared;
+			path = Speakermate/Shared;
+			sourceTree = SOURCE_ROOT;
+		};
+		95803AA5171AE62B00FA850D /* Cells */ = {
+			isa = PBXGroup;
+			children = (
+				95803AA6171AE62B00FA850D /* CellAction.h */,
+				95803AA7171AE62B00FA850D /* CellAction.m */,
+				95803AA8171AE62B00FA850D /* CellAction.xib */,
+				95803AA9171AE62B00FA850D /* CellMessage.h */,
+				95803AAA171AE62B00FA850D /* CellMessage.m */,
+				95803AAB171AE62B00FA850D /* CellMessage.xib */,
+				95803AAC171AE62B00FA850D /* CellRecords.h */,
+				95803AAD171AE62B00FA850D /* CellRecords.m */,
+				95803AAE171AE62B00FA850D /* CellRecords.xib */,
+				95803AAF171AE62B00FA850D /* CellRoot.h */,
+				95803AB0171AE62B00FA850D /* CellRoot.m */,
+				95803AB1171AE62B00FA850D /* CellRoot.xib */,
+				95803AB2171AE62B00FA850D /* CellSettings.h */,
+				95803AB3171AE62B00FA850D /* CellSettings.m */,
+				95803AB4171AE62B00FA850D /* CellSettings.xib */,
+				95803AB5171AE62B00FA850D /* CellSetup.h */,
+				95803AB6171AE62B00FA850D /* CellSetup.m */,
+				95803AB7171AE62B00FA850D /* CellSetup.xib */,
+				95803AB8171AE62B00FA850D /* CellStore.h */,
+				95803AB9171AE62B00FA850D /* CellStore.m */,
+				95803ABA171AE62B00FA850D /* CellStore.xib */,
+				9542BC2E174249190075FC56 /* CellVote.h */,
+				9542BC2F174249190075FC56 /* CellVote.m */,
+				9542BC30174249190075FC56 /* CellVote.xib */,
+				95A3E4BF1755C1790048CABE /* CellVoteResult.h */,
+				95A3E4C01755C1790048CABE /* CellVoteResult.m */,
+				95A3E4C11755C1790048CABE /* CellVoteResult.xib */,
+				95D21A201763F5A500D63706 /* CellVoteDetails.h */,
+				95D21A211763F5A500D63706 /* CellVoteDetails.m */,
+				95D21A221763F5A500D63706 /* CellVoteDetails.xib */,
+			);
+			path = Cells;
+			sourceTree = "<group>";
+		};
+		95803ABD171AE62B00FA850D /* CocoaAsyncSocket */ = {
+			isa = PBXGroup;
+			children = (
+				95803ABE171AE62B00FA850D /* GCDAsyncSocket.h */,
+				95803ABF171AE62B00FA850D /* GCDAsyncSocket.m */,
+				95803AC0171AE62B00FA850D /* GCDAsyncUdpSocket.h */,
+				95803AC1171AE62B00FA850D /* GCDAsyncUdpSocket.m */,
+			);
+			path = CocoaAsyncSocket;
+			sourceTree = "<group>";
+		};
+		95803AC8171AE62B00FA850D /* dropbox */ = {
+			isa = PBXGroup;
+			children = (
+				95803AC9171AE62B00FA850D /* DropboxSDK.framework */,
+			);
+			path = dropbox;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		956788601580D7E1003BF279 /* Speakermate */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 956788821580D7E2003BF279 /* Build configuration list for PBXNativeTarget "Speakermate" */;
+			buildPhases = (
+				9567885D1580D7E1003BF279 /* Sources */,
+				9567885E1580D7E1003BF279 /* Frameworks */,
+				9567885F1580D7E1003BF279 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Speakermate;
+			productName = Conference;
+			productReference = 956788611580D7E1003BF279 /* Speakermate.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		956788581580D7E1003BF279 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastUpgradeCheck = 0460;
+				ORGANIZATIONNAME = "shaker@me.com";
+			};
+			buildConfigurationList = 9567885B1580D7E1003BF279 /* Build configuration list for PBXProject "Speakermate" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = English;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				ru,
+			);
+			mainGroup = 956788561580D7E1003BF279;
+			productRefGroup = 956788621580D7E1003BF279 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				956788601580D7E1003BF279 /* Speakermate */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		9567885F1580D7E1003BF279 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				95803ACE171AE62B00FA850D /* bar-button-arrow.png in Resources */,
+				95803ACF171AE62B00FA850D /* bar-button-arrow@2x.png in Resources */,
+				95803AD0171AE62B00FA850D /* bar-button-bg-left.png in Resources */,
+				95803AD1171AE62B00FA850D /* bar-button-bg-left@2x.png in Resources */,
+				95803AD2171AE62B00FA850D /* bar-button-bg-right.png in Resources */,
+				95803AD3171AE62B00FA850D /* bar-button-bg-right@2x.png in Resources */,
+				95803AD4171AE62B00FA850D /* bar-button-close.png in Resources */,
+				95803AD5171AE62B00FA850D /* bar-button-close@2x.png in Resources */,
+				95803AD6171AE62B00FA850D /* bar-button-done.png in Resources */,
+				95803AD7171AE62B00FA850D /* bar-button-done@2x.png in Resources */,
+				95803AD8171AE62B00FA850D /* bar-button-settings.png in Resources */,
+				95803AD9171AE62B00FA850D /* bar-button-settings@2x.png in Resources */,
+				95803ADA171AE62B00FA850D /* bar-button-share.png in Resources */,
+				95803ADB171AE62B00FA850D /* bar-button-share@2x.png in Resources */,
+				95803ADC171AE62B00FA850D /* bar-button-star-gray.png in Resources */,
+				95803ADD171AE62B00FA850D /* bar-button-star-gray@2x.png in Resources */,
+				95803ADE171AE62B00FA850D /* bar-button-star-yellow.png in Resources */,
+				95803ADF171AE62B00FA850D /* bar-button-star-yellow@2x.png in Resources */,
+				95803AE4171AE62B00FA850D /* bg_slider.png in Resources */,
+				95803AE5171AE62B00FA850D /* bg_slider@2x.png in Resources */,
+				95803AEA171AE62B00FA850D /* button-start.png in Resources */,
+				95803AEB171AE62B00FA850D /* button-start@2x.png in Resources */,
+				95803AEE171AE62B00FA850D /* button_big_mic_off.png in Resources */,
+				95803AEF171AE62B00FA850D /* button_big_mic_off@2x.png in Resources */,
+				95803AF2171AE62B00FA850D /* button_big_mic_on.png in Resources */,
+				95803AF3171AE62B00FA850D /* button_big_mic_on@2x.png in Resources */,
+				95803AFE171AE62B00FA850D /* button_mid_bg.png in Resources */,
+				95803AFF171AE62B00FA850D /* button_mid_bg@2x.png in Resources */,
+				95803B00171AE62B00FA850D /* button_mid_pause.png in Resources */,
+				95803B01171AE62B00FA850D /* button_mid_pause@2x.png in Resources */,
+				95803B02171AE62B00FA850D /* button_mid_pause_sel.png in Resources */,
+				95803B03171AE62B00FA850D /* button_mid_pause_sel@2x.png in Resources */,
+				95803B04171AE62B00FA850D /* button_mid_play.png in Resources */,
+				95803B05171AE62B00FA850D /* button_mid_play@2x.png in Resources */,
+				95803B06171AE62B00FA850D /* button_mid_play_sel.png in Resources */,
+				95803B07171AE62B00FA850D /* button_mid_play_sel@2x.png in Resources */,
+				95803B08171AE62B00FA850D /* button_small_bg.png in Resources */,
+				95803B09171AE62B00FA850D /* button_small_bg@2x.png in Resources */,
+				95803B0A171AE62B00FA850D /* button_small_fwd.png in Resources */,
+				95803B0B171AE62B00FA850D /* button_small_fwd@2x.png in Resources */,
+				95803B0C171AE62B00FA850D /* button_small_fwd_sel.png in Resources */,
+				95803B0D171AE62B00FA850D /* button_small_fwd_sel@2x.png in Resources */,
+				95803B0E171AE62B00FA850D /* button_small_rewind.png in Resources */,
+				95803B0F171AE62B00FA850D /* button_small_rewind@2x.png in Resources */,
+				95803B10171AE62B00FA850D /* button_small_rewind_sel.png in Resources */,
+				95803B11171AE62B00FA850D /* button_small_rewind_sel@2x.png in Resources */,
+				95803B22171AE62B00FA850D /* cells60_single.png in Resources */,
+				95803B23171AE62B00FA850D /* cells60_single@2x.png in Resources */,
+				95803B28171AE62B00FA850D /* checkmark.png in Resources */,
+				95803B29171AE62B00FA850D /* checkmark@2x.png in Resources */,
+				95803B2A171AE62B00FA850D /* Default-568h@2x.png in Resources */,
+				95803B2B171AE62B00FA850D /* Default-Landscape.png in Resources */,
+				95803B2C171AE62B00FA850D /* Default-Landscape@2x.png in Resources */,
+				95803B2D171AE62B00FA850D /* Default-Portrait.png in Resources */,
+				95803B2E171AE62B00FA850D /* Default-Portrait@2x.png in Resources */,
+				95803B2F171AE62B00FA850D /* Default.png in Resources */,
+				95803B30171AE62B00FA850D /* Default@2x.png in Resources */,
+				95803B31171AE62B00FA850D /* Icon-72.png in Resources */,
+				95803B32171AE62B00FA850D /* Icon-72@2x.png in Resources */,
+				95803B33171AE62B00FA850D /* Icon.png in Resources */,
+				95803B34171AE62B00FA850D /* Icon@2x.png in Resources */,
+				95803B35171AE62B00FA850D /* icon_conference.png in Resources */,
+				95803B36171AE62B00FA850D /* icon_conference@2x.png in Resources */,
+				95803B37171AE62B00FA850D /* icon_dictaphone.png in Resources */,
+				95803B38171AE62B00FA850D /* icon_dictaphone@2x.png in Resources */,
+				95803B39171AE62B00FA850D /* icon_dropbox.png in Resources */,
+				95803B3A171AE62B00FA850D /* icon_dropbox@2x.png in Resources */,
+				95803B3B171AE62B00FA850D /* icon_ffd.png in Resources */,
+				95803B3C171AE62B00FA850D /* icon_ffd@2x.png in Resources */,
+				95803B3D171AE62B00FA850D /* icon_listen.png in Resources */,
+				95803B3E171AE62B00FA850D /* icon_listen@2x.png in Resources */,
+				95803B3F171AE62B00FA850D /* icon_listen_speak.png in Resources */,
+				95803B40171AE62B00FA850D /* icon_listen_speak@2x.png in Resources */,
+				95803B41171AE62B00FA850D /* icon_mic_off.png in Resources */,
+				95803B42171AE62B00FA850D /* icon_mic_off@2x.png in Resources */,
+				95803B43171AE62B00FA850D /* icon_mic_on.png in Resources */,
+				95803B44171AE62B00FA850D /* icon_mic_on@2x.png in Resources */,
+				95803B45171AE62B00FA850D /* icon_online.png in Resources */,
+				95803B46171AE62B00FA850D /* icon_online@2x.png in Resources */,
+				95803B47171AE62B00FA850D /* icon_pause.png in Resources */,
+				95803B48171AE62B00FA850D /* icon_pause@2x.png in Resources */,
+				95803B49171AE62B00FA850D /* icon_play.png in Resources */,
+				95803B4A171AE62B00FA850D /* icon_play@2x.png in Resources */,
+				95803B4D171AE62B00FA850D /* icon_rew.png in Resources */,
+				95803B4E171AE62B00FA850D /* icon_rew@2x.png in Resources */,
+				95803B4F171AE62B00FA850D /* icon_speak.png in Resources */,
+				95803B50171AE62B00FA850D /* icon_speak@2x.png in Resources */,
+				95803B51171AE62B00FA850D /* icon_store.png in Resources */,
+				95803B52171AE62B00FA850D /* icon_store@2x.png in Resources */,
+				95803B53171AE62B00FA850D /* icon_stream.png in Resources */,
+				95803B54171AE62B00FA850D /* icon_stream@2x.png in Resources */,
+				95803B57171AE62B00FA850D /* LevelMeter-blue.png in Resources */,
+				95803B58171AE62B00FA850D /* LevelMeter-blue@2x.png in Resources */,
+				95803B59171AE62B00FA850D /* LevelMeter-gray.png in Resources */,
+				95803B5A171AE62B00FA850D /* LevelMeter-gray@2x.png in Resources */,
+				95803B5B171AE62B00FA850D /* LevelMeter-green.png in Resources */,
+				95803B5C171AE62B00FA850D /* LevelMeter-green@2x.png in Resources */,
+				95803B5D171AE62B00FA850D /* LevelMeter-mask.png in Resources */,
+				95803B5E171AE62B00FA850D /* LevelMeter-mask@2x.png in Resources */,
+				95803B63171AE62B00FA850D /* messages_sendView_bg.png in Resources */,
+				95803B64171AE62B00FA850D /* messages_sendView_bg@2x.png in Resources */,
+				95803B65171AE62B00FA850D /* messages_sendView_button.png in Resources */,
+				95803B66171AE62B00FA850D /* messages_sendView_button@2x.png in Resources */,
+				95803B69171AE62B00FA850D /* navbar.png in Resources */,
+				95803B6A171AE62B00FA850D /* navbar@2x.png in Resources */,
+				95803B6D171AE62B00FA850D /* progress_end.png in Resources */,
+				95803B6E171AE62B00FA850D /* progress_end@2x.png in Resources */,
+				95803B6F171AE62B00FA850D /* progress_start.png in Resources */,
+				95803B70171AE62B00FA850D /* progress_start@2x.png in Resources */,
+				95803B71171AE62B00FA850D /* route.png in Resources */,
+				95803B72171AE62B00FA850D /* route@2x.png in Resources */,
+				95803B73171AE62B00FA850D /* screen.png in Resources */,
+				95803B74171AE62B00FA850D /* screen@2x.png in Resources */,
+				95803B77171AE62B00FA850D /* slider_maximum.png in Resources */,
+				95803B78171AE62B00FA850D /* slider_maximum@2x.png in Resources */,
+				95803B79171AE62B00FA850D /* slider_minimum.png in Resources */,
+				95803B7A171AE62B00FA850D /* slider_minimum@2x.png in Resources */,
+				95803B7B171AE62B00FA850D /* slider_minimum_white.png in Resources */,
+				95803B7C171AE62B00FA850D /* slider_minimum_white@2x.png in Resources */,
+				95803B7D171AE62B00FA850D /* star_gray.png in Resources */,
+				95803B7E171AE62B00FA850D /* star_gray@2x.png in Resources */,
+				95803B7F171AE62B00FA850D /* star_yellow.png in Resources */,
+				95803B80171AE62B00FA850D /* star_yellow@2x.png in Resources */,
+				95803B81171AE62B00FA850D /* thumb.png in Resources */,
+				95803B82171AE62B00FA850D /* thumb@2x.png in Resources */,
+				95803B83171AE62B00FA850D /* volume_down.png in Resources */,
+				95803B84171AE62B00FA850D /* volume_down@2x.png in Resources */,
+				95803B85171AE62B00FA850D /* volume_up.png in Resources */,
+				95803B86171AE62B00FA850D /* volume_up@2x.png in Resources */,
+				95803B8D171AE62B00FA850D /* MainWindow-iPad.xib in Resources */,
+				95803B8F171AE62B00FA850D /* RootView_iPad.xib in Resources */,
+				95803B92171AE62B00FA850D /* FirstView_iPhone.xib in Resources */,
+				95803B93171AE62B00FA850D /* MainWindow.xib in Resources */,
+				95803B95171AE62B00FA850D /* MessageView_iPhone.xib in Resources */,
+				95803B97171AE62B00FA850D /* RootView_iPhone.xib in Resources */,
+				95803B99171AE62B00FA850D /* SavedDataView_iPhone.xib in Resources */,
+				95803B9B171AE62B00FA850D /* SecondView_iPhone.xib in Resources */,
+				95803B9D171AE62B00FA850D /* SettingsView_iPhone.xib in Resources */,
+				95803BA0171AE62B00FA850D /* StoreView_iPhone.xib in Resources */,
+				95803BA4171AE62B00FA850D /* CellAction.xib in Resources */,
+				95803BA6171AE62B00FA850D /* CellMessage.xib in Resources */,
+				95803BA8171AE62B00FA850D /* CellRecords.xib in Resources */,
+				95803BAA171AE62B00FA850D /* CellRoot.xib in Resources */,
+				95803BAC171AE62B00FA850D /* CellSettings.xib in Resources */,
+				95803BAE171AE62B00FA850D /* CellSetup.xib in Resources */,
+				95803BB0171AE62B00FA850D /* CellStore.xib in Resources */,
+				95AA8052171B4DCD0083E7F2 /* SetupView_iPad.xib in Resources */,
+				959660A6172535ED00420BC6 /* SettingsView_iPad.xib in Resources */,
+				95CBEAE21725D247005D2DED /* StoreView_iPad.xib in Resources */,
+				958FCA90172802B900BA0A9D /* SavedDataView_iPad.xib in Resources */,
+				959248AF1729214B005A9B09 /* AudioView_iPad.xib in Resources */,
+				95CD3FA317316BBB00F815C7 /* MessageView_iPad.xib in Resources */,
+				9542BC2D1741F87D0075FC56 /* VoteView_iPhone.xib in Resources */,
+				9542BC32174249190075FC56 /* CellVote.xib in Resources */,
+				959F6909174B643D00DDC69F /* Localizable.strings in Resources */,
+				95460E4E174F28750064A5A9 /* volume_off.png in Resources */,
+				95460E4F174F28750064A5A9 /* volume_off@2x.png in Resources */,
+				95460E50174F28750064A5A9 /* volume_on.png in Resources */,
+				95460E51174F28750064A5A9 /* volume_on@2x.png in Resources */,
+				9596FC181751DFBC00C19B06 /* PasswordView_iPad.xib in Resources */,
+				95A3E4B61755BE3D0048CABE /* VoteResultView_iPhone.xib in Resources */,
+				95A3E4C31755C1790048CABE /* CellVoteResult.xib in Resources */,
+				95D21A1F1763ECD900D63706 /* VoteDetailsView_iPhone.xib in Resources */,
+				95D21A241763F5A500D63706 /* CellVoteDetails.xib in Resources */,
+				956B5B01176CC33A0033E6C0 /* voting-progress-blue.png in Resources */,
+				956B5B02176CC33A0033E6C0 /* voting-progress-blue@2x.png in Resources */,
+				956B5B03176CC33A0033E6C0 /* voting-progress-green.png in Resources */,
+				956B5B04176CC33A0033E6C0 /* voting-progress-green@2x.png in Resources */,
+				956B5B05176CC33A0033E6C0 /* voting-progress-red.png in Resources */,
+				956B5B06176CC33A0033E6C0 /* voting-progress-red@2x.png in Resources */,
+				956B5B09176CC7390033E6C0 /* voting-progress-white.png in Resources */,
+				956B5B0A176CC7390033E6C0 /* voting-progress-white@2x.png in Resources */,
+				958F66B41771EA48002A9F44 /* VoteView_iPad.xib in Resources */,
+				95E6D7BF1772FE8500C8B7C0 /* cell60_plain.png in Resources */,
+				95E6D7C01772FE8500C8B7C0 /* cell60_plain@2x.png in Resources */,
+				95E6D7C517733A7A00C8B7C0 /* VoteResultView_iPad.xib in Resources */,
+				95E6D7CA1773402900C8B7C0 /* VoteDetailsView_iPad.xib in Resources */,
+				9582CB99177BD2C200B53353 /* icon_facebook.png in Resources */,
+				9582CB9A177BD2C200B53353 /* icon_facebook@2x.png in Resources */,
+				9582CB9D177C667B00B53353 /* small_button.png in Resources */,
+				9582CB9E177C667B00B53353 /* small_button@2x.png in Resources */,
+				95D2B70517853B1300C922E7 /* button_big_record_off.png in Resources */,
+				95D2B70617853B1300C922E7 /* button_big_record_off@2x.png in Resources */,
+				95D2B70717853B1300C922E7 /* button_big_record_on.png in Resources */,
+				95D2B70817853B1300C922E7 /* button_big_record_on@2x.png in Resources */,
+				951E238A1785CB7F004FF468 /* bg_action_cell.png in Resources */,
+				951E238B1785CB7F004FF468 /* bg_action_cell@2x.png in Resources */,
+				9560B96C1787E48800FC85BB /* button_big_bg.png in Resources */,
+				9560B96D1787E48800FC85BB /* button_big_bg@2x.png in Resources */,
+				95CB253D178B10AB0036BFE9 /* speakermate_128.png in Resources */,
+				952EB215178DFEFF00FBA3D6 /* FacebookSDKResources.bundle in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		9567885D1580D7E1003BF279 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				958039B9171AE39F00FA850D /* main.m in Sources */,
+				95803B8E171AE62B00FA850D /* RootView_iPad.m in Sources */,
+				95803B90171AE62B00FA850D /* SpeakermateAppDelegate_iPad.m in Sources */,
+				95803B91171AE62B00FA850D /* FirstView_iPhone.m in Sources */,
+				95803B94171AE62B00FA850D /* MessageView_iPhone.m in Sources */,
+				95803B96171AE62B00FA850D /* RootView_iPhone.m in Sources */,
+				95803B98171AE62B00FA850D /* SavedDataView_iPhone.m in Sources */,
+				95803B9A171AE62B00FA850D /* SecondView_iPhone.m in Sources */,
+				95803B9C171AE62B00FA850D /* SettingsView_iPhone.m in Sources */,
+				95803B9E171AE62B00FA850D /* SpeakermateAppDelegate_iPhone.m in Sources */,
+				95803B9F171AE62B00FA850D /* StoreView_iPhone.m in Sources */,
+				95803BA1171AE62B00FA850D /* AudioController.m in Sources */,
+				95803BA2171AE62B00FA850D /* AudioPlayer.mm in Sources */,
+				95803BA3171AE62B00FA850D /* CellAction.m in Sources */,
+				95803BA5171AE62B00FA850D /* CellMessage.m in Sources */,
+				95803BA7171AE62B00FA850D /* CellRecords.m in Sources */,
+				95803BA9171AE62B00FA850D /* CellRoot.m in Sources */,
+				95803BAB171AE62B00FA850D /* CellSettings.m in Sources */,
+				95803BAD171AE62B00FA850D /* CellSetup.m in Sources */,
+				95803BAF171AE62B00FA850D /* CellStore.m in Sources */,
+				95803BB1171AE62B00FA850D /* CircularBuffer.m in Sources */,
+				95803BB2171AE62B00FA850D /* GCDAsyncSocket.m in Sources */,
+				95803BB3171AE62B00FA850D /* GCDAsyncUdpSocket.m in Sources */,
+				95803BB4171AE62B00FA850D /* Connect.m in Sources */,
+				95803BB5171AE62B00FA850D /* CustomHeader.m in Sources */,
+				95803BB6171AE62B00FA850D /* CustomHeaderMessages.m in Sources */,
+				95803BB8171AE62B00FA850D /* MBProgressHUD.m in Sources */,
+				95803BB9171AE62B00FA850D /* Reachability.m in Sources */,
+				95AA8051171B4DCD0083E7F2 /* SetupView_iPad.m in Sources */,
+				959660A5172535ED00420BC6 /* SettingsView_iPad.m in Sources */,
+				95CBEAE11725D247005D2DED /* StoreView_iPad.m in Sources */,
+				958FCA8F172802B900BA0A9D /* SavedDataView_iPad.m in Sources */,
+				959248AE1729214B005A9B09 /* AudioView_iPad.m in Sources */,
+				95CD3FA217316BBB00F815C7 /* MessageView_iPad.m in Sources */,
+				9503B200173A15750036350D /* NSObject+UINavigationController_KeyboardDismiss.m in Sources */,
+				9542BC2C1741F87D0075FC56 /* VoteView_iPhone.m in Sources */,
+				9542BC31174249190075FC56 /* CellVote.m in Sources */,
+				9596FC171751DFBC00C19B06 /* PasswordView_iPad.m in Sources */,
+				95A3E4B51755BE3D0048CABE /* VoteResultView_iPhone.m in Sources */,
+				95A3E4C21755C1790048CABE /* CellVoteResult.m in Sources */,
+				95D21A1E1763ECD900D63706 /* VoteDetailsView_iPhone.m in Sources */,
+				95D21A231763F5A500D63706 /* CellVoteDetails.m in Sources */,
+				958F66B31771EA48002A9F44 /* VoteView_iPad.m in Sources */,
+				95E6D7C417733A7A00C8B7C0 /* VoteResultView_iPad.m in Sources */,
+				95E6D7C91773402900C8B7C0 /* VoteDetailsView_iPad.m in Sources */,
+				95D500801778626E00108E18 /* JSONKit.m in Sources */,
+				95EFEF73177CD90A006BD9F2 /* Sharing.m in Sources */,
+				953415AD178CBD9300876379 /* CustomAlertView.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXVariantGroup section */
+		959F690B174B643D00DDC69F /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				959F690A174B643D00DDC69F /* en */,
+				95808AD9176A5E630053600C /* ru */,
+			);
+			name = Localizable.strings;
+			path = Speakermate;
+			sourceTree = SOURCE_ROOT;
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		956788801580D7E2003BF279 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = "$(ARCHS_STANDARD_32_BIT)";
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "iPhone Developer: Alexander Troitsky (MB5UN2JRVX)";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer: Alexander Troitsky (MB5UN2JRVX)";
+				COPY_PHASE_STRIP = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_SYMBOLS_PRIVATE_EXTERN = NO;
+				GCC_VERSION = com.apple.compilers.llvm.clang.1_0;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				INFOPLIST_FILE = "$(SRCROOT)/Speakermate/Speakermate-Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 5.0;
+				PROVISIONING_PROFILE = "08EA9EBF-22C3-4293-B57D-2CB4237B4345";
+				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "08EA9EBF-22C3-4293-B57D-2CB4237B4345";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		956788811580D7E2003BF279 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = "$(ARCHS_STANDARD_32_BIT)";
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "iPhone Developer: Alexander Troitsky (MB5UN2JRVX)";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				COPY_PHASE_STRIP = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_VERSION = com.apple.compilers.llvm.clang.1_0;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				INFOPLIST_FILE = "$(SRCROOT)/Speakermate/Speakermate-Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 5.0;
+				OTHER_CFLAGS = "-DNS_BLOCK_ASSERTIONS=1";
+				PROVISIONING_PROFILE = "08EA9EBF-22C3-4293-B57D-2CB4237B4345";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		956788831580D7E2003BF279 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "iPhone Developer: Alexander Troitsky (MB5UN2JRVX)";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer: Alexander Troitsky (MB5UN2JRVX)";
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"\"$(SRCROOT)/Speakermate/Shared/dropbox\"",
+					"\"$(SRCROOT)/../../FacebookSDK\"",
+				);
+				GCC_PRECOMPILE_PREFIX_HEADER = YES;
+				GCC_PREFIX_HEADER = "Speakermate/Speakermate-Prefix.pch";
+				INFOPLIST_FILE = "$(SRCROOT)/Speakermate/Speakermate-Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 5.0;
+				OTHER_LDFLAGS = (
+					"-lsqlite3.0",
+					"-ObjC",
+				);
+				PRODUCT_NAME = Speakermate;
+				PROVISIONING_PROFILE = "B43E1C47-A247-449A-B86B-D17FCFED17B6";
+				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "B43E1C47-A247-449A-B86B-D17FCFED17B6";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				WRAPPER_EXTENSION = app;
+			};
+			name = Debug;
+		};
+		956788841580D7E2003BF279 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "iPhone Developer: Alexander Troitsky (MB5UN2JRVX)";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution: Alexander Troitsky";
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"\"$(SRCROOT)/Speakermate/Shared/dropbox\"",
+					"\"$(SRCROOT)/../../FacebookSDK\"",
+				);
+				GCC_PRECOMPILE_PREFIX_HEADER = YES;
+				GCC_PREFIX_HEADER = "Speakermate/Speakermate-Prefix.pch";
+				INFOPLIST_FILE = "$(SRCROOT)/Speakermate/Speakermate-Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 5.0;
+				OTHER_LDFLAGS = (
+					"-lsqlite3.0",
+					"-ObjC",
+				);
+				PRODUCT_NAME = Speakermate;
+				PROVISIONING_PROFILE = "B43E1C47-A247-449A-B86B-D17FCFED17B6";
+				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "3790C2AD-409B-4D0F-A965-DA17E0EF650D";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				WRAPPER_EXTENSION = app;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		9567885B1580D7E1003BF279 /* Build configuration list for PBXProject "Speakermate" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				956788801580D7E2003BF279 /* Debug */,
+				956788811580D7E2003BF279 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		956788821580D7E2003BF279 /* Build configuration list for PBXNativeTarget "Speakermate" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				956788831580D7E2003BF279 /* Debug */,
+				956788841580D7E2003BF279 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 956788581580D7E1003BF279 /* Project object */;
+}
