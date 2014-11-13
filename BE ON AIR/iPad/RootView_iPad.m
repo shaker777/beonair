@@ -432,7 +432,7 @@ didFailToReceiveAdWithError:(GADRequestError *)error {
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     
     AudioServicesPlaySystemSound(0x450);
-    selectedRow = indexPath.row;
+    selectedRow = (int)indexPath.row;
     //[actionTable deselectRowAtIndexPath:[actionTable indexPathForSelectedRow] animated:YES];
     
     appDelegate.setupViewController.header = [actionArray objectAtIndex:indexPath.row];

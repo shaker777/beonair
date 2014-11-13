@@ -333,9 +333,10 @@
 {
     AudioServicesPlaySystemSound(0x450);
     UISwitch *setSwitch = sender;
+    BOOL myBool;
     switch (setSwitch.tag)
     {
-        BOOL myBool;
+        
         case 1:
         // Speak local Recording
         {

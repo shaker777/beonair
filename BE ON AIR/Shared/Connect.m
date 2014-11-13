@@ -220,10 +220,11 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
     if (!personalHotspotMode) {
         [udpSocket_server enableBroadcast:YES error:&err];
     }
+    /*
     [udpSocket_server performBlock:^{
         [udpSocket_server enableBackgroundingOnSockets];
     }];
-    
+    */
     [self registerForAudioObjectNotifications];
     
     [sessionSetupData setObject:[NSNumber numberWithInt:[udpSocket_server localPort]] forKey:@"udpPort"];

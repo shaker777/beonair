@@ -1115,7 +1115,7 @@ didFailToReceiveAdWithError:(GADRequestError *)error {
 
 - (void) numberOfListeners: (NSInteger) count
 {
-    infoLabel.text = [NSString stringWithFormat:@"%@: %i", listenersString, int)count];
+    infoLabel.text = [NSString stringWithFormat:@"%@: %i", listenersString, (int)count];
     numberOfListenersCount = (int)count;
 }
 

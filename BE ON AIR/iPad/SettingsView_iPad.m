@@ -633,7 +633,7 @@
             [cell setIcon:[settingsIconsArray objectAtIndex:indexPath.row+1]];
             [cell setAccount:[settingsAccountsArray objectAtIndex:indexPath.row+1]];
             [cell hideButton:NO];
-            [cell setupButton:(indexPath.row+1)];
+            [cell setupButton:((int)indexPath.row+1)];
             [cell positionTitleLabel:NO];
             [cell hideAccountLabel:NO];
             cell.selectionStyle = UITableViewCellSelectionStyleNone;

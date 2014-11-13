@@ -257,7 +257,7 @@
     NSString *dateText = [[[[audioRecordPath.lastPathComponent componentsSeparatedByString:@"_2"] objectAtIndex:1] componentsSeparatedByString:@"-"] objectAtIndex:0];
     NSString *fixedDateText = [NSString stringWithFormat:@"%@%@", @"2", dateText];
     NSString *durationText = [[[[audioRecordPath.lastPathComponent componentsSeparatedByString:@"-"] objectAtIndex:1] componentsSeparatedByString:@".wav"] objectAtIndex:0];
-     NSNumber *duration = [NSNumber numberWithInt:[durationText integerValue]];
+     NSNumber *duration = [NSNumber numberWithInteger:[durationText integerValue]];
     
     
     NSDateFormatter *dateFormat = [[NSDateFormatter alloc] init];
@@ -274,7 +274,7 @@
     [cell setSavedDate:formattedDateString];
     [cell setSavedDuration:[self formatTime:[duration integerValue]]];
     [cell setTextFieldState:NO];
-    [cell setTextFieldTag:indexPath.row];
+    [cell setTextFieldTag:(int)indexPath.row];
     
     if(self.editing) {
         cell.selectionStyle = UITableViewCellSelectionStyleNone;
