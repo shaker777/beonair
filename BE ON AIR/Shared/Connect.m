@@ -398,13 +398,22 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
 
     NSMutableDictionary *dictionaryToSend = sessionSetupData;
     NSString *terminatorString = @"\r\n";
-    NSString *jsonString = [dictionaryToSend JSONString];
-    NSString* encryptedString = [jsonString encryptWithKey:KEY];
+    //NSString *jsonString = [dictionaryToSend JSONString];
+    
+#warning HERE JSON LOGIC
+    NSError *error;
+    NSData *jsonData = [NSJSONSerialization dataWithJSONObject:dictionaryToSend
+                                                       options:NSJSONWritingPrettyPrinted // Pass 0 if you don't care about the readability of the generated string
+                                                         error:&error];
+    
+    if (! jsonData) {
+        NSLog(@"Got an error: %@", error);
+    } else {
+        NSString *jsonString = [[NSString alloc] initWithData:jsonData encoding:NSUTF8StringEncoding];
     
 
+    NSString* encryptedString = [jsonString encryptWithKey:KEY];
     NSString* stringToSend = [NSString stringWithFormat:@"%@%@",encryptedString, terminatorString];
-
-
     NSData* messageData = [stringToSend dataUsingEncoding:NSUTF8StringEncoding];
     
     [newSocket writeData:messageData withTimeout:-1 tag:0];
@@ -413,6 +422,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
     //NSLog(@"Ecrypted data: %@",encryptedString);
     //NSLog(@"Sended data: %@",stringToSend);
     //NSLog(@"Lenght:%i",stringToSend.length);
+    }
 }
 
 #pragma mark UDP Socket delegate for server
@@ -558,7 +568,20 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
     // разделитель пакетов
     NSString *terminatorString = @"\r\n";
     // json из сообщения
-    NSString *jsonString = [dictionaryToSend JSONString];
+    //NSString *jsonString = [dictionaryToSend JSONString];
+#warning HERE JSON LOGIC
+    NSError *error;
+    NSData *jsonData = [NSJSONSerialization dataWithJSONObject:dictionaryToSend
+                                                       options:NSJSONWritingPrettyPrinted // Pass 0 if you don't care about the readability of the generated string
+                                                         error:&error];
+    
+    if (! jsonData) {
+        NSLog(@"Got an error: %@", error);
+    } else {
+        NSString *jsonString = [[NSString alloc] initWithData:jsonData encoding:NSUTF8StringEncoding];
+        
+ 
+    
     // шифрование json
     NSString* encryptedString = [jsonString encryptWithKey:KEY];
     // к зашифрованному сообщению добавляется разделитель пакетов
@@ -578,6 +601,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
     else {
         [tcpSocket_client writeData:messageData withTimeout:-1 tag:0];
         //[tcpSocket_client readDataToData:[GCDAsyncSocket CRLFData] withTimeout:-1.0 tag:0];
+    }
     }
 }
 
@@ -670,7 +694,20 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
     ////NSLog(@"sended");
     NSDictionary *dictionaryToSend = newVotingData;
     NSString *terminatorString = @"\r\n";
-    NSString *jsonString = [dictionaryToSend JSONString];
+    //NSString *jsonString = [dictionaryToSend JSONString];
+#warning HERE JSON LOGIC
+    NSError *error;
+    NSData *jsonData = [NSJSONSerialization dataWithJSONObject:dictionaryToSend
+                                                       options:NSJSONWritingPrettyPrinted // Pass 0 if you don't care about the readability of the generated string
+                                                         error:&error];
+    
+    if (! jsonData) {
+        NSLog(@"Got an error: %@", error);
+    } else {
+        NSString *jsonString = [[NSString alloc] initWithData:jsonData encoding:NSUTF8StringEncoding];
+        
+
+    
     NSString* encryptedString = [jsonString encryptWithKey:KEY];
     NSString* stringToSend = [NSString stringWithFormat:@"%@%@",encryptedString, terminatorString];
     ////NSLog(@"Voting data sended: %@",stringToSend);
@@ -683,13 +720,28 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
         //NSString *host = [[connectedSockets objectAtIndex:i] connectedHost];
         ////NSLog(@"Sended voting data to client: %@", host);
     }
+    }
 }
 
 - (void) sendVotingAnswer:(NSDictionary *) newAnswer
 {
     NSDictionary *dictionaryToSend = newAnswer;
     NSString *terminatorString = @"\r\n";
-    NSString *jsonString = [dictionaryToSend JSONString];
+    //NSString *jsonString = [dictionaryToSend JSONString];
+    
+#warning HERE JSON LOGIC
+    NSError *error;
+    NSData *jsonData = [NSJSONSerialization dataWithJSONObject:dictionaryToSend
+                                                       options:NSJSONWritingPrettyPrinted // Pass 0 if you don't care about the readability of the generated string
+                                                         error:&error];
+    
+    if (! jsonData) {
+        NSLog(@"Got an error: %@", error);
+    } else {
+        NSString *jsonString = [[NSString alloc] initWithData:jsonData encoding:NSUTF8StringEncoding];
+        
+
+    
     NSString* encryptedString = [jsonString encryptWithKey:KEY];
     NSString* stringToSend = [NSString stringWithFormat:@"%@%@",encryptedString, terminatorString];
    // //NSLog(@"Answer sended: %@",stringToSend);
@@ -700,6 +752,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
     }
     else {
         [tcpSocket_client writeData:answerData withTimeout:-1 tag:0];
+    }
     }
 }
 
@@ -889,7 +942,15 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
     NSString *recievedDataString = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
     
     NSString* decryptedString = [recievedDataString decryptWithKey:KEY];
-    NSMutableDictionary* receivedData = (NSMutableDictionary*)[decryptedString mutableObjectFromJSONString];
+    //NSMutableDictionary* receivedData = (NSMutableDictionary*)[decryptedString mutableObjectFromJSONString];
+    
+#warning HERE JSON LOGIC
+    NSData* decryptedStringData = [decryptedString dataUsingEncoding:NSUTF8StringEncoding];
+    NSMutableDictionary* receivedData = (NSMutableDictionary*)[NSJSONSerialization JSONObjectWithData:decryptedStringData options:0 error:nil];
+    
+    NSLog(@"RECIEVED SETUP: %@", receivedData);
+    
+    
     [self messageReceived:receivedData];
     
     [sock readDataToData:[GCDAsyncSocket CRLFData] withTimeout:-1.0 tag:0];

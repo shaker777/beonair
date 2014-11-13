@@ -37,7 +37,6 @@
 		950F35EF180FF69E00F7BEE2 /* CustomHeader.m in Sources */ = {isa = PBXBuildFile; fileRef = 958A572217C1EA0900B71456 /* CustomHeader.m */; };
 		950F35F0180FF69E00F7BEE2 /* CustomHeaderMessages.m in Sources */ = {isa = PBXBuildFile; fileRef = 958A572417C1EA0900B71456 /* CustomHeaderMessages.m */; };
 		950F35F1180FF69E00F7BEE2 /* IAPHelper.m in Sources */ = {isa = PBXBuildFile; fileRef = 958A572817C1EA0900B71456 /* IAPHelper.m */; };
-		950F35F2180FF69E00F7BEE2 /* JSONKit.m in Sources */ = {isa = PBXBuildFile; fileRef = 958A572A17C1EA0900B71456 /* JSONKit.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
 		950F35F3180FF69E00F7BEE2 /* LocalizationSystem.m in Sources */ = {isa = PBXBuildFile; fileRef = 958A572C17C1EA0900B71456 /* LocalizationSystem.m */; };
 		950F35F4180FF69E00F7BEE2 /* MBProgressHUD.m in Sources */ = {isa = PBXBuildFile; fileRef = 958A572E17C1EA0900B71456 /* MBProgressHUD.m */; };
 		950F35F5180FF69E00F7BEE2 /* NSObject+UINavigationController_KeyboardDismiss.m in Sources */ = {isa = PBXBuildFile; fileRef = 958A573217C1EA0900B71456 /* NSObject+UINavigationController_KeyboardDismiss.m */; };
@@ -321,7 +320,6 @@
 		9531FA2C17DEF3CD00941A5B /* CustomHeader.m in Sources */ = {isa = PBXBuildFile; fileRef = 958A572217C1EA0900B71456 /* CustomHeader.m */; };
 		9531FA2D17DEF3CD00941A5B /* CustomHeaderMessages.m in Sources */ = {isa = PBXBuildFile; fileRef = 958A572417C1EA0900B71456 /* CustomHeaderMessages.m */; };
 		9531FA2E17DEF3CD00941A5B /* IAPHelper.m in Sources */ = {isa = PBXBuildFile; fileRef = 958A572817C1EA0900B71456 /* IAPHelper.m */; };
-		9531FA2F17DEF3CD00941A5B /* JSONKit.m in Sources */ = {isa = PBXBuildFile; fileRef = 958A572A17C1EA0900B71456 /* JSONKit.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
 		9531FA3017DEF3CD00941A5B /* LocalizationSystem.m in Sources */ = {isa = PBXBuildFile; fileRef = 958A572C17C1EA0900B71456 /* LocalizationSystem.m */; };
 		9531FA3117DEF3CD00941A5B /* MBProgressHUD.m in Sources */ = {isa = PBXBuildFile; fileRef = 958A572E17C1EA0900B71456 /* MBProgressHUD.m */; };
 		9531FA3217DEF3CD00941A5B /* NSObject+UINavigationController_KeyboardDismiss.m in Sources */ = {isa = PBXBuildFile; fileRef = 958A573217C1EA0900B71456 /* NSObject+UINavigationController_KeyboardDismiss.m */; };
@@ -625,7 +623,6 @@
 		958A575717C1EA0900B71456 /* CustomHeader.m in Sources */ = {isa = PBXBuildFile; fileRef = 958A572217C1EA0900B71456 /* CustomHeader.m */; };
 		958A575817C1EA0900B71456 /* CustomHeaderMessages.m in Sources */ = {isa = PBXBuildFile; fileRef = 958A572417C1EA0900B71456 /* CustomHeaderMessages.m */; };
 		958A575A17C1EA0900B71456 /* IAPHelper.m in Sources */ = {isa = PBXBuildFile; fileRef = 958A572817C1EA0900B71456 /* IAPHelper.m */; };
-		958A575B17C1EA0900B71456 /* JSONKit.m in Sources */ = {isa = PBXBuildFile; fileRef = 958A572A17C1EA0900B71456 /* JSONKit.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
 		958A575C17C1EA0900B71456 /* LocalizationSystem.m in Sources */ = {isa = PBXBuildFile; fileRef = 958A572C17C1EA0900B71456 /* LocalizationSystem.m */; };
 		958A575D17C1EA0900B71456 /* MBProgressHUD.m in Sources */ = {isa = PBXBuildFile; fileRef = 958A572E17C1EA0900B71456 /* MBProgressHUD.m */; };
 		958A575F17C1EA0900B71456 /* NSObject+UINavigationController_KeyboardDismiss.m in Sources */ = {isa = PBXBuildFile; fileRef = 958A573217C1EA0900B71456 /* NSObject+UINavigationController_KeyboardDismiss.m */; };
@@ -949,8 +946,6 @@
 		958A572417C1EA0900B71456 /* CustomHeaderMessages.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CustomHeaderMessages.m; sourceTree = "<group>"; };
 		958A572717C1EA0900B71456 /* IAPHelper.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = IAPHelper.h; sourceTree = "<group>"; };
 		958A572817C1EA0900B71456 /* IAPHelper.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = IAPHelper.m; sourceTree = "<group>"; };
-		958A572917C1EA0900B71456 /* JSONKit.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = JSONKit.h; sourceTree = "<group>"; };
-		958A572A17C1EA0900B71456 /* JSONKit.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = JSONKit.m; sourceTree = "<group>"; };
 		958A572B17C1EA0900B71456 /* LocalizationSystem.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LocalizationSystem.h; sourceTree = "<group>"; };
 		958A572C17C1EA0900B71456 /* LocalizationSystem.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LocalizationSystem.m; sourceTree = "<group>"; };
 		958A572D17C1EA0900B71456 /* MBProgressHUD.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MBProgressHUD.h; sourceTree = "<group>"; };
@@ -1431,8 +1426,6 @@
 				958A572217C1EA0900B71456 /* CustomHeader.m */,
 				958A572317C1EA0900B71456 /* CustomHeaderMessages.h */,
 				958A572417C1EA0900B71456 /* CustomHeaderMessages.m */,
-				958A572917C1EA0900B71456 /* JSONKit.h */,
-				958A572A17C1EA0900B71456 /* JSONKit.m */,
 				958A572B17C1EA0900B71456 /* LocalizationSystem.h */,
 				958A572C17C1EA0900B71456 /* LocalizationSystem.m */,
 				958A572D17C1EA0900B71456 /* MBProgressHUD.h */,
@@ -2496,7 +2489,6 @@
 				950F35EF180FF69E00F7BEE2 /* CustomHeader.m in Sources */,
 				950F35F0180FF69E00F7BEE2 /* CustomHeaderMessages.m in Sources */,
 				950F35F1180FF69E00F7BEE2 /* IAPHelper.m in Sources */,
-				950F35F2180FF69E00F7BEE2 /* JSONKit.m in Sources */,
 				950F35F3180FF69E00F7BEE2 /* LocalizationSystem.m in Sources */,
 				950F35F4180FF69E00F7BEE2 /* MBProgressHUD.m in Sources */,
 				950F35F5180FF69E00F7BEE2 /* NSObject+UINavigationController_KeyboardDismiss.m in Sources */,
@@ -2558,7 +2550,6 @@
 				9531FA2C17DEF3CD00941A5B /* CustomHeader.m in Sources */,
 				9531FA2D17DEF3CD00941A5B /* CustomHeaderMessages.m in Sources */,
 				9531FA2E17DEF3CD00941A5B /* IAPHelper.m in Sources */,
-				9531FA2F17DEF3CD00941A5B /* JSONKit.m in Sources */,
 				9531FA3017DEF3CD00941A5B /* LocalizationSystem.m in Sources */,
 				9531FA3117DEF3CD00941A5B /* MBProgressHUD.m in Sources */,
 				9531FA3217DEF3CD00941A5B /* NSObject+UINavigationController_KeyboardDismiss.m in Sources */,
@@ -2623,7 +2614,6 @@
 				958A575717C1EA0900B71456 /* CustomHeader.m in Sources */,
 				958A575817C1EA0900B71456 /* CustomHeaderMessages.m in Sources */,
 				958A575A17C1EA0900B71456 /* IAPHelper.m in Sources */,
-				958A575B17C1EA0900B71456 /* JSONKit.m in Sources */,
 				958A575C17C1EA0900B71456 /* LocalizationSystem.m in Sources */,
 				958A575D17C1EA0900B71456 /* MBProgressHUD.m in Sources */,
 				958A575F17C1EA0900B71456 /* NSObject+UINavigationController_KeyboardDismiss.m in Sources */,

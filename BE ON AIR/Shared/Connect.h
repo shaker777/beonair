@@ -10,7 +10,7 @@
 #import "GCDAsyncSocket.h"
 #import "GCDAsyncUdpSocket.h"
 #import "Reachability.h"
-#import "JSONKit.h"
+//#import "JSONKit.h"
 #import "CustomAlertView.h"
 #import "LocalizationSystem.h"
 //#import "NSString+Crypt.h"
