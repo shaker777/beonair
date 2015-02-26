@@ -2711,8 +2711,8 @@
 					"-ObjC",
 				);
 				PRODUCT_NAME = "BE ON AIR PRO";
-				PROVISIONING_PROFILE = "C9EB0B5C-80A4-4944-9A13-1BD64B362E7B";
-				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "C9EB0B5C-80A4-4944-9A13-1BD64B362E7B";
+				PROVISIONING_PROFILE = "";
+				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "";
 				TARGETED_DEVICE_FAMILY = "1,2";
 				WRAPPER_EXTENSION = app;
 			};
@@ -2723,7 +2723,7 @@
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = YES;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution: Speakermate OU (AWDGECLCXQ)";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
 					"\"$(SRCROOT)/../../FacebookSDK\"",
@@ -2765,7 +2765,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer: Alexander Troitsky (DSLMJQ7DMZ)";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
 					"\"$(SRCROOT)/../../FacebookSDK\"",
@@ -2800,8 +2800,8 @@
 					"-ObjC",
 				);
 				PRODUCT_NAME = "BE ON AIR CN";
-				PROVISIONING_PROFILE = "13372748-9A36-4A95-8984-A1588F9870A3";
-				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "13372748-9A36-4A95-8984-A1588F9870A3";
+				PROVISIONING_PROFILE = "";
+				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "";
 				TARGETED_DEVICE_FAMILY = "1,2";
 				WRAPPER_EXTENSION = app;
 			};
@@ -2810,8 +2810,8 @@
 		9531FB3317DEF3CD00941A5B /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CODE_SIGN_IDENTITY = "iPhone Distribution";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution: Speakermate OU (AWDGECLCXQ)";
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
 					"\"$(SRCROOT)/../../FacebookSDK\"",
@@ -2958,8 +2958,8 @@
 					"-ObjC",
 				);
 				PRODUCT_NAME = "BE ON AIR";
-				PROVISIONING_PROFILE = "621B440C-64DE-4AA0-B433-830C0544E9B6";
-				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "621B440C-64DE-4AA0-B433-830C0544E9B6";
+				PROVISIONING_PROFILE = "";
+				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "";
 				TARGETED_DEVICE_FAMILY = "1,2";
 				WRAPPER_EXTENSION = app;
 			};
@@ -2968,8 +2968,8 @@
 		956788841580D7E2003BF279 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CODE_SIGN_IDENTITY = "iPhone Distribution: Speakermate OU (AWDGECLCXQ)";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution: Speakermate OU (AWDGECLCXQ)";
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
 					"\"$(SRCROOT)/../../FacebookSDK\"",
