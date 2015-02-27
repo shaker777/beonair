@@ -81,7 +81,7 @@
 -(void) createVote:(NSInteger) votingID withQuestion:(NSString*) question withAnswerType:(BOOL) answerType withAnonymous:(BOOL) anonymous
 {
     NSMutableDictionary *voteObject = [[NSMutableDictionary alloc] init];
-    [voteObject setObject:[NSNumber numberWithInt:votingID] forKey:@"votingID"];
+    [voteObject setObject:[NSNumber numberWithInteger:votingID] forKey:@"votingID"];
     [voteObject setObject:question forKey:@"question"];
     [voteObject setObject:[NSNumber numberWithBool:answerType] forKey:@"answerType"];
     [voteObject setObject:[NSNumber numberWithBool:anonymous] forKey:@"anonymous"];
@@ -108,10 +108,10 @@
 
 -(void) updateVote:(NSDictionary *) newAnswer
 {
-    int currentVoteID = [[newAnswer objectForKey:@"votingID" ] integerValue];    
+    NSInteger currentVoteID = [[newAnswer objectForKey:@"votingID" ] integerValue];
     
     // Find voting
-    int position = 0;
+    NSInteger position = 0;
     for (int i = 0; i<[voteResultsArray count]; i++) {
         NSDictionary *voteObject = [voteResultsArray objectAtIndex:i];
         position = [[voteObject objectForKey:@"votingID" ] integerValue];
@@ -127,7 +127,7 @@
     
     
     
-    [currentVoting setObject:[NSNumber numberWithInt:[answers count]] forKey:@"answersCount"];
+    [currentVoting setObject:[NSNumber numberWithInteger:[answers count]] forKey:@"answersCount"];
     [currentVoting setObject:[NSNumber numberWithInt:numberOfListenersCount] forKey:@"numberOfListeners"];
 
     int yesCount = 0;
@@ -137,7 +137,7 @@
         
         for (int i = 0; i<[answers count]; i++) {
             NSDictionary *currentAnswer = [answers objectAtIndex:i];
-            int answerType = [[currentAnswer objectForKey:@"answer"] integerValue];
+            NSInteger answerType = [[currentAnswer objectForKey:@"answer"] integerValue];
             if (answerType == 0) {
                 yesCount = yesCount+1;
                 [currentVoting setObject:[NSNumber numberWithInt:yesCount] forKey:@"yesCount"];
@@ -248,14 +248,14 @@
                                               [NSValue valueWithCGSize:CGSizeMake(0.0,0.0)], UITextAttributeTextShadowOffset, nil];
     
     
-    [self presentModalViewController:picker animated:YES];
+    [self presentViewController:picker animated:YES completion:nil];
 }
 
 
 
 - (void)mailComposeController:(MFMailComposeViewController*)controller didFinishWithResult:(MFMailComposeResult)result error:(NSError*)error
 {
-	[self dismissModalViewControllerAnimated:YES];
+	[self dismissViewControllerAnimated:YES completion:nil];
 }
 
 -(void)launchMailAppOnDevice

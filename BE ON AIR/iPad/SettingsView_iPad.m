@@ -393,14 +393,14 @@
                                                             [UIColor colorWithWhite:0 alpha:1],UITextAttributeTextShadowColor,
                                                             [NSValue valueWithCGSize:CGSizeMake(0.0,0.0)], UITextAttributeTextShadowOffset, nil];
     
-    [self presentModalViewController:picker animated:YES];
+    [self presentViewController:picker animated:YES completion:nil];
 }
 
 
 
 - (void)mailComposeController:(MFMailComposeViewController*)controller didFinishWithResult:(MFMailComposeResult)result error:(NSError*)error
 {
-	[self dismissModalViewControllerAnimated:YES];
+	[self dismissViewControllerAnimated:YES completion:nil];
 }
 
 -(void)launchMailAppOnDevice
@@ -578,7 +578,7 @@
             [cell setIcon:[settingsIconsArray objectAtIndex:indexPath.row+1]];
             [cell setAccount:[settingsAccountsArray objectAtIndex:indexPath.row+1]];
             [cell hideButton:NO];
-            [cell setupButton:(indexPath.row+1)];
+            [cell setupButton:(int)(indexPath.row+1)];
             [cell positionTitleLabel:NO];
             [cell hideAccountLabel:NO];
             cell.selectionStyle = UITableViewCellSelectionStyleNone;
@@ -700,7 +700,7 @@
                                                                 [NSValue valueWithCGSize:CGSizeMake(0.0,0.0)], UITextAttributeTextShadowOffset, nil];
         navigationController.modalPresentationStyle = UIModalPresentationFormSheet;
         
-        [self presentModalViewController:navigationController animated:YES];
+        [self presentViewController:navigationController animated:YES completion:nil];
 
     }
     }

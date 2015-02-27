@@ -68,21 +68,21 @@
 
     for (int i = 0; i<[voteDetailsArray count]; i++) {
         NSDictionary *currentAnswer = [voteDetailsArray objectAtIndex:i];
-        int answerID = [[currentAnswer objectForKey:@"answer"] integerValue];
+        NSInteger answerID = [[currentAnswer objectForKey:@"answer"] integerValue];
         if (answerID == 0) {
             [yesArray addObject:currentAnswer];
         }
     }
     for (int i = 0; i<[voteDetailsArray count]; i++) {
         NSDictionary *currentAnswer = [voteDetailsArray objectAtIndex:i];
-        int answerID = [[currentAnswer objectForKey:@"answer"] integerValue];
+        NSInteger answerID = [[currentAnswer objectForKey:@"answer"] integerValue];
         if (answerID == 1) {
             [noArray addObject:currentAnswer];
         }
     }
     for (int i = 0; i<[voteDetailsArray count]; i++) {
         NSDictionary *currentAnswer = [voteDetailsArray objectAtIndex:i];
-        int answerID = [[currentAnswer objectForKey:@"answer"] integerValue];
+        NSInteger answerID = [[currentAnswer objectForKey:@"answer"] integerValue];
         if (answerID == 2) {
             [refrainArray addObject:currentAnswer];
         }

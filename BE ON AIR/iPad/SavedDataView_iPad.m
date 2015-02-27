@@ -129,7 +129,7 @@
 
 - (void)audioViewController:(AudioView_iPad *)audioViewController didAudio:(BOOL) audio
 {
-    [self dismissModalViewControllerAnimated:YES];
+    [self dismissViewControllerAnimated:YES completion:nil];
 }
 
 #pragma mark TextField delegate
@@ -213,9 +213,9 @@
     
     NSString *formattedTime;
     
-    formattedTime = [NSString stringWithFormat:@"%u:%02u:%02u", h, m, s];
+    formattedTime = [NSString stringWithFormat:@"%lu:%02lu:%02lu", (unsigned long)h, (unsigned long)m, (unsigned long)s];
     if (h<10) {
-        formattedTime = [NSString stringWithFormat:@"%i%u:%02u:%02u", null, h, m, s];
+        formattedTime = [NSString stringWithFormat:@"%i%lu:%02lu:%02lu", null, (unsigned long)h, (unsigned long)m, (unsigned long)s];
     }
     return formattedTime;
 }
@@ -323,8 +323,9 @@
                                                                 [UIColor colorWithWhite:0 alpha:1],UITextAttributeTextShadowColor,
                                                                 [NSValue valueWithCGSize:CGSizeMake(0.0,0.0)], UITextAttributeTextShadowOffset, nil];
         
-    navigationController.modalPresentationStyle = UIModalPresentationFormSheet;
-    [self presentModalViewController:navigationController animated:YES];
+        navigationController.modalPresentationStyle = UIModalPresentationFormSheet;
+
+        [self presentViewController:navigationController animated:YES completion:nil];
     }
     else {
         ////NSLog(@"Rename");

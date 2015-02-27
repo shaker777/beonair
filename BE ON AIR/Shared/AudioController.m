@@ -523,7 +523,8 @@ static OSStatus playbackCallback_Translate(void *inRefCon,
 - (void) setupAudioSession {
     
     mySession = [AVAudioSession sharedInstance];
-    [mySession setDelegate: self];
+#warning AV DELEGATE HERE
+    //mySession.delegate= self;
     NSError *audioSessionError = nil;
     
     [mySession setCategory:AVAudioSessionCategoryPlayAndRecord  error:&audioSessionError];
@@ -630,7 +631,7 @@ static OSStatus playbackCallback_Translate(void *inRefCon,
 
 -(void) checkInputDevice
 {
-    inputDeviceIsAvailable = [[AVAudioSession sharedInstance] inputIsAvailable];
+    inputDeviceIsAvailable = [AVAudioSession sharedInstance].inputAvailable;
 }
 
 - (void) setupAudioProcessor
@@ -1148,7 +1149,7 @@ static OSStatus playbackCallback_Translate(void *inRefCon,
 
 
 - (void) endInterruptionWithFlags: (NSUInteger) flags {
-    if (flags & AVAudioSessionInterruptionFlags_ShouldResume) {
+    if (flags & AVAudioSessionInterruptionOptionShouldResume) {
         
        // if ([currentMode isEqualToString:@"SPEAK"] || [currentMode isEqualToString:@"TRANSLATE"]) {
             [[NSNotificationCenter defaultCenter] postNotificationName: @"EndInterruptionNotification" object: self];

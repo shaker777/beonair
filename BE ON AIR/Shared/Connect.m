@@ -400,7 +400,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
     NSString *terminatorString = @"\r\n";
     //NSString *jsonString = [dictionaryToSend JSONString];
     
-#warning HERE JSON LOGIC
+//#warning HERE JSON LOGIC
     NSError *error;
     NSData *jsonData = [NSJSONSerialization dataWithJSONObject:dictionaryToSend
                                                        options:NSJSONWritingPrettyPrinted // Pass 0 if you don't care about the readability of the generated string
@@ -569,7 +569,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
     NSString *terminatorString = @"\r\n";
     // json из сообщения
     //NSString *jsonString = [dictionaryToSend JSONString];
-#warning HERE JSON LOGIC
+//#warning HERE JSON LOGIC
     NSError *error;
     NSData *jsonData = [NSJSONSerialization dataWithJSONObject:dictionaryToSend
                                                        options:NSJSONWritingPrettyPrinted // Pass 0 if you don't care about the readability of the generated string
@@ -695,7 +695,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
     NSDictionary *dictionaryToSend = newVotingData;
     NSString *terminatorString = @"\r\n";
     //NSString *jsonString = [dictionaryToSend JSONString];
-#warning HERE JSON LOGIC
+//#warning HERE JSON LOGIC
     NSError *error;
     NSData *jsonData = [NSJSONSerialization dataWithJSONObject:dictionaryToSend
                                                        options:NSJSONWritingPrettyPrinted // Pass 0 if you don't care about the readability of the generated string
@@ -729,7 +729,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
     NSString *terminatorString = @"\r\n";
     //NSString *jsonString = [dictionaryToSend JSONString];
     
-#warning HERE JSON LOGIC
+//#warning HERE JSON LOGIC
     NSError *error;
     NSData *jsonData = [NSJSONSerialization dataWithJSONObject:dictionaryToSend
                                                        options:NSJSONWritingPrettyPrinted // Pass 0 if you don't care about the readability of the generated string
@@ -944,7 +944,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
     NSString* decryptedString = [recievedDataString decryptWithKey:KEY];
     //NSMutableDictionary* receivedData = (NSMutableDictionary*)[decryptedString mutableObjectFromJSONString];
     
-#warning HERE JSON LOGIC
+//#warning HERE JSON LOGIC
     NSData* decryptedStringData = [decryptedString dataUsingEncoding:NSUTF8StringEncoding];
     NSMutableDictionary* receivedData = (NSMutableDictionary*)[NSJSONSerialization JSONObjectWithData:decryptedStringData options:0 error:nil];
     

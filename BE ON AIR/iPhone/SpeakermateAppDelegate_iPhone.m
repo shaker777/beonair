@@ -109,7 +109,7 @@ NSString *const FBSessionStateChangedNotification =
         
     [[UINavigationBar appearance] setTitleTextAttributes:[NSDictionary dictionaryWithObjectsAndKeys:
                                                          [UIColor darkGrayColor], UITextAttributeTextColor,
-                                                         [UIFont fontWithName:@"HelveticaNeue-Light" size:22], UITextAttributeFont,
+                                                         [UIFont fontWithName:@"HelveticaNeue-Medium" size:17], UITextAttributeFont,
                                                          [UIColor colorWithWhite:0 alpha:1],UITextAttributeTextShadowColor,
                                                          [NSValue valueWithCGSize:CGSizeMake(0.0,0)], UITextAttributeTextShadowOffset, nil]];
 

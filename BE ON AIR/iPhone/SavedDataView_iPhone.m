@@ -123,7 +123,7 @@
 
 - (void)secondViewController:(SecondView_iPhone *)secondViewController didSecond:(BOOL) second
 {
-    [self dismissModalViewControllerAnimated:YES];
+    [self dismissViewControllerAnimated:YES completion:nil];
 }
 
 #pragma mark TextField delegate
@@ -177,9 +177,9 @@
     
     NSString *formattedTime;
     
-    formattedTime = [NSString stringWithFormat:@"%u:%02u:%02u", h, m, s];
+    formattedTime = [NSString stringWithFormat:@"%lu:%02lu:%02lu", (unsigned long)h, (unsigned long)m, (unsigned long)s];
     if (h<10) {
-        formattedTime = [NSString stringWithFormat:@"%i%u:%02u:%02u", null, h, m, s];
+        formattedTime = [NSString stringWithFormat:@"%i%lu:%02lu:%02lu", null, (unsigned long)h, (unsigned long)m, (unsigned long)s];
     }
     return formattedTime;
 }
@@ -227,7 +227,7 @@
     NSString *dateText = [[[[audioRecordPath.lastPathComponent componentsSeparatedByString:@"_2"] objectAtIndex:1] componentsSeparatedByString:@"-"] objectAtIndex:0];
     NSString *fixedDateText = [NSString stringWithFormat:@"%@%@", @"2", dateText];
     NSString *durationText = [[[[audioRecordPath.lastPathComponent componentsSeparatedByString:@"-"] objectAtIndex:1] componentsSeparatedByString:@".wav"] objectAtIndex:0];
-    NSNumber *duration = [NSNumber numberWithInt:[durationText integerValue]];
+    NSNumber *duration = [NSNumber numberWithInteger:[durationText integerValue]];
     
     
     NSDateFormatter *dateFormat = [[NSDateFormatter alloc] init];
@@ -244,7 +244,7 @@
     [cell setSavedDate:formattedDateString];
     [cell setSavedDuration:[self formatTime:[duration integerValue]]];
     [cell setTextFieldState:NO];
-    [cell setTextFieldTag:indexPath.row];
+    [cell setTextFieldTag:(int)indexPath.row];
     
     if(self.editing) {
         cell.selectionStyle = UITableViewCellSelectionStyleNone;
@@ -293,7 +293,7 @@
                                                                 [UIColor colorWithWhite:0 alpha:1],UITextAttributeTextShadowColor,
                                                                 [NSValue valueWithCGSize:CGSizeMake(0.0,0.0)], UITextAttributeTextShadowOffset, nil];
         
-    [self presentModalViewController:navigationController animated:YES];
+    [self presentViewController:navigationController animated:YES completion:nil];
     }
     else {
         ////NSLog(@"Rename");

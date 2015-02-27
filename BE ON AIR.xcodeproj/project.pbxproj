@@ -2684,16 +2684,7 @@
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
 					"\"$(SRCROOT)/../../FacebookSDK\"",
-					"$(PROJECT_DIR)/BE",
-					ON,
-					AIR/Shared,
 					/Users/shaker/Documents/FacebookSDK,
-					"$(PROJECT_DIR)/BE",
-					ON,
-					AIR/Shared,
-					"$(PROJECT_DIR)/BE",
-					ON,
-					AIR/Shared,
 					"$(PROJECT_DIR)",
 				);
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
@@ -2701,7 +2692,7 @@
 				GCC_PREPROCESSOR_DEFINITIONS = PRO;
 				"GCC_PREPROCESSOR_DEFINITIONS[arch=*]" = PRO;
 				INFOPLIST_FILE = "$(SRCROOT)/BE ON AIR/BE ON AIR PRO-Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 7.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 6.0;
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
 					"/Users/shaker/Documents/_Xcode_Projects/SDK/GoogleMobileAdsSdkiOS-6.12.2",
@@ -2727,16 +2718,7 @@
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
 					"\"$(SRCROOT)/../../FacebookSDK\"",
-					"$(PROJECT_DIR)/BE",
-					ON,
-					AIR/Shared,
 					/Users/shaker/Documents/FacebookSDK,
-					"$(PROJECT_DIR)/BE",
-					ON,
-					AIR/Shared,
-					"$(PROJECT_DIR)/BE",
-					ON,
-					AIR/Shared,
 					"$(PROJECT_DIR)",
 				);
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
@@ -2744,7 +2726,7 @@
 				GCC_PREPROCESSOR_DEFINITIONS = PRO;
 				"GCC_PREPROCESSOR_DEFINITIONS[arch=*]" = PRO;
 				INFOPLIST_FILE = "$(SRCROOT)/BE ON AIR/BE ON AIR PRO-Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 7.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 6.0;
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
 					"/Users/shaker/Documents/_Xcode_Projects/SDK/GoogleMobileAdsSdkiOS-6.12.2",
@@ -2769,16 +2751,7 @@
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
 					"\"$(SRCROOT)/../../FacebookSDK\"",
-					"$(PROJECT_DIR)/BE",
-					ON,
-					AIR/Shared,
 					/Users/shaker/Documents/FacebookSDK,
-					"$(PROJECT_DIR)/BE",
-					ON,
-					AIR/Shared,
-					"$(PROJECT_DIR)/BE",
-					ON,
-					AIR/Shared,
 					"$(PROJECT_DIR)",
 				);
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
@@ -2786,7 +2759,7 @@
 				GCC_PREPROCESSOR_DEFINITIONS = "";
 				"GCC_PREPROCESSOR_DEFINITIONS[arch=*]" = CN;
 				INFOPLIST_FILE = "$(SRCROOT)/BE ON AIR/BE ON AIR CN-Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 7.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 6.0;
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
 					"/Users/shaker/Documents/_Xcode_Projects/GoogleAdMobAdsSdkiOS-6.5.1",
@@ -2815,23 +2788,14 @@
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
 					"\"$(SRCROOT)/../../FacebookSDK\"",
-					"$(PROJECT_DIR)/BE",
-					ON,
-					AIR/Shared,
 					/Users/shaker/Documents/FacebookSDK,
-					"$(PROJECT_DIR)/BE",
-					ON,
-					AIR/Shared,
-					"$(PROJECT_DIR)/BE",
-					ON,
-					AIR/Shared,
 					"$(PROJECT_DIR)",
 				);
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "BE ON AIR/BE ON AIR-Prefix.pch";
 				"GCC_PREPROCESSOR_DEFINITIONS[arch=*]" = CN;
 				INFOPLIST_FILE = "$(SRCROOT)/BE ON AIR/BE ON AIR CN-Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 7.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 6.0;
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
 					"/Users/shaker/Documents/_Xcode_Projects/GoogleAdMobAdsSdkiOS-6.5.1",
@@ -2936,22 +2900,13 @@
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
 					"\"$(SRCROOT)/../../FacebookSDK\"",
-					"$(PROJECT_DIR)/BE",
-					ON,
-					AIR/Shared,
 					/Users/shaker/Documents/FacebookSDK,
-					"$(PROJECT_DIR)/BE",
-					ON,
-					AIR/Shared,
-					"$(PROJECT_DIR)/BE",
-					ON,
-					AIR/Shared,
 					"$(PROJECT_DIR)",
 				);
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "BE ON AIR/BE ON AIR-Prefix.pch";
 				INFOPLIST_FILE = "$(SRCROOT)/BE ON AIR/BE ON AIR-Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 7.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 6.0;
 				LIBRARY_SEARCH_PATHS = "$(inherited)";
 				OTHER_LDFLAGS = (
 					"-lsqlite3.0",
@@ -2973,22 +2928,13 @@
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
 					"\"$(SRCROOT)/../../FacebookSDK\"",
-					"$(PROJECT_DIR)/BE",
-					ON,
-					AIR/Shared,
 					/Users/shaker/Documents/FacebookSDK,
-					"$(PROJECT_DIR)/BE",
-					ON,
-					AIR/Shared,
-					"$(PROJECT_DIR)/BE",
-					ON,
-					AIR/Shared,
 					"$(PROJECT_DIR)",
 				);
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "BE ON AIR/BE ON AIR-Prefix.pch";
 				INFOPLIST_FILE = "$(SRCROOT)/BE ON AIR/BE ON AIR-Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 7.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 6.0;
 				LIBRARY_SEARCH_PATHS = "$(inherited)";
 				OTHER_LDFLAGS = (
 					"-lsqlite3.0",

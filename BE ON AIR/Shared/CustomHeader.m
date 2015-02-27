@@ -20,7 +20,7 @@
         
         titleLabel = [[UILabel alloc] init];
         titleLabel.autoresizingMask = UIViewAutoresizingFlexibleWidth;
-        titleLabel.textAlignment = UITextAlignmentCenter;
+        titleLabel.textAlignment = NSTextAlignmentCenter;
         titleLabel.opaque = NO;
         titleLabel.backgroundColor = [UIColor clearColor];
         titleLabel.font = [UIFont fontWithName:@"HelveticaNeue-Medium" size:16];

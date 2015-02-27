@@ -292,7 +292,7 @@
                                                                 [UIColor colorWithWhite:0 alpha:1],UITextAttributeTextShadowColor,
                                                                 [NSValue valueWithCGSize:CGSizeMake(0.0,0.0)], UITextAttributeTextShadowOffset, nil];
         
-        [self presentModalViewController:navigationController animated:YES];
+        [self presentViewController:navigationController animated:YES completion:nil];
     }
     else {
         [passwordField becomeFirstResponder];
@@ -303,7 +303,7 @@
 
 - (void) setupSession
 {
-    sessionSetupData = connection.sessionSetupData;
+    sessionSetupData = [NSMutableDictionary dictionaryWithDictionary:connection.sessionSetupData];
     [sessionSetupData setObject:[NSNumber numberWithBool:listenLiveLocalRecording] forKey:@"localRecording"];
     secondViewController.sessionSetupData = sessionSetupData;
     
@@ -324,7 +324,7 @@
                                                                     [UIColor colorWithWhite:0 alpha:1],UITextAttributeTextShadowColor,
                                                                     [NSValue valueWithCGSize:CGSizeMake(0.0,0.0)], UITextAttributeTextShadowOffset, nil];
             
-        [self presentModalViewController:navigationController animated:YES];
+        [self presentViewController:navigationController animated:YES completion:nil];
         }
     }
 }
@@ -464,7 +464,7 @@
 - (void) numberOfListeners
 {
     [secondViewController numberOfListeners:[connection.connectedSockets count]];
-    voteViewController.numberOfListenersCount = [connection.connectedSockets count];
+    voteViewController.numberOfListenersCount = (int)[connection.connectedSockets count];
     [voteViewController updateNumberOfListeners];
 }
 
@@ -529,16 +529,16 @@
     }
     
     // Setup answers string
-    NSMutableString *answersString = [NSMutableString stringWithFormat:@"%@: %i, %@: %i",
+    NSMutableString *answersString = [NSMutableString stringWithFormat:@"%@: %li, %@: %li",
                                       [answerTypeArray objectAtIndex:0],
-                                      [[newVotingResult objectForKey:@"yesCount"] integerValue],
+                                      (long)[[newVotingResult objectForKey:@"yesCount"] integerValue],
                                       [answerTypeArray objectAtIndex:1],
-                                      [[newVotingResult objectForKey:@"noCount"] integerValue]];
+                                      (long)[[newVotingResult objectForKey:@"noCount"] integerValue]];
     if ([[newVotingResult objectForKey:@"answerType"] boolValue])
     {
-        NSString *refrainedString = [NSString stringWithFormat:@", %@: %i",
+        NSString *refrainedString = [NSString stringWithFormat:@", %@: %li",
                                      [answerTypeArray objectAtIndex:2],
-                                     [[newVotingResult objectForKey:@"refrainCount"] integerValue]];
+                                     (long)[[newVotingResult objectForKey:@"refrainCount"] integerValue]];
         [answersString appendString:refrainedString];
     }
     
@@ -561,7 +561,7 @@
 -(void) showVotingAlert:(NSDictionary *) newVotingData
 {
     NSString *votingQuestionText = [newVotingData objectForKey:@"questionText"];
-    votingID = [[newVotingData objectForKey:@"votingID"] integerValue];
+    votingID = (int)[[newVotingData objectForKey:@"votingID"] integerValue];
     
     
     NSString *votingTitle = SMLocalizedString(@"Voting", nil);
@@ -612,7 +612,7 @@
             }
         }
         
-        [newAnswerObject setObject:[NSNumber numberWithInt:buttonIndex] forKey:@"answer"];
+        [newAnswerObject setObject:[NSNumber numberWithInt:(int)buttonIndex] forKey:@"answer"];
     
         [connection sendVotingAnswer:newAnswerObject];
     }
@@ -718,7 +718,7 @@
                                                                 [UIColor colorWithWhite:0 alpha:1],UITextAttributeTextShadowColor,
                                                                 [NSValue valueWithCGSize:CGSizeMake(0.0,0.0)], UITextAttributeTextShadowOffset, nil];
         
-        [self presentModalViewController:navigationController animated:YES];
+        [self presentViewController:navigationController animated:YES completion:nil];
     }
     // Disable lock screen
     //[[UIApplication sharedApplication] setIdleTimerDisabled:YES];
@@ -764,7 +764,7 @@
         [connection closeByUser];
         connection.restoreConnection = NO;
         [connection.reconnectTimer invalidate];
-        [self dismissModalViewControllerAnimated:YES];
+        [self dismissViewControllerAnimated:YES completion:nil];
     }
     
     if ([mode isEqualToString:@"SPEAK"]) {
@@ -1103,11 +1103,11 @@
             
             if (indexPath.row == 0) {
                 [cell setIcon:@"icon_stream.png"];
-                [cell setInfo:[NSString stringWithFormat:@"%i", [listenSavedStreamsArray count]]];
+                [cell setInfo:[NSString stringWithFormat:@"%lu", (unsigned long)[listenSavedStreamsArray count]]];
             }
             if (indexPath.row == 1) {
                 [cell setIcon:@"icon_dictaphone.png"];
-                [cell setInfo:[NSString stringWithFormat:@"%i", [listenSavedRecordsArray count]]];
+                [cell setInfo:[NSString stringWithFormat:@"%lu", (unsigned long)[listenSavedRecordsArray count]]];
             }
             
             cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
@@ -1139,14 +1139,14 @@
             if (indexPath.row == 1) {
                 cell.selectionStyle = UITableViewCellSelectionStyleNone;
                 [cell hideSwitch:NO];
-                [cell setSwitchTag:(indexPath.row)];
+                [cell setSwitchTag:(int)(indexPath.row)];
                 [cell setSwitchState:[[setupData objectForKey:@"localRecording"] boolValue]];
             }
         }
         if (indexPath.section == 1) {
             [cell setTitle:[speakSetupArray objectAtIndex:indexPath.row+2]];
             [cell hideSwitch:NO];
-            [cell setSwitchTag:(indexPath.row+2)];
+            [cell setSwitchTag:(int)(indexPath.row+2)];
             if (indexPath.row == 0) {
                 [cell setSwitchState:![[setupData objectForKey:@"allowRecording"] boolValue]];
             }

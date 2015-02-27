@@ -597,9 +597,9 @@ didFailToReceiveAdWithError:(GADRequestError *)error {
     
     NSString *formattedTime;
     
-    formattedTime = [NSString stringWithFormat:@"%u:%02u:%02u", h, m, s];
+    formattedTime = [NSString stringWithFormat:@"%lu:%02lu:%02lu", (unsigned long)h, (unsigned long)m, (unsigned long)s];
     if (h<10) {
-        formattedTime = [NSString stringWithFormat:@"%i%u:%02u:%02u", null, h, m, s];
+        formattedTime = [NSString stringWithFormat:@"%i%lu:%02lu:%02lu", null, (unsigned long)h, (unsigned long)m, (unsigned long)s];
     }
     return formattedTime;
 }
@@ -946,14 +946,14 @@ didFailToReceiveAdWithError:(GADRequestError *)error {
                                                       [UIColor colorWithWhite:0 alpha:1],UITextAttributeTextShadowColor,
                                                       [NSValue valueWithCGSize:CGSizeMake(0.0,0.0)], UITextAttributeTextShadowOffset, nil];
 	
-    [self presentModalViewController:picker animated:YES];
+    [self presentViewController:picker animated:YES completion:nil];
 }
 
 
 
 - (void)mailComposeController:(MFMailComposeViewController*)controller didFinishWithResult:(MFMailComposeResult)result error:(NSError*)error
 {
-	[self dismissModalViewControllerAnimated:YES];
+	[self dismissViewControllerAnimated:YES completion:nil];
 }
 
 -(void)launchMailAppOnDevice
@@ -1178,7 +1178,7 @@ didFailToReceiveAdWithError:(GADRequestError *)error {
         cell = cellAction;
     }
     
-    NSString *messagesCounterString = [NSString stringWithFormat:@"%i", messagesCounter];
+    NSString *messagesCounterString = [NSString stringWithFormat:@"%li", (long)messagesCounter];
     NSString *messagesString = [actionArray objectAtIndex:indexPath.row];
     
     [cell setTitle:messagesString];

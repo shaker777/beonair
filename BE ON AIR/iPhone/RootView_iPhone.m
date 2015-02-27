@@ -360,7 +360,7 @@ didFailToReceiveAdWithError:(GADRequestError *)error {
                                                             [UIColor colorWithWhite:0 alpha:1],UITextAttributeTextShadowColor,
                                                             [NSValue valueWithCGSize:CGSizeMake(0.0,0.0)], UITextAttributeTextShadowOffset, nil];
     
-    [self presentModalViewController:navigationController animated:YES];
+    [self presentViewController:navigationController animated:YES completion:nil];
 }
 
 
@@ -370,17 +370,17 @@ didFailToReceiveAdWithError:(GADRequestError *)error {
 
 - (void)storeViewController:(StoreView_iPhone *)storeViewController didStore:(BOOL) store
 {
-    [self dismissModalViewControllerAnimated:YES];
+    [self dismissViewControllerAnimated:YES completion:nil];
 }
 
 - (void)settingsViewController:(SettingsView_iPhone *)settingsViewController didSettings:(BOOL) settings
 {
-    [self dismissModalViewControllerAnimated:YES];
+    [self dismissViewControllerAnimated:YES completion:nil];
 }
 
 - (void)firstViewController:(FirstView_iPhone *)firstViewController didFirst:(BOOL) first
 {
-    [self dismissModalViewControllerAnimated:YES];
+    [self dismissViewControllerAnimated:YES completion:nil];
     [[UIApplication sharedApplication] setIdleTimerDisabled:NO];
 }
 
@@ -485,7 +485,7 @@ didFailToReceiveAdWithError:(GADRequestError *)error {
                                                               [NSValue valueWithCGSize:CGSizeMake(0.0,0.0)], UITextAttributeTextShadowOffset, nil];
         
         
-        [self presentModalViewController:navigationController animated:YES];
+        [self presentViewController:navigationController animated:YES completion:nil];
     }
     
    [actionTable deselectRowAtIndexPath:[actionTable indexPathForSelectedRow] animated:YES];

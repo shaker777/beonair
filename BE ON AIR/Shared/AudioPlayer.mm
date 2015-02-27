@@ -49,7 +49,8 @@
         */
         NSError *audioSessionError = nil;
         mySession = [AVAudioSession sharedInstance];
-        [mySession setDelegate: self];
+#warning AV DELEGATE HERE
+        //[mySession setDelegate: self];
         
         
         [mySession setCategory: AVAudioSessionCategoryPlayback error: &audioSessionError];

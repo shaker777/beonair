@@ -78,7 +78,7 @@
 -(void) createVote:(NSInteger) votingID withQuestion:(NSString*) question withAnswerType:(BOOL) answerType withAnonymous:(BOOL) anonymous
 {
     NSMutableDictionary *voteObject = [[NSMutableDictionary alloc] init];
-    [voteObject setObject:[NSNumber numberWithInt:votingID] forKey:@"votingID"];
+    [voteObject setObject:[NSNumber numberWithInt:(int)votingID] forKey:@"votingID"];
     [voteObject setObject:question forKey:@"question"];
     [voteObject setObject:[NSNumber numberWithBool:answerType] forKey:@"answerType"];
     [voteObject setObject:[NSNumber numberWithBool:anonymous] forKey:@"anonymous"];
@@ -98,11 +98,11 @@
 
 -(void) updateVote:(NSDictionary *) newAnswer
 {
-    int currentVoteID = [[newAnswer objectForKey:@"votingID" ] integerValue];
+    NSInteger currentVoteID = [[newAnswer objectForKey:@"votingID" ] integerValue];
     ////NSLog(@"recieved voting id: %i", currentVoteID);
     
     // Find voting
-    int position = 0;
+    NSInteger position = 0;
     for (int i = 0; i<[voteResultsArray count]; i++) {
         NSDictionary *voteObject = [voteResultsArray objectAtIndex:i];
         position = [[voteObject objectForKey:@"votingID" ] integerValue];
@@ -115,7 +115,7 @@
     NSMutableArray *answers = [currentVoting objectForKey:@"answers"];
     [answers addObject:newAnswer];
     
-    [currentVoting setObject:[NSNumber numberWithInt:[answers count]] forKey:@"answersCount"];
+    [currentVoting setObject:[NSNumber numberWithInt:(int)[answers count]] forKey:@"answersCount"];
     [currentVoting setObject:[NSNumber numberWithInt:numberOfListenersCount] forKey:@"numberOfListeners"];
     
     int yesCount = 0;
@@ -125,7 +125,7 @@
     
     for (int i = 0; i<[answers count]; i++) {
         NSDictionary *currentAnswer = [answers objectAtIndex:i];
-        int answerType = [[currentAnswer objectForKey:@"answer"] integerValue];
+        NSInteger answerType = [[currentAnswer objectForKey:@"answer"] integerValue];
         if (answerType == 0) {
             yesCount = yesCount+1;
             [currentVoting setObject:[NSNumber numberWithInt:yesCount] forKey:@"yesCount"];
@@ -245,14 +245,14 @@
                                               [UIColor colorWithWhite:0 alpha:1],UITextAttributeTextShadowColor,
                                               [NSValue valueWithCGSize:CGSizeMake(0.0,0.0)], UITextAttributeTextShadowOffset, nil];
     
-    [self presentModalViewController:picker animated:YES];
+    [self presentViewController:picker animated:YES completion:nil];
 }
 
 
 
 - (void)mailComposeController:(MFMailComposeViewController*)controller didFinishWithResult:(MFMailComposeResult)result error:(NSError*)error
 {
-	[self dismissModalViewControllerAnimated:YES];
+	[self dismissViewControllerAnimated:YES completion:nil];
 }
 
 -(void)launchMailAppOnDevice

@@ -16,7 +16,7 @@
         self.backgroundColor = [UIColor clearColor];
 
         titleLabel = [[UILabel alloc] init];
-        titleLabel.textAlignment = UITextAlignmentLeft;
+        titleLabel.textAlignment = NSTextAlignmentLeft;
         titleLabel.opaque = NO;
         titleLabel.backgroundColor = [UIColor clearColor];
         titleLabel.font = [UIFont fontWithName:@"HelveticaNeue-Medium" size:16];

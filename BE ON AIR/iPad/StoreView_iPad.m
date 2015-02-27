@@ -138,7 +138,7 @@
     //if ([[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.fullversion"] == YES) {
         [[NSNotificationCenter defaultCenter] postNotificationName: @"fullversionBuyedNotification" object: self];
     }
-	[self dismissModalViewControllerAnimated:YES];
+	[self dismissViewControllerAnimated:YES completion:nil];
 }
 
 - (IBAction) buyButtonTapped:(id)sender {

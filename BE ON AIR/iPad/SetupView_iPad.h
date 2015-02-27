@@ -62,7 +62,7 @@
     PasswordView_iPad *passwordViewContriller;
     VoteView_iPad *voteViewController;
 
-    int votingID;
+    NSInteger votingID;
     
     BOOL listenLiveLocalRecording;
     
