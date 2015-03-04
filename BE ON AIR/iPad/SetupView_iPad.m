@@ -114,13 +114,13 @@
         settingsNavbar.navigationBar.tintColor = BLUE_COLOR;
         settingsNavbar.navigationBar.barStyle = UIStatusBarStyleDefault;
     }
-    
+    /*
     settingsNavbar.navigationBar.titleTextAttributes=[NSDictionary dictionaryWithObjectsAndKeys:
                                                             [UIColor darkGrayColor], UITextAttributeTextColor,
                                                             [UIFont fontWithName:@"HelveticaNeue-Light" size:22], UITextAttributeFont,
                                                             [UIColor colorWithWhite:0 alpha:1],UITextAttributeTextShadowColor,
                                                             [NSValue valueWithCGSize:CGSizeMake(0.0,0.0)], UITextAttributeTextShadowOffset, nil];
-    
+    */
     self.settingsViewPopover = [[UIPopoverController alloc] initWithContentViewController:settingsNavbar];
 	self.settingsViewPopover.popoverContentSize = CGSizeMake(320, 570+44);
 	self.settingsViewPopover.delegate = self;
@@ -268,13 +268,13 @@
             navigationController.navigationBar.tintColor = BLUE_COLOR;
             navigationController.navigationBar.barStyle = UIStatusBarStyleDefault;
         }
-        
+        /*
         navigationController.navigationBar.titleTextAttributes=[NSDictionary dictionaryWithObjectsAndKeys:
                                                                 [UIColor darkGrayColor], UITextAttributeTextColor,
                                                                 [UIFont fontWithName:@"HelveticaNeue-Light" size:22], UITextAttributeFont,
                                                                 [UIColor colorWithWhite:0 alpha:1],UITextAttributeTextShadowColor,
                                                                 [NSValue valueWithCGSize:CGSizeMake(0.0,0.0)], UITextAttributeTextShadowOffset, nil];
-        
+        */
         navigationController.modalPresentationStyle = UIModalPresentationFormSheet;
         [self presentViewController:navigationController animated:YES completion:nil];
         
@@ -287,13 +287,13 @@
                 navigationController.navigationBar.tintColor = BLUE_COLOR;
                 navigationController.navigationBar.barStyle = UIStatusBarStyleDefault;
             }
-            
+            /*
             navigationController.navigationBar.titleTextAttributes=[NSDictionary dictionaryWithObjectsAndKeys:
                                                                     [UIColor darkGrayColor], UITextAttributeTextColor,
                                                                     [UIFont fontWithName:@"HelveticaNeue-Light" size:22], UITextAttributeFont,
                                                                     [UIColor colorWithWhite:0 alpha:1],UITextAttributeTextShadowColor,
                                                                     [NSValue valueWithCGSize:CGSizeMake(0.0,0.0)], UITextAttributeTextShadowOffset, nil];
-            
+            */
             navigationController.modalPresentationStyle = UIModalPresentationFormSheet;
             [self presentViewController:navigationController animated:YES completion:nil];
         }
@@ -561,8 +561,8 @@
             
             UINavigationController *navigationController = [[UINavigationController alloc] initWithRootViewController:storeViewController];
             if (IS_IOS7_AND_UP) {
-                navigationController.navigationBar.tintColor = [UIColor whiteColor];
-                navigationController.navigationBar.barStyle = UIStatusBarStyleLightContent;
+                //navigationController.navigationBar.tintColor = [UIColor whiteColor];
+                //navigationController.navigationBar.barStyle = UIStatusBarStyleLightContent;
             }
             navigationController.modalPresentationStyle = UIModalPresentationFormSheet;
             
@@ -651,13 +651,13 @@
             navigationController.navigationBar.tintColor = BLUE_COLOR;
             navigationController.navigationBar.barStyle = UIStatusBarStyleDefault;
         }
-        
+        /*
         navigationController.navigationBar.titleTextAttributes=[NSDictionary dictionaryWithObjectsAndKeys:
                                                                                          [UIColor darkGrayColor], UITextAttributeTextColor,
                                                                                          [UIFont fontWithName:@"HelveticaNeue-Light" size:22], UITextAttributeFont,
                                                                                          [UIColor colorWithWhite:0 alpha:1],UITextAttributeTextShadowColor,
                                                                                          [NSValue valueWithCGSize:CGSizeMake(0.0,0.0)], UITextAttributeTextShadowOffset, nil];
-        
+        */
         navigationController.modalPresentationStyle = UIModalPresentationFormSheet;
         [self presentViewController:navigationController animated:YES completion:nil];
     }
@@ -938,8 +938,8 @@
         [self dismissViewControllerAnimated:NO completion:nil];
         UINavigationController *navigationController = [[UINavigationController alloc] initWithRootViewController:audioView];
         if (IS_IOS7_AND_UP) {
-            navigationController.navigationBar.tintColor = [UIColor whiteColor];
-            navigationController.navigationBar.barStyle = UIStatusBarStyleLightContent;
+            //navigationController.navigationBar.tintColor = [UIColor whiteColor];
+            //navigationController.navigationBar.barStyle = UIStatusBarStyleLightContent;
         }
         navigationController.modalPresentationStyle = UIModalPresentationFormSheet;
         [self presentViewController:navigationController animated:YES completion:nil];

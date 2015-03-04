@@ -190,10 +190,12 @@
 #pragma mark TABLE
 
 - (CGFloat)tableView:(UITableView *)tableView heightForHeaderInSection:(NSInteger)section{
-    float headerHeight= 10;
+    float headerHeight= 20;
+    /*
     if (IS_IOS7_AND_UP) {
         headerHeight = 1;
     }
+     */
     return headerHeight;
 }
 
@@ -286,13 +288,13 @@
             navigationController.navigationBar.tintColor = BLUE_COLOR;
             navigationController.navigationBar.barStyle = UIStatusBarStyleLightContent;
         }
-        
+        /*
         navigationController.navigationBar.titleTextAttributes=[NSDictionary dictionaryWithObjectsAndKeys:
                                                                 [UIColor darkGrayColor], UITextAttributeTextColor,
                                                                 [UIFont fontWithName:@"HelveticaNeue-Light" size:22], UITextAttributeFont,
                                                                 [UIColor colorWithWhite:0 alpha:1],UITextAttributeTextShadowColor,
                                                                 [NSValue valueWithCGSize:CGSizeMake(0.0,0.0)], UITextAttributeTextShadowOffset, nil];
-        
+        */
     [self presentViewController:navigationController animated:YES completion:nil];
     }
     else {

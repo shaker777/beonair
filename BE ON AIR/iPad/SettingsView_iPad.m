@@ -216,7 +216,7 @@
                                                             cancelButtonTitle:SMLocalizedString(@"Cancel", nil)
                                                        destructiveButtonTitle:SMLocalizedString(@"Log Off",nil)
                                                             otherButtonTitles:nil];
-            actionSheet.actionSheetStyle = UIActionSheetStyleBlackTranslucent;
+            //actionSheet.actionSheetStyle = UIActionSheetStyleBlackTranslucent;
             actionSheet.tag = 1;
             [actionSheet showInView:self.view];
         }
@@ -229,7 +229,7 @@
                                                             cancelButtonTitle:SMLocalizedString(@"Cancel", nil)
                                                        destructiveButtonTitle:SMLocalizedString(@"Log Off",nil)
                                                             otherButtonTitles:nil];
-            actionSheet.actionSheetStyle = UIActionSheetStyleBlackTranslucent;
+            //actionSheet.actionSheetStyle = UIActionSheetStyleBlackTranslucent;
             actionSheet.tag = 2;
             [actionSheet showInView:self.view];
             
@@ -346,8 +346,8 @@
     picker.navigationBar.barStyle = UIBarStyleBlack;
     
     if (IS_IOS7_AND_UP) {
-        picker.navigationBar.tintColor = [UIColor whiteColor];
-        picker.navigationBar.barStyle = UIStatusBarStyleLightContent;
+        //picker.navigationBar.tintColor = [UIColor whiteColor];
+        //picker.navigationBar.barStyle = UIStatusBarStyleLightContent;
 
     }
     
@@ -386,13 +386,13 @@
         picker.navigationBar.tintColor = BLUE_COLOR;
         picker.navigationBar.barStyle = UIStatusBarStyleDefault;
     }
-    
+    /*
     picker.navigationBar.titleTextAttributes=[NSDictionary dictionaryWithObjectsAndKeys:
                                                             [UIColor darkGrayColor], UITextAttributeTextColor,
                                                             [UIFont fontWithName:@"HelveticaNeue-Light" size:22], UITextAttributeFont,
                                                             [UIColor colorWithWhite:0 alpha:1],UITextAttributeTextShadowColor,
                                                             [NSValue valueWithCGSize:CGSizeMake(0.0,0.0)], UITextAttributeTextShadowOffset, nil];
-    
+    */
     [self presentViewController:picker animated:YES completion:nil];
 }
 
@@ -692,12 +692,13 @@
             navigationController.navigationBar.tintColor = BLUE_COLOR;
             navigationController.navigationBar.barStyle = UIStatusBarStyleDefault;
         }
-        
+        /*
         navigationController.navigationBar.titleTextAttributes=[NSDictionary dictionaryWithObjectsAndKeys:
                                                                 [UIColor darkGrayColor], UITextAttributeTextColor,
                                                                 [UIFont fontWithName:@"HelveticaNeue-Light" size:22], UITextAttributeFont,
                                                                 [UIColor colorWithWhite:0 alpha:1],UITextAttributeTextShadowColor,
                                                                 [NSValue valueWithCGSize:CGSizeMake(0.0,0.0)], UITextAttributeTextShadowOffset, nil];
+         */
         navigationController.modalPresentationStyle = UIModalPresentationFormSheet;
         
         [self presentViewController:navigationController animated:YES completion:nil];
@@ -732,7 +733,7 @@
                                                            destructiveButtonTitle:nil
                                                                 otherButtonTitles:SMLocalizedString(@"Mail", nil),
                                               @"Facebook", nil];
-                actionSheet.actionSheetStyle = UIActionSheetStyleBlackTranslucent;
+                //actionSheet.actionSheetStyle = UIActionSheetStyleAutomatic;
                 actionSheet.tag = 3;
                 [actionSheet showInView:self.view];
             }
@@ -773,7 +774,7 @@
                                                        destructiveButtonTitle:nil
                                                             otherButtonTitles:SMLocalizedString(@"Mail", nil),
                                                                               @"Facebook", nil];
-            actionSheet.actionSheetStyle = UIActionSheetStyleBlackTranslucent;
+            //actionSheet.actionSheetStyle = UIActionSheetStyleBlackTranslucent;
             actionSheet.tag = 3;
             [actionSheet showInView:self.view];
         }

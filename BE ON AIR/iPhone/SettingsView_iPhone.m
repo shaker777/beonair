@@ -178,7 +178,7 @@
     NSString * version = [[NSBundle mainBundle] objectForInfoDictionaryKey: @"CFBundleShortVersionString"];
     NSString *versionText= SMLocalizedString(@"version",nil);
     appVersionLabel.text = [NSString stringWithFormat:@"%@ %@",versionText,version ];
-    copyrightLabel.text = [NSString stringWithFormat:@"2013 \u00A9 Speakermate"];
+    copyrightLabel.text = [NSString stringWithFormat:@"2015 \u00A9 Speakermate"];
     
     [self.view setNeedsDisplay];
 }
@@ -208,7 +208,7 @@
                                                             cancelButtonTitle:SMLocalizedString(@"Cancel", nil)
                                                        destructiveButtonTitle:SMLocalizedString(@"Log Off",nil)
                                                             otherButtonTitles:nil];
-            actionSheet.actionSheetStyle = UIActionSheetStyleBlackTranslucent;
+            //actionSheet.actionSheetStyle = UIActionSheetStyleBlackTranslucent;
             actionSheet.tag = 1;
             [actionSheet showInView:self.view];
         }
@@ -221,7 +221,7 @@
                                                             cancelButtonTitle:SMLocalizedString(@"Cancel", nil)
                                                        destructiveButtonTitle:SMLocalizedString(@"Log Off",nil)
                                                             otherButtonTitles:nil];
-            actionSheet.actionSheetStyle = UIActionSheetStyleBlackTranslucent;
+            //actionSheet.actionSheetStyle = UIActionSheetStyleBlackTranslucent;
             actionSheet.tag = 2;
             [actionSheet showInView:self.view];
             
@@ -436,13 +436,13 @@
         [picker addAttachmentData:myData mimeType:@"image/png" fileName:@"speakermate_128"];
 
     }
-    
+    /*
     picker.navigationBar.titleTextAttributes=[NSDictionary dictionaryWithObjectsAndKeys:
                                                             [UIColor darkGrayColor], UITextAttributeTextColor,
                                                             [UIFont fontWithName:@"HelveticaNeue-Light" size:22], UITextAttributeFont,
                                                             [UIColor colorWithWhite:0 alpha:1],UITextAttributeTextShadowColor,
                                                             [NSValue valueWithCGSize:CGSizeMake(0.0,0.0)], UITextAttributeTextShadowOffset, nil];
-    
+    */
     [self presentViewController:picker animated:YES completion:nil];
 }
 
@@ -796,7 +796,7 @@ if (removeStore) {
                                                            destructiveButtonTitle:nil
                                                                 otherButtonTitles:SMLocalizedString(@"Mail", nil),
                                               @"Facebook", nil];
-                actionSheet.actionSheetStyle = UIActionSheetStyleBlackTranslucent;
+                //actionSheet.actionSheetStyle = UIActionSheetStyleBlackTranslucent;
                 actionSheet.tag = 3;
                 [actionSheet showInView:self.view];
             }
@@ -836,7 +836,7 @@ if (removeStore) {
                                                        destructiveButtonTitle:nil
                                                             otherButtonTitles:SMLocalizedString(@"Mail", nil),
                                                                                 @"Facebook", nil];
-            actionSheet.actionSheetStyle = UIActionSheetStyleBlackTranslucent;
+            //actionSheet.actionSheetStyle = UIActionSheetStyleBlackTranslucent;
             actionSheet.tag = 3;
             [actionSheet showInView:self.view];
         }

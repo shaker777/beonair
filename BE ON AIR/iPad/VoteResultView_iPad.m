@@ -175,7 +175,7 @@
                                                destructiveButtonTitle:nil
                                                     otherButtonTitles:SMLocalizedString(@"Send by mail",nil),
                                                                       SMLocalizedString(@"Upload to Dropbox",nil), nil];
-	actionSheet.actionSheetStyle = UIActionSheetStyleBlackTranslucent;
+	//actionSheet.actionSheetStyle = UIActionSheetStyleBlackTranslucent;
 	CGRect buttonFrame = CGRectMake(25, -10, 1, 1);
     [actionSheet showFromRect: buttonFrame inView: self.view animated: YES];
 }
@@ -219,8 +219,8 @@
     picker.navigationBar.barStyle = UIBarStyleBlack;
     
     if (IS_IOS7_AND_UP) {
-        picker.navigationBar.tintColor = [UIColor whiteColor];
-        picker.navigationBar.barStyle = UIStatusBarStyleLightContent;
+        //picker.navigationBar.tintColor = [UIColor whiteColor];
+        //picker.navigationBar.barStyle = UIStatusBarStyleLightContent;
     }
     
     // Set up recipients
@@ -238,13 +238,13 @@
         picker.navigationBar.tintColor = BLUE_COLOR;
         picker.navigationBar.barStyle = UIStatusBarStyleDefault;
     }
-    
+    /*
     picker.navigationBar.titleTextAttributes=[NSDictionary dictionaryWithObjectsAndKeys:
                                               [UIColor darkGrayColor], UITextAttributeTextColor,
                                               [UIFont fontWithName:@"HelveticaNeue-Light" size:22], UITextAttributeFont,
                                               [UIColor colorWithWhite:0 alpha:1],UITextAttributeTextShadowColor,
                                               [NSValue valueWithCGSize:CGSizeMake(0.0,0.0)], UITextAttributeTextShadowOffset, nil];
-    
+    */
     [self presentViewController:picker animated:YES completion:nil];
 }
 

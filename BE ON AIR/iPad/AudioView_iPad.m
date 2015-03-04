@@ -870,7 +870,7 @@ didFailToReceiveAdWithError:(GADRequestError *)error {
                                                destructiveButtonTitle:nil
                                                     otherButtonTitles:SMLocalizedString(@"Send by mail",nil),
                                                                       SMLocalizedString(@"Upload to Dropbox",nil), nil];
-        actionSheet.actionSheetStyle = UIActionSheetStyleBlackTranslucent;
+        //actionSheet.actionSheetStyle = UIActionSheetStyleBlackTranslucent;
         CGRect buttonFrame = CGRectMake(25, -10, 1, 1);
         [actionSheet showFromRect: buttonFrame inView: self.view animated: YES];
     }
@@ -939,13 +939,13 @@ didFailToReceiveAdWithError:(GADRequestError *)error {
         picker.navigationBar.tintColor = BLUE_COLOR;
         picker.navigationBar.barStyle = UIStatusBarStyleDefault;
     }
-    
+    /*
     picker.navigationBar.titleTextAttributes=[NSDictionary dictionaryWithObjectsAndKeys:
                                                       [UIColor darkGrayColor], UITextAttributeTextColor,
                                                       [UIFont fontWithName:@"HelveticaNeue-Light" size:22], UITextAttributeFont,
                                                       [UIColor colorWithWhite:0 alpha:1],UITextAttributeTextShadowColor,
                                                       [NSValue valueWithCGSize:CGSizeMake(0.0,0.0)], UITextAttributeTextShadowOffset, nil];
-	
+	*/
     [self presentViewController:picker animated:YES completion:nil];
 }
 
@@ -1273,13 +1273,13 @@ didFailToReceiveAdWithError:(GADRequestError *)error {
         navbar.navigationBar.tintColor = BLUE_COLOR;
         navbar.navigationBar.barStyle = UIStatusBarStyleDefault;
     }
-    
+    /*
     navbar.navigationBar.titleTextAttributes=[NSDictionary dictionaryWithObjectsAndKeys:
                                                       [UIColor darkGrayColor], UITextAttributeTextColor,
                                                       [UIFont fontWithName:@"HelveticaNeue-Light" size:22], UITextAttributeFont,
                                                       [UIColor colorWithWhite:0 alpha:1],UITextAttributeTextShadowColor,
                                                       [NSValue valueWithCGSize:CGSizeMake(0.0,0.0)], UITextAttributeTextShadowOffset, nil];
-    
+    */
     /*
     if (IS_IOS7_AND_UP) {
         navbar.navigationBar.tintColor = [UIColor whiteColor];
@@ -1314,13 +1314,13 @@ didFailToReceiveAdWithError:(GADRequestError *)error {
         voteNavbar.navigationBar.tintColor = BLUE_COLOR;
         voteNavbar.navigationBar.barStyle = UIStatusBarStyleDefault;
     }
-    
+    /*
     voteNavbar.navigationBar.titleTextAttributes=[NSDictionary dictionaryWithObjectsAndKeys:
                                                       [UIColor darkGrayColor], UITextAttributeTextColor,
                                                       [UIFont fontWithName:@"HelveticaNeue-Light" size:22], UITextAttributeFont,
                                                       [UIColor colorWithWhite:0 alpha:1],UITextAttributeTextShadowColor,
                                                       [NSValue valueWithCGSize:CGSizeMake(0.0,0.0)], UITextAttributeTextShadowOffset, nil];
-    
+    */
     voteViewPopover = [[UIPopoverController alloc] initWithContentViewController:voteNavbar];
     CGSize   size = CGSizeMake(320, 420+44);
     voteViewPopover.popoverContentSize = size;

@@ -185,7 +185,7 @@
                                                destructiveButtonTitle:nil
                                                     otherButtonTitles:SMLocalizedString(@"Send by mail",nil),
                                                                       SMLocalizedString(@"Upload to Dropbox",nil), nil];
-	actionSheet.actionSheetStyle = UIActionSheetStyleBlackTranslucent;
+	//actionSheet.actionSheetStyle = UIActionSheetStyleBlackTranslucent;
 	[actionSheet showInView:self.view];
 }
 
@@ -240,14 +240,14 @@
         picker.navigationBar.tintColor = BLUE_COLOR;
         picker.navigationBar.barStyle = UIStatusBarStyleDefault;
     }
-    
+    /*
     picker.navigationBar.titleTextAttributes=[NSDictionary dictionaryWithObjectsAndKeys:
                                               [UIColor darkGrayColor], UITextAttributeTextColor,
                                               [UIFont fontWithName:@"HelveticaNeue-Light" size:22], UITextAttributeFont,
                                               [UIColor colorWithWhite:0 alpha:1],UITextAttributeTextShadowColor,
                                               [NSValue valueWithCGSize:CGSizeMake(0.0,0.0)], UITextAttributeTextShadowOffset, nil];
     
-    
+    */
     [self presentViewController:picker animated:YES completion:nil];
 }
 

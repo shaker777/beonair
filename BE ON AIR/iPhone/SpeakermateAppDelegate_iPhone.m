@@ -106,13 +106,13 @@ NSString *const FBSessionStateChangedNotification =
                                                           [UIColor darkGrayColor], UITextAttributeTextColor,
                                                           [UIFont boldSystemFontOfSize:10.0f], UITextAttributeFont, nil] forState:UIControlStateNormal];
     */
-        
+ /*
     [[UINavigationBar appearance] setTitleTextAttributes:[NSDictionary dictionaryWithObjectsAndKeys:
                                                          [UIColor darkGrayColor], UITextAttributeTextColor,
                                                          [UIFont fontWithName:@"HelveticaNeue-Medium" size:17], UITextAttributeFont,
                                                          [UIColor colorWithWhite:0 alpha:1],UITextAttributeTextShadowColor,
                                                          [NSValue valueWithCGSize:CGSizeMake(0.0,0)], UITextAttributeTextShadowOffset, nil]];
-
+*/
     //[[UINavigationBar appearance] setTitleVerticalPositionAdjustment:-3 forBarMetrics:UIBarMetricsDefault];
     
     //}
@@ -130,6 +130,15 @@ NSString *const FBSessionStateChangedNotification =
         
         navigationController.navigationBar.barStyle = UIStatusBarStyleDefault;
     }
+    
+    
+    NSDictionary *titleAttributes = @{NSFontAttributeName :
+                                          [UIFont fontWithName:@"HelveticaNeue-Medium" size:18],
+                                      NSForegroundColorAttributeName : [UIColor darkTextColor]};
+    
+    
+    [[UINavigationBar appearance] setTintColor:BLUE_COLOR];
+    [[UINavigationBar appearance] setTitleTextAttributes:titleAttributes];
     
     UIImage *thumbImage = [UIImage imageNamed:@"thumb.png"];
     [[UISlider appearance] setThumbImage:thumbImage forState:UIControlStateNormal];

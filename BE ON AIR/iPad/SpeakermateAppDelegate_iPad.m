@@ -15,6 +15,7 @@
 
 #define IS_IOS7_AND_UP ([[UIDevice currentDevice].systemVersion floatValue] >= 7.0)
 #define IS_NOT_IOS7 ([[UIDevice currentDevice].systemVersion floatValue] < 7.0)
+#define BLUE_COLOR [UIColor colorWithRed:0 green:.55 blue:1 alpha:1]
 
 NSString *const FacebookSessionStateChangedNotification =
 @"com.shakerapps.speakermate:FacebookSessionStateChangedNotification";
@@ -89,7 +90,7 @@ NSString *const FacebookSessionStateChangedNotification =
         
         self.rootViewController.navigationController.navigationBar.barStyle = UIStatusBarStyleDefault;
         self.setupViewController.navigationController.navigationBar.barStyle = UIStatusBarStyleDefault;
-        
+        /*
         self.rootViewController.navigationController.navigationBar.titleTextAttributes=[NSDictionary dictionaryWithObjectsAndKeys:
                                                                 [UIColor darkGrayColor], UITextAttributeTextColor,
                                                                 [UIFont fontWithName:@"HelveticaNeue-Light" size:22], UITextAttributeFont,
@@ -100,6 +101,7 @@ NSString *const FacebookSessionStateChangedNotification =
                                                                                         [UIFont fontWithName:@"HelveticaNeue-Light" size:22], UITextAttributeFont,
                                                                                         [UIColor colorWithWhite:0 alpha:1],UITextAttributeTextShadowColor,
                                                                                         [NSValue valueWithCGSize:CGSizeMake(0.0,0.0)], UITextAttributeTextShadowOffset, nil];
+        */
     }
     
     
@@ -127,14 +129,14 @@ NSString *const FacebookSessionStateChangedNotification =
      [NSDictionary dictionaryWithObjectsAndKeys:
       [UIColor whiteColor], UITextAttributeTextColor,
       [UIFont boldSystemFontOfSize:10.0f], UITextAttributeFont, nil] forState:UIControlStateNormal];
-    
+    /*
         [[UINavigationBar appearance] setTitleTextAttributes:[NSDictionary dictionaryWithObjectsAndKeys:
                                                               [UIColor darkGrayColor], UITextAttributeTextColor,
                                                               [UIFont fontWithName:@"HelveticaNeue-Light" size:22], UITextAttributeFont,
                                                               [UIColor colorWithWhite:0 alpha:1],UITextAttributeTextShadowColor,
                                                               [NSValue valueWithCGSize:CGSizeMake(0.0,0)], UITextAttributeTextShadowOffset, nil]];
     
-    
+    */
     
     
     
@@ -147,6 +149,15 @@ NSString *const FacebookSessionStateChangedNotification =
     UIBarButtonItem *backButtonItem = [[UIBarButtonItem alloc]initWithImage:[UIImage imageNamed:@"bar-button-arrow.png"] style:UIBarButtonItemStyleBordered target:self action:nil];
     detailNav.navigationItem.backBarButtonItem = backButtonItem;
 }
+    
+    NSDictionary *titleAttributes = @{NSFontAttributeName :
+                                          [UIFont fontWithName:@"HelveticaNeue-Medium" size:18],
+                                      NSForegroundColorAttributeName : [UIColor darkTextColor]};
+    
+    [self.window setTintColor:BLUE_COLOR];
+    [[UINavigationBar appearance] setTintColor:BLUE_COLOR];
+    [[UINavigationBar appearance] setTitleTextAttributes:titleAttributes];
+    
     UIImage *thumbImage = [UIImage imageNamed:@"thumb.png"];
     [[UISlider appearance] setThumbImage:thumbImage forState:UIControlStateNormal];
     [[UISlider appearance] setThumbImage:thumbImage forState:UIControlStateHighlighted];
