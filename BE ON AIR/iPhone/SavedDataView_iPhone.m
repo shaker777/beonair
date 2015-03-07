@@ -49,7 +49,7 @@
     }
     */
     recordsTable.backgroundColor = [UIColor clearColor];
-    recordsTable.separatorStyle= UITableViewCellSeparatorStyleNone;
+    //recordsTable.separatorStyle= UITableViewCellSeparatorStyleNone;
     
     personalHotspotMode = [self activePersonalHotspot];
     

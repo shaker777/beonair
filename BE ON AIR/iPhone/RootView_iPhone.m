@@ -58,13 +58,13 @@
         UIBarButtonItem *backButtonItem = [[UIBarButtonItem alloc]initWithImage:[UIImage imageNamed:@"bar-button-arrow.png"] style:UIBarButtonItemStyleBordered target:self action:nil];
         self.navigationItem.backBarButtonItem = backButtonItem;
     }
-    actionTable.backgroundColor = [UIColor clearColor];
 
     
     [self setupView];
 
     
-    [self.view addSubview:footerView];
+    //[self.view addSubview:footerView];
+    actionTable.tableFooterView = footerView;
 
 
 #ifdef CN
@@ -134,7 +134,7 @@
     }
     */
     //footerView.frame = CGRectMake(0, 60*count-22+(self.view.bounds.size.height-60*count+44)/2-55-25, 320, 110);
-    footerView.frame = CGRectMake(0, self.view.bounds.size.height-110-50, 320, 110);
+    footerView.frame = CGRectMake(0, self.view.bounds.size.height-110-50, 320, 170);
 
     [super viewWillAppear: animated];
 }

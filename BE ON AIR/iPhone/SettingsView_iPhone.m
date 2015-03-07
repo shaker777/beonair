@@ -171,7 +171,7 @@
                           nil];
     }
     
-    settingsTable.backgroundColor = [UIColor clearColor];
+    //settingsTable.backgroundColor = [UIColor clearColor];
     
     [settingsTable reloadData];
     
