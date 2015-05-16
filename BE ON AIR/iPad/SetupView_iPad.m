@@ -24,6 +24,8 @@
 {
     [super viewDidLoad];
     
+    setupTable.tintColor = BLUE_COLOR;
+    
     if (IS_IOS7_AND_UP) {
         self.navigationController.navigationBar.barStyle = UIStatusBarStyleDefault;
         
@@ -168,6 +170,7 @@
     else if ([mode isEqualToString:@"SPEAK"]) {
         header = SMLocalizedString(@"Speak",nil);
         self.navigationItem.title = header;
+        
     }
     else if ([mode isEqualToString:@"TRANSLATE"]) {
         header = SMLocalizedString(@"Listen and Speak",nil);
@@ -337,6 +340,7 @@
     streamNameString = nil;
     [connection disconnect];
     
+    setupTable.tableHeaderView = nil;
     
     
     if ([mode isEqualToString:@"LISTEN"]) {
@@ -349,6 +353,8 @@
     }
     if ([mode isEqualToString:@"SPEAK"]) {
         setupTable.tableFooterView = footerView;
+        setupTable.tableHeaderView = speakSetupHeaderView;
+        speakSetupSegmentedControl.tintColor = BLUE_COLOR;
     }
     if ([mode isEqualToString:@"TRANSLATE"]) {
         setupTable.tableFooterView = footerView;
@@ -553,7 +559,7 @@
     [connection sendVotingAnswer:newAnswerObject];
     }
     else if (alertView.tag == 3) {
-        AudioServicesPlaySystemSound(0x450);
+        //AudioServicesPlaySystemSound(0x450);
         if (buttonIndex == 1) {
             ////NSLog(@"go to store");
             StoreView_iPad *storeViewController = [[StoreView_iPad alloc] initWithNibName:@"StoreView_iPad" bundle:[NSBundle mainBundle]];
@@ -577,7 +583,7 @@
 
 - (IBAction) start:(id)sender
 {
-    AudioServicesPlaySystemSound(0x450);
+    //AudioServicesPlaySystemSound(0x450);
     
     
     
@@ -686,7 +692,7 @@
 
 - (IBAction) switchAction:(id)sender
 {
-    AudioServicesPlaySystemSound(0x450);
+    //AudioServicesPlaySystemSound(0x450);
     UISwitch *setSwitch = sender;
     BOOL myBool;
     switch (setSwitch.tag)
@@ -1243,13 +1249,14 @@
                 [cell setTitleColor:NO];
                 
                 cell.accessoryView = nil;
-                
+                cell.accessoryType = UITableViewCellAccessoryNone;
+                /*
                 CGRect frame = CGRectMake(0.0, 0.0, 30, 30);
                 UIImageView* checkmarkView = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"checkmark.png"]];
                 checkmarkView.frame = frame;
-                
+                */
                 if (indexPath.row == connection.selectedStream) {
-                    cell.accessoryView = checkmarkView;
+                    cell.accessoryType = UITableViewCellAccessoryCheckmark;
                 }
             }
             
@@ -1308,7 +1315,7 @@
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     
-    AudioServicesPlaySystemSound(0x450);
+    //AudioServicesPlaySystemSound(0x450);
     
     [setupTable deselectRowAtIndexPath:[setupTable indexPathForSelectedRow] animated:YES];
     

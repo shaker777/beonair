@@ -204,7 +204,7 @@
 
 - (IBAction)loginAction:(UIButton *) currentButton
 {
-    AudioServicesPlaySystemSound(0x450);
+    //AudioServicesPlaySystemSound(0x450);
     if (currentButton.tag == 1) {
         if (dropboxConnected == NO) {
             [[DBSession sharedSession] linkFromController:self];
@@ -680,7 +680,7 @@
     if (!removeStore) {
     
     if (indexPath.section == 2 && indexPath.row == 0) {
-        AudioServicesPlaySystemSound(0x450);
+        //AudioServicesPlaySystemSound(0x450);
         [settingsTable deselectRowAtIndexPath:[settingsTable indexPathForSelectedRow] animated:YES];
         
         
@@ -708,7 +708,7 @@
     
     // Language
     if (indexPath.section == 0 ) {
-        AudioServicesPlaySystemSound(0x450);
+        //AudioServicesPlaySystemSound(0x450);
         [settingsTable deselectRowAtIndexPath:[settingsTable indexPathForSelectedRow] animated:YES];
         
         LanguageView_iPad *languageView_iPad = [[LanguageView_iPad alloc] initWithNibName:@"LanguageView_iPad" bundle:[NSBundle mainBundle]];
@@ -722,7 +722,7 @@
     if (removeStore) {
         
         if (indexPath.section == 2 ) {
-            AudioServicesPlaySystemSound(0x450);
+            //AudioServicesPlaySystemSound(0x450);
             [settingsTable deselectRowAtIndexPath:[settingsTable indexPathForSelectedRow] animated:YES];
             // Share with Friends
             if (indexPath.row ==0) {
@@ -763,7 +763,7 @@
     
     
     if (indexPath.section == 3 ) {
-        AudioServicesPlaySystemSound(0x450);
+        //AudioServicesPlaySystemSound(0x450);
         [settingsTable deselectRowAtIndexPath:[settingsTable indexPathForSelectedRow] animated:YES];
         // Share with Friends
         if (indexPath.row ==0) {

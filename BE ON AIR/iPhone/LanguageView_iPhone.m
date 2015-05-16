@@ -10,6 +10,7 @@
 
 #define IS_IOS7_AND_UP ([[UIDevice currentDevice].systemVersion floatValue] >= 7.0)
 #define IS_NOT_IOS7 ([[UIDevice currentDevice].systemVersion floatValue] < 7.0)
+#define BLUE_COLOR [UIColor colorWithRed:0 green:.55 blue:1 alpha:1]
 
 @implementation LanguageView_iPhone
 
@@ -20,7 +21,7 @@
     [super viewDidLoad];
     self.navigationItem.title = SMLocalizedString(@"Language", nil);
     languagesArray = [[NSBundle mainBundle] localizations];
-    
+    languagesTable.tintColor = BLUE_COLOR;
     
 #ifdef CN
     languagesArray = [[NSArray alloc] initWithObjects:@"zh-Hans", @"zh-Hant", nil];
@@ -70,7 +71,7 @@
         cell = cellLanguage;
     }
     
-    cell.backgroundColor = [UIColor whiteColor];
+    //cell.backgroundColor = [UIColor whiteColor];
     
     NSString *langID = [languagesArray objectAtIndex:indexPath.row];
     
@@ -81,17 +82,13 @@
 
     [cell setTitle:lang];
     
-    CGRect frame = CGRectMake(0.0, 0.0, 30, 30);
-    UIImageView* checkmarkView = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"checkmark.png"]];
-    checkmarkView.frame = frame;
+    cell.accessoryType = UITableViewCellAccessoryNone;
     
     NSString *currentLanguage = LocalizationGetLanguage;
     if ([currentLanguage isEqualToString:langID]) {
-        cell.accessoryView = checkmarkView;
+        cell.accessoryType = UITableViewCellAccessoryCheckmark;
     }
-    else {
-        cell.accessoryView = nil;
-    }
+    
 
 	return cell;
     
@@ -103,7 +100,7 @@
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     
-    AudioServicesPlaySystemSound(0x450);
+    //AudioServicesPlaySystemSound(0x450);
     [languagesTable deselectRowAtIndexPath:[languagesTable indexPathForSelectedRow] animated:YES];
     
     NSString *langID = [languagesArray objectAtIndex:indexPath.row];

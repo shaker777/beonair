@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="6254" systemVersion="14C109" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="7702" systemVersion="14D131" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none">
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="6247"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="7701"/>
     </dependencies>
     <objects>
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="FirstView_iPhone">
@@ -17,6 +17,8 @@
                 <outlet property="recorderModeView" destination="41" id="45"/>
                 <outlet property="recorderSetupTable" destination="42" id="46"/>
                 <outlet property="speakModeView" destination="15" id="18"/>
+                <outlet property="speakSetupHeaderView" destination="VQC-xR-JEL" id="r7u-tE-ohJ"/>
+                <outlet property="speakSetupSegmentedControl" destination="chz-YK-1LI" id="egK-Km-IuL"/>
                 <outlet property="speakSetupTable" destination="27" id="30"/>
                 <outlet property="startButton" destination="7" id="10"/>
                 <outlet property="translateModeView" destination="16" id="19"/>
@@ -113,7 +115,7 @@
                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" reversesTitleShadowWhenHighlighted="YES" lineBreakMode="middleTruncation" id="7">
                     <rect key="frame" x="10" y="14" width="300" height="50"/>
                     <autoresizingMask key="autoresizingMask" flexibleMinX="YES" widthSizable="YES" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                    <fontDescription key="fontDescription" type="boldSystem" pointSize="20"/>
+                    <fontDescription key="fontDescription" type="system" weight="medium" pointSize="16"/>
                     <size key="titleShadowOffset" width="0.0" height="1"/>
                     <state key="normal" backgroundImage="button-start.png">
                         <color key="titleColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
@@ -170,9 +172,29 @@
                     <size key="shadowOffset" width="0.0" height="1"/>
                 </label>
             </subviews>
-            <color key="backgroundColor" red="0.93049422550000005" green="0.93049422550000005" blue="0.93049422550000005" alpha="1" colorSpace="calibratedRGB"/>
+            <color key="backgroundColor" white="0.97826871432756124" alpha="1" colorSpace="calibratedWhite"/>
             <nil key="simulatedStatusBarMetrics"/>
             <freeformSimulatedSizeMetrics key="simulatedDestinationMetrics"/>
+        </view>
+        <view contentMode="scaleToFill" id="VQC-xR-JEL">
+            <rect key="frame" x="0.0" y="0.0" width="320" height="50"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <subviews>
+                <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" id="chz-YK-1LI">
+                    <rect key="frame" x="8" y="16" width="304" height="29"/>
+                    <autoresizingMask key="autoresizingMask" widthSizable="YES"/>
+                    <segments>
+                        <segment title="Live broadcast"/>
+                        <segment title="Broadcast from file"/>
+                    </segments>
+                </segmentedControl>
+            </subviews>
+            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
+            <nil key="simulatedStatusBarMetrics"/>
+            <nil key="simulatedTopBarMetrics"/>
+            <nil key="simulatedBottomBarMetrics"/>
+            <freeformSimulatedSizeMetrics key="simulatedDestinationMetrics"/>
+            <point key="canvasLocation" x="1134" y="79"/>
         </view>
     </objects>
     <resources>

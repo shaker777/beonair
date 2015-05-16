@@ -81,13 +81,11 @@
     NSString *lang = [currentLocale displayNameForKey:NSLocaleIdentifier value:langID];
     [cell setTitle:lang];
     
-    CGRect frame = CGRectMake(0.0, 0.0, 30, 30);
-    UIImageView* checkmarkView = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"checkmark.png"]];
-    checkmarkView.frame = frame;
+    cell.accessoryType = UITableViewCellAccessoryNone;
     
     NSString *currentLanguage = LocalizationGetLanguage;
     if ([currentLanguage isEqualToString:langID]) {
-        cell.accessoryView = checkmarkView;
+        cell.accessoryType = UITableViewCellAccessoryCheckmark;
     }
     else {
         cell.accessoryView = nil;
@@ -103,7 +101,7 @@
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     
-    AudioServicesPlaySystemSound(0x450);
+    //AudioServicesPlaySystemSound(0x450);
     [languagesTable deselectRowAtIndexPath:[languagesTable indexPathForSelectedRow] animated:YES];
     
     NSString *langID = [languagesArray objectAtIndex:indexPath.row];

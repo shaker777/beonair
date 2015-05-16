@@ -30,6 +30,9 @@
     IBOutlet UIButton *startButton;
     IBOutlet UIView *footerView;
     
+    IBOutlet UIView *speakSetupHeaderView;
+    IBOutlet UISegmentedControl *speakSetupSegmentedControl;
+    
     SpeakermateAppDelegate_iPad *appDelegate;
     
     

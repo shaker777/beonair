@@ -136,11 +136,11 @@
 
 - (void)textFieldDidBeginEditing:(UITextField *)textField
 {
-    //UIInterfaceOrientation orientation = [UIDevice currentDevice].orientation;
-    if (UIInterfaceOrientationIsPortrait([UIDevice currentDevice].orientation)) {
+    UIInterfaceOrientation orientation = [UIDevice currentDevice].orientation;
+    if (UIInterfaceOrientationIsPortrait(orientation)) {
         keyboardHeight = 264;
     }
-    else if (UIInterfaceOrientationIsLandscape([UIDevice currentDevice].orientation)) {
+    else if (UIInterfaceOrientationIsLandscape(orientation)) {
         keyboardHeight = 352;
     }
     
@@ -294,7 +294,7 @@
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     
-    AudioServicesPlaySystemSound(0x450);
+    //AudioServicesPlaySystemSound(0x450);
     [recordsTable deselectRowAtIndexPath:[recordsTable indexPathForSelectedRow] animated:YES];
     
     if(!self.editing) {

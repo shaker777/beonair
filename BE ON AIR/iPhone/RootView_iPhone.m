@@ -343,7 +343,7 @@ didFailToReceiveAdWithError:(GADRequestError *)error {
 
 - (void)settings
 {
-    AudioServicesPlaySystemSound(0x450);
+    //AudioServicesPlaySystemSound(0x450);
     SettingsView_iPhone *settingsView = [[SettingsView_iPhone alloc] initWithNibName:@"SettingsView_iPhone" bundle:nil];
     settingsView.delegate = self;
 	//settingsView.header = SMLocalizedString(@"Settings", nil);
@@ -459,7 +459,7 @@ didFailToReceiveAdWithError:(GADRequestError *)error {
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     
-    AudioServicesPlaySystemSound(0x450);
+    //AudioServicesPlaySystemSound(0x450);
     
     FirstView_iPhone *firstViewController = [[FirstView_iPhone alloc] initWithNibName:@"FirstView_iPhone" bundle:[NSBundle mainBundle]];
     

@@ -191,13 +191,13 @@
 
 - (void)done
 {
-    AudioServicesPlaySystemSound(0x450);
+    //AudioServicesPlaySystemSound(0x450);
 	[self.delegate settingsViewController:self didSettings:YES];
 }
 
 - (IBAction)loginAction:(UIButton *) currentButton
 {
-    AudioServicesPlaySystemSound(0x450);
+    //AudioServicesPlaySystemSound(0x450);
     if (currentButton.tag == 1) {
         if (dropboxConnected == NO) {
             [[DBSession sharedSession] linkFromController:self];
@@ -762,7 +762,7 @@ if (removeStore) {
     
     if (!removeStore) {
     if (indexPath.section == 2 && indexPath.row == 0) {
-        AudioServicesPlaySystemSound(0x450);
+        //AudioServicesPlaySystemSound(0x450);
         [settingsTable deselectRowAtIndexPath:[settingsTable indexPathForSelectedRow] animated:YES];
 
         StoreView_iPhone *storeViewController = [[StoreView_iPhone alloc] initWithNibName:@"StoreView_iPhone" bundle:[NSBundle mainBundle]];
@@ -774,7 +774,7 @@ if (removeStore) {
     
     // Language
     if (indexPath.section == 0 ) {
-        AudioServicesPlaySystemSound(0x450);
+        //AudioServicesPlaySystemSound(0x450);
         [settingsTable deselectRowAtIndexPath:[settingsTable indexPathForSelectedRow] animated:YES];
         
         LanguageView_iPhone *languageView_iPhone = [[LanguageView_iPhone alloc] initWithNibName:@"LanguageView_iPhone" bundle:[NSBundle mainBundle]];
@@ -785,7 +785,7 @@ if (removeStore) {
     
     if (removeStore) {
         if (indexPath.section == 2 ) {
-            AudioServicesPlaySystemSound(0x450);
+            //AudioServicesPlaySystemSound(0x450);
             [settingsTable deselectRowAtIndexPath:[settingsTable indexPathForSelectedRow] animated:YES];
             // Share with Friends
             if (indexPath.row ==0) {
@@ -825,7 +825,7 @@ if (removeStore) {
     else{
     
     if (indexPath.section == 3 ) {
-        AudioServicesPlaySystemSound(0x450);
+        //AudioServicesPlaySystemSound(0x450);
         [settingsTable deselectRowAtIndexPath:[settingsTable indexPathForSelectedRow] animated:YES];
         // Share with Friends
         if (indexPath.row ==0) {

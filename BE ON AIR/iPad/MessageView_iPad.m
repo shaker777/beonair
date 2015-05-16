@@ -284,7 +284,7 @@
 
 - (IBAction) send:(id)sender
 {
-    AudioServicesPlaySystemSound(0x450);
+    //AudioServicesPlaySystemSound(0x450);
     if (textView.text.length >0) {
         [self sendMessage:nil];
     }

@@ -488,7 +488,7 @@
 
 - (IBAction) muteVolume
 {
-    AudioServicesPlaySystemSound(0x450);
+    //AudioServicesPlaySystemSound(0x450);
     if (![mode isEqualToString:@"LISTEN_SAVED"]) {
         [audioController muteVolume];
         if (audioController.mute) {
@@ -714,7 +714,7 @@
         }
         //audioController = nil;
     }
-    AudioServicesPlaySystemSound(0x450);
+    //AudioServicesPlaySystemSound(0x450);
 	[self.delegate secondViewController:self didSecond:YES];
     
 }
@@ -829,7 +829,7 @@
 #pragma mark sharing methods
 - (void) share
 {
-    AudioServicesPlaySystemSound(0x450);
+    //AudioServicesPlaySystemSound(0x450);
     
     if ([[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.listenerpack"] == YES ||
         [[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.speakerpack"] == YES ||
@@ -1050,7 +1050,7 @@
         
     NSFileManager *fileManager = [NSFileManager defaultManager];
     [fileManager moveItemAtPath:fullFilePath toPath:fullNewFilePath error:nil];
-    AudioServicesPlaySystemSound(0x450);
+    //AudioServicesPlaySystemSound(0x450);
     [self.delegate secondViewController:self didSecond:YES];
     
 
@@ -1070,7 +1070,7 @@
     //if (![fileManager fileExistsAtPath: soundFilePath]) {
         [fileManager removeItemAtPath:soundFilePath error:nil];
     //}
-    AudioServicesPlaySystemSound(0x450);
+    //AudioServicesPlaySystemSound(0x450);
     [self.delegate secondViewController:self didSecond:YES];
 }
 

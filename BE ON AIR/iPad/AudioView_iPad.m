@@ -521,7 +521,7 @@ didFailToReceiveAdWithError:(GADRequestError *)error {
 
 - (IBAction) muteVolume
 {
-    AudioServicesPlaySystemSound(0x450);
+    //AudioServicesPlaySystemSound(0x450);
     if (![mode isEqualToString:@"LISTEN_SAVED"]) {
         [audioController muteVolume];
         if (audioController.mute) {
@@ -748,7 +748,7 @@ didFailToReceiveAdWithError:(GADRequestError *)error {
         }
         audioController = nil;
     }
-    AudioServicesPlaySystemSound(0x450);
+    //AudioServicesPlaySystemSound(0x450);
 	[self.delegate audioViewController:self didAudio:YES];
     
 }
@@ -856,7 +856,7 @@ didFailToReceiveAdWithError:(GADRequestError *)error {
 
 - (void) share
 {    
-    AudioServicesPlaySystemSound(0x450);
+    //AudioServicesPlaySystemSound(0x450);
     if ([[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.listenerpack"] == YES ||
         [[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.speakerpack"] == YES ||
         [[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.fullversion"] == YES) {
@@ -1073,7 +1073,7 @@ didFailToReceiveAdWithError:(GADRequestError *)error {
     
     NSFileManager *fileManager = [NSFileManager defaultManager];
     [fileManager moveItemAtPath:fullFilePath toPath:fullNewFilePath error:nil];
-    AudioServicesPlaySystemSound(0x450);
+    //AudioServicesPlaySystemSound(0x450);
     [self.delegate audioViewController:self didAudio:YES];
     
     
@@ -1093,7 +1093,7 @@ didFailToReceiveAdWithError:(GADRequestError *)error {
     //if (![fileManager fileExistsAtPath: soundFilePath]) {
     [fileManager removeItemAtPath:soundFilePath error:nil];
     //}
-    AudioServicesPlaySystemSound(0x450);
+    //AudioServicesPlaySystemSound(0x450);
     [self.delegate audioViewController:self didAudio:YES];
 }
 

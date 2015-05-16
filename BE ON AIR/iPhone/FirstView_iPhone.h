@@ -44,6 +44,9 @@
     
     IBOutlet CellSetup *cellSetup;
     
+    IBOutlet UIView *speakSetupHeaderView;
+    IBOutlet UISegmentedControl *speakSetupSegmentedControl;
+    
     NSMutableArray *listenLiveStreamsArray;
     NSMutableArray *listenSavedStreamsArray;
     NSMutableArray *listenSavedRecordsArray;

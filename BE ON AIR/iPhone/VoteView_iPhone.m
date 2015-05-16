@@ -10,6 +10,7 @@
 
 #define IS_IOS7_AND_UP ([[UIDevice currentDevice].systemVersion floatValue] >= 7.0)
 #define IS_NOT_IOS7 ([[UIDevice currentDevice].systemVersion floatValue] < 7.0)
+#define BLUE_COLOR [UIColor colorWithRed:0 green:.55 blue:1 alpha:1]
 
 @implementation VoteView_iPhone
 @synthesize delegate, numberOfListenersCount, broadcastTitleString;
@@ -37,6 +38,7 @@
                                             SMLocalizedString(@"Yea/Nay/Abstain", nil), nil];
     
     voteTable.backgroundColor = [UIColor clearColor];
+    voteTable.tintColor = BLUE_COLOR;
     
     
     [startButton setBackgroundImage:[[UIImage imageNamed:@"button-start.png"] resizableImageWithCapInsets:UIEdgeInsetsMake(0, 12, 0, 12)] forState:UIControlStateNormal];
@@ -140,7 +142,7 @@
 
 - (IBAction) switchAction:(id)sender
 {
-    AudioServicesPlaySystemSound(0x450);
+    //AudioServicesPlaySystemSound(0x450);
 
     anonymous = !anonymous;
     //NSLog (@"Anonymous voting: %@",[NSString stringWithFormat:@"%@",[NSNumber numberWithBool:anonymous]]);
@@ -226,16 +228,17 @@
     cell.selectionStyle = UITableViewCellSelectionStyleNone;
     
     cell.accessoryView = nil;
-    
+    cell.accessoryType = UITableViewCellAccessoryNone;
+    /*
     CGRect frame = CGRectMake(0.0, 0.0, 30, 30);
     UIImageView* checkmarkView = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"checkmark.png"]];
     checkmarkView.frame = frame;
-    
+    */
     //[cell hideCounter:YES];
     
     if (indexPath.section == 3) {
         if (indexPath.row == answerType) {
-            cell.accessoryView = checkmarkView;
+            cell.accessoryType = UITableViewCellAccessoryCheckmark;
         }
     }
     
@@ -285,7 +288,7 @@
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     
-    AudioServicesPlaySystemSound(0x450);
+    //AudioServicesPlaySystemSound(0x450);
     [voteTable deselectRowAtIndexPath:[voteTable indexPathForSelectedRow] animated:YES];
     
     if (indexPath.section == 0) {

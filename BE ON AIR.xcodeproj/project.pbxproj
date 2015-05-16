@@ -868,9 +868,9 @@
 		956788651580D7E1003BF279 /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
 		956788671580D7E1003BF279 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
 		956788691580D7E1003BF279 /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreGraphics.framework; path = System/Library/Frameworks/CoreGraphics.framework; sourceTree = SDKROOT; };
-		9570D3781AAB63B2009CF10C /* BE ON AIR PRO.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = "BE ON AIR PRO.entitlements"; sourceTree = "<group>"; };
+		9570D3781AAB63B2009CF10C /* BE ON AIR PRO.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.xml; name = "BE ON AIR PRO.entitlements"; path = "BE ON AIR/BE ON AIR PRO.entitlements"; sourceTree = SOURCE_ROOT; };
 		9570D3791AAB63CB009CF10C /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
-		9570D37B1AAB654F009CF10C /* BE ON AIR CN.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = "BE ON AIR CN.entitlements"; sourceTree = "<group>"; };
+		9570D37B1AAB654F009CF10C /* BE ON AIR CN.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.xml; name = "BE ON AIR CN.entitlements"; path = "BE ON AIR/BE ON AIR CN.entitlements"; sourceTree = SOURCE_ROOT; };
 		9570D37D1AAB6571009CF10C /* BE ON AIR.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.xml; name = "BE ON AIR.entitlements"; path = "BE ON AIR/BE ON AIR.entitlements"; sourceTree = SOURCE_ROOT; };
 		95763A9A17C90EF4000CA478 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/Localizable.strings; sourceTree = "<group>"; };
 		957734751A14AEF100521E22 /* GADAdMobExtras.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GADAdMobExtras.h; sourceTree = "<group>"; };
@@ -1302,8 +1302,6 @@
 		956788561580D7E1003BF279 = {
 			isa = PBXGroup;
 			children = (
-				9570D37B1AAB654F009CF10C /* BE ON AIR CN.entitlements */,
-				9570D3781AAB63B2009CF10C /* BE ON AIR PRO.entitlements */,
 				9567886B1580D7E1003BF279 /* BE ON AIR */,
 				956788641580D7E1003BF279 /* Frameworks */,
 				956788621580D7E1003BF279 /* Products */,
@@ -1355,6 +1353,8 @@
 		9567886B1580D7E1003BF279 /* BE ON AIR */ = {
 			isa = PBXGroup;
 			children = (
+				9570D37B1AAB654F009CF10C /* BE ON AIR CN.entitlements */,
+				9570D3781AAB63B2009CF10C /* BE ON AIR PRO.entitlements */,
 				9570D37D1AAB6571009CF10C /* BE ON AIR.entitlements */,
 				958A58DA17C1EA3600B71456 /* iPhone */,
 				958A589817C1EA2900B71456 /* iPad */,
@@ -1820,7 +1820,7 @@
 		956788581580D7E1003BF279 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
-				LastUpgradeCheck = 0610;
+				LastUpgradeCheck = 0630;
 				ORGANIZATIONNAME = "shaker@me.com";
 				TargetAttributes = {
 					950F35D8180FF69E00F7BEE2 = {
@@ -2721,7 +2721,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = YES;
-				CODE_SIGN_ENTITLEMENTS = "BE ON AIR PRO.entitlements";
+				CODE_SIGN_ENTITLEMENTS = "BE ON AIR/BE ON AIR PRO.entitlements";
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				FRAMEWORK_SEARCH_PATHS = (
@@ -2756,7 +2756,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = YES;
-				CODE_SIGN_ENTITLEMENTS = "BE ON AIR PRO.entitlements";
+				CODE_SIGN_ENTITLEMENTS = "BE ON AIR/BE ON AIR PRO.entitlements";
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				FRAMEWORK_SEARCH_PATHS = (
@@ -2790,7 +2790,7 @@
 		9531FB3217DEF3CD00941A5B /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CODE_SIGN_ENTITLEMENTS = "BE ON AIR CN.entitlements";
+				CODE_SIGN_ENTITLEMENTS = "BE ON AIR/BE ON AIR CN.entitlements";
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				FRAMEWORK_SEARCH_PATHS = (
@@ -2828,7 +2828,7 @@
 		9531FB3317DEF3CD00941A5B /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CODE_SIGN_ENTITLEMENTS = "BE ON AIR CN.entitlements";
+				CODE_SIGN_ENTITLEMENTS = "BE ON AIR/BE ON AIR CN.entitlements";
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				FRAMEWORK_SEARCH_PATHS = (
@@ -2880,6 +2880,7 @@
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu99;
 				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_OPTIMIZATION_LEVEL = 0;
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					"DEBUG=1",
@@ -2920,6 +2921,7 @@
 				COPY_PHASE_STRIP = YES;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_VERSION = com.apple.compilers.llvm.clang.1_0;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES;

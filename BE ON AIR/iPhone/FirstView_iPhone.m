@@ -38,6 +38,14 @@
     //self.navigationController.navigationBar.barStyle = UIBarStyleBlackOpaque;
     self.navigationItem.title = header;
     
+    listenSetupTable.tintColor = BLUE_COLOR;
+    speakSetupTable.tintColor = BLUE_COLOR;
+    translateSetupTable.tintColor = BLUE_COLOR;
+    recorderSetupTable.tintColor = BLUE_COLOR;
+    
+    
+    speakSetupTable.tableHeaderView = speakSetupHeaderView;
+    speakSetupSegmentedControl.tintColor = BLUE_COLOR;
 	
     if (IS_NOT_IOS7)
     {
@@ -331,7 +339,7 @@
 
 - (IBAction) switchAction:(id)sender
 {
-    AudioServicesPlaySystemSound(0x450);
+    //AudioServicesPlaySystemSound(0x450);
     UISwitch *setSwitch = sender;
     BOOL myBool;
     switch (setSwitch.tag)
@@ -632,7 +640,7 @@
 
 - (IBAction) start:(id)sender
 {
-    AudioServicesPlaySystemSound(0x450);
+    //AudioServicesPlaySystemSound(0x450);
     
     // ============ FOR SPEAK MODE ======================
     
@@ -727,7 +735,7 @@
 
 - (void)done
 {
-    AudioServicesPlaySystemSound(0x450);
+    //AudioServicesPlaySystemSound(0x450);
     
     if ([mode isEqualToString:@"LISTEN"] || [mode isEqualToString:@"TRANSLATE"]) {
         [connection disconnect];
@@ -1189,13 +1197,14 @@
                 [cell setTitleColor:NO];
                 
                 cell.accessoryView = nil;
-                
+                cell.accessoryType = UITableViewCellAccessoryNone;
+                /*
                 CGRect frame = CGRectMake(0.0, 0.0, 30, 30);
                 UIImageView* checkmarkView = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"checkmark.png"]];
                 checkmarkView.frame = frame;
-                
+                */
                 if (indexPath.row == connection.selectedStream) {
-                    cell.accessoryView = checkmarkView;
+                    cell.accessoryType = UITableViewCellAccessoryCheckmark;
                 }
             }
             
@@ -1299,7 +1308,7 @@
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     
-    AudioServicesPlaySystemSound(0x450);
+    //AudioServicesPlaySystemSound(0x450);
     
     [listenSetupTable deselectRowAtIndexPath:[listenSetupTable indexPathForSelectedRow] animated:YES];
     [speakSetupTable deselectRowAtIndexPath:[speakSetupTable indexPathForSelectedRow] animated:YES];

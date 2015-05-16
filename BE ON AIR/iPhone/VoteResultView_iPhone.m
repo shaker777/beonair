@@ -175,7 +175,7 @@
 
 - (void) share
 {
-    AudioServicesPlaySystemSound(0x450);
+    //AudioServicesPlaySystemSound(0x450);
     sharing = [[Sharing alloc]  init];
     sharing.broadcastTitleString = broadcastTitleString;
 
@@ -489,7 +489,7 @@
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     
-    AudioServicesPlaySystemSound(0x450);
+    //AudioServicesPlaySystemSound(0x450);
     NSMutableDictionary *currentVoteObject = [voteResultsArray objectAtIndex:indexPath.section];
     if (![[currentVoteObject objectForKey:@"anonymous"] boolValue]) {
         NSArray *answers = [currentVoteObject objectForKey:@"answers"];
