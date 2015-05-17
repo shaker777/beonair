@@ -15,7 +15,7 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "956788601580D7E1003BF279"
-               BuildableName = "BE ON AIR.app"
+               BuildableName = "Be On Air - Conference System.app"
                BlueprintName = "BE ON AIR"
                ReferencedContainer = "container:BE ON AIR.xcodeproj">
             </BuildableReference>
@@ -33,7 +33,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "956788601580D7E1003BF279"
-            BuildableName = "BE ON AIR.app"
+            BuildableName = "Be On Air - Conference System.app"
             BlueprintName = "BE ON AIR"
             ReferencedContainer = "container:BE ON AIR.xcodeproj">
          </BuildableReference>
@@ -53,7 +53,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "956788601580D7E1003BF279"
-            BuildableName = "BE ON AIR.app"
+            BuildableName = "Be On Air - Conference System.app"
             BlueprintName = "BE ON AIR"
             ReferencedContainer = "container:BE ON AIR.xcodeproj">
          </BuildableReference>
@@ -72,7 +72,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "956788601580D7E1003BF279"
-            BuildableName = "BE ON AIR.app"
+            BuildableName = "Be On Air - Conference System.app"
             BlueprintName = "BE ON AIR"
             ReferencedContainer = "container:BE ON AIR.xcodeproj">
          </BuildableReference>

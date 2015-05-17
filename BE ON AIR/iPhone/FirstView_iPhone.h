@@ -89,6 +89,7 @@
 @property (nonatomic, strong) NSString *mode;
 @property(nonatomic, unsafe_unretained) id <FirstDelegate> delegate;
 
+@property (nonatomic) BOOL fromFile;
 
 @end
 

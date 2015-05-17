@@ -259,14 +259,6 @@
 		950F36EF180FF69E00F7BEE2 /* VoteDetailsView_iPhone.xib in Resources */ = {isa = PBXBuildFile; fileRef = 958A58F817C1EA3600B71456 /* VoteDetailsView_iPhone.xib */; };
 		950F36F0180FF69E00F7BEE2 /* VoteResultView_iPhone.xib in Resources */ = {isa = PBXBuildFile; fileRef = 958A58FB17C1EA3600B71456 /* VoteResultView_iPhone.xib */; };
 		950F36F1180FF69E00F7BEE2 /* VoteView_iPhone.xib in Resources */ = {isa = PBXBuildFile; fileRef = 958A58FE17C1EA3600B71456 /* VoteView_iPhone.xib */; };
-		950F36F2180FF69E00F7BEE2 /* Icon-72.png in Resources */ = {isa = PBXBuildFile; fileRef = 958A591717C1EE0200B71456 /* Icon-72.png */; };
-		950F36F3180FF69E00F7BEE2 /* Icon-72@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 958A591817C1EE0200B71456 /* Icon-72@2x.png */; };
-		950F36F4180FF69E00F7BEE2 /* Icon.png in Resources */ = {isa = PBXBuildFile; fileRef = 958A591917C1EE0200B71456 /* Icon.png */; };
-		950F36F5180FF69E00F7BEE2 /* Icon@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 958A591A17C1EE0200B71456 /* Icon@2x.png */; };
-		950F36F6180FF69E00F7BEE2 /* Icon-60.png in Resources */ = {isa = PBXBuildFile; fileRef = 9552C01717DCC7E3004F7012 /* Icon-60.png */; };
-		950F36F7180FF69E00F7BEE2 /* Icon-60@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 9552C01817DCC7E3004F7012 /* Icon-60@2x.png */; };
-		950F36F8180FF69E00F7BEE2 /* Icon-76.png in Resources */ = {isa = PBXBuildFile; fileRef = 9552C01917DCC7E3004F7012 /* Icon-76.png */; };
-		950F36F9180FF69E00F7BEE2 /* Icon-76@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 9552C01A17DCC7E3004F7012 /* Icon-76@2x.png */; };
 		950F36FA180FF69E00F7BEE2 /* button_big_rec_off.png in Resources */ = {isa = PBXBuildFile; fileRef = 954B185F17E98357005A3B35 /* button_big_rec_off.png */; };
 		950F36FB180FF69E00F7BEE2 /* button_big_rec_off@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 954B186017E98357005A3B35 /* button_big_rec_off@2x.png */; };
 		950F36FC180FF69E00F7BEE2 /* button_big_rec_on.png in Resources */ = {isa = PBXBuildFile; fileRef = 954B186117E98357005A3B35 /* button_big_rec_on.png */; };
@@ -538,14 +530,6 @@
 		9531FB2617DEF3CD00941A5B /* VoteDetailsView_iPhone.xib in Resources */ = {isa = PBXBuildFile; fileRef = 958A58F817C1EA3600B71456 /* VoteDetailsView_iPhone.xib */; };
 		9531FB2717DEF3CD00941A5B /* VoteResultView_iPhone.xib in Resources */ = {isa = PBXBuildFile; fileRef = 958A58FB17C1EA3600B71456 /* VoteResultView_iPhone.xib */; };
 		9531FB2817DEF3CD00941A5B /* VoteView_iPhone.xib in Resources */ = {isa = PBXBuildFile; fileRef = 958A58FE17C1EA3600B71456 /* VoteView_iPhone.xib */; };
-		9531FB2917DEF3CD00941A5B /* Icon-72.png in Resources */ = {isa = PBXBuildFile; fileRef = 958A591717C1EE0200B71456 /* Icon-72.png */; };
-		9531FB2A17DEF3CD00941A5B /* Icon-72@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 958A591817C1EE0200B71456 /* Icon-72@2x.png */; };
-		9531FB2B17DEF3CD00941A5B /* Icon.png in Resources */ = {isa = PBXBuildFile; fileRef = 958A591917C1EE0200B71456 /* Icon.png */; };
-		9531FB2C17DEF3CD00941A5B /* Icon@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 958A591A17C1EE0200B71456 /* Icon@2x.png */; };
-		9531FB2D17DEF3CD00941A5B /* Icon-60.png in Resources */ = {isa = PBXBuildFile; fileRef = 9552C01717DCC7E3004F7012 /* Icon-60.png */; };
-		9531FB2E17DEF3CD00941A5B /* Icon-60@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 9552C01817DCC7E3004F7012 /* Icon-60@2x.png */; };
-		9531FB2F17DEF3CD00941A5B /* Icon-76.png in Resources */ = {isa = PBXBuildFile; fileRef = 9552C01917DCC7E3004F7012 /* Icon-76.png */; };
-		9531FB3017DEF3CD00941A5B /* Icon-76@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 9552C01A17DCC7E3004F7012 /* Icon-76@2x.png */; };
 		9532BECF189014A400AC00F1 /* bar-button-star.png in Resources */ = {isa = PBXBuildFile; fileRef = 9532BECD189014A400AC00F1 /* bar-button-star.png */; };
 		9532BED0189014A400AC00F1 /* bar-button-star.png in Resources */ = {isa = PBXBuildFile; fileRef = 9532BECD189014A400AC00F1 /* bar-button-star.png */; };
 		9532BED1189014A400AC00F1 /* bar-button-star.png in Resources */ = {isa = PBXBuildFile; fileRef = 9532BECD189014A400AC00F1 /* bar-button-star.png */; };
@@ -558,16 +542,19 @@
 		953A0287198E520B005C886B /* FacebookSDK.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 953A0286198E520B005C886B /* FacebookSDK.framework */; };
 		953A0288198E520B005C886B /* FacebookSDK.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 953A0286198E520B005C886B /* FacebookSDK.framework */; };
 		953A0289198E520B005C886B /* FacebookSDK.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 953A0286198E520B005C886B /* FacebookSDK.framework */; };
+		9544ACF61B094562006A8FDC /* FilesView_iPhone.m in Sources */ = {isa = PBXBuildFile; fileRef = 9544ACF41B094562006A8FDC /* FilesView_iPhone.m */; };
+		9544ACF71B094562006A8FDC /* FilesView_iPhone.m in Sources */ = {isa = PBXBuildFile; fileRef = 9544ACF41B094562006A8FDC /* FilesView_iPhone.m */; };
+		9544ACF81B094562006A8FDC /* FilesView_iPhone.m in Sources */ = {isa = PBXBuildFile; fileRef = 9544ACF41B094562006A8FDC /* FilesView_iPhone.m */; };
+		9544ACF91B094562006A8FDC /* FilesView_iPhone.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9544ACF51B094562006A8FDC /* FilesView_iPhone.xib */; };
+		9544ACFA1B094562006A8FDC /* FilesView_iPhone.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9544ACF51B094562006A8FDC /* FilesView_iPhone.xib */; };
+		9544ACFB1B094562006A8FDC /* FilesView_iPhone.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9544ACF51B094562006A8FDC /* FilesView_iPhone.xib */; };
+		9544ACFD1B09499D006A8FDC /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9544ACFC1B09499D006A8FDC /* Images.xcassets */; };
 		9545B9261587606A001DEEDD /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9545B9251587606A001DEEDD /* QuartzCore.framework */; };
 		954ABFFC17DD8DEA004074F4 /* iAd.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 954ABFFB17DD8DEA004074F4 /* iAd.framework */; };
 		954B186317E98357005A3B35 /* button_big_rec_off.png in Resources */ = {isa = PBXBuildFile; fileRef = 954B185F17E98357005A3B35 /* button_big_rec_off.png */; };
 		954B186417E98357005A3B35 /* button_big_rec_off@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 954B186017E98357005A3B35 /* button_big_rec_off@2x.png */; };
 		954B186517E98357005A3B35 /* button_big_rec_on.png in Resources */ = {isa = PBXBuildFile; fileRef = 954B186117E98357005A3B35 /* button_big_rec_on.png */; };
 		954B186617E98357005A3B35 /* button_big_rec_on@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 954B186217E98357005A3B35 /* button_big_rec_on@2x.png */; };
-		9552C01B17DCC7E3004F7012 /* Icon-60.png in Resources */ = {isa = PBXBuildFile; fileRef = 9552C01717DCC7E3004F7012 /* Icon-60.png */; };
-		9552C01C17DCC7E3004F7012 /* Icon-60@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 9552C01817DCC7E3004F7012 /* Icon-60@2x.png */; };
-		9552C01D17DCC7E3004F7012 /* Icon-76.png in Resources */ = {isa = PBXBuildFile; fileRef = 9552C01917DCC7E3004F7012 /* Icon-76.png */; };
-		9552C01E17DCC7E3004F7012 /* Icon-76@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 9552C01A17DCC7E3004F7012 /* Icon-76@2x.png */; };
 		956788661580D7E1003BF279 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 956788651580D7E1003BF279 /* UIKit.framework */; };
 		956788681580D7E1003BF279 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 956788671580D7E1003BF279 /* Foundation.framework */; };
 		9567886A1580D7E1003BF279 /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 956788691580D7E1003BF279 /* CoreGraphics.framework */; };
@@ -812,10 +799,6 @@
 		958A591417C1EA3600B71456 /* VoteResultView_iPhone.xib in Resources */ = {isa = PBXBuildFile; fileRef = 958A58FB17C1EA3600B71456 /* VoteResultView_iPhone.xib */; };
 		958A591517C1EA3600B71456 /* VoteView_iPhone.m in Sources */ = {isa = PBXBuildFile; fileRef = 958A58FD17C1EA3600B71456 /* VoteView_iPhone.m */; };
 		958A591617C1EA3600B71456 /* VoteView_iPhone.xib in Resources */ = {isa = PBXBuildFile; fileRef = 958A58FE17C1EA3600B71456 /* VoteView_iPhone.xib */; };
-		958A591B17C1EE0200B71456 /* Icon-72.png in Resources */ = {isa = PBXBuildFile; fileRef = 958A591717C1EE0200B71456 /* Icon-72.png */; };
-		958A591C17C1EE0200B71456 /* Icon-72@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 958A591817C1EE0200B71456 /* Icon-72@2x.png */; };
-		958A591D17C1EE0200B71456 /* Icon.png in Resources */ = {isa = PBXBuildFile; fileRef = 958A591917C1EE0200B71456 /* Icon.png */; };
-		958A591E17C1EE0200B71456 /* Icon@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 958A591A17C1EE0200B71456 /* Icon@2x.png */; };
 		95929F331811A0AB00D4AE50 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 959F690B174B643D00DDC69F /* Localizable.strings */; };
 		959F6909174B643D00DDC69F /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 959F690B174B643D00DDC69F /* Localizable.strings */; };
 		95A2200F15F5C166007F5CE1 /* MediaPlayer.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 95A2200E15F5C166007F5CE1 /* MediaPlayer.framework */; };
@@ -835,7 +818,7 @@
 /* Begin PBXFileReference section */
 		950AA7D01890DF0B00F8BA2D /* big_button.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = big_button.png; sourceTree = "<group>"; };
 		950AA7D11890DF0B00F8BA2D /* big_button@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "big_button@2x.png"; sourceTree = "<group>"; };
-		950F3701180FF69E00F7BEE2 /* BE ON AIR PRO.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "BE ON AIR PRO.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		950F3701180FF69E00F7BEE2 /* Be On Air Pro - Conference System.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Be On Air Pro - Conference System.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		9516F71917EC3CF700275073 /* Default-Landscape-Full.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default-Landscape-Full.png"; sourceTree = "<group>"; };
 		9516F71A17EC3CF700275073 /* Default-Landscape-Full@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default-Landscape-Full@2x.png"; sourceTree = "<group>"; };
 		9516F71B17EC3CF700275073 /* Default-Portrait-Full.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default-Portrait-Full.png"; sourceTree = "<group>"; };
@@ -853,6 +836,10 @@
 		9537DF9515AC92D300C655F4 /* Security.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Security.framework; path = System/Library/Frameworks/Security.framework; sourceTree = SDKROOT; };
 		9537DF9C15AC968500C655F4 /* CFNetwork.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CFNetwork.framework; path = System/Library/Frameworks/CFNetwork.framework; sourceTree = SDKROOT; };
 		953A0286198E520B005C886B /* FacebookSDK.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = FacebookSDK.framework; path = ../../FacebookSDK/FacebookSDK.framework; sourceTree = "<group>"; };
+		9544ACF31B094562006A8FDC /* FilesView_iPhone.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FilesView_iPhone.h; sourceTree = "<group>"; };
+		9544ACF41B094562006A8FDC /* FilesView_iPhone.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FilesView_iPhone.m; sourceTree = "<group>"; };
+		9544ACF51B094562006A8FDC /* FilesView_iPhone.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = FilesView_iPhone.xib; sourceTree = "<group>"; };
+		9544ACFC1B09499D006A8FDC /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = "BE ON AIR PRO/Images.xcassets"; sourceTree = "<group>"; };
 		9545B9251587606A001DEEDD /* QuartzCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = QuartzCore.framework; path = System/Library/Frameworks/QuartzCore.framework; sourceTree = SDKROOT; };
 		954ABFFB17DD8DEA004074F4 /* iAd.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = iAd.framework; path = System/Library/Frameworks/iAd.framework; sourceTree = SDKROOT; };
 		954B185F17E98357005A3B35 /* button_big_rec_off.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = button_big_rec_off.png; sourceTree = "<group>"; };
@@ -860,11 +847,7 @@
 		954B186117E98357005A3B35 /* button_big_rec_on.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = button_big_rec_on.png; sourceTree = "<group>"; };
 		954B186217E98357005A3B35 /* button_big_rec_on@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "button_big_rec_on@2x.png"; sourceTree = "<group>"; };
 		954C4B7517A2D2AC00692FFA /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ko; path = ko.lproj/Localizable.strings; sourceTree = "<group>"; };
-		9552C01717DCC7E3004F7012 /* Icon-60.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "Icon-60.png"; path = "BE ON AIR/Icon-60.png"; sourceTree = SOURCE_ROOT; };
-		9552C01817DCC7E3004F7012 /* Icon-60@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "Icon-60@2x.png"; path = "BE ON AIR/Icon-60@2x.png"; sourceTree = SOURCE_ROOT; };
-		9552C01917DCC7E3004F7012 /* Icon-76.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "Icon-76.png"; path = "BE ON AIR/Icon-76.png"; sourceTree = SOURCE_ROOT; };
-		9552C01A17DCC7E3004F7012 /* Icon-76@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "Icon-76@2x.png"; path = "BE ON AIR/Icon-76@2x.png"; sourceTree = SOURCE_ROOT; };
-		956788611580D7E1003BF279 /* BE ON AIR.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "BE ON AIR.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		956788611580D7E1003BF279 /* Be On Air - Conference System.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Be On Air - Conference System.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		956788651580D7E1003BF279 /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
 		956788671580D7E1003BF279 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
 		956788691580D7E1003BF279 /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreGraphics.framework; path = System/Library/Frameworks/CoreGraphics.framework; sourceTree = SDKROOT; };
@@ -1169,10 +1152,6 @@
 		958A58FC17C1EA3600B71456 /* VoteView_iPhone.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = VoteView_iPhone.h; sourceTree = "<group>"; };
 		958A58FD17C1EA3600B71456 /* VoteView_iPhone.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = VoteView_iPhone.m; sourceTree = "<group>"; };
 		958A58FE17C1EA3600B71456 /* VoteView_iPhone.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = VoteView_iPhone.xib; sourceTree = "<group>"; };
-		958A591717C1EE0200B71456 /* Icon-72.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "Icon-72.png"; path = "BE ON AIR/Icon-72.png"; sourceTree = SOURCE_ROOT; };
-		958A591817C1EE0200B71456 /* Icon-72@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "Icon-72@2x.png"; path = "BE ON AIR/Icon-72@2x.png"; sourceTree = SOURCE_ROOT; };
-		958A591917C1EE0200B71456 /* Icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = Icon.png; path = "BE ON AIR/Icon.png"; sourceTree = SOURCE_ROOT; };
-		958A591A17C1EE0200B71456 /* Icon@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "Icon@2x.png"; path = "BE ON AIR/Icon@2x.png"; sourceTree = SOURCE_ROOT; };
 		959B721917E507DA00BE3E3E /* BE ON AIR CN-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = "BE ON AIR CN-Info.plist"; path = "BE ON AIR/BE ON AIR CN-Info.plist"; sourceTree = SOURCE_ROOT; };
 		959F690A174B643D00DDC69F /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
 		95A2200E15F5C166007F5CE1 /* MediaPlayer.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MediaPlayer.framework; path = System/Library/Frameworks/MediaPlayer.framework; sourceTree = SDKROOT; };
@@ -1302,6 +1281,7 @@
 		956788561580D7E1003BF279 = {
 			isa = PBXGroup;
 			children = (
+				9544ACFC1B09499D006A8FDC /* Images.xcassets */,
 				9567886B1580D7E1003BF279 /* BE ON AIR */,
 				956788641580D7E1003BF279 /* Frameworks */,
 				956788621580D7E1003BF279 /* Products */,
@@ -1311,9 +1291,9 @@
 		956788621580D7E1003BF279 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				956788611580D7E1003BF279 /* BE ON AIR.app */,
+				956788611580D7E1003BF279 /* Be On Air - Conference System.app */,
 				9531FB3417DEF3CD00941A5B /* BE ON AIR CN.app */,
-				950F3701180FF69E00F7BEE2 /* BE ON AIR PRO.app */,
+				950F3701180FF69E00F7BEE2 /* Be On Air Pro - Conference System.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -1515,14 +1495,6 @@
 				954B186017E98357005A3B35 /* button_big_rec_off@2x.png */,
 				954B186117E98357005A3B35 /* button_big_rec_on.png */,
 				954B186217E98357005A3B35 /* button_big_rec_on@2x.png */,
-				9552C01717DCC7E3004F7012 /* Icon-60.png */,
-				9552C01817DCC7E3004F7012 /* Icon-60@2x.png */,
-				9552C01917DCC7E3004F7012 /* Icon-76.png */,
-				9552C01A17DCC7E3004F7012 /* Icon-76@2x.png */,
-				958A591717C1EE0200B71456 /* Icon-72.png */,
-				958A591817C1EE0200B71456 /* Icon-72@2x.png */,
-				958A591917C1EE0200B71456 /* Icon.png */,
-				958A591A17C1EE0200B71456 /* Icon@2x.png */,
 				958A576417C1EA1A00B71456 /* bar-button-arrow.png */,
 				958A576517C1EA1A00B71456 /* bar-button-arrow@2x.png */,
 				958A576617C1EA1A00B71456 /* bar-button-bg-left.png */,
@@ -1746,6 +1718,9 @@
 				958A58FC17C1EA3600B71456 /* VoteView_iPhone.h */,
 				958A58FD17C1EA3600B71456 /* VoteView_iPhone.m */,
 				958A58FE17C1EA3600B71456 /* VoteView_iPhone.xib */,
+				9544ACF31B094562006A8FDC /* FilesView_iPhone.h */,
+				9544ACF41B094562006A8FDC /* FilesView_iPhone.m */,
+				9544ACF51B094562006A8FDC /* FilesView_iPhone.xib */,
 			);
 			name = iPhone;
 			path = "BE ON AIR/iPhone";
@@ -1777,7 +1752,7 @@
 			);
 			name = "BE ON AIR PRO";
 			productName = Conference;
-			productReference = 950F3701180FF69E00F7BEE2 /* BE ON AIR PRO.app */;
+			productReference = 950F3701180FF69E00F7BEE2 /* Be On Air Pro - Conference System.app */;
 			productType = "com.apple.product-type.application";
 		};
 		9531FA1617DEF3CD00941A5B /* BE ON AIR CN */ = {
@@ -1811,7 +1786,7 @@
 			);
 			name = "BE ON AIR";
 			productName = Conference;
-			productReference = 956788611580D7E1003BF279 /* BE ON AIR.app */;
+			productReference = 956788611580D7E1003BF279 /* Be On Air - Conference System.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -1956,6 +1931,7 @@
 				950F366B180FF69E00F7BEE2 /* button_small_rewind.png in Resources */,
 				950F366C180FF69E00F7BEE2 /* button_small_rewind@2x.png in Resources */,
 				950F366F180FF69E00F7BEE2 /* cell60_plain.png in Resources */,
+				9544ACFB1B094562006A8FDC /* FilesView_iPhone.xib in Resources */,
 				950F3670180FF69E00F7BEE2 /* cell60_plain@2x.png in Resources */,
 				950F3671180FF69E00F7BEE2 /* cells60_single.png in Resources */,
 				950F3672180FF69E00F7BEE2 /* cells60_single@2x.png in Resources */,
@@ -1968,6 +1944,7 @@
 				950F3679180FF69E00F7BEE2 /* Default-Portrait@2x.png in Resources */,
 				950F367A180FF69E00F7BEE2 /* Default.png in Resources */,
 				950F367B180FF69E00F7BEE2 /* Default@2x.png in Resources */,
+				9544ACFD1B09499D006A8FDC /* Images.xcassets in Resources */,
 				950F367C180FF69E00F7BEE2 /* edit.png in Resources */,
 				950F367D180FF69E00F7BEE2 /* edit@2x.png in Resources */,
 				950F367E180FF69E00F7BEE2 /* icon_conference.png in Resources */,
@@ -2084,14 +2061,6 @@
 				950F36F0180FF69E00F7BEE2 /* VoteResultView_iPhone.xib in Resources */,
 				950F36F1180FF69E00F7BEE2 /* VoteView_iPhone.xib in Resources */,
 				950AA7D71890F97E00F8BA2D /* big_button@2x.png in Resources */,
-				950F36F2180FF69E00F7BEE2 /* Icon-72.png in Resources */,
-				950F36F3180FF69E00F7BEE2 /* Icon-72@2x.png in Resources */,
-				950F36F4180FF69E00F7BEE2 /* Icon.png in Resources */,
-				950F36F5180FF69E00F7BEE2 /* Icon@2x.png in Resources */,
-				950F36F6180FF69E00F7BEE2 /* Icon-60.png in Resources */,
-				950F36F7180FF69E00F7BEE2 /* Icon-60@2x.png in Resources */,
-				950F36F8180FF69E00F7BEE2 /* Icon-76.png in Resources */,
-				950F36F9180FF69E00F7BEE2 /* Icon-76@2x.png in Resources */,
 				950F36FA180FF69E00F7BEE2 /* button_big_rec_off.png in Resources */,
 				950F36FB180FF69E00F7BEE2 /* button_big_rec_off@2x.png in Resources */,
 				950F36FC180FF69E00F7BEE2 /* button_big_rec_on.png in Resources */,
@@ -2155,6 +2124,7 @@
 				9531FAAA17DEF3CD00941A5B /* cell60_plain.png in Resources */,
 				9531FAAB17DEF3CD00941A5B /* cell60_plain@2x.png in Resources */,
 				9531FAAC17DEF3CD00941A5B /* cells60_single.png in Resources */,
+				9544ACFA1B094562006A8FDC /* FilesView_iPhone.xib in Resources */,
 				9531FAAD17DEF3CD00941A5B /* cells60_single@2x.png in Resources */,
 				951F54F317EDBBBF00DB4CCE /* button_big_rec_off@2x.png in Resources */,
 				950AA7D61890F97D00F8BA2D /* big_button@2x.png in Resources */,
@@ -2287,14 +2257,6 @@
 				9531FB2617DEF3CD00941A5B /* VoteDetailsView_iPhone.xib in Resources */,
 				9531FB2717DEF3CD00941A5B /* VoteResultView_iPhone.xib in Resources */,
 				9531FB2817DEF3CD00941A5B /* VoteView_iPhone.xib in Resources */,
-				9531FB2917DEF3CD00941A5B /* Icon-72.png in Resources */,
-				9531FB2A17DEF3CD00941A5B /* Icon-72@2x.png in Resources */,
-				9531FB2B17DEF3CD00941A5B /* Icon.png in Resources */,
-				9531FB2C17DEF3CD00941A5B /* Icon@2x.png in Resources */,
-				9531FB2D17DEF3CD00941A5B /* Icon-60.png in Resources */,
-				9531FB2E17DEF3CD00941A5B /* Icon-60@2x.png in Resources */,
-				9531FB2F17DEF3CD00941A5B /* Icon-76.png in Resources */,
-				9531FB3017DEF3CD00941A5B /* Icon-76@2x.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2354,6 +2316,7 @@
 				958A582E17C1EA1A00B71456 /* button_small_rewind.png in Resources */,
 				958A582F17C1EA1A00B71456 /* button_small_rewind@2x.png in Resources */,
 				958A583217C1EA1A00B71456 /* cell60_plain.png in Resources */,
+				9544ACF91B094562006A8FDC /* FilesView_iPhone.xib in Resources */,
 				958A583317C1EA1A00B71456 /* cell60_plain@2x.png in Resources */,
 				958A583417C1EA1A00B71456 /* cells60_single.png in Resources */,
 				958A583517C1EA1A00B71456 /* cells60_single@2x.png in Resources */,
@@ -2482,14 +2445,6 @@
 				958A591417C1EA3600B71456 /* VoteResultView_iPhone.xib in Resources */,
 				958A591617C1EA3600B71456 /* VoteView_iPhone.xib in Resources */,
 				950AA7D31890DF0B00F8BA2D /* big_button@2x.png in Resources */,
-				958A591B17C1EE0200B71456 /* Icon-72.png in Resources */,
-				958A591C17C1EE0200B71456 /* Icon-72@2x.png in Resources */,
-				958A591D17C1EE0200B71456 /* Icon.png in Resources */,
-				958A591E17C1EE0200B71456 /* Icon@2x.png in Resources */,
-				9552C01B17DCC7E3004F7012 /* Icon-60.png in Resources */,
-				9552C01C17DCC7E3004F7012 /* Icon-60@2x.png in Resources */,
-				9552C01D17DCC7E3004F7012 /* Icon-76.png in Resources */,
-				9552C01E17DCC7E3004F7012 /* Icon-76@2x.png in Resources */,
 				954B186317E98357005A3B35 /* button_big_rec_off.png in Resources */,
 				954B186417E98357005A3B35 /* button_big_rec_off@2x.png in Resources */,
 				954B186517E98357005A3B35 /* button_big_rec_on.png in Resources */,
@@ -2509,6 +2464,7 @@
 				95263CC5181047E800644CFF /* StoreView_iPhone.m in Sources */,
 				950F35DA180FF69E00F7BEE2 /* main.m in Sources */,
 				950F35DB180FF69E00F7BEE2 /* AudioController.m in Sources */,
+				9544ACF81B094562006A8FDC /* FilesView_iPhone.m in Sources */,
 				950F35DC180FF69E00F7BEE2 /* AudioPlayer.mm in Sources */,
 				950F35DD180FF69E00F7BEE2 /* BeonairIAPHelper.m in Sources */,
 				950F35DE180FF69E00F7BEE2 /* CellAction.m in Sources */,
@@ -2573,6 +2529,7 @@
 				9531FA1A17DEF3CD00941A5B /* AudioPlayer.mm in Sources */,
 				9531FA1B17DEF3CD00941A5B /* BeonairIAPHelper.m in Sources */,
 				9531FA1C17DEF3CD00941A5B /* CellAction.m in Sources */,
+				9544ACF71B094562006A8FDC /* FilesView_iPhone.m in Sources */,
 				9531FA1D17DEF3CD00941A5B /* CellLanguage.m in Sources */,
 				9531FA1E17DEF3CD00941A5B /* CellMessage.m in Sources */,
 				9531FA1F17DEF3CD00941A5B /* CellRecords.m in Sources */,
@@ -2637,6 +2594,7 @@
 				958A573A17C1EA0900B71456 /* AudioPlayer.mm in Sources */,
 				958A573B17C1EA0900B71456 /* BeonairIAPHelper.m in Sources */,
 				958A573C17C1EA0900B71456 /* CellAction.m in Sources */,
+				9544ACF61B094562006A8FDC /* FilesView_iPhone.m in Sources */,
 				958A573E17C1EA0900B71456 /* CellLanguage.m in Sources */,
 				958A574017C1EA0900B71456 /* CellMessage.m in Sources */,
 				958A574217C1EA0900B71456 /* CellRecords.m in Sources */,
@@ -2721,6 +2679,8 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = YES;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
 				CODE_SIGN_ENTITLEMENTS = "BE ON AIR/BE ON AIR PRO.entitlements";
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
@@ -2744,7 +2704,7 @@
 					"-lsqlite3.0",
 					"-ObjC",
 				);
-				PRODUCT_NAME = "BE ON AIR PRO";
+				PRODUCT_NAME = "Be On Air Pro - Conference System";
 				PROVISIONING_PROFILE = "";
 				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "";
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -2756,6 +2716,8 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = YES;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
 				CODE_SIGN_ENTITLEMENTS = "BE ON AIR/BE ON AIR PRO.entitlements";
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
@@ -2779,7 +2741,7 @@
 					"-lsqlite3.0",
 					"-ObjC",
 				);
-				PRODUCT_NAME = "BE ON AIR PRO";
+				PRODUCT_NAME = "Be On Air Pro - Conference System";
 				PROVISIONING_PROFILE = "";
 				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "";
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -2790,6 +2752,8 @@
 		9531FB3217DEF3CD00941A5B /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon-3";
+				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = "LaunchImage-3";
 				CODE_SIGN_ENTITLEMENTS = "BE ON AIR/BE ON AIR CN.entitlements";
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
@@ -2828,6 +2792,8 @@
 		9531FB3317DEF3CD00941A5B /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon-3";
+				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = "LaunchImage-3";
 				CODE_SIGN_ENTITLEMENTS = "BE ON AIR/BE ON AIR CN.entitlements";
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
@@ -2943,6 +2909,8 @@
 		956788831580D7E2003BF279 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon-2";
+				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = "LaunchImage-2";
 				CODE_SIGN_ENTITLEMENTS = "BE ON AIR/BE ON AIR.entitlements";
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
@@ -2961,7 +2929,7 @@
 					"-lsqlite3.0",
 					"-ObjC",
 				);
-				PRODUCT_NAME = "BE ON AIR";
+				PRODUCT_NAME = "Be On Air - Conference System";
 				PROVISIONING_PROFILE = "";
 				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "";
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -2972,6 +2940,8 @@
 		956788841580D7E2003BF279 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon-2";
+				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = "LaunchImage-2";
 				CODE_SIGN_ENTITLEMENTS = "BE ON AIR/BE ON AIR.entitlements";
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
@@ -2990,7 +2960,7 @@
 					"-lsqlite3.0",
 					"-ObjC",
 				);
-				PRODUCT_NAME = "BE ON AIR";
+				PRODUCT_NAME = "Be On Air - Conference System";
 				PROVISIONING_PROFILE = "";
 				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "";
 				TARGETED_DEVICE_FAMILY = "1,2";

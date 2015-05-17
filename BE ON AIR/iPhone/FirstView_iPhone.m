@@ -45,7 +45,14 @@
     
     
     speakSetupTable.tableHeaderView = speakSetupHeaderView;
+    self.fromFile = NO;
     speakSetupSegmentedControl.tintColor = BLUE_COLOR;
+    [speakSetupSegmentedControl setTitle:SMLocalizedString(@"Microphone", nil) forSegmentAtIndex:0];
+    [speakSetupSegmentedControl setTitle:SMLocalizedString(@"File", nil) forSegmentAtIndex:1];
+    
+    [speakSetupSegmentedControl addTarget:self
+                           action:@selector(toggleView:)
+                 forControlEvents:UIControlEventValueChanged];
 	
     if (IS_NOT_IOS7)
     {
@@ -190,6 +197,26 @@
     
 #pragma mark -
 #pragma mark METHODS
+
+- (void)toggleView:(id)sender
+{
+    UISegmentedControl *segControl = sender;
+    switch (segControl.selectedSegmentIndex)
+    {
+        case 0:
+        {
+            self.fromFile = NO;
+            break;
+        }
+        case 1:
+        {
+            self.fromFile = YES;
+            break;
+        }
+    }
+    
+    [speakSetupTable reloadData];
+}
 
 - (void) beginAudioTransfer
 {
@@ -1133,15 +1160,20 @@
             [cell setTitle:[speakSetupArray objectAtIndex:indexPath.row]];
             [cell hideSwitch:YES];
             if (indexPath.row == 0) {
-
-                [cell hideTitle:YES];
-                [cell hideTitleTextField:NO];
-                [cell setupTextFieldView:1];
-                [cell setStreamName:streamNameString];
-            [cell setTitle:[listenLiveStreamsArray objectAtIndex:0]];
-            [cell setTitleColor:NO];
-            
-            cell.selectionStyle = UITableViewCellSelectionStyleNone;
+                if (self.fromFile == YES) {
+                    [cell hideTitle:NO];
+                    [cell hideTitleTextField:YES];
+                    cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
+                }
+                else {
+                    [cell hideTitle:YES];
+                    [cell hideTitleTextField:NO];
+                    [cell setupTextFieldView:1];
+                    [cell setStreamName:streamNameString];
+                    [cell setTitle:[listenLiveStreamsArray objectAtIndex:0]];
+                    [cell setTitleColor:NO];
+                    cell.selectionStyle = UITableViewCellSelectionStyleNone;
+                }
             }
            
             if (indexPath.row == 1) {
@@ -1358,6 +1390,14 @@
             
             [self.navigationController pushViewController:savedViewController animated:YES];
         }
+    }
+    
+    
+    if ([mode isEqualToString:@"SPEAK"]) {
+        if (indexPath.section == 0 && indexPath.row == 0) {
+            NSLog(@"PICK FILE");
+        }
+        
     }
     
     if ([mode isEqualToString:@"TRANSLATE"]) {

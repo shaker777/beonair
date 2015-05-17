@@ -81,6 +81,8 @@
 @property (nonatomic, strong) NSString *header;
 @property (nonatomic, strong) NSString *mode;
 
+@property (nonatomic) BOOL fromFile;
+
 @property (nonatomic, strong) UIPopoverController *settingsViewPopover;
 
 
