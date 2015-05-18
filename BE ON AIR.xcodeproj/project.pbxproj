@@ -548,13 +548,15 @@
 		9544ACF91B094562006A8FDC /* FilesView_iPhone.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9544ACF51B094562006A8FDC /* FilesView_iPhone.xib */; };
 		9544ACFA1B094562006A8FDC /* FilesView_iPhone.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9544ACF51B094562006A8FDC /* FilesView_iPhone.xib */; };
 		9544ACFB1B094562006A8FDC /* FilesView_iPhone.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9544ACF51B094562006A8FDC /* FilesView_iPhone.xib */; };
-		9544ACFD1B09499D006A8FDC /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9544ACFC1B09499D006A8FDC /* Images.xcassets */; };
 		9545B9261587606A001DEEDD /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9545B9251587606A001DEEDD /* QuartzCore.framework */; };
 		954ABFFC17DD8DEA004074F4 /* iAd.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 954ABFFB17DD8DEA004074F4 /* iAd.framework */; };
 		954B186317E98357005A3B35 /* button_big_rec_off.png in Resources */ = {isa = PBXBuildFile; fileRef = 954B185F17E98357005A3B35 /* button_big_rec_off.png */; };
 		954B186417E98357005A3B35 /* button_big_rec_off@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 954B186017E98357005A3B35 /* button_big_rec_off@2x.png */; };
 		954B186517E98357005A3B35 /* button_big_rec_on.png in Resources */ = {isa = PBXBuildFile; fileRef = 954B186117E98357005A3B35 /* button_big_rec_on.png */; };
 		954B186617E98357005A3B35 /* button_big_rec_on@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 954B186217E98357005A3B35 /* button_big_rec_on@2x.png */; };
+		955E59761B0A46F200D6726B /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 955E59751B0A46F200D6726B /* Images.xcassets */; };
+		955E59771B0A46F200D6726B /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 955E59751B0A46F200D6726B /* Images.xcassets */; };
+		955E59781B0A46F200D6726B /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 955E59751B0A46F200D6726B /* Images.xcassets */; };
 		956788661580D7E1003BF279 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 956788651580D7E1003BF279 /* UIKit.framework */; };
 		956788681580D7E1003BF279 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 956788671580D7E1003BF279 /* Foundation.framework */; };
 		9567886A1580D7E1003BF279 /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 956788691580D7E1003BF279 /* CoreGraphics.framework */; };
@@ -839,7 +841,6 @@
 		9544ACF31B094562006A8FDC /* FilesView_iPhone.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FilesView_iPhone.h; sourceTree = "<group>"; };
 		9544ACF41B094562006A8FDC /* FilesView_iPhone.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FilesView_iPhone.m; sourceTree = "<group>"; };
 		9544ACF51B094562006A8FDC /* FilesView_iPhone.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = FilesView_iPhone.xib; sourceTree = "<group>"; };
-		9544ACFC1B09499D006A8FDC /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = "BE ON AIR PRO/Images.xcassets"; sourceTree = "<group>"; };
 		9545B9251587606A001DEEDD /* QuartzCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = QuartzCore.framework; path = System/Library/Frameworks/QuartzCore.framework; sourceTree = SDKROOT; };
 		954ABFFB17DD8DEA004074F4 /* iAd.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = iAd.framework; path = System/Library/Frameworks/iAd.framework; sourceTree = SDKROOT; };
 		954B185F17E98357005A3B35 /* button_big_rec_off.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = button_big_rec_off.png; sourceTree = "<group>"; };
@@ -847,6 +848,7 @@
 		954B186117E98357005A3B35 /* button_big_rec_on.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = button_big_rec_on.png; sourceTree = "<group>"; };
 		954B186217E98357005A3B35 /* button_big_rec_on@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "button_big_rec_on@2x.png"; sourceTree = "<group>"; };
 		954C4B7517A2D2AC00692FFA /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ko; path = ko.lproj/Localizable.strings; sourceTree = "<group>"; };
+		955E59751B0A46F200D6726B /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = "BE ON AIR/Images.xcassets"; sourceTree = SOURCE_ROOT; };
 		956788611580D7E1003BF279 /* Be On Air - Conference System.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Be On Air - Conference System.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		956788651580D7E1003BF279 /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
 		956788671580D7E1003BF279 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
@@ -1281,7 +1283,6 @@
 		956788561580D7E1003BF279 = {
 			isa = PBXGroup;
 			children = (
-				9544ACFC1B09499D006A8FDC /* Images.xcassets */,
 				9567886B1580D7E1003BF279 /* BE ON AIR */,
 				956788641580D7E1003BF279 /* Frameworks */,
 				956788621580D7E1003BF279 /* Products */,
@@ -1333,6 +1334,7 @@
 		9567886B1580D7E1003BF279 /* BE ON AIR */ = {
 			isa = PBXGroup;
 			children = (
+				955E59751B0A46F200D6726B /* Images.xcassets */,
 				9570D37B1AAB654F009CF10C /* BE ON AIR CN.entitlements */,
 				9570D3781AAB63B2009CF10C /* BE ON AIR PRO.entitlements */,
 				9570D37D1AAB6571009CF10C /* BE ON AIR.entitlements */,
@@ -1944,7 +1946,6 @@
 				950F3679180FF69E00F7BEE2 /* Default-Portrait@2x.png in Resources */,
 				950F367A180FF69E00F7BEE2 /* Default.png in Resources */,
 				950F367B180FF69E00F7BEE2 /* Default@2x.png in Resources */,
-				9544ACFD1B09499D006A8FDC /* Images.xcassets in Resources */,
 				950F367C180FF69E00F7BEE2 /* edit.png in Resources */,
 				950F367D180FF69E00F7BEE2 /* edit@2x.png in Resources */,
 				950F367E180FF69E00F7BEE2 /* icon_conference.png in Resources */,
@@ -2009,6 +2010,7 @@
 				950F36B8180FF69E00F7BEE2 /* Default-Portrait-Full@2x.png in Resources */,
 				950F36B9180FF69E00F7BEE2 /* slider_minimum.png in Resources */,
 				950F36BA180FF69E00F7BEE2 /* slider_minimum@2x.png in Resources */,
+				955E59781B0A46F200D6726B /* Images.xcassets in Resources */,
 				950F36BB180FF69E00F7BEE2 /* slider_minimum_white.png in Resources */,
 				950F36BC180FF69E00F7BEE2 /* slider_minimum_white@2x.png in Resources */,
 				950F36BD180FF69E00F7BEE2 /* small_button.png in Resources */,
@@ -2201,6 +2203,7 @@
 				9531FAEE17DEF3CD00941A5B /* route@2x.png in Resources */,
 				9531FAF117DEF3CD00941A5B /* slider_maximum.png in Resources */,
 				9531FAF217DEF3CD00941A5B /* slider_maximum@2x.png in Resources */,
+				955E59771B0A46F200D6726B /* Images.xcassets in Resources */,
 				9531FAF317DEF3CD00941A5B /* slider_minimum.png in Resources */,
 				951F54EC17EDBBA600DB4CCE /* Default-Landscape-Full.png in Resources */,
 				9531FAF417DEF3CD00941A5B /* slider_minimum@2x.png in Resources */,
@@ -2393,6 +2396,7 @@
 				9516F72017EC3CF700275073 /* Default-Portrait-Full@2x.png in Resources */,
 				958A587B17C1EA1A00B71456 /* slider_minimum.png in Resources */,
 				958A587C17C1EA1A00B71456 /* slider_minimum@2x.png in Resources */,
+				955E59761B0A46F200D6726B /* Images.xcassets in Resources */,
 				958A587D17C1EA1A00B71456 /* slider_minimum_white.png in Resources */,
 				958A587E17C1EA1A00B71456 /* slider_minimum_white@2x.png in Resources */,
 				958A587F17C1EA1A00B71456 /* small_button.png in Resources */,
