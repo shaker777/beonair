@@ -1396,6 +1396,9 @@
     if ([mode isEqualToString:@"SPEAK"]) {
         if (indexPath.section == 0 && indexPath.row == 0) {
             NSLog(@"PICK FILE");
+            FilesView_iPhone *filesView_iPhone = [[FilesView_iPhone alloc] initWithNibName:@"FilesView_iPhone" bundle:[NSBundle mainBundle]];
+            [self.navigationController pushViewController:filesView_iPhone animated:YES];
+            
         }
         
     }

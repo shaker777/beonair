@@ -17,6 +17,8 @@
 #import "CustomAlertView.h"
 #import "LocalizationSystem.h"
 #import "StoreView_iPhone.h"
+#import "FilesView_iPhone.h"
+
 
 @protocol FirstDelegate;
 @interface FirstView_iPhone : UIViewController<UINavigationBarDelegate, UITableViewDelegate, UITableViewDataSource, UITextFieldDelegate,SecondDelegate, ConnectionDelegate, MessageDelegate, VoteDelegate, UIApplicationDelegate>
