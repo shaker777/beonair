@@ -837,7 +837,7 @@
 		9534646D15E6E06A002112BA /* Accelerate.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Accelerate.framework; path = System/Library/Frameworks/Accelerate.framework; sourceTree = SDKROOT; };
 		9537DF9515AC92D300C655F4 /* Security.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Security.framework; path = System/Library/Frameworks/Security.framework; sourceTree = SDKROOT; };
 		9537DF9C15AC968500C655F4 /* CFNetwork.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CFNetwork.framework; path = System/Library/Frameworks/CFNetwork.framework; sourceTree = SDKROOT; };
-		953A0286198E520B005C886B /* FacebookSDK.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = FacebookSDK.framework; path = ../../FacebookSDK/FacebookSDK.framework; sourceTree = "<group>"; };
+		953A0286198E520B005C886B /* FacebookSDK.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = FacebookSDK.framework; path = ../../../Documents/FacebookSDK/FacebookSDK.framework; sourceTree = "<group>"; };
 		9544ACF31B094562006A8FDC /* FilesView_iPhone.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FilesView_iPhone.h; sourceTree = "<group>"; };
 		9544ACF41B094562006A8FDC /* FilesView_iPhone.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FilesView_iPhone.m; sourceTree = "<group>"; };
 		9544ACF51B094562006A8FDC /* FilesView_iPhone.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = FilesView_iPhone.xib; sourceTree = "<group>"; };
@@ -1380,8 +1380,8 @@
 				957734821A14AEF100521E22 /* README.txt */,
 			);
 			name = "GoogleMobileAdsSdkiOS-6.12.2";
-			path = "../../../SDK/GoogleMobileAdsSdkiOS-6.12.2";
-			sourceTree = "<group>";
+			path = "../SDK/GoogleMobileAdsSdkiOS-6.12.2";
+			sourceTree = SOURCE_ROOT;
 		};
 		958A56ED17C1EA0900B71456 /* Shared */ = {
 			isa = PBXGroup;
@@ -2690,9 +2690,10 @@
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
-					"\"$(SRCROOT)/../../FacebookSDK\"",
+					/Users/administrator/Documents/FacebookSDK,
 					/Users/shaker/Documents/FacebookSDK,
 					"$(PROJECT_DIR)",
+					/Users/administrator/Developer/tmp/SDK/,
 				);
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "BE ON AIR/BE ON AIR-Prefix.pch";
@@ -2703,6 +2704,7 @@
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
 					"/Users/shaker/Documents/_Xcode_Projects/SDK/GoogleMobileAdsSdkiOS-6.12.2",
+					"/Users/administrator/Developer/tmp/SDK/GoogleMobileAdsSdkiOS-6.12.2",
 				);
 				OTHER_LDFLAGS = (
 					"-lsqlite3.0",
@@ -2727,9 +2729,10 @@
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
-					"\"$(SRCROOT)/../../FacebookSDK\"",
+					/Users/administrator/Documents/FacebookSDK,
 					/Users/shaker/Documents/FacebookSDK,
 					"$(PROJECT_DIR)",
+					/Users/administrator/Developer/tmp/SDK/,
 				);
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "BE ON AIR/BE ON AIR-Prefix.pch";
@@ -2740,6 +2743,7 @@
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
 					"/Users/shaker/Documents/_Xcode_Projects/SDK/GoogleMobileAdsSdkiOS-6.12.2",
+					"/Users/administrator/Developer/tmp/SDK/GoogleMobileAdsSdkiOS-6.12.2",
 				);
 				OTHER_LDFLAGS = (
 					"-lsqlite3.0",
@@ -2763,9 +2767,10 @@
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
-					"\"$(SRCROOT)/../../FacebookSDK\"",
+					/Users/administrator/Documents/FacebookSDK,
 					/Users/shaker/Documents/FacebookSDK,
 					"$(PROJECT_DIR)",
+					/Users/administrator/Developer/tmp/SDK/,
 				);
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "BE ON AIR/BE ON AIR-Prefix.pch";
@@ -2780,6 +2785,7 @@
 					"/Users/shaker/Documents/_Xcode_Projects/SDK/GoogleAdMobAdsSdkiOS-6.5.1/Add-ons/GoogleAnalyticsServicesiOS_3.0",
 					"/Users/shaker/Documents/_Xcode_Projects/SDK/GoogleAdMobAdsSdkiOS-6.5.1",
 					"/Users/shaker/Documents/_Xcode_Projects/SDK/GoogleMobileAdsSdkiOS-6.12.2",
+					"/Users/administrator/Developer/tmp/SDK/GoogleMobileAdsSdkiOS-6.12.2",
 				);
 				OTHER_LDFLAGS = (
 					"-lsqlite3.0",
@@ -2803,9 +2809,10 @@
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
-					"\"$(SRCROOT)/../../FacebookSDK\"",
+					/Users/administrator/Documents/FacebookSDK,
 					/Users/shaker/Documents/FacebookSDK,
 					"$(PROJECT_DIR)",
+					/Users/administrator/Developer/tmp/SDK/,
 				);
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "BE ON AIR/BE ON AIR-Prefix.pch";
@@ -2819,6 +2826,7 @@
 					"/Users/shaker/Documents/_Xcode_Projects/SDK/GoogleAdMobAdsSdkiOS-6.5.1/Add-ons/GoogleAnalyticsServicesiOS_3.0",
 					"/Users/shaker/Documents/_Xcode_Projects/SDK/GoogleAdMobAdsSdkiOS-6.5.1",
 					"/Users/shaker/Documents/_Xcode_Projects/SDK/GoogleMobileAdsSdkiOS-6.12.2",
+					"/Users/administrator/Developer/tmp/SDK/GoogleMobileAdsSdkiOS-6.12.2",
 				);
 				OTHER_LDFLAGS = (
 					"-lsqlite3.0",
@@ -2920,15 +2928,19 @@
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
-					"\"$(SRCROOT)/../../FacebookSDK\"",
+					/Users/administrator/Documents/FacebookSDK,
 					/Users/shaker/Documents/FacebookSDK,
 					"$(PROJECT_DIR)",
+					/Users/administrator/Developer/tmp/SDK/,
 				);
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "BE ON AIR/BE ON AIR-Prefix.pch";
 				INFOPLIST_FILE = "$(SRCROOT)/BE ON AIR/BE ON AIR-Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 6.0;
-				LIBRARY_SEARCH_PATHS = "$(inherited)";
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"/Users/administrator/Developer/tmp/SDK/GoogleMobileAdsSdkiOS-6.12.2",
+				);
 				OTHER_LDFLAGS = (
 					"-lsqlite3.0",
 					"-ObjC",
@@ -2951,15 +2963,19 @@
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
-					"\"$(SRCROOT)/../../FacebookSDK\"",
+					/Users/administrator/Documents/FacebookSDK,
 					/Users/shaker/Documents/FacebookSDK,
 					"$(PROJECT_DIR)",
+					/Users/administrator/Developer/tmp/SDK/,
 				);
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "BE ON AIR/BE ON AIR-Prefix.pch";
 				INFOPLIST_FILE = "$(SRCROOT)/BE ON AIR/BE ON AIR-Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 6.0;
-				LIBRARY_SEARCH_PATHS = "$(inherited)";
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"/Users/administrator/Developer/tmp/SDK/GoogleMobileAdsSdkiOS-6.12.2",
+				);
 				OTHER_LDFLAGS = (
 					"-lsqlite3.0",
 					"-ObjC",
