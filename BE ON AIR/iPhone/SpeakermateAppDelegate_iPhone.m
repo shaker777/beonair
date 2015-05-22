@@ -133,7 +133,7 @@ NSString *const FBSessionStateChangedNotification =
     
     
     NSDictionary *titleAttributes = @{NSFontAttributeName :
-                                          [UIFont fontWithName:@"HelveticaNeue-Medium" size:18],
+                                          [UIFont fontWithName:@"HelveticaNeue-Medium" size:16],
                                       NSForegroundColorAttributeName : [UIColor darkTextColor]};
     
     
