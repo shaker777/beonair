@@ -660,6 +660,15 @@
             streamNameString = [UIDevice currentDevice].name;
         }
         
+        if (self.fromFile) {
+            if (self.selectedFileURL) {
+                streamNameString = [self getFileName:self.selectedFileURL];
+            }
+            else {
+                return;
+            }
+        }
+        
         NSString * passCheck = [setupData objectForKey:@"passcode"];
         if (![setupData objectForKey:@"passcode"] || passCheck.length == 0) {
             BOOL myBool = NO;
