@@ -9,8 +9,19 @@
 #import <UIKit/UIKit.h>
 #import "CellRecords.h"
 
+@protocol FilesDelegate;
 @interface FilesView_iPhone : UITableViewController
 {
     IBOutlet CellRecords *cellRecords;
 }
+@property(nonatomic, unsafe_unretained) id <FilesDelegate> delegate;
+
+@end
+
+
+
+@protocol FilesDelegate <NSObject>
+
+- (void)setFile:(NSURL*) fileURL;
+
 @end

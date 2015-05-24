@@ -21,8 +21,10 @@
 #import "CustomAlertView.h"
 #import "LocalizationSystem.h"
 #import "StoreView_iPad.h"
+#import "FilesView_iPad.h"
 
-@interface SetupView_iPad : UIViewController <UINavigationControllerDelegate, UITableViewDelegate,UINavigationBarDelegate, UIPopoverControllerDelegate, UISplitViewControllerDelegate,UITextFieldDelegate, ConnectionDelegate,SettingsDelegate, AudioViewDelegate, MessageDelegate, PasswordViewDelegate, VoteDelegate>
+
+@interface SetupView_iPad : UIViewController <UINavigationControllerDelegate, UITableViewDelegate,UINavigationBarDelegate, UIPopoverControllerDelegate, UISplitViewControllerDelegate,UITextFieldDelegate, ConnectionDelegate,SettingsDelegate, AudioViewDelegate, MessageDelegate, PasswordViewDelegate, VoteDelegate, FilesDelegate>
 {
     IBOutlet UITableView *setupTable;
     IBOutlet CellSetup *cellSetup;
@@ -82,6 +84,7 @@
 @property (nonatomic, strong) NSString *mode;
 
 @property (nonatomic) BOOL fromFile;
+@property (nonatomic,strong) NSURL *selectedFileURL;
 
 @property (nonatomic, strong) UIPopoverController *settingsViewPopover;
 

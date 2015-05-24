@@ -21,7 +21,7 @@
 
 
 @protocol FirstDelegate;
-@interface FirstView_iPhone : UIViewController<UINavigationBarDelegate, UITableViewDelegate, UITableViewDataSource, UITextFieldDelegate,SecondDelegate, ConnectionDelegate, MessageDelegate, VoteDelegate, UIApplicationDelegate>
+@interface FirstView_iPhone : UIViewController<UINavigationBarDelegate, UITableViewDelegate, UITableViewDataSource, UITextFieldDelegate,SecondDelegate, ConnectionDelegate, MessageDelegate, VoteDelegate, UIApplicationDelegate, FilesDelegate>
 {
  
     id <FirstDelegate> __unsafe_unretained delegate;
@@ -91,7 +91,6 @@
 @property (nonatomic, strong) NSString *mode;
 @property(nonatomic, unsafe_unretained) id <FirstDelegate> delegate;
 
-@property (nonatomic) BOOL fromFile;
 
 @end
 

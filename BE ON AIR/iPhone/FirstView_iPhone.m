@@ -11,6 +11,8 @@
 
 @interface FirstView_iPhone ()
 
+@property (nonatomic) BOOL fromFile;
+@property (nonatomic,strong) NSURL *selectedFileURL;
 @end
 
 @implementation FirstView_iPhone
@@ -198,6 +200,44 @@
 #pragma mark -
 #pragma mark METHODS
 
+-(BOOL) standartName{
+    NSURL *audioRecordPath = self.selectedFileURL;
+    NSString *fileName = [[audioRecordPath lastPathComponent] stringByDeletingPathExtension];
+    
+    NSRange streamRange = [fileName rangeOfString:@"Stream" options:NSCaseInsensitiveSearch];
+    NSRange recordRange = [fileName rangeOfString:@"Record" options:NSCaseInsensitiveSearch];
+    NSRange firstRange = [fileName rangeOfString:@"__" options:NSCaseInsensitiveSearch];
+    NSRange secondRange = [fileName rangeOfString:@"_" options:NSCaseInsensitiveSearch];
+    NSRange thirdRange = [fileName rangeOfString:@"-" options:NSCaseInsensitiveSearch];
+    
+    if (streamRange.length>0 && firstRange.length>0 && secondRange.length>0 && thirdRange.length>0) {
+        return YES;
+    }
+    else if (recordRange.length>0 && firstRange.length>0 && secondRange.length>0 && thirdRange.length>0) {
+        return YES;}
+    
+    return NO;
+}
+
+-(NSString *) getFileName:(NSURL*) fileURL {
+    NSString *fileName = nil;
+    if ([self standartName]) {
+        fileName = [[[[fileURL.lastPathComponent componentsSeparatedByString:@"__"] objectAtIndex:1] componentsSeparatedByString:@"_"] objectAtIndex:0];
+    }
+    else {
+        fileName = [[fileURL lastPathComponent] stringByDeletingPathExtension];
+    }
+    
+    return fileName;
+}
+
+- (void)setFile:(NSURL*) fileURL {
+    NSLog(@"SELECTED FILE: %@",fileURL);
+    self.selectedFileURL = fileURL;
+    [self.navigationController popToRootViewControllerAnimated:YES];
+    [speakSetupTable reloadData];
+}
+
 - (void)toggleView:(id)sender
 {
     UISegmentedControl *segControl = sender;
@@ -211,6 +251,7 @@
         case 1:
         {
             self.fromFile = YES;
+            [setupData setObject:[NSNumber numberWithBool:NO]  forKey:@"localRecording"];
             break;
         }
     }
@@ -375,6 +416,10 @@
         case 1:
         // Speak local Recording
         {
+            if (self.fromFile) {
+                [speakSetupTable reloadData];
+            }
+            else {
             if ([[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.speakerpack"] == YES ||
                 [[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.fullversion"] == YES) {
                     myBool = [[setupData objectForKey:@"localRecording"] boolValue];
@@ -385,6 +430,7 @@
                 [self showStoreAlert:SMLocalizedString(@"Recording", nil)];
                 [setupData setObject:[NSNumber numberWithBool:NO]  forKey:@"localRecording"];
                 [speakSetupTable reloadData];
+            }
             }
             break;
         }
@@ -1161,6 +1207,13 @@
             [cell hideSwitch:YES];
             if (indexPath.row == 0) {
                 if (self.fromFile == YES) {
+                    NSString *fileName = SMLocalizedString(@"Select file", nil);
+                    [cell setTitleColor:NO];
+                    if (self.selectedFileURL) {
+                        fileName = [self getFileName:self.selectedFileURL];
+                        [cell setTitleColor:YES];
+                    }
+                    [cell setTitle:fileName];
                     [cell hideTitle:NO];
                     [cell hideTitleTextField:YES];
                     cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
@@ -1397,6 +1450,7 @@
         if (indexPath.section == 0 && indexPath.row == 0) {
             NSLog(@"PICK FILE");
             FilesView_iPhone *filesView_iPhone = [[FilesView_iPhone alloc] initWithNibName:@"FilesView_iPhone" bundle:[NSBundle mainBundle]];
+            filesView_iPhone.delegate = self;
             [self.navigationController pushViewController:filesView_iPhone animated:YES];
             
         }

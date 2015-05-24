@@ -41,7 +41,7 @@
 - (void)setTitleColor:(BOOL) color
 {
     if (color) {
-        titleLabel.textColor = [UIColor colorWithRed:0 green:.4 blue:.6 alpha:1];
+        titleLabel.textColor = [UIColor colorWithRed:0 green:.4 blue:.8 alpha:1];
         titleLabel.frame = CGRectMake(10, 0, 190, 50);
         titleLabel.textAlignment = NSTextAlignmentLeft;
     }

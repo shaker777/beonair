@@ -27,4 +27,6 @@
 
 -(void) setTextFieldState:(BOOL) state;
 -(void) setTextFieldTag:(int) tag;
+
+-(void) hideLabels;
 @end

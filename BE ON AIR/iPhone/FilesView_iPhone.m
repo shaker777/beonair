@@ -86,6 +86,26 @@
     [super didReceiveMemoryWarning];
 }
 
+-(BOOL) standartCell:(NSIndexPath *) indexPath {
+    NSArray *items = [self.dataArray objectAtIndex:indexPath.section];
+    NSURL *audioRecordPath = [items objectAtIndex:indexPath.row];
+    NSString *fileName = [[audioRecordPath lastPathComponent] stringByDeletingPathExtension];
+    
+    NSRange streamRange = [fileName rangeOfString:@"Stream" options:NSCaseInsensitiveSearch];
+    NSRange recordRange = [fileName rangeOfString:@"Record" options:NSCaseInsensitiveSearch];
+    NSRange firstRange = [fileName rangeOfString:@"__" options:NSCaseInsensitiveSearch];
+    NSRange secondRange = [fileName rangeOfString:@"_" options:NSCaseInsensitiveSearch];
+    NSRange thirdRange = [fileName rangeOfString:@"-" options:NSCaseInsensitiveSearch];
+    
+    if (streamRange.length>0 && firstRange.length>0 && secondRange.length>0 && thirdRange.length>0) {
+        return YES;
+    }
+    else if (recordRange.length>0 && firstRange.length>0 && secondRange.length>0 && thirdRange.length>0) {
+        return YES;}
+    
+    return NO;
+}
+
 #pragma mark - Table view data source
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
@@ -97,6 +117,27 @@
 
     NSArray *items = [self.dataArray objectAtIndex:section];
     return items.count;
+}
+
+-(NSString * ) tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section {
+    
+    NSArray *items = [self.dataArray objectAtIndex:section];
+    NSURL *audioRecordPath = [items objectAtIndex:0];
+    NSString *fileName = [[audioRecordPath lastPathComponent] stringByDeletingPathExtension];
+    
+    NSRange streamRange = [fileName rangeOfString:@"Stream" options:NSCaseInsensitiveSearch];
+    NSRange recordRange = [fileName rangeOfString:@"Record" options:NSCaseInsensitiveSearch];
+    NSRange firstRange = [fileName rangeOfString:@"__" options:NSCaseInsensitiveSearch];
+    NSRange secondRange = [fileName rangeOfString:@"_" options:NSCaseInsensitiveSearch];
+    NSRange thirdRange = [fileName rangeOfString:@"-" options:NSCaseInsensitiveSearch];
+    
+    if (streamRange.length>0 && firstRange.length>0 && secondRange.length>0 && thirdRange.length>0) {
+        return SMLocalizedString(@"Streams", nil);
+    }
+    else if (recordRange.length>0 && firstRange.length>0 && secondRange.length>0 && thirdRange.length>0) {
+        return SMLocalizedString(@"Voice recordings", nil);}
+
+    return nil;
 }
 
 
@@ -115,6 +156,9 @@
     NSArray *items = [self.dataArray objectAtIndex:indexPath.section];
     NSString *audioRecordPath = [items objectAtIndex:indexPath.row];
     
+    // STANDART CELL
+    if ([self standartCell:indexPath]) {
+    
     NSString *nameText = [[[[audioRecordPath.lastPathComponent componentsSeparatedByString:@"__"] objectAtIndex:1] componentsSeparatedByString:@"_"] objectAtIndex:0];
     NSString *dateText = [[[[audioRecordPath.lastPathComponent componentsSeparatedByString:@"_2"] objectAtIndex:1] componentsSeparatedByString:@"-"] objectAtIndex:0];
     NSString *fixedDateText = [NSString stringWithFormat:@"%@%@", @"2", dateText];
@@ -126,7 +170,6 @@
     [dateFormat setDateFormat:@"yyyyMMddHHmmss"];
     NSDate *dateFormated = [dateFormat dateFromString:fixedDateText];
     NSDateFormatter *dateFormatter = [[NSDateFormatter alloc] init];
-    //[dateFormatter setDateFormat:@"yyyy-MM-dd, HH:mm"];
     [dateFormatter setDateStyle:NSDateFormatterLongStyle];
     [dateFormatter setTimeStyle:NSDateFormatterShortStyle];
     NSString *formattedDateString = [NSString stringWithFormat:@"%@", [dateFormatter stringFromDate:dateFormated]];
@@ -137,6 +180,15 @@
     [cell setSavedDuration:[self formatTime:[duration integerValue]]];
     [cell setTextFieldState:NO];
     [cell setTextFieldTag:(int)indexPath.row];
+    }
+    
+    // OTHER CELL
+    else {
+        NSString *fileName = [[audioRecordPath lastPathComponent] stringByDeletingPathExtension];
+        [cell setTitle:fileName];
+        [cell setTextFieldState:NO];
+        [cell hideLabels];
+    }
     
     return cell;
 }
@@ -164,8 +216,12 @@
 #pragma mark - Table view delegate
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
+    NSArray *items = [self.dataArray objectAtIndex:indexPath.section];
+    NSURL *audioRecordPath = [items objectAtIndex:indexPath.row];
+    //NSLog(@"SELECTED FILE: %@",audioRecordPath);
     
-    [self.navigationController popToRootViewControllerAnimated:YES];
+    [self.delegate setFile:audioRecordPath];
+    //[self.navigationController popToRootViewControllerAnimated:YES];
 }
 
 

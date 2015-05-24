@@ -563,6 +563,12 @@
 		9570D37A1AAB63CB009CF10C /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9570D3791AAB63CB009CF10C /* StoreKit.framework */; };
 		9570D37C1AAB6564009CF10C /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9570D3791AAB63CB009CF10C /* StoreKit.framework */; };
 		9570D37E1AAB6581009CF10C /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9570D3791AAB63CB009CF10C /* StoreKit.framework */; };
+		9571AB4A1B11A19C007DFA93 /* FilesView_iPad.m in Sources */ = {isa = PBXBuildFile; fileRef = 9571AB481B11A19C007DFA93 /* FilesView_iPad.m */; };
+		9571AB4B1B11A19C007DFA93 /* FilesView_iPad.m in Sources */ = {isa = PBXBuildFile; fileRef = 9571AB481B11A19C007DFA93 /* FilesView_iPad.m */; };
+		9571AB4C1B11A19C007DFA93 /* FilesView_iPad.m in Sources */ = {isa = PBXBuildFile; fileRef = 9571AB481B11A19C007DFA93 /* FilesView_iPad.m */; };
+		9571AB4D1B11A19C007DFA93 /* FilesView_iPad.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9571AB491B11A19C007DFA93 /* FilesView_iPad.xib */; };
+		9571AB4E1B11A19C007DFA93 /* FilesView_iPad.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9571AB491B11A19C007DFA93 /* FilesView_iPad.xib */; };
+		9571AB4F1B11A19C007DFA93 /* FilesView_iPad.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9571AB491B11A19C007DFA93 /* FilesView_iPad.xib */; };
 		957734831A14AEF100521E22 /* libGoogleAdMobAds.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 957734811A14AEF100521E22 /* libGoogleAdMobAds.a */; };
 		957734841A14AEF200521E22 /* libGoogleAdMobAds.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 957734811A14AEF100521E22 /* libGoogleAdMobAds.a */; };
 		957734851A14AEF200521E22 /* libGoogleAdMobAds.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 957734811A14AEF100521E22 /* libGoogleAdMobAds.a */; };
@@ -857,6 +863,9 @@
 		9570D3791AAB63CB009CF10C /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
 		9570D37B1AAB654F009CF10C /* BE ON AIR CN.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.xml; name = "BE ON AIR CN.entitlements"; path = "BE ON AIR/BE ON AIR CN.entitlements"; sourceTree = SOURCE_ROOT; };
 		9570D37D1AAB6571009CF10C /* BE ON AIR.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.xml; name = "BE ON AIR.entitlements"; path = "BE ON AIR/BE ON AIR.entitlements"; sourceTree = SOURCE_ROOT; };
+		9571AB471B11A19C007DFA93 /* FilesView_iPad.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FilesView_iPad.h; sourceTree = "<group>"; };
+		9571AB481B11A19C007DFA93 /* FilesView_iPad.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FilesView_iPad.m; sourceTree = "<group>"; };
+		9571AB491B11A19C007DFA93 /* FilesView_iPad.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = FilesView_iPad.xib; sourceTree = "<group>"; };
 		95763A9A17C90EF4000CA478 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/Localizable.strings; sourceTree = "<group>"; };
 		957734751A14AEF100521E22 /* GADAdMobExtras.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GADAdMobExtras.h; sourceTree = "<group>"; };
 		957734761A14AEF100521E22 /* GADAdNetworkExtras.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GADAdNetworkExtras.h; sourceTree = "<group>"; };
@@ -1676,6 +1685,9 @@
 				958A58BD17C1EA2900B71456 /* VoteView_iPad.h */,
 				958A58BE17C1EA2900B71456 /* VoteView_iPad.m */,
 				958A58BF17C1EA2900B71456 /* VoteView_iPad.xib */,
+				9571AB471B11A19C007DFA93 /* FilesView_iPad.h */,
+				9571AB481B11A19C007DFA93 /* FilesView_iPad.m */,
+				9571AB491B11A19C007DFA93 /* FilesView_iPad.xib */,
 			);
 			name = iPad;
 			path = "BE ON AIR/iPad";
@@ -1994,6 +2006,7 @@
 				950F36A7180FF69E00F7BEE2 /* LevelMeter-mask@2x.png in Resources */,
 				950F36A8180FF69E00F7BEE2 /* messages_sendView_bg.png in Resources */,
 				950F36A9180FF69E00F7BEE2 /* messages_sendView_bg@2x.png in Resources */,
+				9571AB4F1B11A19C007DFA93 /* FilesView_iPad.xib in Resources */,
 				950F36AA180FF69E00F7BEE2 /* messages_sendView_button.png in Resources */,
 				950F36AB180FF69E00F7BEE2 /* messages_sendView_button@2x.png in Resources */,
 				950F36AC180FF69E00F7BEE2 /* navbar.png in Resources */,
@@ -2187,6 +2200,7 @@
 				951F54ED17EDBBAA00DB4CCE /* Default-Landscape-Full@2x.png in Resources */,
 				9531FAE017DEF3CD00941A5B /* LevelMeter-green@2x.png in Resources */,
 				9531FAE117DEF3CD00941A5B /* LevelMeter-mask.png in Resources */,
+				9571AB4E1B11A19C007DFA93 /* FilesView_iPad.xib in Resources */,
 				9531FAE217DEF3CD00941A5B /* LevelMeter-mask@2x.png in Resources */,
 				9531FAE317DEF3CD00941A5B /* messages_sendView_bg.png in Resources */,
 				9531FAE417DEF3CD00941A5B /* messages_sendView_bg@2x.png in Resources */,
@@ -2380,6 +2394,7 @@
 				958A586A17C1EA1A00B71456 /* LevelMeter-mask@2x.png in Resources */,
 				958A586B17C1EA1A00B71456 /* messages_sendView_bg.png in Resources */,
 				958A586C17C1EA1A00B71456 /* messages_sendView_bg@2x.png in Resources */,
+				9571AB4D1B11A19C007DFA93 /* FilesView_iPad.xib in Resources */,
 				958A586D17C1EA1A00B71456 /* messages_sendView_button.png in Resources */,
 				958A586E17C1EA1A00B71456 /* messages_sendView_button@2x.png in Resources */,
 				958A586F17C1EA1A00B71456 /* navbar.png in Resources */,
@@ -2508,6 +2523,7 @@
 				950F3601180FF69E00F7BEE2 /* SpeakermateAppDelegate_iPad.m in Sources */,
 				950F3603180FF69E00F7BEE2 /* Base64.m in Sources */,
 				950F3604180FF69E00F7BEE2 /* VoteDetailsView_iPad.m in Sources */,
+				9571AB4C1B11A19C007DFA93 /* FilesView_iPad.m in Sources */,
 				950F3605180FF69E00F7BEE2 /* VoteResultView_iPad.m in Sources */,
 				950F3606180FF69E00F7BEE2 /* VoteView_iPad.m in Sources */,
 				950F3607180FF69E00F7BEE2 /* FirstView_iPhone.m in Sources */,
@@ -2573,6 +2589,7 @@
 				9531FA4017DEF3CD00941A5B /* VoteDetailsView_iPad.m in Sources */,
 				9531FA4117DEF3CD00941A5B /* VoteResultView_iPad.m in Sources */,
 				9531FA4217DEF3CD00941A5B /* VoteView_iPad.m in Sources */,
+				9571AB4B1B11A19C007DFA93 /* FilesView_iPad.m in Sources */,
 				9531FA4317DEF3CD00941A5B /* FirstView_iPhone.m in Sources */,
 				9531FA4417DEF3CD00941A5B /* LanguageView_iPhone.m in Sources */,
 				9531FA4517DEF3CD00941A5B /* MessageView_iPhone.m in Sources */,
@@ -2638,6 +2655,7 @@
 				958A58D417C1EA2900B71456 /* VoteDetailsView_iPad.m in Sources */,
 				958A58D617C1EA2900B71456 /* VoteResultView_iPad.m in Sources */,
 				958A58D817C1EA2900B71456 /* VoteView_iPad.m in Sources */,
+				9571AB4A1B11A19C007DFA93 /* FilesView_iPad.m in Sources */,
 				958A58FF17C1EA3600B71456 /* FirstView_iPhone.m in Sources */,
 				958A590117C1EA3600B71456 /* LanguageView_iPhone.m in Sources */,
 				958A590417C1EA3600B71456 /* MessageView_iPhone.m in Sources */,

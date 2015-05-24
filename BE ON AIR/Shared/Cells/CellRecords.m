@@ -52,7 +52,7 @@
 {
     titleTextField.userInteractionEnabled = state;
     if (state) {
-        titleTextField.textColor = [UIColor colorWithRed:0 green:.4 blue:.6 alpha:1];
+        titleTextField.textColor = [UIColor colorWithRed:0 green:.3 blue:.9 alpha:1];
     }
     else
     {
@@ -63,6 +63,12 @@
 -(void) setTextFieldTag:(int) tag
 {
     [titleTextField setTag:tag];
+}
+
+-(void) hideLabels {
+    savedDurationLabel.hidden = YES;
+    savedDateLabel.hidden = YES;
+    editImage.hidden = YES;
 }
 
 @end
