@@ -413,14 +413,17 @@
     }
     if ([mode isEqualToString:@"SPEAK"]) {
         setupTable.tableFooterView = footerView;
-        setupTable.tableHeaderView = speakSetupHeaderView;
         self.fromFile = NO;
+        /*
+        setupTable.tableHeaderView = speakSetupHeaderView;
+        
         speakSetupSegmentedControl.tintColor = BLUE_COLOR;
         [speakSetupSegmentedControl setTitle:SMLocalizedString(@"Microphone", nil) forSegmentAtIndex:0];
         [speakSetupSegmentedControl setTitle:SMLocalizedString(@"File", nil) forSegmentAtIndex:1];
         [speakSetupSegmentedControl addTarget:self
                                        action:@selector(toggleView:)
                              forControlEvents:UIControlEventValueChanged];
+         */
     }
     if ([mode isEqualToString:@"TRANSLATE"]) {
         setupTable.tableFooterView = footerView;

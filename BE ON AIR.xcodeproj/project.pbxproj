@@ -282,6 +282,13 @@
 		95263CC71810480700644CFF /* VerificationController.m in Sources */ = {isa = PBXBuildFile; fileRef = 95BE822017C727940092A06A /* VerificationController.m */; };
 		95263CC91810497D00644CFF /* iAd.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 954ABFFB17DD8DEA004074F4 /* iAd.framework */; };
 		95263CCA1810498400644CFF /* AdSupport.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 952EB216178DFF6300FBA3D6 /* AdSupport.framework */; };
+		9528C1C81B5B74AA0072C898 /* Launch Screen.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9528C1C71B5B74AA0072C898 /* Launch Screen.xib */; };
+		9528C1CB1B5B74B90072C898 /* Launch Screen.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9528C1CA1B5B74B90072C898 /* Launch Screen.xib */; };
+		9528C1CC1B5B80BC0072C898 /* EventKitUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 957734991A14B81E00521E22 /* EventKitUI.framework */; };
+		9528C1CD1B5B80BD0072C898 /* EventKitUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 957734991A14B81E00521E22 /* EventKitUI.framework */; };
+		9528C1CE1B5B8E3E0072C898 /* Launch Screen.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9528C1C71B5B74AA0072C898 /* Launch Screen.xib */; };
+		9528C1D01B5BA5F80072C898 /* GoogleMobileAds.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9528C1CF1B5BA5F80072C898 /* GoogleMobileAds.framework */; };
+		9528C1D21B5BA73F0072C898 /* CoreMedia.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9528C1D11B5BA73F0072C898 /* CoreMedia.framework */; };
 		952B51431810734E009E56D4 /* NSData+MKBase64.m in Sources */ = {isa = PBXBuildFile; fileRef = 95FCA7C418082964009617DA /* NSData+MKBase64.m */; };
 		952B514418107354009E56D4 /* Base64.m in Sources */ = {isa = PBXBuildFile; fileRef = 95FCA7C11808269E009617DA /* Base64.m */; };
 		952EB20F178DF3DA00FBA3D6 /* Social.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 952EB20E178DF3DA00FBA3D6 /* Social.framework */; settings = {ATTRIBUTES = (Weak, ); }; };
@@ -570,7 +577,6 @@
 		9571AB4E1B11A19C007DFA93 /* FilesView_iPad.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9571AB491B11A19C007DFA93 /* FilesView_iPad.xib */; };
 		9571AB4F1B11A19C007DFA93 /* FilesView_iPad.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9571AB491B11A19C007DFA93 /* FilesView_iPad.xib */; };
 		957734831A14AEF100521E22 /* libGoogleAdMobAds.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 957734811A14AEF100521E22 /* libGoogleAdMobAds.a */; };
-		957734841A14AEF200521E22 /* libGoogleAdMobAds.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 957734811A14AEF100521E22 /* libGoogleAdMobAds.a */; };
 		957734851A14AEF200521E22 /* libGoogleAdMobAds.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 957734811A14AEF100521E22 /* libGoogleAdMobAds.a */; };
 		957734861A14AEF200521E22 /* README.txt in Resources */ = {isa = PBXBuildFile; fileRef = 957734821A14AEF100521E22 /* README.txt */; };
 		957734871A14AEF200521E22 /* README.txt in Resources */ = {isa = PBXBuildFile; fileRef = 957734821A14AEF100521E22 /* README.txt */; };
@@ -833,6 +839,10 @@
 		9516F71C17EC3CF700275073 /* Default-Portrait-Full@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default-Portrait-Full@2x.png"; sourceTree = "<group>"; };
 		951AFEC817C8C07A00BDA03F /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "zh-Hant.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		951D8CE317CAA6140093E4D1 /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/Localizable.strings; sourceTree = "<group>"; };
+		9528C1C71B5B74AA0072C898 /* Launch Screen.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = "Launch Screen.xib"; sourceTree = "<group>"; };
+		9528C1CA1B5B74B90072C898 /* Launch Screen.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = "Launch Screen.xib"; sourceTree = "<group>"; };
+		9528C1CF1B5BA5F80072C898 /* GoogleMobileAds.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = GoogleMobileAds.framework; path = "../SDK/GoogleMobileAdsSdkiOS-7.3.1/GoogleMobileAds.framework"; sourceTree = "<group>"; };
+		9528C1D11B5BA73F0072C898 /* CoreMedia.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreMedia.framework; path = System/Library/Frameworks/CoreMedia.framework; sourceTree = SDKROOT; };
 		952EB20E178DF3DA00FBA3D6 /* Social.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Social.framework; path = System/Library/Frameworks/Social.framework; sourceTree = SDKROOT; };
 		952EB210178DF3E800FBA3D6 /* Accounts.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Accounts.framework; path = System/Library/Frameworks/Accounts.framework; sourceTree = SDKROOT; };
 		952EB216178DFF6300FBA3D6 /* AdSupport.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AdSupport.framework; path = System/Library/Frameworks/AdSupport.framework; sourceTree = SDKROOT; };
@@ -1226,10 +1236,12 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				9528C1D21B5BA73F0072C898 /* CoreMedia.framework in Frameworks */,
+				9528C1D01B5BA5F80072C898 /* GoogleMobileAds.framework in Frameworks */,
+				9528C1CD1B5B80BD0072C898 /* EventKitUI.framework in Frameworks */,
 				957734961A14B6D900521E22 /* CoreTelephony.framework in Frameworks */,
 				957734951A14B6D100521E22 /* EventKit.framework in Frameworks */,
 				9531FA5217DEF3CD00941A5B /* iAd.framework in Frameworks */,
-				957734841A14AEF200521E22 /* libGoogleAdMobAds.a in Frameworks */,
 				9531FA5417DEF3CD00941A5B /* libsqlite3.dylib in Frameworks */,
 				9531FA5517DEF3CD00941A5B /* AdSupport.framework in Frameworks */,
 				9531FA5717DEF3CD00941A5B /* Accounts.framework in Frameworks */,
@@ -1258,6 +1270,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				9528C1CC1B5B80BC0072C898 /* EventKitUI.framework in Frameworks */,
 				957734941A14B6C500521E22 /* CoreTelephony.framework in Frameworks */,
 				957734921A14B6B800521E22 /* EventKit.framework in Frameworks */,
 				954ABFFC17DD8DEA004074F4 /* iAd.framework in Frameworks */,
@@ -1289,6 +1302,24 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		9528C1C61B5B74AA0072C898 /* Beonair */ = {
+			isa = PBXGroup;
+			children = (
+				9528C1C71B5B74AA0072C898 /* Launch Screen.xib */,
+			);
+			name = Beonair;
+			path = "BE ON AIR/Beonair";
+			sourceTree = SOURCE_ROOT;
+		};
+		9528C1C91B5B74B90072C898 /* BeonairPro */ = {
+			isa = PBXGroup;
+			children = (
+				9528C1CA1B5B74B90072C898 /* Launch Screen.xib */,
+			);
+			name = BeonairPro;
+			path = "BE ON AIR/BeonairPro";
+			sourceTree = SOURCE_ROOT;
+		};
 		956788561580D7E1003BF279 = {
 			isa = PBXGroup;
 			children = (
@@ -1311,6 +1342,8 @@
 		956788641580D7E1003BF279 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				9528C1D11B5BA73F0072C898 /* CoreMedia.framework */,
+				9528C1CF1B5BA5F80072C898 /* GoogleMobileAds.framework */,
 				9570D3791AAB63CB009CF10C /* StoreKit.framework */,
 				957734991A14B81E00521E22 /* EventKitUI.framework */,
 				957734931A14B6C500521E22 /* CoreTelephony.framework */,
@@ -1343,6 +1376,8 @@
 		9567886B1580D7E1003BF279 /* BE ON AIR */ = {
 			isa = PBXGroup;
 			children = (
+				9528C1C91B5B74B90072C898 /* BeonairPro */,
+				9528C1C61B5B74AA0072C898 /* Beonair */,
 				955E59751B0A46F200D6726B /* Images.xcassets */,
 				9570D37B1AAB654F009CF10C /* BE ON AIR CN.entitlements */,
 				9570D3781AAB63B2009CF10C /* BE ON AIR PRO.entitlements */,
@@ -2046,6 +2081,7 @@
 				950F36D2180FF69E00F7BEE2 /* voting-progress-green.png in Resources */,
 				950F36D3180FF69E00F7BEE2 /* voting-progress-green@2x.png in Resources */,
 				950F36D4180FF69E00F7BEE2 /* voting-progress-red.png in Resources */,
+				9528C1CB1B5B74B90072C898 /* Launch Screen.xib in Resources */,
 				950F36D5180FF69E00F7BEE2 /* voting-progress-red@2x.png in Resources */,
 				950F36D6180FF69E00F7BEE2 /* voting-progress-white.png in Resources */,
 				950F36D7180FF69E00F7BEE2 /* voting-progress-white@2x.png in Resources */,
@@ -2240,6 +2276,7 @@
 				9531FB0517DEF3CD00941A5B /* volume_on@2x.png in Resources */,
 				9531FB0817DEF3CD00941A5B /* voting-progress-blue.png in Resources */,
 				9531FB0917DEF3CD00941A5B /* voting-progress-blue@2x.png in Resources */,
+				9528C1CE1B5B8E3E0072C898 /* Launch Screen.xib in Resources */,
 				9531FB0A17DEF3CD00941A5B /* voting-progress-green.png in Resources */,
 				9531FB0B17DEF3CD00941A5B /* voting-progress-green@2x.png in Resources */,
 				9531FB0C17DEF3CD00941A5B /* voting-progress-red.png in Resources */,
@@ -2434,6 +2471,7 @@
 				958A589217C1EA1A00B71456 /* voting-progress-green.png in Resources */,
 				958A589317C1EA1A00B71456 /* voting-progress-green@2x.png in Resources */,
 				958A589417C1EA1A00B71456 /* voting-progress-red.png in Resources */,
+				9528C1C81B5B74AA0072C898 /* Launch Screen.xib in Resources */,
 				958A589517C1EA1A00B71456 /* voting-progress-red@2x.png in Resources */,
 				958A589617C1EA1A00B71456 /* voting-progress-white.png in Resources */,
 				958A589717C1EA1A00B71456 /* voting-progress-white@2x.png in Resources */,
@@ -2778,17 +2816,18 @@
 		9531FB3217DEF3CD00941A5B /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon-3";
-				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = "LaunchImage-3";
+				ALWAYS_SEARCH_USER_PATHS = YES;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
 				CODE_SIGN_ENTITLEMENTS = "BE ON AIR/BE ON AIR CN.entitlements";
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
-					/Users/administrator/Documents/FacebookSDK,
 					/Users/shaker/Documents/FacebookSDK,
 					"$(PROJECT_DIR)",
-					/Users/administrator/Developer/tmp/SDK/,
+					/Users/shaker/Documents/_Xcode_Projects/SDK,
+					"/Users/shaker/Documents/_Xcode_Projects/SDK/GoogleMobileAdsSdkiOS-7.3.1",
 				);
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "BE ON AIR/BE ON AIR-Prefix.pch";
@@ -2798,12 +2837,7 @@
 				IPHONEOS_DEPLOYMENT_TARGET = 6.0;
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
-					"/Users/shaker/Documents/_Xcode_Projects/GoogleAdMobAdsSdkiOS-6.5.1",
-					"/Users/shaker/Documents/_Xcode_Projects/SDK/GoogleAdMobAdsSdkiOS-6.5.1/Add-ons/GoogleAnalyticsServicesiOS_3.0/GoogleAnalytics/Library",
-					"/Users/shaker/Documents/_Xcode_Projects/SDK/GoogleAdMobAdsSdkiOS-6.5.1/Add-ons/GoogleAnalyticsServicesiOS_3.0",
-					"/Users/shaker/Documents/_Xcode_Projects/SDK/GoogleAdMobAdsSdkiOS-6.5.1",
-					"/Users/shaker/Documents/_Xcode_Projects/SDK/GoogleMobileAdsSdkiOS-6.12.2",
-					"/Users/administrator/Developer/tmp/SDK/GoogleMobileAdsSdkiOS-6.12.2",
+					/Users/shaker/Documents/_Xcode_Projects/SDK,
 				);
 				OTHER_LDFLAGS = (
 					"-lsqlite3.0",
@@ -2820,17 +2854,18 @@
 		9531FB3317DEF3CD00941A5B /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon-3";
-				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = "LaunchImage-3";
+				ALWAYS_SEARCH_USER_PATHS = YES;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
 				CODE_SIGN_ENTITLEMENTS = "BE ON AIR/BE ON AIR CN.entitlements";
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
-					/Users/administrator/Documents/FacebookSDK,
 					/Users/shaker/Documents/FacebookSDK,
 					"$(PROJECT_DIR)",
-					/Users/administrator/Developer/tmp/SDK/,
+					/Users/shaker/Documents/_Xcode_Projects/SDK,
+					"/Users/shaker/Documents/_Xcode_Projects/SDK/GoogleMobileAdsSdkiOS-7.3.1",
 				);
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "BE ON AIR/BE ON AIR-Prefix.pch";
@@ -2839,12 +2874,7 @@
 				IPHONEOS_DEPLOYMENT_TARGET = 6.0;
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
-					"/Users/shaker/Documents/_Xcode_Projects/GoogleAdMobAdsSdkiOS-6.5.1",
-					"/Users/shaker/Documents/_Xcode_Projects/SDK/GoogleAdMobAdsSdkiOS-6.5.1/Add-ons/GoogleAnalyticsServicesiOS_3.0/GoogleAnalytics/Library",
-					"/Users/shaker/Documents/_Xcode_Projects/SDK/GoogleAdMobAdsSdkiOS-6.5.1/Add-ons/GoogleAnalyticsServicesiOS_3.0",
-					"/Users/shaker/Documents/_Xcode_Projects/SDK/GoogleAdMobAdsSdkiOS-6.5.1",
-					"/Users/shaker/Documents/_Xcode_Projects/SDK/GoogleMobileAdsSdkiOS-6.12.2",
-					"/Users/administrator/Developer/tmp/SDK/GoogleMobileAdsSdkiOS-6.12.2",
+					/Users/shaker/Documents/_Xcode_Projects/SDK,
 				);
 				OTHER_LDFLAGS = (
 					"-lsqlite3.0",
@@ -2939,17 +2969,17 @@
 		956788831580D7E2003BF279 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon-2";
-				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = "LaunchImage-2";
+				ALWAYS_SEARCH_USER_PATHS = YES;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
 				CODE_SIGN_ENTITLEMENTS = "BE ON AIR/BE ON AIR.entitlements";
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
-					/Users/administrator/Documents/FacebookSDK,
 					/Users/shaker/Documents/FacebookSDK,
+					/Users/shaker/Documents/_Xcode_Projects/SDK,
 					"$(PROJECT_DIR)",
-					/Users/administrator/Developer/tmp/SDK/,
 				);
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "BE ON AIR/BE ON AIR-Prefix.pch";
@@ -2957,7 +2987,8 @@
 				IPHONEOS_DEPLOYMENT_TARGET = 6.0;
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
-					"/Users/administrator/Developer/tmp/SDK/GoogleMobileAdsSdkiOS-6.12.2",
+					"/Users/shaker/Documents/_Xcode_Projects/SDK/GoogleMobileAdsSdkiOS-6.12.2",
+					/Users/shaker/Documents/_Xcode_Projects/SDK,
 				);
 				OTHER_LDFLAGS = (
 					"-lsqlite3.0",
@@ -2974,17 +3005,17 @@
 		956788841580D7E2003BF279 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon-2";
-				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = "LaunchImage-2";
+				ALWAYS_SEARCH_USER_PATHS = YES;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
 				CODE_SIGN_ENTITLEMENTS = "BE ON AIR/BE ON AIR.entitlements";
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
-					/Users/administrator/Documents/FacebookSDK,
 					/Users/shaker/Documents/FacebookSDK,
+					/Users/shaker/Documents/_Xcode_Projects/SDK,
 					"$(PROJECT_DIR)",
-					/Users/administrator/Developer/tmp/SDK/,
 				);
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "BE ON AIR/BE ON AIR-Prefix.pch";
@@ -2992,7 +3023,8 @@
 				IPHONEOS_DEPLOYMENT_TARGET = 6.0;
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
-					"/Users/administrator/Developer/tmp/SDK/GoogleMobileAdsSdkiOS-6.12.2",
+					"/Users/shaker/Documents/_Xcode_Projects/SDK/GoogleMobileAdsSdkiOS-6.12.2",
+					/Users/shaker/Documents/_Xcode_Projects/SDK,
 				);
 				OTHER_LDFLAGS = (
 					"-lsqlite3.0",

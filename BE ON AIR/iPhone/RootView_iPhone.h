@@ -17,6 +17,7 @@
 #import "LocalizationSystem.h"
 
 //#ifdef CN
+//#import <GoogleMobileAds>
 #import "GADBannerView.h"
 #import "GADRequest.h"
 //#endif

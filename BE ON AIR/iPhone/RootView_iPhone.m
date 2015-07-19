@@ -241,6 +241,7 @@
     // Make the request for a test ad. Put in an identifier for the simulator as
     // well as any devices you want to receive test ads.
     //request.testDevices = [NSArray arrayWithObjects:GAD_SIMULATOR_ID, nil];
+    request.testDevices = [NSArray arrayWithObjects:@"ef4e6e8831940afe8a014ad83304e82b", nil];
     return request;
 }
 

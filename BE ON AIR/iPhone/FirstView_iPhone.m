@@ -45,7 +45,7 @@
     translateSetupTable.tintColor = BLUE_COLOR;
     recorderSetupTable.tintColor = BLUE_COLOR;
     
-    
+    /*
     speakSetupTable.tableHeaderView = speakSetupHeaderView;
     self.fromFile = NO;
     speakSetupSegmentedControl.tintColor = BLUE_COLOR;
@@ -55,7 +55,7 @@
     [speakSetupSegmentedControl addTarget:self
                            action:@selector(toggleView:)
                  forControlEvents:UIControlEventValueChanged];
-	
+    */
     if (IS_NOT_IOS7)
     {
     UIBarButtonItem *backButtonItem = [[UIBarButtonItem alloc]initWithImage:[UIImage imageNamed:@"bar-button-arrow.png"] style:UIBarButtonItemStyleBordered target:self action:nil];

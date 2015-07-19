@@ -13,6 +13,8 @@
 #define IS_IPHONE5 (([[UIScreen mainScreen] bounds].size.height-568)?NO:YES)
 #define IS_IOS7_AND_UP ([[UIDevice currentDevice].systemVersion floatValue] >= 7.0)
 #define IS_NOT_IOS7 ([[UIDevice currentDevice].systemVersion floatValue] < 7.0)
+#define IS_IOS8_AND_UP ([[UIDevice currentDevice].systemVersion floatValue] >= 8.0)
+
 
 #define BLUE_COLOR [UIColor colorWithRed:0 green:.55 blue:1 alpha:1]
 
@@ -43,7 +45,7 @@ NSString *const FBSessionStateChangedNotification =
         startupImageFile = @"Default-568h.png";
     }
     
-    
+    //if (!IS_IOS8_AND_UP) {
     UIImageView* splashView = [[UIImageView alloc] initWithImage:[UIImage imageNamed:startupImageFile]];
     splashView.frame = [self.window bounds];
     [self.window addSubview:splashView];
@@ -54,6 +56,8 @@ NSString *const FBSessionStateChangedNotification =
     } completion:^(BOOL finished) {
         [splashView removeFromSuperview];
     }];
+    //}
+    
     
     // Custom navbar
     if (IS_NOT_IOS7)
