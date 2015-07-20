@@ -35,6 +35,14 @@
     self.navigationItem.title = header;
     //[UIDevice currentDevice].proximityMonitoringEnabled= YES;
     
+#ifdef CORPORATE
+    streamNameLabel.textColor = [UIColor colorWithHue:0.55 saturation:0.9 brightness:1.0 alpha:1.0];
+#endif
+ 
+#ifdef CLIENT
+    streamNameLabel.textColor = [UIColor colorWithHue:0.55 saturation:0.9 brightness:1.0 alpha:1.0];
+#endif
+    
     
     if (IS_NOT_IOS7) {
         UIBarButtonItem *backButtonItem = [[UIBarButtonItem alloc]initWithImage:[UIImage imageNamed:@"bar-button-arrow.png"] style:UIBarButtonItemStyleBordered target:self action:nil];

@@ -191,6 +191,16 @@ NSString *const FacebookSessionStateChangedNotification =
     [[NSUserDefaults standardUserDefaults] setBool:YES forKey:@"com.speakermate.beonair.fullversion"];
     [[NSUserDefaults standardUserDefaults] synchronize];
 #endif
+    
+#ifdef CORPORATE
+    [[NSUserDefaults standardUserDefaults] setBool:YES forKey:@"com.speakermate.beonair.fullversion"];
+    [[NSUserDefaults standardUserDefaults] synchronize];
+#endif
+    
+#ifdef CLIENT
+    [[NSUserDefaults standardUserDefaults] setBool:YES forKey:@"com.speakermate.beonair.fullversion"];
+    [[NSUserDefaults standardUserDefaults] synchronize];
+#endif
     /*
     if (IS_IOS7_AND_UP)
     {
