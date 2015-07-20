@@ -9,6 +9,11 @@
 			<key>orderHint</key>
 			<integer>1</integer>
 		</dict>
+		<key>BE ON AIR CORPORATE.xcscheme</key>
+		<dict>
+			<key>orderHint</key>
+			<integer>3</integer>
+		</dict>
 		<key>BE ON AIR PRO.xcscheme</key>
 		<dict>
 			<key>orderHint</key>
@@ -33,6 +38,11 @@
 			<true/>
 		</dict>
 		<key>956788601580D7E1003BF279</key>
+		<dict>
+			<key>primary</key>
+			<true/>
+		</dict>
+		<key>95F9DD6A1B5CF00F00DA6E35</key>
 		<dict>
 			<key>primary</key>
 			<true/>

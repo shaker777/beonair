@@ -376,6 +376,10 @@ didFailToReceiveAdWithError:(GADRequestError *)error {
     fullStatus = YES;
 #endif
     
+#ifdef CORPORATE
+    fullStatus = YES;
+#endif
+    
     if (fullStatus == YES) {
         return ([actionArray count]-1);
     }

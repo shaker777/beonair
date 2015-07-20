@@ -50,6 +50,10 @@
     removeStore = YES;
 #endif
     
+#ifdef CORPORATE
+    removeStore = YES;
+#endif
+    
     [self setupView];
 }
 

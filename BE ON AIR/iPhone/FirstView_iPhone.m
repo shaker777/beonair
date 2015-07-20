@@ -191,7 +191,7 @@
     
 #warning iPHONE:    ADD CORP KEY HERE FOR SPEAK
     [setupData setObject:[NSNumber numberWithBool:NO] forKey:@"corporate"];
-#ifdef CN
+#ifdef CORPORATE
     [setupData setObject:[NSNumber numberWithBool:YES] forKey:@"corporate"];
 #endif
     

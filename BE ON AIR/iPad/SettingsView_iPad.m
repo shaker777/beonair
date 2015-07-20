@@ -46,6 +46,10 @@
 #ifdef PRO
     removeStore = YES;
 #endif
+
+#ifdef CORPORATE
+    removeStore = YES;
+#endif
     
     // ===============================================================================================
     
