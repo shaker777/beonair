@@ -54,6 +54,10 @@
     removeStore = YES;
 #endif
     
+#ifdef CLIENT
+    removeStore = YES;
+#endif
+    
     [self setupView];
 }
 

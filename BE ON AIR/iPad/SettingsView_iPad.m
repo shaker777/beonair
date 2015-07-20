@@ -51,6 +51,10 @@
     removeStore = YES;
 #endif
     
+#ifdef CLIENT
+    removeStore = YES;
+#endif
+    
     // ===============================================================================================
     
     // Setup for facebook

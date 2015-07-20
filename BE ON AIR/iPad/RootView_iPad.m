@@ -365,13 +365,14 @@ didFailToReceiveAdWithError:(GADRequestError *)error {
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
     
-#ifdef CN 
-    //BOOL fullStatus = [[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.cn.fullversion"];
+    NSInteger count = 0;
+    
+#ifdef CN
     BOOL fullStatus = YES;
 #else
     BOOL fullStatus = [[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.fullversion"];
 #endif
-
+    
 #ifdef PRO
     fullStatus = YES;
 #endif
@@ -381,12 +382,17 @@ didFailToReceiveAdWithError:(GADRequestError *)error {
 #endif
     
     if (fullStatus == YES) {
-        return ([actionArray count]-1);
+        count = [actionArray count]-1;
     }
     else {
-        return ([actionArray count]-2);
+        count = [actionArray count]-2;
     }
-
+    
+#ifdef CLIENT
+    count =  2;
+#endif
+    
+    return count;
 }
 
 
@@ -416,9 +422,16 @@ didFailToReceiveAdWithError:(GADRequestError *)error {
 	}
     
     [cell setIcon:[actionIconArray objectAtIndex:indexPath.row]];
-    
     [cell setName:[actionArray objectAtIndex:indexPath.row]];
     [cell setComment:[actionCommentArray objectAtIndex:indexPath.row]];
+    
+#ifdef CLIENT
+    if (indexPath.row == 1) {
+        [cell setIcon:[actionIconArray objectAtIndex:indexPath.row+1]];
+        [cell setName:[actionArray objectAtIndex:indexPath.row+1]];
+        [cell setComment:[actionCommentArray objectAtIndex:indexPath.row+1]];
+    }
+#endif
     
     
     // Configure the cell...

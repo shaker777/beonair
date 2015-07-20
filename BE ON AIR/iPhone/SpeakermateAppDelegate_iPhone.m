@@ -178,6 +178,16 @@ NSString *const FBSessionStateChangedNotification =
     [[NSUserDefaults standardUserDefaults] setBool:YES forKey:@"com.speakermate.beonair.fullversion"];
     [[NSUserDefaults standardUserDefaults] synchronize];
 #endif
+    
+#ifdef CORPORATE
+    [[NSUserDefaults standardUserDefaults] setBool:YES forKey:@"com.speakermate.beonair.fullversion"];
+    [[NSUserDefaults standardUserDefaults] synchronize];
+#endif
+    
+#ifdef CLIENT
+    [[NSUserDefaults standardUserDefaults] setBool:YES forKey:@"com.speakermate.beonair.fullversion"];
+    [[NSUserDefaults standardUserDefaults] synchronize];
+#endif
 
     //NSLog(@"It's Chinese version");
     /*

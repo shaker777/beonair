@@ -396,8 +396,10 @@ didFailToReceiveAdWithError:(GADRequestError *)error {
 
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
+    
+    NSInteger count = 0;
+    
 #ifdef CN
-    //BOOL fullStatus = [[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.cn.fullversion"];
     BOOL fullStatus = YES;
 #else
     BOOL fullStatus = [[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.fullversion"];
@@ -410,13 +412,23 @@ didFailToReceiveAdWithError:(GADRequestError *)error {
 #ifdef CORPORATE
     fullStatus = YES;
 #endif
+
     if (fullStatus == YES) {
-        return ([actionArray count]-1);
+        count = [actionArray count]-1;
     }
     else {
-        return ([actionArray count]-2);
+        count = [actionArray count]-2;
     }
+    
+#ifdef CLIENT
+    count =  2;
+#endif 
+    
+    return count;
+
 }
+
+
 
 
 - (CGFloat)tableView:(UITableView *)tableView heightForHeaderInSection:(NSInteger)section{
@@ -451,9 +463,16 @@ didFailToReceiveAdWithError:(GADRequestError *)error {
     cell.backgroundColor = [UIColor whiteColor];
     
     [cell setIcon:[actionIconArray objectAtIndex:indexPath.row]];    
-    
     [cell setName:[actionArray objectAtIndex:indexPath.row]];
     [cell setComment:[actionCommentArray objectAtIndex:indexPath.row]];
+    
+#ifdef CLIENT
+    if (indexPath.row == 1) {
+        [cell setIcon:[actionIconArray objectAtIndex:indexPath.row+1]];
+        [cell setName:[actionArray objectAtIndex:indexPath.row+1]];
+        [cell setComment:[actionCommentArray objectAtIndex:indexPath.row+1]];
+    }
+#endif
     
 
 	return cell;
@@ -470,6 +489,12 @@ didFailToReceiveAdWithError:(GADRequestError *)error {
     
     firstViewController.header = [actionArray objectAtIndex:indexPath.row];
     firstViewController.mode = [modeArray objectAtIndex:indexPath.row];
+    
+#ifdef CLIENT
+    if (indexPath.row == 1) {
+        firstViewController.header = [actionArray objectAtIndex:indexPath.row+1];
+        firstViewController.mode = [modeArray objectAtIndex:indexPath.row+1];}
+#endif
 
     if (indexPath.row == 0) {
         [self.navigationController pushViewController:firstViewController animated:YES];
@@ -482,13 +507,7 @@ didFailToReceiveAdWithError:(GADRequestError *)error {
             navigationController.navigationBar.tintColor = BLUE_COLOR;
             navigationController.navigationBar.barStyle = UIStatusBarStyleDefault;
         }
-        /*
-        navigationController.navigationBar.titleTextAttributes=[NSDictionary dictionaryWithObjectsAndKeys:
-                                                              [UIColor darkGrayColor], UITextAttributeTextColor,
-                                                              [UIFont fontWithName:@"HelveticaNeue-Light" size:22], UITextAttributeFont,
-                                                              [UIColor colorWithWhite:0 alpha:1],UITextAttributeTextShadowColor,
-                                                              [NSValue valueWithCGSize:CGSizeMake(0.0,0.0)], UITextAttributeTextShadowOffset, nil];
-        */
+        
         
         [self presentViewController:navigationController animated:YES completion:nil];
     }
