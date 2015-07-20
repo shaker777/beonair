@@ -134,7 +134,7 @@
     }
     */
     //footerView.frame = CGRectMake(0, 60*count-22+(self.view.bounds.size.height-60*count+44)/2-55-25, 320, 110);
-    footerView.frame = CGRectMake(0, self.view.bounds.size.height-110-50, 320, 170);
+    //footerView.frame = CGRectMake(0, self.view.bounds.size.height-110-50, 320, 170);
 
     [super viewWillAppear: animated];
 }
@@ -241,7 +241,7 @@
     // Make the request for a test ad. Put in an identifier for the simulator as
     // well as any devices you want to receive test ads.
     //request.testDevices = [NSArray arrayWithObjects:GAD_SIMULATOR_ID, nil];
-    request.testDevices = [NSArray arrayWithObjects:@"ef4e6e8831940afe8a014ad83304e82b", nil];
+    //request.testDevices = [NSArray arrayWithObjects:@"ef4e6e8831940afe8a014ad83304e82b", nil];
     return request;
 }
 
