@@ -745,6 +745,8 @@
         sessionSetupData = setupData;
         [connection startServer];
         
+        //NSLog(@"SETUP: %@", setupData);
+        
         voteViewController = [[VoteView_iPhone alloc] initWithNibName:@"VoteView_iPhone" bundle:[NSBundle mainBundle]];
         voteViewController.delegate = self;
         secondViewController.voteViewController = voteViewController;
@@ -1411,8 +1413,20 @@
         secondViewController.delegate = self;
         secondViewController.header = header;
         if (indexPath.section == 0) {
+/*
+ #ifdef CLIENT
+ BOOL corporate = [[connection.sessionSetupData objectForKey:@"corporate"] boolValue] ;
+ if (!corporate) {
+ NSLog (@"IT'S NOT CORPORATE VERSION");
+ return;
+ }
+ 
+ #endif
+ 
+ 
+ */
             if ([connection.serverList count] > 0) {
-            
+
                 connection.selectedStream = indexPath.row;
                 [connection connect];
                 
