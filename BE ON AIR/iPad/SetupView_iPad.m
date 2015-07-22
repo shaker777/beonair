@@ -322,6 +322,26 @@
 
 - (void) setupSession
 {
+#ifdef CLIENT
+    BOOL corporate = [[connection.sessionSetupData objectForKey:@"corporate"] boolValue] ;
+    if (!corporate) {
+        // NSLog (@"IT'S NOT CORPORATE VERSION");
+        [self updateServerList];
+        needsActivityIndicator = NO;
+        [setupTable reloadData];
+        
+        CustomAlertView *myAlert = [[CustomAlertView alloc] initWithTitle:nil
+                                                                  message:SMLocalizedString(@"This app can only connect to the stream created by BeOnAir Corporate",nil)
+                                                                 delegate:self
+                                                        cancelButtonTitle:SMLocalizedString(@"Ok",nil)
+                                                        otherButtonTitles:nil];
+        myAlert.tag = 9999;
+        [myAlert show];
+        return;
+    }
+    
+#endif
+    
     sessionSetupData = connection.sessionSetupData;
     [sessionSetupData setObject:[NSNumber numberWithBool:listenLiveLocalRecording] forKey:@"localRecording"];
     audioView.sessionSetupData = sessionSetupData;
@@ -337,13 +357,7 @@
             navigationController.navigationBar.tintColor = BLUE_COLOR;
             navigationController.navigationBar.barStyle = UIStatusBarStyleDefault;
         }
-        /*
-        navigationController.navigationBar.titleTextAttributes=[NSDictionary dictionaryWithObjectsAndKeys:
-                                                                [UIColor darkGrayColor], UITextAttributeTextColor,
-                                                                [UIFont fontWithName:@"HelveticaNeue-Light" size:22], UITextAttributeFont,
-                                                                [UIColor colorWithWhite:0 alpha:1],UITextAttributeTextShadowColor,
-                                                                [NSValue valueWithCGSize:CGSizeMake(0.0,0.0)], UITextAttributeTextShadowOffset, nil];
-        */
+        
         navigationController.modalPresentationStyle = UIModalPresentationFormSheet;
         [self presentViewController:navigationController animated:YES completion:nil];
         

@@ -638,7 +638,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
         //}
     }
     else if ([idString isEqualToString:@"setup"]) {
-        NSLog(@"messageReceived - RECIEVED SETUP: %@", newMessage);
+        //NSLog(@"messageReceived - RECIEVED SETUP: %@", newMessage);
         
         
         
@@ -952,7 +952,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
     NSData* decryptedStringData = [decryptedString dataUsingEncoding:NSUTF8StringEncoding];
     NSMutableDictionary* receivedData = (NSMutableDictionary*)[NSJSONSerialization JSONObjectWithData:decryptedStringData options:0 error:nil];
     
-    NSLog(@"didReadData - RECIEVED SETUP: %@", receivedData);
+    //NSLog(@"didReadData - RECIEVED SETUP: %@", receivedData);
     
     
     [self messageReceived:receivedData];
