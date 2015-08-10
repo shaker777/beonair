@@ -84,7 +84,7 @@
 @property (nonatomic, strong) NSString *streamName;
 @property (nonatomic) BOOL connectStatus;
 @property(nonatomic,readonly) NSMutableDictionary *receivedMessage;
-@property(nonatomic,retain) NSMutableDictionary *sessionSetupData;
+@property(nonatomic,strong) NSMutableDictionary *sessionSetupData;
 @property(nonatomic,readonly) NSDictionary *receivedVotingData;
 @property int countPackets;
 @property (nonatomic) BOOL restoreConnection;
@@ -102,7 +102,7 @@
 
 - (void) closeByUser;
 
-- (void) messageReceived:(NSDictionary *) newMessage;
+- (void) messageReceived:(NSMutableDictionary *) newMessage;
 - (void) sendMessage:(NSDictionary *) newMessage;
 
 - (void)sendVotingData:(NSDictionary *) votingData;

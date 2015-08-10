@@ -64,7 +64,7 @@
     NSMutableArray          *messagesArray;
     NSInteger               messagesCounter;
     VoteView_iPhone         __unsafe_unretained *voteViewController;
-    NSDictionary            __unsafe_unretained *sessionSetupData;
+    NSMutableDictionary            __unsafe_unretained *sessionSetupData;
     AudioPlayer             *audioPlayer;
     NSString                *soundFilePath;
     NSString                *fileName;
@@ -115,7 +115,7 @@
 @property (nonatomic, retain)               AudioController *audioController;
 @property (nonatomic, unsafe_unretained)    MessageView_iPhone *messageViewController;
 @property (nonatomic)                       NSInteger messagesCounter;
-@property (nonatomic, unsafe_unretained)    NSDictionary *sessionSetupData;
+@property (nonatomic, unsafe_unretained)    NSMutableDictionary *sessionSetupData;
 @property (nonatomic)                       BOOL personalHotspotMode;
 @property (nonatomic)                       BOOL votingActive;
 @property (nonatomic)                       int recievedAnswersCount;

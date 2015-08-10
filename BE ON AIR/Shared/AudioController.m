@@ -467,7 +467,8 @@ static OSStatus playbackCallback_Translate(void *inRefCon,
     isRecording = YES;
     outputFilePos = 0;
     cancel = NO;
-    
+
+#warning Sample rate change to 10000
     // ALaw
     myAudioFormat.mSampleRate         = 10000;
     myAudioFormat.mFormatID           = kAudioFormatALaw;

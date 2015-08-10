@@ -227,6 +227,10 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
     */
     [self registerForAudioObjectNotifications];
     
+    
+    //NSString *className = NSStringFromClass([sessionSetupData class]);
+    //NSLog(@"CLASS IN START SERVER: %@", className);
+    
     [sessionSetupData setObject:[NSNumber numberWithInt:[udpSocket_server localPort]] forKey:@"udpPort"];
     
     if ([_mode isEqualToString:@"TRANSLATE"]) {
@@ -564,7 +568,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
 - (void) sendMessage:(NSDictionary *) newMessage
 {
     //сообщение
-    NSDictionary *dictionaryToSend = newMessage;
+    NSMutableDictionary *dictionaryToSend = [NSMutableDictionary dictionaryWithDictionary:newMessage];
     // разделитель пакетов
     NSString *terminatorString = @"\r\n";
     // json из сообщения
@@ -640,12 +644,10 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
     else if ([idString isEqualToString:@"setup"]) {
         //NSLog(@"messageReceived - RECIEVED SETUP: %@", newMessage);
         
-        
-        
         if (subStream == NO) {
             subStream= [[newMessage objectForKey:@"subStream"] boolValue];
             // Process session setup
-            sessionSetupData = newMessage;
+            sessionSetupData = [NSMutableDictionary dictionaryWithDictionary:newMessage];
             if (restoreConnection == NO ){
                 [connectionDelegate setupSession];
             }
@@ -953,7 +955,6 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
     NSMutableDictionary* receivedData = (NSMutableDictionary*)[NSJSONSerialization JSONObjectWithData:decryptedStringData options:0 error:nil];
     
     //NSLog(@"didReadData - RECIEVED SETUP: %@", receivedData);
-    
     
     [self messageReceived:receivedData];
     

@@ -4257,7 +4257,7 @@
 				);
 				PRODUCT_NAME = "BE ON AIR CORPORATE";
 				PROVISIONING_PROFILE = "";
-				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "bf98202f-87c8-4689-942a-d0fa601fcdf8";
+				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "";
 				TARGETED_DEVICE_FAMILY = "1,2";
 				WRAPPER_EXTENSION = app;
 			};
@@ -4293,7 +4293,7 @@
 				);
 				PRODUCT_NAME = "BE ON AIR CORPORATE";
 				PROVISIONING_PROFILE = "";
-				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "ea8ad051-ae23-45cd-9cef-97c159cfb30c";
+				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "";
 				TARGETED_DEVICE_FAMILY = "1,2";
 				WRAPPER_EXTENSION = app;
 			};
@@ -4365,7 +4365,7 @@
 				);
 				PRODUCT_NAME = "BE ON AIR CLIENT";
 				PROVISIONING_PROFILE = "";
-				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "7d7f1049-800a-4d6e-800e-2377504c11a7";
+				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "7d4d5ff5-a4fd-4ac2-b598-ea297bf9b59d";
 				TARGETED_DEVICE_FAMILY = "1,2";
 				WRAPPER_EXTENSION = app;
 			};
