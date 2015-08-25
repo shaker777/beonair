@@ -116,58 +116,6 @@
     myVolumeView.showsRouteButton = NO;
     
     
-    // Setup First Level Meter
-    
-    firstLevelMeterView = [[UIView alloc] initWithFrame:CGRectMake(255, 35, 50, 35)];
-    
-    if ([mode isEqualToString:@"TRANSLATE"]) {
-        firstLevelMeterView = [[UIView alloc] initWithFrame:CGRectMake(255, 35, 50, 14)];
-    }
-    UIImageView *grayLevel = [[UIImageView alloc] initWithFrame:CGRectMake(0, 0, 50, 32)];
-    grayLevel.image = [UIImage imageNamed:@"LevelMeter-gray.png"];
-    grayLevel.alpha = 0.25;
-
-    greenLevel1 = [[UIImageView alloc] initWithFrame:CGRectMake(0, 0, 50, 32)];
-    greenLevel1.image = [UIImage imageNamed:@"LevelMeter-green.png"];
-    
-    [firstLevelMeterView addSubview:grayLevel];
-    [firstLevelMeterView addSubview:greenLevel1];
-    [self.view addSubview:firstLevelMeterView];
-    
-    UIImage *_maskingImage = [UIImage imageNamed:@"LevelMeter-mask.png"];
-    CALayer *_maskingLayer = [CALayer layer];
-    _maskingLayer.frame = firstLevelMeterView.bounds;
-    [_maskingLayer setContents:(id)[_maskingImage CGImage]];
-    [firstLevelMeterView.layer setMask:_maskingLayer];
-    
-    
-    // Second Level Meter
-    if ([mode isEqualToString:@"TRANSLATE"]) {
-    secondLevelMeterView = [[UIView alloc] initWithFrame:CGRectMake(255, 53, 50, 14)];
-    
-    UIImageView *secondGrayLevel = [[UIImageView alloc] initWithFrame:CGRectMake(0, 0, 50, 32)];
-    secondGrayLevel.image = [UIImage imageNamed:@"LevelMeter-gray.png"];
-    secondGrayLevel.alpha = 0.25;
-    
-    greenLevel2 = [[UIImageView alloc] initWithFrame:CGRectMake(0, 0, 50, 32)];
-    greenLevel2.image = [UIImage imageNamed:@"LevelMeter-blue.png"];
-    
-    [secondLevelMeterView addSubview:secondGrayLevel];
-    [secondLevelMeterView addSubview:greenLevel2];
-     
-    [self.view addSubview:secondLevelMeterView];
-    
-    UIImage *_secondMaskingImage = [UIImage imageNamed:@"LevelMeter-mask.png"];
-    CALayer *_secondMaskingLayer = [CALayer layer];
-    _secondMaskingLayer.frame = secondLevelMeterView.bounds;
-    [_secondMaskingLayer setContents:(id)[_secondMaskingImage CGImage]];
-    [secondLevelMeterView.layer setMask:_secondMaskingLayer];
-    
-    //bigButtonBg.hidden = NO;
-    }
-    
-    
-    
     
     // Setup action table array
     
@@ -180,24 +128,6 @@
         [actionArray addObject:SMLocalizedString(@"Voting", nil)];
     }
     
-    
-    // Position buttons
-    
-    micButton.frame = CGRectMake(78, 195, 165, 165);
-    //bigButtonBg.frame = CGRectMake(78, 195, 165, 165);
-    
-    playButton.frame = CGRectMake(105, 210, 110, 110);
-    rewindButton.frame = CGRectMake(10, 222, 85, 85);
-    forwardButton.frame = CGRectMake(225, 222, 85, 85);
-    
-    if (IS_IPHONE5){
-        micButton.frame = CGRectMake(78, 195+44, 165, 165);
-        //bigButtonBg.frame = CGRectMake(78, 195+44, 165, 165);
-        
-        playButton.frame = CGRectMake(105, 210+44, 115, 115);
-        rewindButton.frame = CGRectMake(10, 222+44, 85, 85);
-        forwardButton.frame = CGRectMake(225, 222+44, 85, 85);
-    }
     
     
     // Init images for buttons
@@ -262,7 +192,7 @@
 
     if ([mode isEqualToString:@"LISTEN_LIVE"]) {
         
-        actionTable.frame = CGRectMake(0, 145, 320, 40);
+        //actionTable.frame = CGRectMake(0, 145, 320, 40);
         
         micButton.hidden = YES;
         
@@ -327,7 +257,7 @@
     
     if ([mode isEqualToString:@"SPEAK"]) {
         
-        actionTable.frame = CGRectMake(0, 145, 320, 80);
+        //actionTable.frame = CGRectMake(0, 145, 320, 80);
         
        // bigButtonBg.hidden = NO;
         
@@ -348,21 +278,6 @@
         infoLabel.text = infoLabelString;
         messagesArray = [[NSMutableArray alloc] init];
         
-        // Reposition buttons
-        /*
-        if ([actionArray count] == 1) {
-            micButton.frame = CGRectMake(78, 220, 165, 165);
-            if (IS_IPHONE5){
-                micButton.frame = CGRectMake(78, 220+44, 165, 165);
-            }
-        }
-         */
-        micButton.frame = CGRectMake(78, 220+22, 165, 165);
-        //bigButtonBg.frame = CGRectMake(78, 220+22, 165, 165);
-        if (IS_IPHONE5){
-            micButton.frame = CGRectMake(78, 220+44+22, 165, 165);
-           // bigButtonBg.frame = CGRectMake(78, 220+44+22, 165, 165);
-        }
         
         
         onAirLabel.hidden = NO;
@@ -427,6 +342,8 @@
 - (void) viewWillAppear:(BOOL)animated
 {
     ////NSLog (@"Dropbox linked from audio view: %@",[NSString stringWithFormat:@"%@",[NSNumber numberWithBool:[[DBSession sharedSession] isLinked]]]);
+    [self setupLevelMeters];
+    [self positionButtons];
     [actionTable reloadData];
 }
 
@@ -435,6 +352,86 @@
     [super viewDidAppear: animated];
     [[UIApplication sharedApplication] beginReceivingRemoteControlEvents];
     [self becomeFirstResponder];
+    
+    //[self setupLevelMeters];
+    //[self positionButtons];
+    
+}
+
+-(void) positionButtons {
+    float vshift = 50;
+    float hshift = 70;
+    
+    if ([mode isEqualToString:@"SPEAK"]) {
+        vshift = 100;
+    }
+    
+    if ([mode isEqualToString:@"LISTEN_SAVED"]) {
+        vshift = 75;
+    }
+    
+    
+    if (self.view.frame.size.width == 320) {
+        hshift = 50;
+    }
+    
+    micButton.center = CGPointMake(self.view.frame.size.width/2, self.view.frame.size.height/2+vshift);
+    
+    playButton.center = CGPointMake(self.view.frame.size.width/2, self.view.frame.size.height/2+vshift);
+    rewindButton.center = CGPointMake(hshift, self.view.frame.size.height/2+vshift);
+    forwardButton.center = CGPointMake(self.view.frame.size.width-hshift, self.view.frame.size.height/2+vshift);
+}
+
+-(void) setupLevelMeters {
+    
+    // Setup First Level Meter
+    
+    firstLevelMeterView = [[UIView alloc] initWithFrame:CGRectMake(self.view.frame.size.width-65, 35, 50, 35)];
+    
+    if ([mode isEqualToString:@"TRANSLATE"]) {
+        firstLevelMeterView = [[UIView alloc] initWithFrame:CGRectMake(self.view.frame.size.width-65, 35, 50, 14)];
+    }
+    UIImageView *grayLevel = [[UIImageView alloc] initWithFrame:CGRectMake(0, 0, 50, 32)];
+    grayLevel.image = [UIImage imageNamed:@"LevelMeter-gray.png"];
+    grayLevel.alpha = 0.25;
+    
+    greenLevel1 = [[UIImageView alloc] initWithFrame:CGRectMake(0, 0, 50, 32)];
+    greenLevel1.image = [UIImage imageNamed:@"LevelMeter-green.png"];
+    
+    [firstLevelMeterView addSubview:grayLevel];
+    [firstLevelMeterView addSubview:greenLevel1];
+    [self.view addSubview:firstLevelMeterView];
+    
+    UIImage *_maskingImage = [UIImage imageNamed:@"LevelMeter-mask.png"];
+    CALayer *_maskingLayer = [CALayer layer];
+    _maskingLayer.frame = firstLevelMeterView.bounds;
+    [_maskingLayer setContents:(id)[_maskingImage CGImage]];
+    [firstLevelMeterView.layer setMask:_maskingLayer];
+    
+    
+    // Second Level Meter
+    if ([mode isEqualToString:@"TRANSLATE"]) {
+        secondLevelMeterView = [[UIView alloc] initWithFrame:CGRectMake(self.view.frame.size.width-65, 53, 50, 14)];
+        
+        UIImageView *secondGrayLevel = [[UIImageView alloc] initWithFrame:CGRectMake(0, 0, 50, 32)];
+        secondGrayLevel.image = [UIImage imageNamed:@"LevelMeter-gray.png"];
+        secondGrayLevel.alpha = 0.25;
+        
+        greenLevel2 = [[UIImageView alloc] initWithFrame:CGRectMake(0, 0, 50, 32)];
+        greenLevel2.image = [UIImage imageNamed:@"LevelMeter-blue.png"];
+        
+        [secondLevelMeterView addSubview:secondGrayLevel];
+        [secondLevelMeterView addSubview:greenLevel2];
+        
+        [self.view addSubview:secondLevelMeterView];
+        
+        UIImage *_secondMaskingImage = [UIImage imageNamed:@"LevelMeter-mask.png"];
+        CALayer *_secondMaskingLayer = [CALayer layer];
+        _secondMaskingLayer.frame = secondLevelMeterView.bounds;
+        [_secondMaskingLayer setContents:(id)[_secondMaskingImage CGImage]];
+        [secondLevelMeterView.layer setMask:_secondMaskingLayer];
+        
+    }
     
 }
 

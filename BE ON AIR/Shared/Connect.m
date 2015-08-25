@@ -155,18 +155,21 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
 #pragma mark Print setup info
 -(void) printSetupInfo
 {
-    //NSLog (@"Session setup:");
-    //NSLog (@"Stream name: %@",[sessionSetupData objectForKey:@"streamName"]);
-    //NSLog (@"LocalRecording: %@",[NSString stringWithFormat:@"%@",[NSNumber numberWithBool:[[sessionSetupData objectForKey:@"localRecording"] boolValue]]]);
-    //NSLog (@"AllowRecording: %@",[NSString stringWithFormat:@"%@",[NSNumber numberWithBool:[[sessionSetupData objectForKey:@"allowRecording"] boolValue]]]);
-    //NSLog (@"AccessByPasscode: %@",[NSString stringWithFormat:@"%@",[NSNumber numberWithBool:[[sessionSetupData objectForKey:@"accessByPasscode"] boolValue]]]);
-    //NSLog (@"Passcode: %@",[sessionSetupData objectForKey:@"passcode"]);
-    //NSLog (@"Multicast: %@",[NSString stringWithFormat:@"%@",[NSNumber numberWithBool:[[sessionSetupData objectForKey:@"multicast"] boolValue]]]);
-    //NSLog (@"UDP port: %@",[NSString stringWithFormat:@"%@",[NSNumber numberWithInt:[[sessionSetupData objectForKey:@"udpPort"] integerValue]]]);
+    /*
+    NSLog (@"Session setup:");
+    NSLog (@"Stream name: %@",[sessionSetupData objectForKey:@"streamName"]);
+    NSLog (@"LocalRecording: %@",[NSString stringWithFormat:@"%@",[NSNumber numberWithBool:[[sessionSetupData objectForKey:@"localRecording"] boolValue]]]);
+    NSLog (@"AllowRecording: %@",[NSString stringWithFormat:@"%@",[NSNumber numberWithBool:[[sessionSetupData objectForKey:@"allowRecording"] boolValue]]]);
+    NSLog (@"AccessByPasscode: %@",[NSString stringWithFormat:@"%@",[NSNumber numberWithBool:[[sessionSetupData objectForKey:@"accessByPasscode"] boolValue]]]);
+    NSLog (@"Passcode: %@",[sessionSetupData objectForKey:@"passcode"]);
+    NSLog (@"Multicast: %@",[NSString stringWithFormat:@"%@",[NSNumber numberWithBool:[[sessionSetupData objectForKey:@"multicast"] boolValue]]]);
+    NSLog (@"UDP port: %@",[NSString stringWithFormat:@"%@",[NSNumber numberWithInt:[[sessionSetupData objectForKey:@"udpPort"] integerValue]]]);
     
-    //NSLog (@"Substream: %@",[NSString stringWithFormat:@"%@",[NSNumber numberWithBool:[[sessionSetupData objectForKey:@"subStream"] boolValue]]]);
-    //NSLog (@"Speaker host: %@",[sessionSetupData objectForKey:@"speakerHost"]);
-    //NSLog (@"Speaker port: %@",[NSString stringWithFormat:@"%@",[NSNumber numberWithInt:[[sessionSetupData objectForKey:@"speakerPort"] integerValue]]]);
+    NSLog (@"Substream: %@",[NSString stringWithFormat:@"%@",[NSNumber numberWithBool:[[sessionSetupData objectForKey:@"subStream"] boolValue]]]);
+    NSLog (@"Speaker host: %@",[sessionSetupData objectForKey:@"speakerHost"]);
+    NSLog (@"Speaker port: %@",[NSString stringWithFormat:@"%@",[NSNumber numberWithInt:[[sessionSetupData objectForKey:@"speakerPort"] integerValue]]]);
+    
+    */
 }
 
 

@@ -61,7 +61,7 @@
     footerView.frame = CGRectMake(0, self.view.bounds.size.height-50, 320, 40);
     [self.view addSubview:footerView];
     
-    actionTable.rowHeight = 60;
+    //actionTable.rowHeight = 60;
     actionTable.backgroundColor = [UIColor clearColor];
 
     selectedRow = 0;

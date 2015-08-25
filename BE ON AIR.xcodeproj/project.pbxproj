@@ -569,6 +569,21 @@
 		9571AB4D1B11A19C007DFA93 /* FilesView_iPad.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9571AB491B11A19C007DFA93 /* FilesView_iPad.xib */; };
 		9571AB4E1B11A19C007DFA93 /* FilesView_iPad.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9571AB491B11A19C007DFA93 /* FilesView_iPad.xib */; };
 		9571AB4F1B11A19C007DFA93 /* FilesView_iPad.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9571AB491B11A19C007DFA93 /* FilesView_iPad.xib */; };
+		95743FD61B8B1D5200B819DD /* Roboto-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 95743FD31B8B1D5200B819DD /* Roboto-Light.ttf */; };
+		95743FD71B8B1D5200B819DD /* Roboto-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 95743FD31B8B1D5200B819DD /* Roboto-Light.ttf */; };
+		95743FD81B8B1D5200B819DD /* Roboto-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 95743FD31B8B1D5200B819DD /* Roboto-Light.ttf */; };
+		95743FD91B8B1D5200B819DD /* Roboto-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 95743FD31B8B1D5200B819DD /* Roboto-Light.ttf */; };
+		95743FDA1B8B1D5200B819DD /* Roboto-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 95743FD31B8B1D5200B819DD /* Roboto-Light.ttf */; };
+		95743FDB1B8B1D5200B819DD /* Roboto-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 95743FD41B8B1D5200B819DD /* Roboto-Medium.ttf */; };
+		95743FDC1B8B1D5200B819DD /* Roboto-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 95743FD41B8B1D5200B819DD /* Roboto-Medium.ttf */; };
+		95743FDD1B8B1D5200B819DD /* Roboto-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 95743FD41B8B1D5200B819DD /* Roboto-Medium.ttf */; };
+		95743FDE1B8B1D5200B819DD /* Roboto-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 95743FD41B8B1D5200B819DD /* Roboto-Medium.ttf */; };
+		95743FDF1B8B1D5200B819DD /* Roboto-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 95743FD41B8B1D5200B819DD /* Roboto-Medium.ttf */; };
+		95743FE01B8B1D5200B819DD /* Roboto-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 95743FD51B8B1D5200B819DD /* Roboto-Regular.ttf */; };
+		95743FE11B8B1D5200B819DD /* Roboto-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 95743FD51B8B1D5200B819DD /* Roboto-Regular.ttf */; };
+		95743FE21B8B1D5200B819DD /* Roboto-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 95743FD51B8B1D5200B819DD /* Roboto-Regular.ttf */; };
+		95743FE31B8B1D5200B819DD /* Roboto-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 95743FD51B8B1D5200B819DD /* Roboto-Regular.ttf */; };
+		95743FE41B8B1D5200B819DD /* Roboto-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 95743FD51B8B1D5200B819DD /* Roboto-Regular.ttf */; };
 		957734861A14AEF200521E22 /* README.txt in Resources */ = {isa = PBXBuildFile; fileRef = 957734821A14AEF100521E22 /* README.txt */; };
 		957734871A14AEF200521E22 /* README.txt in Resources */ = {isa = PBXBuildFile; fileRef = 957734821A14AEF100521E22 /* README.txt */; };
 		957734881A14AEF200521E22 /* README.txt in Resources */ = {isa = PBXBuildFile; fileRef = 957734821A14AEF100521E22 /* README.txt */; };
@@ -1411,6 +1426,9 @@
 		9571AB471B11A19C007DFA93 /* FilesView_iPad.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FilesView_iPad.h; sourceTree = "<group>"; };
 		9571AB481B11A19C007DFA93 /* FilesView_iPad.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FilesView_iPad.m; sourceTree = "<group>"; };
 		9571AB491B11A19C007DFA93 /* FilesView_iPad.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = FilesView_iPad.xib; sourceTree = "<group>"; };
+		95743FD31B8B1D5200B819DD /* Roboto-Light.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Roboto-Light.ttf"; sourceTree = "<group>"; };
+		95743FD41B8B1D5200B819DD /* Roboto-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Roboto-Medium.ttf"; sourceTree = "<group>"; };
+		95743FD51B8B1D5200B819DD /* Roboto-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Roboto-Regular.ttf"; sourceTree = "<group>"; };
 		95763A9A17C90EF4000CA478 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/Localizable.strings; sourceTree = "<group>"; };
 		957734751A14AEF100521E22 /* GADAdMobExtras.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GADAdMobExtras.h; sourceTree = "<group>"; };
 		957734761A14AEF100521E22 /* GADAdNetworkExtras.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GADAdNetworkExtras.h; sourceTree = "<group>"; };
@@ -1999,6 +2017,7 @@
 		9567886C1580D7E1003BF279 /* Supporting Files */ = {
 			isa = PBXGroup;
 			children = (
+				95743FD21B8B1D5200B819DD /* Fonts */,
 				95CCEBF518104077005AD925 /* BE ON AIR PRO-Info.plist */,
 				959B721917E507DA00BE3E3E /* BE ON AIR CN-Info.plist */,
 				958A56EB17C1E91500B71456 /* main.m */,
@@ -2010,6 +2029,17 @@
 			);
 			name = "Supporting Files";
 			sourceTree = "<group>";
+		};
+		95743FD21B8B1D5200B819DD /* Fonts */ = {
+			isa = PBXGroup;
+			children = (
+				95743FD31B8B1D5200B819DD /* Roboto-Light.ttf */,
+				95743FD41B8B1D5200B819DD /* Roboto-Medium.ttf */,
+				95743FD51B8B1D5200B819DD /* Roboto-Regular.ttf */,
+			);
+			name = Fonts;
+			path = "BE ON AIR/Fonts";
+			sourceTree = SOURCE_ROOT;
 		};
 		957734611A14AEF100521E22 /* GoogleMobileAdsSdkiOS-6.12.2 */ = {
 			isa = PBXGroup;
@@ -2617,6 +2647,7 @@
 				950F363B180FF69E00F7BEE2 /* bar-button-arrow@2x.png in Resources */,
 				950F363C180FF69E00F7BEE2 /* bar-button-bg-left.png in Resources */,
 				950F363D180FF69E00F7BEE2 /* bar-button-bg-left@2x.png in Resources */,
+				95743FE21B8B1D5200B819DD /* Roboto-Regular.ttf in Resources */,
 				950F363E180FF69E00F7BEE2 /* bar-button-bg-right.png in Resources */,
 				950F363F180FF69E00F7BEE2 /* bar-button-bg-right@2x.png in Resources */,
 				950F3640180FF69E00F7BEE2 /* bar-button-close.png in Resources */,
@@ -2715,6 +2746,7 @@
 				9571AB4F1B11A19C007DFA93 /* FilesView_iPad.xib in Resources */,
 				950F36AA180FF69E00F7BEE2 /* messages_sendView_button.png in Resources */,
 				950F36AB180FF69E00F7BEE2 /* messages_sendView_button@2x.png in Resources */,
+				95743FD81B8B1D5200B819DD /* Roboto-Light.ttf in Resources */,
 				950F36AC180FF69E00F7BEE2 /* navbar.png in Resources */,
 				950F36AD180FF69E00F7BEE2 /* navbar@2x.png in Resources */,
 				950F36AE180FF69E00F7BEE2 /* progress_end.png in Resources */,
@@ -2778,6 +2810,7 @@
 				950F36EB180FF69E00F7BEE2 /* SavedDataView_iPhone.xib in Resources */,
 				950F36EC180FF69E00F7BEE2 /* SecondView_iPhone.xib in Resources */,
 				950F36ED180FF69E00F7BEE2 /* SettingsView_iPhone.xib in Resources */,
+				95743FDD1B8B1D5200B819DD /* Roboto-Medium.ttf in Resources */,
 				950F36EE180FF69E00F7BEE2 /* StoreView_iPhone.xib in Resources */,
 				950F36EF180FF69E00F7BEE2 /* VoteDetailsView_iPhone.xib in Resources */,
 				950F36F0180FF69E00F7BEE2 /* VoteResultView_iPhone.xib in Resources */,
@@ -2812,6 +2845,7 @@
 				9531FA7917DEF3CD00941A5B /* bar-button-bg-left@2x.png in Resources */,
 				9531FA7A17DEF3CD00941A5B /* bar-button-bg-right.png in Resources */,
 				9531FA7B17DEF3CD00941A5B /* bar-button-bg-right@2x.png in Resources */,
+				95743FE11B8B1D5200B819DD /* Roboto-Regular.ttf in Resources */,
 				9531FA7C17DEF3CD00941A5B /* bar-button-close.png in Resources */,
 				9531FA7D17DEF3CD00941A5B /* bar-button-close@2x.png in Resources */,
 				9531FA7E17DEF3CD00941A5B /* bar-button-done.png in Resources */,
@@ -2910,6 +2944,7 @@
 				9571AB4E1B11A19C007DFA93 /* FilesView_iPad.xib in Resources */,
 				9531FAE217DEF3CD00941A5B /* LevelMeter-mask@2x.png in Resources */,
 				9531FAE317DEF3CD00941A5B /* messages_sendView_bg.png in Resources */,
+				95743FD71B8B1D5200B819DD /* Roboto-Light.ttf in Resources */,
 				9531FAE417DEF3CD00941A5B /* messages_sendView_bg@2x.png in Resources */,
 				9531FAE517DEF3CD00941A5B /* messages_sendView_button.png in Resources */,
 				9531FAE617DEF3CD00941A5B /* messages_sendView_button@2x.png in Resources */,
@@ -2973,6 +3008,7 @@
 				9531FB1E17DEF3CD00941A5B /* LanguageView_iPhone.xib in Resources */,
 				9531FB1F17DEF3CD00941A5B /* MainWindow.xib in Resources */,
 				9531FB2017DEF3CD00941A5B /* MessageView_iPhone.xib in Resources */,
+				95743FDC1B8B1D5200B819DD /* Roboto-Medium.ttf in Resources */,
 				9532BED0189014A400AC00F1 /* bar-button-star.png in Resources */,
 				9531FB2117DEF3CD00941A5B /* RootView_iPhone.xib in Resources */,
 				9531FB2217DEF3CD00941A5B /* SavedDataView_iPhone.xib in Resources */,
@@ -3007,6 +3043,7 @@
 				958A57FF17C1EA1A00B71456 /* bar-button-arrow@2x.png in Resources */,
 				958A580017C1EA1A00B71456 /* bar-button-bg-left.png in Resources */,
 				958A580117C1EA1A00B71456 /* bar-button-bg-left@2x.png in Resources */,
+				95743FE01B8B1D5200B819DD /* Roboto-Regular.ttf in Resources */,
 				958A580217C1EA1A00B71456 /* bar-button-bg-right.png in Resources */,
 				958A580317C1EA1A00B71456 /* bar-button-bg-right@2x.png in Resources */,
 				958A580417C1EA1A00B71456 /* bar-button-close.png in Resources */,
@@ -3105,6 +3142,7 @@
 				9571AB4D1B11A19C007DFA93 /* FilesView_iPad.xib in Resources */,
 				958A586D17C1EA1A00B71456 /* messages_sendView_button.png in Resources */,
 				958A586E17C1EA1A00B71456 /* messages_sendView_button@2x.png in Resources */,
+				95743FD61B8B1D5200B819DD /* Roboto-Light.ttf in Resources */,
 				958A586F17C1EA1A00B71456 /* navbar.png in Resources */,
 				958A587017C1EA1A00B71456 /* navbar@2x.png in Resources */,
 				958A587117C1EA1A00B71456 /* progress_end.png in Resources */,
@@ -3168,6 +3206,7 @@
 				958A590917C1EA3600B71456 /* SavedDataView_iPhone.xib in Resources */,
 				958A590B17C1EA3600B71456 /* SecondView_iPhone.xib in Resources */,
 				958A590D17C1EA3600B71456 /* SettingsView_iPhone.xib in Resources */,
+				95743FDB1B8B1D5200B819DD /* Roboto-Medium.ttf in Resources */,
 				958A591017C1EA3600B71456 /* StoreView_iPhone.xib in Resources */,
 				958A591217C1EA3600B71456 /* VoteDetailsView_iPhone.xib in Resources */,
 				958A591417C1EA3600B71456 /* VoteResultView_iPhone.xib in Resources */,
@@ -3221,6 +3260,7 @@
 				95F9DDE41B5CF00F00DA6E35 /* bg_action_cell@2x.png in Resources */,
 				95F9DDE51B5CF00F00DA6E35 /* bg_slider.png in Resources */,
 				95F9DDE61B5CF00F00DA6E35 /* bg_slider@2x.png in Resources */,
+				95743FDE1B8B1D5200B819DD /* Roboto-Medium.ttf in Resources */,
 				95F9DDE71B5CF00F00DA6E35 /* button-start.png in Resources */,
 				95F9DDE81B5CF00F00DA6E35 /* Default-Landscape-Full@2x.png in Resources */,
 				95F9DDE91B5CF00F00DA6E35 /* button-start@2x.png in Resources */,
@@ -3249,6 +3289,7 @@
 				95F9DE001B5CF00F00DA6E35 /* Default-Portrait.png in Resources */,
 				95F9DE011B5CF00F00DA6E35 /* Default-Portrait@2x.png in Resources */,
 				95F9DE021B5CF00F00DA6E35 /* Default.png in Resources */,
+				95743FE31B8B1D5200B819DD /* Roboto-Regular.ttf in Resources */,
 				95F9DE031B5CF00F00DA6E35 /* Default@2x.png in Resources */,
 				95F9DE041B5CF00F00DA6E35 /* edit.png in Resources */,
 				95F9DE051B5CF00F00DA6E35 /* edit@2x.png in Resources */,
@@ -3346,6 +3387,7 @@
 				95F9DE621B5CF00F00DA6E35 /* LanguageView_iPad.xib in Resources */,
 				95F9DE631B5CF00F00DA6E35 /* MainWindow-iPad.xib in Resources */,
 				95F9DE641B5CF00F00DA6E35 /* MessageView_iPad.xib in Resources */,
+				95743FD91B8B1D5200B819DD /* Roboto-Light.ttf in Resources */,
 				95F9DE651B5CF00F00DA6E35 /* PasswordView_iPad.xib in Resources */,
 				95F9DE661B5CF00F00DA6E35 /* RootView_iPad.xib in Resources */,
 				95F9DE671B5CF00F00DA6E35 /* SavedDataView_iPad.xib in Resources */,
@@ -3417,6 +3459,7 @@
 				95F9DF041B5D0A4800DA6E35 /* bg_action_cell@2x.png in Resources */,
 				95F9DF051B5D0A4800DA6E35 /* bg_slider.png in Resources */,
 				95F9DF061B5D0A4800DA6E35 /* bg_slider@2x.png in Resources */,
+				95743FDF1B8B1D5200B819DD /* Roboto-Medium.ttf in Resources */,
 				95F9DF071B5D0A4800DA6E35 /* button-start.png in Resources */,
 				95F9DF081B5D0A4800DA6E35 /* Default-Landscape-Full@2x.png in Resources */,
 				95F9DF091B5D0A4800DA6E35 /* button-start@2x.png in Resources */,
@@ -3445,6 +3488,7 @@
 				95F9DF201B5D0A4800DA6E35 /* Default-Portrait.png in Resources */,
 				95F9DF211B5D0A4800DA6E35 /* Default-Portrait@2x.png in Resources */,
 				95F9DF221B5D0A4800DA6E35 /* Default.png in Resources */,
+				95743FE41B8B1D5200B819DD /* Roboto-Regular.ttf in Resources */,
 				95F9DF231B5D0A4800DA6E35 /* Default@2x.png in Resources */,
 				95F9DF241B5D0A4800DA6E35 /* edit.png in Resources */,
 				95F9DF251B5D0A4800DA6E35 /* edit@2x.png in Resources */,
@@ -3542,6 +3586,7 @@
 				95F9DF811B5D0A4800DA6E35 /* Default-Portrait-Full.png in Resources */,
 				95F9DF821B5D0A4800DA6E35 /* LanguageView_iPad.xib in Resources */,
 				95F9DF831B5D0A4800DA6E35 /* MainWindow-iPad.xib in Resources */,
+				95743FDA1B8B1D5200B819DD /* Roboto-Light.ttf in Resources */,
 				95F9DF841B5D0A4800DA6E35 /* MessageView_iPad.xib in Resources */,
 				95F9DF851B5D0A4800DA6E35 /* PasswordView_iPad.xib in Resources */,
 				95F9DF861B5D0A4800DA6E35 /* RootView_iPad.xib in Resources */,
