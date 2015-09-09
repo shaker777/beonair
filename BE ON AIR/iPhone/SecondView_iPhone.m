@@ -377,9 +377,9 @@
     
     micButton.center = CGPointMake(self.view.frame.size.width/2, self.view.frame.size.height/2+vshift);
     
-    playButton.center = CGPointMake(self.view.frame.size.width/2, self.view.frame.size.height/2+vshift);
-    rewindButton.center = CGPointMake(hshift, self.view.frame.size.height/2+vshift);
-    forwardButton.center = CGPointMake(self.view.frame.size.width-hshift, self.view.frame.size.height/2+vshift);
+    playButton.center = CGPointMake(self.view.frame.size.width/2, self.view.frame.size.height/2+vshift-30);
+    rewindButton.center = CGPointMake(hshift, self.view.frame.size.height/2+vshift-30);
+    forwardButton.center = CGPointMake(self.view.frame.size.width-hshift, self.view.frame.size.height/2+vshift-30);
 }
 
 -(void) setupLevelMeters {
