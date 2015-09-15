@@ -10,6 +10,7 @@
 #import "GCDAsyncSocket.h"
 #import "GCDAsyncUdpSocket.h"
 #import "NSString+Crypt.h"
+#import <SystemConfiguration/CaptiveNetwork.h>
 
 
 #include <ifaddrs.h>
@@ -31,7 +32,7 @@
 
 
 #warning Check for the correct KEY
-
+/*
 // Test
 static NSString* KEY =
 @"MIIEowIBAAKCAQEAu8nYSXWp8X284IAf9cXhN6JBKwrPBSGcZ1HnPt7oPMtjfKJ3\
@@ -59,11 +60,11 @@ Jn1V26MJy3TUA13NgL7E/j08LEExBGDRoGMCyntAew7GRmcT+V7+jObZ000zZGh7\
 r/GEtwKBgFYV90keMZSRrLGwZxkg+JgHTdOGStZvg2thXa/3p3Xive+fawtPe6tE\
 S+SebpJJqeW3XRaAKfp5ShDEW4K7tSoLr+n5dbayUf+UGFJiExpxFkhQEniNvnYq\
 NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
-
+*/
 
 
 // Production
-/*
+
 static NSString* KEY =
 @"MIOEowIKLAKCNQEAu8nYSXWp8X225IAf9dXhN3JBKwePBSGcZ1HnPt7oPMtjfKJ3\
 N5NlljiBqJGOSyRAq/+2TT+sdFgxjo8ZhCr5DRvqg9tpKHCMnjjJ2WmNvo+FjWSC\
@@ -90,13 +91,27 @@ Jn1V26MJy3TUA13NgL7E/j08LEExBGDRoGMCyntAew7GRmcT+V7+jObZ000zZGh7\
 r/GEtwKBgFYV90keMZSRrLGwZxkg+JgHTdOGStZvg2thXa/3p3Xive+fawtPe6tE\
 S+SebpJJqeW3XRaAKfp5ShDEW4K7tSoLr+n5dbayUf+UGFJiExpxFkhQEniNvnYq\
 NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
-*/
+
 
 @implementation Connect
 @synthesize _mode, selectedStream, connectionDelegate, serverList, connectedSockets, connectStatus, receivedMessage, streamName, sessionSetupData, countPackets, restoreConnection, reconnectTimer, personalHotspotMode, receivedVotingData, onAir;
 
 
 #pragma mark Check IP
+
+- (NSString *)currentWifiName {
+    // Does not work on the simulator.
+    NSString *ssid = nil;
+    NSArray *ifs = (__bridge_transfer id)CNCopySupportedInterfaces();
+    for (NSString *ifnam in ifs) {
+        NSDictionary *info = (__bridge_transfer id)CNCopyCurrentNetworkInfo((__bridge CFStringRef)ifnam);
+        NSLog(@"NETWORK INFO: %@", info);
+        if (info[@"SSID"]) {
+            ssid = info[@"SSID"];
+        }
+    }
+    return ssid;
+}
 
 - (NSString *) localWiFiIPAddress
 {

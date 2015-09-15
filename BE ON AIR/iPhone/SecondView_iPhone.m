@@ -261,6 +261,11 @@
         
        // bigButtonBg.hidden = NO;
         
+        //NSLog(@"BOOO: %@", self.wifiNameString);
+        if (self.wifiNameString) {
+            streamNameLabel.text = [NSString stringWithFormat:@"%@ (%@)",streamNameString, self.wifiNameString];}
+        
+        
         votingActive = NO;
         recievedAnswersCount = 0;
         

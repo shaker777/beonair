@@ -115,6 +115,8 @@
 
 - (void) monitorOnAirStatus;
 
+- (NSString *)currentWifiName;
+
 
 @end
 

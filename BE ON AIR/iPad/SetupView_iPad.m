@@ -702,6 +702,8 @@
         connection.streamName = streamNameString;
         connection.sessionSetupData = setupData;
         sessionSetupData = setupData;
+    
+        
         [connection startServer];
         
     }
@@ -746,6 +748,9 @@
     audioView.messageViewController = messageViewController;
     audioView.voteViewController = voteViewController;
     audioView.sessionSetupData = setupData;
+    
+    NSString *wifiname =[connection currentWifiName];
+    audioView.wifiNameString =wifiname;
     
     
     if (![mode isEqualToString:@"TRANSLATE"]) {

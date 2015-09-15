@@ -110,6 +110,7 @@
     
     connection = [[Connect alloc] init];
     connection.connectionDelegate = self;
+
     
     if ([mode isEqualToString:@"LISTEN"]) {
         listenModeView.hidden = NO;
@@ -748,6 +749,7 @@
                 return;
             }
         }
+    
         
 
         NSString * passCheck = [setupData objectForKey:@"passcode"];
@@ -812,6 +814,11 @@
     secondViewController.messageViewController = messageViewController;
     secondViewController.voteViewController = voteViewController;
     secondViewController.sessionSetupData = setupData;
+    
+    NSString *wifiname =[connection currentWifiName];
+    secondViewController.wifiNameString =wifiname;
+    
+    
     
 
     if (![mode isEqualToString:@"TRANSLATE"]) {

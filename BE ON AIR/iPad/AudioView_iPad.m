@@ -342,6 +342,11 @@
         
         actionTable.frame = CGRectMake(0, 145, 540, 80);
         
+        if (self.wifiNameString) {
+            streamNameLabel.text = [NSString stringWithFormat:@"%@ (%@)",streamNameString, self.wifiNameString];}
+        
+
+        
         // Mute volume
         [audioController muteVolume];
         [muteButton setImage:[UIImage imageNamed:@"volume_off.png"] forState:UIControlStateNormal];

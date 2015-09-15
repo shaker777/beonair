@@ -120,6 +120,7 @@
 @property (nonatomic, strong)               NSString *header;
 @property (nonatomic, strong)               NSString *mode;
 @property (nonatomic, strong)               NSString *streamNameString;
+@property (nonatomic, strong)               NSString *wifiNameString;
 @property (nonatomic, strong)               NSString *subStreamNameString;
 @property (nonatomic, strong)               NSString *soundFilePath;
 @property(nonatomic, unsafe_unretained)     id <AudioViewDelegate> delegate;
