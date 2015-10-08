@@ -1384,6 +1384,7 @@
 		950AA7D01890DF0B00F8BA2D /* big_button.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = big_button.png; sourceTree = "<group>"; };
 		950AA7D11890DF0B00F8BA2D /* big_button@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "big_button@2x.png"; sourceTree = "<group>"; };
 		950F3701180FF69E00F7BEE2 /* Be On Air Pro - Conference System.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Be On Air Pro - Conference System.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		9515C08E1BC68D2700AB8621 /* he */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = he; path = he.lproj/Localizable.strings; sourceTree = "<group>"; };
 		9516F71917EC3CF700275073 /* Default-Landscape-Full.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default-Landscape-Full.png"; sourceTree = "<group>"; };
 		9516F71A17EC3CF700275073 /* Default-Landscape-Full@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default-Landscape-Full@2x.png"; sourceTree = "<group>"; };
 		9516F71B17EC3CF700275073 /* Default-Portrait-Full.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default-Portrait-Full.png"; sourceTree = "<group>"; };
@@ -2609,6 +2610,7 @@
 				es,
 				it,
 				de,
+				he,
 			);
 			mainGroup = 956788561580D7E1003BF279;
 			productRefGroup = 956788621580D7E1003BF279 /* Products */;
@@ -3967,6 +3969,7 @@
 				95E13EAD17C94357006BE169 /* es */,
 				95DDE76C17CA6C4A0092D8E8 /* it */,
 				951D8CE317CAA6140093E4D1 /* de */,
+				9515C08E1BC68D2700AB8621 /* he */,
 			);
 			name = Localizable.strings;
 			path = "BE ON AIR";
@@ -3984,6 +3987,7 @@
 				CODE_SIGN_ENTITLEMENTS = "BE ON AIR/BE ON AIR PRO.entitlements";
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				ENABLE_BITCODE = NO;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
 					/Users/shaker/Documents/FacebookSDK,
@@ -4020,6 +4024,7 @@
 				CODE_SIGN_ENTITLEMENTS = "BE ON AIR/BE ON AIR PRO.entitlements";
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				ENABLE_BITCODE = NO;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
 					/Users/shaker/Documents/FacebookSDK,
@@ -4209,6 +4214,7 @@
 				CODE_SIGN_ENTITLEMENTS = "BE ON AIR/BE ON AIR.entitlements";
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				ENABLE_BITCODE = NO;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
 					/Users/shaker/Documents/FacebookSDK,
@@ -4245,6 +4251,7 @@
 				CODE_SIGN_ENTITLEMENTS = "BE ON AIR/BE ON AIR.entitlements";
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				ENABLE_BITCODE = NO;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
 					/Users/shaker/Documents/FacebookSDK,
@@ -4281,6 +4288,7 @@
 				CODE_SIGN_ENTITLEMENTS = "BE ON AIR/BE ON AIR CORPORATE.entitlements";
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				ENABLE_BITCODE = NO;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
 					/Users/shaker/Documents/FacebookSDK,
@@ -4317,6 +4325,7 @@
 				CODE_SIGN_ENTITLEMENTS = "BE ON AIR/BE ON AIR CORPORATE.entitlements";
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				ENABLE_BITCODE = NO;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
 					/Users/shaker/Documents/FacebookSDK,
@@ -4353,6 +4362,7 @@
 				CODE_SIGN_ENTITLEMENTS = "BE ON AIR/BE ON AIR CLIENT.entitlements";
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				ENABLE_BITCODE = NO;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
 					/Users/shaker/Documents/FacebookSDK,
@@ -4389,6 +4399,7 @@
 				CODE_SIGN_ENTITLEMENTS = "BE ON AIR/BE ON AIR CLIENT.entitlements";
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				ENABLE_BITCODE = NO;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
 					/Users/shaker/Documents/FacebookSDK,
