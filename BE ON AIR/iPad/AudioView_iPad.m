@@ -110,10 +110,10 @@
     
     // Setup First Level Meter
     
-    firstLevelMeterView = [[UIView alloc] initWithFrame:CGRectMake(255+200, 35, 50, 35)];
+    firstLevelMeterView = [[UIView alloc] initWithFrame:CGRectMake(255+200, 40, 50, 35)];
     
     if ([mode isEqualToString:@"TRANSLATE"]) {
-        firstLevelMeterView = [[UIView alloc] initWithFrame:CGRectMake(255+200, 35, 50, 14)];
+        firstLevelMeterView = [[UIView alloc] initWithFrame:CGRectMake(255+200, 40, 50, 14)];
     }
     UIImageView *grayLevel = [[UIImageView alloc] initWithFrame:CGRectMake(0, 0, 50, 32)];
     grayLevel.image = [UIImage imageNamed:@"LevelMeter-gray.png"];
@@ -135,7 +135,7 @@
     
     // Second Level Meter
     if ([mode isEqualToString:@"TRANSLATE"]) {
-        secondLevelMeterView = [[UIView alloc] initWithFrame:CGRectMake(255+200, 53, 50, 14)];
+        secondLevelMeterView = [[UIView alloc] initWithFrame:CGRectMake(255+200, 58, 50, 14)];
         
         UIImageView *secondGrayLevel = [[UIImageView alloc] initWithFrame:CGRectMake(0, 0, 50, 32)];
         secondGrayLevel.image = [UIImage imageNamed:@"LevelMeter-gray.png"];
