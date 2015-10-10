@@ -12,12 +12,14 @@
 {
     IBOutlet UILabel *cellLabel;
     IBOutlet UILabel *cellCommentLabel;
-    IBOutlet UIImageView *cellImage;
+   // IBOutlet UIImageView *cellImage;
 }
 
 - (void)setIcon:(NSString *)newIcon;
 - (void)setSelectedIcon:(NSString *)newIcon;
 - (void)setName:(NSString *)newName;
 - (void)setComment:(NSString *)newComment;
+
+@property (nonatomic, weak) IBOutlet UIImageView *cellImage;
 
 @end

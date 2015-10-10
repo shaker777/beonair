@@ -2533,7 +2533,7 @@
 		956788581580D7E1003BF279 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
-				LastUpgradeCheck = 0630;
+				LastUpgradeCheck = 0700;
 				ORGANIZATIONNAME = "shaker@me.com";
 				TargetAttributes = {
 					950F35D8180FF69E00F7BEE2 = {
@@ -4007,6 +4007,7 @@
 					"-lsqlite3.0",
 					"-ObjC",
 				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.speakermate.beonair.pro;
 				PRODUCT_NAME = "Be On Air Pro - Conference System";
 				PROVISIONING_PROFILE = "";
 				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "";
@@ -4044,6 +4045,7 @@
 					"-lsqlite3.0",
 					"-ObjC",
 				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.speakermate.beonair.pro;
 				PRODUCT_NAME = "Be On Air Pro - Conference System";
 				PROVISIONING_PROFILE = "";
 				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "";
@@ -4082,6 +4084,7 @@
 					"-lsqlite3.0",
 					"-ObjC",
 				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.speakermate.beonair.cn;
 				PRODUCT_NAME = "BE ON AIR CN";
 				PROVISIONING_PROFILE = "";
 				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "";
@@ -4119,6 +4122,7 @@
 					"-lsqlite3.0",
 					"-ObjC",
 				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.speakermate.beonair.cn;
 				PRODUCT_NAME = "BE ON AIR CN";
 				PROVISIONING_PROFILE = "";
 				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "";
@@ -4143,6 +4147,7 @@
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer: Alexander Troitsky (MB5UN2JRVX)";
 				COPY_PHASE_STRIP = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu99;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
@@ -4234,6 +4239,7 @@
 					"-lsqlite3.0",
 					"-ObjC",
 				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.speakermate.beonair;
 				PRODUCT_NAME = "Be On Air - Conference System";
 				PROVISIONING_PROFILE = "";
 				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "";
@@ -4271,6 +4277,7 @@
 					"-lsqlite3.0",
 					"-ObjC",
 				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.speakermate.beonair;
 				PRODUCT_NAME = "Be On Air - Conference System";
 				PROVISIONING_PROFILE = "";
 				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "";
@@ -4308,6 +4315,7 @@
 					"-lsqlite3.0",
 					"-ObjC",
 				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.speakermate.beonair.corporate;
 				PRODUCT_NAME = "BE ON AIR CORPORATE";
 				PROVISIONING_PROFILE = "";
 				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "";
@@ -4345,6 +4353,7 @@
 					"-lsqlite3.0",
 					"-ObjC",
 				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.speakermate.beonair.corporate;
 				PRODUCT_NAME = "BE ON AIR CORPORATE";
 				PROVISIONING_PROFILE = "";
 				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "";
@@ -4382,6 +4391,7 @@
 					"-lsqlite3.0",
 					"-ObjC",
 				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.speakermate.beonair.corporate.client;
 				PRODUCT_NAME = "BE ON AIR CLIENT";
 				PROVISIONING_PROFILE = "";
 				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "d1cf2890-a33a-463a-af9a-ea5fab483662";
@@ -4419,6 +4429,7 @@
 					"-lsqlite3.0",
 					"-ObjC",
 				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.speakermate.beonair.corporate.client;
 				PRODUCT_NAME = "BE ON AIR CLIENT";
 				PROVISIONING_PROFILE = "";
 				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "7d4d5ff5-a4fd-4ac2-b598-ea297bf9b59d";

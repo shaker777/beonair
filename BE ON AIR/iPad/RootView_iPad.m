@@ -304,11 +304,12 @@ didFailToReceiveAdWithError:(GADRequestError *)error {
                  @"TRANSLATE",
                  @"CONFERENCE",nil];
     
-    actionIconArray = [NSArray arrayWithObjects:@"icon_listen.png",
-                       @"icon_speak.png",
-                       @"icon_dictaphone.png",
-                       @"icon_listen_speak.png",
+    actionIconArray = [NSArray arrayWithObjects:@"ic-listen.png",
+                       @"ic-speak.png",
+                       @"ic-mic.png",
+                       @"ic-translate.png",
                        @"icon_conference.png",nil];
+
     
     
     NSDate *today = [[NSDate alloc] init];
@@ -433,6 +434,8 @@ didFailToReceiveAdWithError:(GADRequestError *)error {
     }
 #endif
     
+    [cell.cellImage.layer setCornerRadius:25.0f];
+    [cell.cellImage.layer setMasksToBounds:YES];
     
     // Configure the cell...
 	cell.backgroundView = [[UIImageView alloc] init];

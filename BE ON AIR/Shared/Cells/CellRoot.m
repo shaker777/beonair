@@ -12,13 +12,13 @@
 
 - (void)setIcon:(NSString *)newIcon
 {
-    cellImage.image = [UIImage imageNamed:(newIcon)];
-    cellImage.highlightedImage = [UIImage imageNamed:(newIcon)];
+    _cellImage.image = [UIImage imageNamed:(newIcon)];
+    _cellImage.highlightedImage = [UIImage imageNamed:(newIcon)];
 }
 
 - (void)setSelectedIcon:(NSString *)newIcon
 {
-    cellImage.highlightedImage = [UIImage imageNamed:(newIcon)];
+    _cellImage.highlightedImage = [UIImage imageNamed:(newIcon)];
 }
 
 - (void)setName:(NSString *)newName
