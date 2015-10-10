@@ -338,12 +338,15 @@
         
     }
     
+    wifiNameLabel.hidden = YES;
+    
     if ([mode isEqualToString:@"SPEAK"]) {
         
         actionTable.frame = CGRectMake(0, 145, 540, 80);
         
         if (self.wifiNameString) {
-            streamNameLabel.text = [NSString stringWithFormat:@"%@ (%@)",streamNameString, self.wifiNameString];}
+            wifiNameLabel.hidden = NO;
+            wifiNameLabel.text = [NSString stringWithFormat:@"%@: %@",@"Wifi", self.wifiNameString];}
         
 
         

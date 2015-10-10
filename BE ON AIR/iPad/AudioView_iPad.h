@@ -34,6 +34,7 @@
 {
     IBOutlet UITableView        *actionTable;
     IBOutlet UILabel            *streamNameLabel;
+    IBOutlet UILabel            *wifiNameLabel;
     IBOutlet UILabel            *timerLabel;
     IBOutlet UILabel            *infoLabel;
     IBOutlet UIImageView        *volumeSliderBG;
