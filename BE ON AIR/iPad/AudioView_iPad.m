@@ -270,7 +270,7 @@
     
     if ([mode isEqualToString:@"LISTEN_LIVE"]) {
         
-        actionTable.frame = CGRectMake(0, 145, 540, 40);
+        actionTable.frame = CGRectMake(0, 155, 540, 40);
         
         micButton.hidden = YES;
         //bigButtonBg.hidden = YES;
@@ -338,17 +338,16 @@
         
     }
     
-    wifiNameLabel.hidden = YES;
     
     if ([mode isEqualToString:@"SPEAK"]) {
         
-        actionTable.frame = CGRectMake(0, 145, 540, 80);
+        actionTable.frame = CGRectMake(0, 155, 540, 80);
         
+        self.wifiNameString = @"wifi: Test network";
         if (self.wifiNameString) {
-            wifiNameLabel.hidden = NO;
-            wifiNameLabel.text = [NSString stringWithFormat:@"%@: %@",@"Wifi", self.wifiNameString];}
-        
-
+            onAirLabel.textColor = [UIColor colorWithHue:0.56 saturation:0.9 brightness:0.95 alpha:1.0];
+            onAirLabel.text = [NSString stringWithFormat:@"%@: %@",@"Wifi", self.wifiNameString];
+        }
         
         // Mute volume
         [audioController muteVolume];
@@ -522,17 +521,34 @@ didFailToReceiveAdWithError:(GADRequestError *)error {
 {
     [self.delegate getOnAirStatus];
 }
+
 - (void) setOnAirStatus:(BOOL) status
 {
+    //[self showWifiStatus];
+    
     if (status) {
-        onAirLabel.text = @"";
-        //onAirLabel.textColor = [UIColor greenColor];
+        if ([mode isEqualToString:@"SPEAK"]){
+            [self showWifiStatus];}
+        else {
+            onAirLabel.text = @"";
+        }
     }
     else {
         onAirLabel.text = SMLocalizedString(@"offline", nil);
         onAirLabel.textColor = [UIColor redColor];
     }
+    
 }
+
+-(void) showWifiStatus {
+    //NSLog(@"BOOO: %@", self.wifiNameString);
+    //self.wifiNameString = @"Test network";
+    if (self.wifiNameString) {
+        onAirLabel.textColor = [UIColor colorWithHue:0.56 saturation:0.9 brightness:0.95 alpha:1.0];
+        onAirLabel.text = [NSString stringWithFormat:@"%@: %@",@"Wifi", self.wifiNameString];
+    }
+}
+
 
 
 - (IBAction) muteVolume

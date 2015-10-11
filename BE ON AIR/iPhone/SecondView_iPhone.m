@@ -255,19 +255,16 @@
         
     }
     
-    wifiNameLabel.hidden = YES;
+    //wifiNameLabel.hidden = YES;
+    
+    onAirLabel.textColor = [UIColor redColor];
     
     if ([mode isEqualToString:@"SPEAK"]) {
         
-        //actionTable.frame = CGRectMake(0, 145, 320, 80);
+#warning HERE WIFI LABEL!
         
-       // bigButtonBg.hidden = NO;
-#warning HERE!
-        //NSLog(@"BOOO: %@", self.wifiNameString);
-        if (self.wifiNameString) {
-            wifiNameLabel.hidden = NO;
-            wifiNameLabel.text = [NSString stringWithFormat:@"%@: %@",@"Wifi", self.wifiNameString];
-        }
+        [self showWifiStatus];
+        
         
         
         votingActive = NO;
@@ -488,13 +485,28 @@
 }
 - (void) setOnAirStatus:(BOOL) status
 {
+    //[self showWifiStatus];
+    
     if (status) {
-        onAirLabel.text = @"";
-        //onAirLabel.textColor = [UIColor greenColor];
+        if ([mode isEqualToString:@"SPEAK"]){
+            [self showWifiStatus];}
+        else {
+            onAirLabel.text = @"";
+        }
     }
     else {
         onAirLabel.text = SMLocalizedString(@"offline", nil);
         onAirLabel.textColor = [UIColor redColor];
+    }
+    
+}
+
+-(void) showWifiStatus {
+    //NSLog(@"BOOO: %@", self.wifiNameString);
+    //self.wifiNameString = @"Test network";
+    if (self.wifiNameString) {
+        onAirLabel.textColor = [UIColor colorWithHue:0.56 saturation:0.9 brightness:0.95 alpha:1.0];
+        onAirLabel.text = [NSString stringWithFormat:@"%@: %@",@"Wifi", self.wifiNameString];
     }
 }
 
