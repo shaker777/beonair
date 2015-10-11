@@ -93,7 +93,7 @@
     
     recorderSetupArray = [NSArray arrayWithObjects:@"", nil];
     
-    conferenceSetupArray = [NSArray arrayWithObjects: nil];
+    conferenceSetupArray = [NSArray arrayWithObjects: @"",nil];
     
     setupData = [[NSMutableDictionary alloc] init];
     sessionSetupData = [[NSMutableDictionary alloc] init];
