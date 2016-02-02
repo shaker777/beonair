@@ -25,6 +25,8 @@
 {
     UInt16 tcpPort;
     
+    Reachability *reachability;
+    
     GCDAsyncUdpSocket *udpSocket_server;
     GCDAsyncUdpSocket *udpSocket_client;
     
@@ -97,6 +99,7 @@
 - (void) startServer;
 - (void) stopServer;
 - (void) startBrowser;
+- (void) refreshBrowser;
 - (void) connect;
 - (void) disconnect;
 

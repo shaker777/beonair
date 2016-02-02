@@ -46,7 +46,7 @@
     IBOutlet UIImageView    *screenIcon;
     IBOutlet UIView         *volumeParentView;
     IBOutlet UIView         *progressView;
-    IBOutlet UIImageView    *bigButtonBg;
+    IBOutlet UIImageView    *wifiIcon;
     
     UIView                  *firstLevelMeterView;
     UIView                  *secondLevelMeterView;

@@ -50,7 +50,7 @@
     IBOutlet UILabel            *muteLabel;
     IBOutlet UILabel            *onAirLabel;
     IBOutlet UILabel            *recLabel;
-    IBOutlet UIImageView        *bigButtonBg;
+    IBOutlet UIImageView        *wifiIcon;
     
     UIView                      *firstLevelMeterView;
     UIView                      *secondLevelMeterView;

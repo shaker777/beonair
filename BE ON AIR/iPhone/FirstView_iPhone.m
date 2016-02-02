@@ -201,6 +201,7 @@
 
 - (void) viewWillAppear: (BOOL) animated
 {
+    [connection refreshBrowser];
     [listenSetupTable reloadData];
     [super viewWillAppear: animated];
 }
@@ -1450,6 +1451,10 @@
                 secondViewController.mode = @"LISTEN_LIVE";
                 secondViewController.messageViewController = messageViewController;
                 secondViewController.sessionSetupData = sessionSetupData;
+                
+                NSString *wifiname =[connection currentWifiName];
+                secondViewController.wifiNameString =wifiname;
+                
                 
                 // While connecting
                 

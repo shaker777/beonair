@@ -12,7 +12,6 @@
 #import "NSString+Crypt.h"
 #import <SystemConfiguration/CaptiveNetwork.h>
 
-
 #include <ifaddrs.h>
 #include <arpa/inet.h>
 #include <sys/types.h>
@@ -147,10 +146,12 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
 
 - (BOOL) activePersonalHotspot
 {
+    
     CGFloat statusBarHeight = [[UIApplication sharedApplication] statusBarFrame].size.height;
     if (statusBarHeight == 40) {
         return YES;
     }
+    
     
     // Personal hotspot is fixed to 172.20.10
     NSString* localWifiAddress = [self localWiFiIPAddress];
@@ -159,11 +160,16 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
 
 - (void) checkWifi
 {
-    wifiStatus = YES;
-    BOOL isConnectedProperly = ([[Reachability reachabilityForInternetConnection] currentReachabilityStatus] == ReachableViaWiFi);
-    if (!isConnectedProperly) {
-        wifiStatus = NO;
+    wifiStatus = NO;
+    BOOL isConnectedProperly = (reachability.currentReachabilityStatus == ReachableViaWiFi);
+    
+    //NSLog(@"NETWORK STATUS: %ld", (long)reachability.currentReachabilityStatus);
+    
+    if (isConnectedProperly == YES) {
+        wifiStatus = isConnectedProperly;
     }
+    
+    //NSLog(@"checkWifi: %@",[NSNumber numberWithBool:wifiStatus]);
     
 }
 
@@ -193,6 +199,9 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
 
 - (void) startServer
 {
+    reachability = [Reachability reachabilityForInternetConnection];
+    
+    
     [self monitorOnAirStatus];
     
     tcpSocket_server = [[GCDAsyncSocket alloc] initWithDelegate:self delegateQueue:dispatch_get_main_queue()];
@@ -359,7 +368,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
     dataSize = [audioData length];
     printf("Packet sended! Packet:%i, size: %llu\n", countPackets, dataSize);
     countPackets= countPackets+1;
-     */
+    */
 }
 
 #pragma mark Net Service delegate for server
@@ -463,6 +472,10 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
 
 - (void) startBrowser;
 {
+    if (!reachability) {
+        reachability = [Reachability reachabilityForInternetConnection];
+    }
+
     personalHotspotMode = [self activePersonalHotspot];
     
     serverList = [[NSMutableArray alloc] init];
@@ -471,6 +484,13 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
     [netServiceBrowser setDelegate:self];
     [netServiceBrowser searchForServicesOfType:@"_beonair._tcp." inDomain:@""];
     restoreConnection = NO;
+}
+
+-(void) refreshBrowser {
+    [netServiceBrowser stop];
+    [serverList removeAllObjects];
+    [serverAddresses removeAllObjects];
+    [netServiceBrowser searchForServicesOfType:@"_beonair._tcp." inDomain:@""];
 }
 
 - (void) connect
@@ -805,11 +825,17 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
 
 #pragma mark Net Service delegate for client
 
+- (void)netServiceBrowserWillSearch:(NSNetServiceBrowser *)netServiceBrowser {
+    NSLog(@"netServiceBrowserWillSearch...");
+}
+
 // for client
 - (void)netServiceBrowser:(NSNetServiceBrowser *)sender
            didFindService:(NSNetService *)net_Service
                moreComing:(BOOL)moreServicesComing
 {
+    NSLog(@"Did Find Service: %@", [net_Service name]);
+    
     if ([[net_Service name] isEqualToString:[netService name]])
     {
         if ([_mode isEqualToString:@"SPEAK"]) {

@@ -139,6 +139,13 @@
 
 }
 
+- (void) viewWillAppear: (BOOL) animated
+{
+    [connection refreshBrowser];
+    [setupTable reloadData];
+    [super viewWillAppear: animated];
+}
+
 #pragma mark -
 #pragma mark METHODS
 
@@ -283,7 +290,7 @@
 
 - (void) restartBrowser
 {
-    if ([mode isEqualToString:@"LISTEN"]) {
+    if ([mode isEqualToString:@"LISTEN"] || [mode isEqualToString:@"TRANSLATE"]) {
         [connection startBrowser];
         //NSLog(@"Browser restarted!");
     }
@@ -704,6 +711,7 @@
         sessionSetupData = setupData;
     
         
+        
         [connection startServer];
         
     }
@@ -760,14 +768,7 @@
             navigationController.navigationBar.tintColor = BLUE_COLOR;
             navigationController.navigationBar.barStyle = UIStatusBarStyleDefault;
         }
-        /*
-        navigationController.navigationBar.titleTextAttributes=[NSDictionary dictionaryWithObjectsAndKeys:
-                                                                                         [UIColor darkGrayColor], UITextAttributeTextColor,
-                                                                                         [UIFont fontWithName:@"HelveticaNeue-Light" size:22], UITextAttributeFont,
-                                                                                         [UIColor colorWithWhite:0 alpha:1],UITextAttributeTextShadowColor,
-                                                                                         [NSValue valueWithCGSize:CGSizeMake(0.0,0.0)], UITextAttributeTextShadowOffset, nil];
-        */
-        navigationController.modalPresentationStyle = UIModalPresentationFormSheet;
+                navigationController.modalPresentationStyle = UIModalPresentationFormSheet;
         [self presentViewController:navigationController animated:YES completion:nil];
     }
     // Disable lock screen
@@ -1457,6 +1458,8 @@
                 audioView.mode = @"LISTEN_LIVE";
                 audioView.messageViewController = messageViewController;
                 audioView.sessionSetupData = sessionSetupData;
+                NSString *wifiname =[connection currentWifiName];
+                audioView.wifiNameString =wifiname;
                 
                 // While connecting
                 
@@ -1504,7 +1507,8 @@
                 connection.selectedStream = indexPath.row;
                 //[connection connect];
                 
-                [setupTable reloadData];
+                //[setupTable reloadData];
+                [setupTable reloadSections:[NSIndexSet indexSetWithIndex:0] withRowAnimation:UITableViewRowAnimationAutomatic];
             }
         }
     }

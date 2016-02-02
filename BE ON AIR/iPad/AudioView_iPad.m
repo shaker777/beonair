@@ -60,9 +60,16 @@
     self.navigationItem.rightBarButtonItem = doneButtonItem;
     //}
     
+    
+    onAirLabel.textColor = [UIColor colorWithHue:0.56 saturation:0.9 brightness:0.95 alpha:1.0];
+    
+    wifiIcon.image = [[UIImage imageNamed:@"wifi.png"] imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate];
+    wifiIcon.tintColor = [UIColor colorWithHue:0.56 saturation:0.9 brightness:0.95 alpha:1.0];
+    
+    
     if ([mode isEqualToString:@"LISTEN_SAVED"])
     {
-        
+        wifiIcon.hidden = YES;
         UIBarButtonItem *shareButtonItem = [[UIBarButtonItem alloc]initWithImage:[UIImage imageNamed:@"bar-button-share.png"] style:UIBarButtonItemStylePlain target:self action:@selector(share)];
         
         //UIImage *leftButton = [[UIImage imageNamed:@"bar-button-bg-left.png"] resizableImageWithCapInsets:UIEdgeInsetsMake(0,0,0,15)];
@@ -79,6 +86,7 @@
     
     if ([mode isEqualToString:@"VOICE_RECORDER"])
     {
+        wifiIcon.hidden = YES;
         UIBarButtonItem *saveButtonItem = [[UIBarButtonItem alloc]initWithImage:[UIImage imageNamed:@"bar-button-done.png"] style:UIBarButtonItemStyleBordered target:self action:@selector(save)];
         self.navigationItem.rightBarButtonItem = saveButtonItem;
         
@@ -270,6 +278,11 @@
     
     if ([mode isEqualToString:@"LISTEN_LIVE"]) {
         
+        [self showWifiStatus];
+        onAirLabel.hidden = NO;
+        [self getOnAirStatus];
+        checkOnAirTimer = [NSTimer scheduledTimerWithTimeInterval:3 target:self selector:@selector(getOnAirStatus)userInfo:nil repeats:YES];
+        
         actionTable.frame = CGRectMake(0, 155, 540, 40);
         
         micButton.hidden = YES;
@@ -311,7 +324,7 @@
     
     
     if ([mode isEqualToString:@"LISTEN_SAVED"]) {
-        
+        onAirLabel.hidden = YES;
         audioPlayer = [[AudioPlayer alloc] initWithFilePath:soundFilePath];
         audioPlayer.audioPlayerDelegate = self;
         
@@ -341,9 +354,13 @@
     
     if ([mode isEqualToString:@"SPEAK"]) {
         
+        [self showWifiStatus];
+        onAirLabel.hidden = NO;
+        [self getOnAirStatus];
+        checkOnAirTimer = [NSTimer scheduledTimerWithTimeInterval:3 target:self selector:@selector(getOnAirStatus)userInfo:nil repeats:YES];
+        
         actionTable.frame = CGRectMake(0, 155, 540, 80);
         
-        self.wifiNameString = @"wifi: Test network";
         if (self.wifiNameString) {
             onAirLabel.textColor = [UIColor colorWithHue:0.56 saturation:0.9 brightness:0.95 alpha:1.0];
             onAirLabel.text = [NSString stringWithFormat:@"%@: %@",@"Wifi", self.wifiNameString];
@@ -379,6 +396,11 @@
     
     if ([mode isEqualToString:@"TRANSLATE"]) {
         
+        [self showWifiStatus];
+        onAirLabel.hidden = NO;
+        [self getOnAirStatus];
+        checkOnAirTimer = [NSTimer scheduledTimerWithTimeInterval:3 target:self selector:@selector(getOnAirStatus)userInfo:nil repeats:YES];
+        
         micButton.hidden = NO;
         playButton.hidden = YES;
         rewindButton.hidden = YES;
@@ -398,6 +420,8 @@
     
     if ([mode isEqualToString:@"VOICE_RECORDER"])
     {
+        onAirLabel.hidden = YES;
+        wifiIcon.hidden = YES;
         // Mute volume
         [audioController muteVolume];
         [muteButton setImage:[UIImage imageNamed:@"volume_off.png"] forState:UIControlStateNormal];
@@ -524,14 +548,9 @@ didFailToReceiveAdWithError:(GADRequestError *)error {
 
 - (void) setOnAirStatus:(BOOL) status
 {
-    //[self showWifiStatus];
     
     if (status) {
-        if ([mode isEqualToString:@"SPEAK"]){
-            [self showWifiStatus];}
-        else {
-            onAirLabel.text = @"";
-        }
+        [self showWifiStatus];
     }
     else {
         onAirLabel.text = SMLocalizedString(@"offline", nil);
@@ -542,10 +561,10 @@ didFailToReceiveAdWithError:(GADRequestError *)error {
 
 -(void) showWifiStatus {
     //NSLog(@"BOOO: %@", self.wifiNameString);
-    //self.wifiNameString = @"Test network";
     if (self.wifiNameString) {
         onAirLabel.textColor = [UIColor colorWithHue:0.56 saturation:0.9 brightness:0.95 alpha:1.0];
-        onAirLabel.text = [NSString stringWithFormat:@"%@: %@",@"Wifi", self.wifiNameString];
+        onAirLabel.text = self.wifiNameString;
+        wifiIcon.hidden = NO;
     }
 }
 
