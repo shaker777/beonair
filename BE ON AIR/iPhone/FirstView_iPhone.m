@@ -196,16 +196,24 @@
     [setupData setObject:[NSNumber numberWithBool:YES] forKey:@"corporate"];
 #endif
     
+    wifiname =[connection currentWifiName];
     
 }
 
-- (void) viewWillAppear: (BOOL) animated
+- (void) viewDidAppear: (BOOL) animated
 {
-    [connection refreshBrowser];
-    [listenSetupTable reloadData];
-    [super viewWillAppear: animated];
-}
+    if ([mode isEqualToString:@"LISTEN"] || [mode isEqualToString:@"TRANSLATE"]) {
+        [connection refreshBrowser];
+        
+    }
     
+    wifiname =[connection currentWifiName];
+    NSLog(@"WIFI NAME: %@", wifiname);
+    [listenSetupTable reloadData];
+    [super viewDidAppear: animated];
+    
+}
+
 #pragma mark -
 #pragma mark METHODS
 
@@ -541,7 +549,7 @@
 
 - (void)updateServerList {
     
-    
+    NSLog(@"UPDATE SERVER LIST %@", connection.serverList);
     
     needsActivityIndicator = NO;
     listenLiveStreamsArray = connection.serverList;
@@ -816,7 +824,7 @@
     secondViewController.voteViewController = voteViewController;
     secondViewController.sessionSetupData = setupData;
     
-    NSString *wifiname =[connection currentWifiName];
+    //NSString *wifiname =[connection currentWifiName];
     secondViewController.wifiNameString =wifiname;
     
     
@@ -866,11 +874,12 @@
 - (void)secondViewController:(SecondView_iPhone *)secondViewController didSecond:(BOOL) second
 {
     if ([mode isEqualToString:@"LISTEN"]) {
+        NSLog(@"DONE!");
         //[self updateServerList];
         ////NSLog(@"array count: %i", [connection.serverList count]);
         ////NSLog(@"Name: %@", [connection.serverList objectAtIndex:0]);
         //listenLiveStreamsArray = connection.serverList;
-        [listenSetupTable reloadData];
+        //[listenSetupTable reloadData];
         [connection disconnect];
         [connection closeByUser];
         connection.restoreConnection = NO;
@@ -1092,7 +1101,11 @@
     NSString *headerString;
     if ([mode isEqualToString:@"LISTEN"]) {
         if (section == 0) {
-            headerString = SMLocalizedString(@"Streams On Air",nil);}
+            if (wifiname) {
+                headerString = [NSString stringWithFormat:@"%@ (wifi: %@)",SMLocalizedString(@"Streams On Air",nil), wifiname ];}
+            else {
+                headerString = SMLocalizedString(@"Streams On Air",nil);}
+        }
         if (section == 2) {
             headerString = SMLocalizedString(@"Saved data",nil);
         }
@@ -1105,7 +1118,11 @@
     }
     if ([mode isEqualToString:@"TRANSLATE"]) {
     if (section == 0) {
-        headerString = SMLocalizedString(@"Streams On Air",nil);}
+        if (wifiname) {
+            headerString = [NSString stringWithFormat:@"%@ (wifi: %@)",SMLocalizedString(@"Streams On Air",nil), wifiname ];}
+        else {
+            headerString = SMLocalizedString(@"Streams On Air",nil);}
+    }
     if (section == 1) {
         headerString = SMLocalizedString(@"For recipients",nil);}
     }
@@ -1125,6 +1142,8 @@
 {  
         CustomHeader *customHeader = [[CustomHeader alloc] init];
         customHeader.titleLabel.text = [self tableView:tableView titleForHeaderInSection:section];
+    
+    
         return customHeader;
 }
 
@@ -1452,7 +1471,7 @@
                 secondViewController.messageViewController = messageViewController;
                 secondViewController.sessionSetupData = sessionSetupData;
                 
-                NSString *wifiname =[connection currentWifiName];
+                //NSString *wifiname =[connection currentWifiName];
                 secondViewController.wifiNameString =wifiname;
                 
                 
@@ -1504,7 +1523,8 @@
                 connection.selectedStream = indexPath.row;
                 //[connection connect];
 
-                [translateSetupTable reloadData];
+                //[translateSetupTable reloadData];
+                [translateSetupTable reloadSections:[NSIndexSet indexSetWithIndex:0] withRowAnimation:UITableViewRowAnimationAutomatic];
             }
         }
     }

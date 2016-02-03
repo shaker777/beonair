@@ -34,7 +34,8 @@
     
     self.navigationItem.title = header;
     //[UIDevice currentDevice].proximityMonitoringEnabled= YES;
-    
+  
+    /*
 #ifdef CORPORATE
     streamNameLabel.textColor = [UIColor colorWithHue:0.55 saturation:0.9 brightness:1.0 alpha:1.0];
 #endif
@@ -42,7 +43,7 @@
 #ifdef CLIENT
     streamNameLabel.textColor = [UIColor colorWithHue:0.55 saturation:0.9 brightness:1.0 alpha:1.0];
 #endif
-    
+    */
     
     if (IS_NOT_IOS7) {
         UIBarButtonItem *backButtonItem = [[UIBarButtonItem alloc]initWithImage:[UIImage imageNamed:@"bar-button-arrow.png"] style:UIBarButtonItemStyleBordered target:self action:nil];
@@ -129,6 +130,9 @@
     
     greenLevel1 = [[UIImageView alloc] initWithFrame:CGRectMake(0, 0, 50, 32)];
     greenLevel1.image = [UIImage imageNamed:@"LevelMeter-green.png"];
+    if ([mode isEqualToString:@"LISTEN_LIVE"] || [mode isEqualToString:@"LISTEN_SAVED"]) {
+        greenLevel1.image = [UIImage imageNamed:@"LevelMeter-blue.png"];
+    }
     
     [firstLevelMeterView addSubview:grayLevel];
     [firstLevelMeterView addSubview:greenLevel1];

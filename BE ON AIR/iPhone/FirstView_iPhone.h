@@ -80,6 +80,8 @@
     BOOL listenLiveLocalRecording;
     
     BOOL _beginAudioTransfer;
+    
+    NSString *wifiname;
         
 }
 

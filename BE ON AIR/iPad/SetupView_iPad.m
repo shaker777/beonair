@@ -136,6 +136,8 @@
     //[setupData setObject:SMLocalizedString(@"Recording", nil) forKey:@"streamName"];
     //streamNameString = SMLocalizedString(@"Recording", nil);
     
+    
+    wifiname =[connection currentWifiName];
 
 }
 
@@ -253,6 +255,8 @@
         header = SMLocalizedString(@"Conference",nil);
         self.navigationItem.title = header;
     }
+    
+    
     
     
     [setupTable reloadData];
@@ -377,13 +381,7 @@
                 navigationController.navigationBar.tintColor = BLUE_COLOR;
                 navigationController.navigationBar.barStyle = UIStatusBarStyleDefault;
             }
-            /*
-            navigationController.navigationBar.titleTextAttributes=[NSDictionary dictionaryWithObjectsAndKeys:
-                                                                    [UIColor darkGrayColor], UITextAttributeTextColor,
-                                                                    [UIFont fontWithName:@"HelveticaNeue-Light" size:22], UITextAttributeFont,
-                                                                    [UIColor colorWithWhite:0 alpha:1],UITextAttributeTextShadowColor,
-                                                                    [NSValue valueWithCGSize:CGSizeMake(0.0,0.0)], UITextAttributeTextShadowOffset, nil];
-            */
+           
             navigationController.modalPresentationStyle = UIModalPresentationFormSheet;
             [self presentViewController:navigationController animated:YES completion:nil];
         }
@@ -469,6 +467,11 @@
         setupTable.tableFooterView = nil;
     }
     
+    if ([mode isEqualToString:@"LISTEN"] || [mode isEqualToString:@"TRANSLATE"]) {
+        [connection refreshBrowser];}
+    
+    wifiname =[connection currentWifiName];
+    NSLog(@"WIFI NAME: %@", wifiname);
     
     [setupTable reloadData];
     [self.view setNeedsDisplay];
@@ -757,7 +760,7 @@
     audioView.voteViewController = voteViewController;
     audioView.sessionSetupData = setupData;
     
-    NSString *wifiname =[connection currentWifiName];
+    //NSString *wifiname =[connection currentWifiName];
     audioView.wifiNameString =wifiname;
     
     
@@ -1148,7 +1151,11 @@
     NSString *headerString;
     if ([mode isEqualToString:@"LISTEN"]) {
         if (section == 0) {
-            headerString = SMLocalizedString(@"Streams On Air",nil);}
+            if (wifiname) {
+                headerString = [NSString stringWithFormat:@"%@ (wifi: %@)",SMLocalizedString(@"Streams On Air",nil), wifiname ];}
+            else {
+                headerString = SMLocalizedString(@"Streams On Air",nil);}
+        }
         if (section == 2) {
             headerString = SMLocalizedString(@"Saved data",nil);
         }
@@ -1161,7 +1168,11 @@
     }
     if ([mode isEqualToString:@"TRANSLATE"]) {
         if (section == 0) {
-            headerString = SMLocalizedString(@"Streams On Air",nil);}
+            if (wifiname) {
+                headerString = [NSString stringWithFormat:@"%@ (wifi: %@)",SMLocalizedString(@"Streams On Air",nil), wifiname ];}
+            else {
+                headerString = SMLocalizedString(@"Streams On Air",nil);}
+        }
         if (section == 1) {
             headerString = SMLocalizedString(@"For recipients",nil);}
     }
@@ -1458,7 +1469,7 @@
                 audioView.mode = @"LISTEN_LIVE";
                 audioView.messageViewController = messageViewController;
                 audioView.sessionSetupData = sessionSetupData;
-                NSString *wifiname =[connection currentWifiName];
+                //NSString *wifiname =[connection currentWifiName];
                 audioView.wifiNameString =wifiname;
                 
                 // While connecting

@@ -72,6 +72,8 @@
     BOOL listenLiveLocalRecording;
     
     BOOL _beginAudioTransfer;
+    
+    NSString *wifiname;
 }
 
 - (IBAction) start:(id)sender;
