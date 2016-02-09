@@ -497,7 +497,7 @@
         [connection refreshBrowser];}
     
     wifiname =[connection currentWifiName];
-    NSLog(@"WIFI NAME: %@", wifiname);
+    //NSLog(@"WIFI NAME: %@", wifiname);
     
     [setupTable reloadData];
     [self.view setNeedsDisplay];
