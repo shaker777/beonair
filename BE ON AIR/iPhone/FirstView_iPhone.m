@@ -122,10 +122,29 @@
         
         listenLiveLocalRecording = NO;
         //[self showPasswordView];
+        
+        
+        savedDataArray = [[NSMutableArray alloc] init];
+        listenSavedStreamsArray = [[NSMutableArray alloc] init];
+        listenSavedRecordsArray = [[NSMutableArray alloc] init];
+        
+        
+        [self reloadSavedData];
+        
+        
+        savedDataArray = [NSMutableArray arrayWithObjects: SMLocalizedString(@"Streams", nil),
+                          SMLocalizedString(@"Voice recordings", nil),
+                          nil];
+        
+        
     }
     if ([mode isEqualToString:@"SPEAK"]) {
         speakModeView.hidden = NO;
         speakSetupTable.tableFooterView = footerView;
+        connection._mode = mode;
+        [connection startBrowser];
+        [self registerForNotifications];
+        
     }
     if ([mode isEqualToString:@"TRANSLATE"]) {
         translateModeView.hidden = NO;
@@ -134,6 +153,7 @@
         
         connection._mode = mode;
         [connection startBrowser];
+        [self registerForNotifications];
         
         needsActivityIndicator = YES;
         
@@ -150,17 +170,7 @@
 
     listenLiveStreamsArray = [NSMutableArray arrayWithObjects:SMLocalizedString(@"Searching...",nil), nil];
     
-    savedDataArray = [[NSMutableArray alloc] init];
-    listenSavedStreamsArray = [[NSMutableArray alloc] init];
-    listenSavedRecordsArray = [[NSMutableArray alloc] init];
     
-    
-    [self reloadSavedData];
-
-       
-    savedDataArray = [NSMutableArray arrayWithObjects: SMLocalizedString(@"Streams", nil),
-                                                SMLocalizedString(@"Voice recordings", nil),
-                                                nil];
     
             
     speakSetupArray = [NSArray arrayWithObjects:SMLocalizedString(@"Stream name", nil),
@@ -202,13 +212,12 @@
 
 - (void) viewDidAppear: (BOOL) animated
 {
-    if ([mode isEqualToString:@"LISTEN"] || [mode isEqualToString:@"TRANSLATE"]) {
+    //if ([mode isEqualToString:@"LISTEN"] || [mode isEqualToString:@"TRANSLATE"]) {
         [connection refreshBrowser];
-        
-    }
+    //}
     
     wifiname =[connection currentWifiName];
-    NSLog(@"WIFI NAME: %@", wifiname);
+    //NSLog(@"WIFI NAME: %@", wifiname);
     [listenSetupTable reloadData];
     [super viewDidAppear: animated];
     
@@ -216,6 +225,36 @@
 
 #pragma mark -
 #pragma mark METHODS
+
+-(BOOL) streamNameExist:(NSString*) name {
+    if (!connection.serverList || connection.serverList.count == 0) {
+        return NO;
+    }
+    
+    for (NSNetService* server in connection.serverList) {
+        NSString *serviceName = [server name];
+        //NSLog(@"Found service: %@", serviceName);
+        if ([name isEqualToString:serviceName]) {
+            return YES;
+        }
+    }
+    return NO;
+}
+
+- (NSString *) checkStreamName:(NSString*) name {
+    //NSLog(@"checkStreamName: %@", name);
+    NSString *res= name;
+    BOOL exist = [self streamNameExist:name];
+    if (exist == YES) {
+        //NSLog(@"Stream name exist!!!!");
+        res = [NSString stringWithFormat:@"%@-%@", name,[UIDevice currentDevice].name];
+    }
+    return res;
+}
+
+
+
+
 
 -(BOOL) standartName{
     NSURL *audioRecordPath = self.selectedFileURL;
@@ -549,26 +588,36 @@
 
 - (void)updateServerList {
     
-    NSLog(@"UPDATE SERVER LIST %@", connection.serverList);
+    //NSLog(@"UPDATE SERVER LIST %@", connection.serverList);
     
+    if (![mode isEqualToString:@"SPEAK"]) {
+        
     needsActivityIndicator = NO;
-    listenLiveStreamsArray = connection.serverList;
+    
+    if (!listenLiveStreamsArray) {
+        listenLiveStreamsArray = [NSMutableArray new];
+    }
+    [listenLiveStreamsArray removeAllObjects];
+    listenLiveStreamsArray = [NSMutableArray arrayWithArray:connection.serverList];
     
     
-    if ([connection.serverList count] ==1) {
-        NSNetService* server = [connection.serverList objectAtIndex:0];
+    
+    
+    if ([listenLiveStreamsArray count] ==1) {
+        NSNetService* server = [listenLiveStreamsArray objectAtIndex:0];
         subStreamNameString = [server name];
     }
      
     
-    if ([connection.serverList count] == 0) {
+    if ([listenLiveStreamsArray count] == 0) {
         listenLiveStreamsArray = [NSMutableArray arrayWithObjects:SMLocalizedString(@"Searching...",nil), nil];
         needsActivityIndicator = YES;
     }
+    
     [listenSetupTable reloadData];
     [translateSetupTable reloadData];
-    
-   
+    [speakSetupTable reloadData];
+    }
 }
 
 - (void) numberOfListeners
@@ -747,6 +796,8 @@
     // ============ FOR SPEAK MODE ======================
     
     if ([mode isEqualToString:@"SPEAK"]) {
+        
+        
         if (streamNameString == nil) {
             streamNameString = [UIDevice currentDevice].name;
         }
@@ -769,7 +820,8 @@
         
         
         connection._mode = mode;
-        connection.streamName = streamNameString;
+        connection.streamName = [self checkStreamName:streamNameString];
+        streamNameString = connection.streamName;
         connection.sessionSetupData = setupData;
         sessionSetupData = setupData;
         [connection startServer];
@@ -790,7 +842,8 @@
             streamNameString = [UIDevice currentDevice].name;
         }
         connection._mode = mode;
-        connection.streamName = streamNameString;
+        connection.streamName = [self checkStreamName:streamNameString];
+        streamNameString = connection.streamName;
         connection.sessionSetupData = setupData;
         sessionSetupData = setupData;
         [connection connect];
@@ -889,6 +942,11 @@
     
     if ([mode isEqualToString:@"SPEAK"]) {
         [connection stopServer];
+        [connection disconnect];
+        [connection closeByUser];
+        connection.restoreConnection = NO;
+        [connection.reconnectTimer invalidate];
+        connection = nil;
         [self.delegate firstViewController:self didFirst:YES];
 
     }

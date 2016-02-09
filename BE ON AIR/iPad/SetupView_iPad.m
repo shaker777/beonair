@@ -151,6 +151,32 @@
 #pragma mark -
 #pragma mark METHODS
 
+-(BOOL) streamNameExist:(NSString*) name {
+    if (!connection.serverList || connection.serverList.count == 0) {
+        return NO;
+    }
+    
+    for (NSNetService* server in connection.serverList) {
+        NSString *serviceName = [server name];
+        //NSLog(@"Found service: %@", serviceName);
+        if ([name isEqualToString:serviceName]) {
+            return YES;
+        }
+    }
+    return NO;
+}
+
+- (NSString *) checkStreamName:(NSString*) name {
+    //NSLog(@"checkStreamName: %@", name);
+    NSString *res= name;
+    BOOL exist = [self streamNameExist:name];
+    if (exist == YES) {
+        //NSLog(@"Stream name exist!!!!");
+        res = [NSString stringWithFormat:@"%@-%@", name,[UIDevice currentDevice].name];
+    }
+    return res;
+}
+
 -(BOOL) standartName{
     NSURL *audioRecordPath = self.selectedFileURL;
     NSString *fileName = [[audioRecordPath lastPathComponent] stringByDeletingPathExtension];
@@ -709,7 +735,8 @@
         }
         
         connection._mode = mode;
-        connection.streamName = streamNameString;
+        connection.streamName = [self checkStreamName:streamNameString];
+        streamNameString = connection.streamName;
         connection.sessionSetupData = setupData;
         sessionSetupData = setupData;
     
@@ -728,7 +755,8 @@
             streamNameString = [UIDevice currentDevice].name;
         }
         connection._mode = mode;
-        connection.streamName = streamNameString;
+        connection.streamName = [self checkStreamName:streamNameString];
+        streamNameString = connection.streamName;
         connection.sessionSetupData = setupData;
         sessionSetupData = setupData;
         [connection connect];

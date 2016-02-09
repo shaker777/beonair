@@ -104,7 +104,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
     NSArray *ifs = (__bridge_transfer id)CNCopySupportedInterfaces();
     for (NSString *ifnam in ifs) {
         NSDictionary *info = (__bridge_transfer id)CNCopyCurrentNetworkInfo((__bridge CFStringRef)ifnam);
-        NSLog(@"NETWORK INFO: %@", info);
+        //NSLog(@"NETWORK INFO: %@", info);
         if (info[@"SSID"]) {
             ssid = info[@"SSID"];
         }
@@ -826,7 +826,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
 #pragma mark Net Service delegate for client
 
 - (void)netServiceBrowserWillSearch:(NSNetServiceBrowser *)netServiceBrowser {
-    NSLog(@"netServiceBrowserWillSearch...");
+    //NSLog(@"netServiceBrowserWillSearch...");
 }
 
 // for client
@@ -834,7 +834,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
            didFindService:(NSNetService *)net_Service
                moreComing:(BOOL)moreServicesComing
 {
-    NSLog(@"Did Find Service: %@", [net_Service name]);
+    //NSLog(@"Did Find Service: %@", [net_Service name]);
     
     if ([[net_Service name] isEqualToString:[netService name]])
     {
@@ -850,6 +850,9 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
         [connectionDelegate updateServerList];
         //NSLog(@"Did Find Service: %@", [net_Service name]);
     }
+
+    
+    
 }
 
 // for client
