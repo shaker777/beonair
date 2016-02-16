@@ -434,7 +434,7 @@
 #ifdef CLIENT
      BOOL corporate = [[connection.sessionSetupData objectForKey:@"corporate"] boolValue] ;
      if (!corporate) {
-        // NSLog (@"IT'S NOT CORPORATE VERSION");
+         NSLog (@"IT'S NOT CORPORATE VERSION");
          [self updateServerList];
          needsActivityIndicator = NO;
          [listenSetupTable reloadData];

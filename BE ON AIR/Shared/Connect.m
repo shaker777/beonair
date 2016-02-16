@@ -657,7 +657,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
     
     if ([idString isEqualToString:@"message"]) {
         // Process message
-        receivedMessage = newMessage;
+        receivedMessage = [NSMutableDictionary dictionaryWithDictionary:newMessage];
         [connectionDelegate updateMessagesList];
     }
     else if ([idString isEqualToString:@"votingAnswer"]) {

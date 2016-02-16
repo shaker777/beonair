@@ -221,7 +221,7 @@
     UIButton *sButton = (UIButton *)sender;
     star = !star;
         
-    NSDictionary *messageItem;
+    NSMutableDictionary *messageItem;
     
     if (filterEnable) {
         messageItem = [filteredMessagesArray objectAtIndex:sButton.tag];
@@ -332,7 +332,7 @@
 {
     int rowHeight =0.0f;
     
-    NSDictionary *messageItem;
+    NSMutableDictionary *messageItem;
     if (filterEnable) {
         messageItem = [filteredMessagesArray objectAtIndex:indexPath.section];
     }
