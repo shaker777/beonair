@@ -35,7 +35,7 @@
 {
     [super viewDidLoad];
     
-    //CGRect frame = [[UIScreen mainScreen] bounds];
+    
     
     
     LocalizationSetLanguage(LocalizationGetLanguage);
@@ -64,7 +64,14 @@
 
     
     //[self.view addSubview:footerView];
-    actionTable.tableFooterView = footerView;
+    
+    CGRect frame = [[UIScreen mainScreen] bounds];
+    NSLog(@"screen h: %f", frame.size.height);
+    if (frame.size.height == 480) {
+        actionTable.tableFooterView = nil;
+    }
+    else {
+        actionTable.tableFooterView = footerView;}
 
 
 #ifdef CN

@@ -320,9 +320,14 @@
         
         actionTable.hidden = YES;
         progressSlider.hidden = YES;
+#warning info label interpreter
+        //infoLabelString = subStreamNameString;
+        //infoLabel.text = infoLabelString;
         
-        infoLabelString = subStreamNameString;
+        infoLabelString= [NSString stringWithFormat:@"%@: %i", listenersString, 0];
         infoLabel.text = infoLabelString;
+        
+        streamNameLabel.text = [NSString stringWithFormat:@"%@ (%@)",  streamNameString, subStreamNameString];
         
         //[self.audioController resetAudioBuffer];
         //[self beginAudioTransfer];

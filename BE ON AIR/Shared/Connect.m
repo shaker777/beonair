@@ -404,7 +404,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
        // //NSLog(@"Diconnect from server with error:%@", err);
     }
     
-    if ([_mode isEqualToString:@"SPEAK"]) {
+    if ([_mode isEqualToString:@"SPEAK"] || [_mode isEqualToString:@"TRANSLATE"]) {
         if (sock != tcpSocket_server)
         {
             [connectedSockets removeObject:sock];
@@ -417,7 +417,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
 // for server
 - (void)socket:(GCDAsyncSocket *)sock didAcceptNewSocket:(GCDAsyncSocket *)newSocket
 {
-    if ([_mode isEqualToString:@"SPEAK"]) {
+    if ([_mode isEqualToString:@"SPEAK"] || [_mode isEqualToString:@"TRANSLATE"]) {
         @synchronized(connectedSockets)
         {
             [connectedSockets addObject:newSocket];
@@ -573,11 +573,15 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
     }
     else {
         
+        
+        
         [connectionDelegate updateServerList];
         [serverService stop];
         serverService = nil;
         [udpSocket_client close];
         [tcpSocket_client disconnect];
+        [tcpSocket_client_second disconnect];
+        tcpSocket_client_second = nil;
         tcpSocket_client = nil;
         udpSocket_client = nil;
         connectedSockets = nil;

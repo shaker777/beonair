@@ -413,8 +413,13 @@
         actionTable.hidden = YES;
         progressSlider.hidden = YES;
         
-        infoLabelString = subStreamNameString;
+        //infoLabelString = subStreamNameString;
+        //infoLabel.text = infoLabelString;
+        
+        infoLabelString= [NSString stringWithFormat:@"%@: %i", listenersString, 0];
         infoLabel.text = infoLabelString;
+        
+        streamNameLabel.text = [NSString stringWithFormat:@"%@ (%@)",  streamNameString, subStreamNameString];
         
         micButton.frame = CGRectMake(188, 270, 165, 165);
         //bigButtonBg.frame = CGRectMake(188, 270, 165, 165);
