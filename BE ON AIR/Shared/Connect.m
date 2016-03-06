@@ -214,12 +214,14 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
     if (![tcpSocket_server acceptOnPort:tcpPort error:&err])
     {
         ////NSLog(@"Error in acceptOnPort:error: -> %@", err);
+        /*
         CustomAlertView* alert = [[CustomAlertView alloc] initWithTitle:SMLocalizedString(@"Connection error", nil)
                                                         message:SMLocalizedString(@"Please try again",nil)
                                                         delegate:nil
                                                         cancelButtonTitle:@"Ok"
                                                         otherButtonTitles:nil];
         [alert show];
+        */
     }
     
     tcpPort = [tcpSocket_server localPort];
@@ -567,7 +569,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
 
 - (void) disconnect
 {
-    //NSLog(@"disconnect");
+    NSLog(@"disconnect");
     if ( netServiceBrowser == nil ) {
         return;
     }
@@ -576,8 +578,8 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
         
         
         [connectionDelegate updateServerList];
-        [serverService stop];
-        serverService = nil;
+        //[serverService stop];
+        //serverService = nil;
         [udpSocket_client close];
         [tcpSocket_client disconnect];
         [tcpSocket_client_second disconnect];
@@ -585,9 +587,10 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
         tcpSocket_client = nil;
         udpSocket_client = nil;
         connectedSockets = nil;
-        netService = nil;
+        //netService = nil;
         
-        [currentServerService stop];
+        //[currentServerService stop];
+        
         //currentServerService = nil;
         //serverAddresses = nil;
         //netServiceBrowser = nil;
@@ -657,7 +660,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
 - (void) messageReceived:(NSMutableDictionary *) newMessage
 {
     NSString *idString = [newMessage objectForKey:@"id"];
-    //NSLog(@"ID: %@", idString);
+    NSLog(@"messageReceived -- ID: %@", idString);
     
     if ([idString isEqualToString:@"message"]) {
         // Process message
@@ -671,10 +674,10 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
     }
     else if ([idString isEqualToString:@"votingData"]) {
         // Process voting data
-        //if (![_mode isEqualToString:@"TRANSLATE"]) {
+        if (![_mode isEqualToString:@"TRANSLATE"]) {
             receivedVotingData = newMessage;
             [connectionDelegate recieveVotingData];
-        //}
+        }
     }
     else if ([idString isEqualToString:@"finishedVotingResult"]) {
         // Process voting result
@@ -864,12 +867,13 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
          didRemoveService:(NSNetService *)net_Service
                moreComing:(BOOL)moreServicesComing
 {
-	//NSLog(@"Did Remove Service: %@", [net_Service name]);
+	NSLog(@"Did Remove Service: %@", [net_Service name]);
     
     if (connected && [[net_Service name] isEqualToString:[currentServerService name]]) {
         connectStatus = NO;
         [connectionDelegate connectionStatus];
         //[tcpSocket_client disconnect];
+        
         [self disconnect];
         [self reconnect];
     }
@@ -895,9 +899,9 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
 // for client
 - (void)netService:(NSNetService *)sender didNotResolve:(NSDictionary *)errorDict
 {
-    //NSLog(@"Unable connect to the stream. Error: %@. Resolve again", [errorDict objectForKey:NSNetServicesErrorCode]);
-    [self disconnect];
-    [self connect];
+    NSLog(@"Unable connect to the stream. Error: %@. Resolve again", [errorDict objectForKey:NSNetServicesErrorCode]);
+    //[self disconnect];
+    //[self connect];
 }
 
 
@@ -918,12 +922,13 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
     addr = [serverAddresses objectAtIndex:0];
     //NSLog(@"server Address: %@", addr);
     
+    /*
     CustomAlertView* alert = [[CustomAlertView alloc] initWithTitle:SMLocalizedString(@"No connection",nil)
                                                         message:SMLocalizedString(@"Unable connect to the stream", nil)
                                                         delegate:nil
                                                         cancelButtonTitle:@"Ok"
                                                         otherButtonTitles:nil];
-    
+    */
     NSError *err = nil;
     if ([tcpSocket_client connectToAddress:addr error:&err])
     {
@@ -938,11 +943,11 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
     }
     else
     {
-        [alert show];
+        //[alert show];
     }
 	if (!done)
 	{
-        [alert show];
+        //[alert show];
 	}
     addr = nil;
 }
@@ -972,28 +977,6 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
 // for client and server
 - (void)socket:(GCDAsyncSocket *)sock didReadData:(NSData *)data withTag:(long)tag
 {
-    /*
-    // Рабочий код с костылем
-    // =============================================================================================================
-    NSData *strData = [data subdataWithRange:NSMakeRange(0, [data length]-2)];
-    NSString *recievedDataString = [[NSString alloc] initWithData:strData encoding:NSUTF8StringEncoding];
-    
-    //NSString *recievedDataString = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
-    
-    // разделитель пакетов
-    //NSString *terminatorString = @"\r\n";
-   // NSString* stringToDecrypt = [NSString stringWithFormat:@"%@%@",recievedDataString, terminatorString];
-    
-    NSString* decryptedString = [recievedDataString decryptWithKey:KEY];
-    
-    NSMutableDictionary* receivedData = (NSMutableDictionary*)[decryptedString mutableObjectFromJSONString];
-    [self messageReceived:receivedData];
-    [sock readDataToData:[GCDAsyncSocket CRLFData] withTimeout:-1.0 tag:0];
-    
-    NSLog(@"Recieved data:%@",recievedDataString);
-    NSLog(@"Decrypted:%@",decryptedString);
-    // =============================================================================================================
-    */
     // Правильный код
     
     NSString *recievedDataString = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];

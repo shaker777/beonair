@@ -1146,12 +1146,17 @@
 
 - (void) connectionStatus:(BOOL) status
 {
-    
+    NSLog(@"connectionStatus: %@", [NSNumber numberWithBool:status]);
     if (status) {
-        infoLabel.text = SMLocalizedString(@"Connected", nil);
-        infoLabel.textColor = [UIColor whiteColor];
+        if ([mode isEqualToString:@"LISTEN_LIVE"]) {
+            infoLabel.text = SMLocalizedString(@"Connected", nil);}
+        
+            infoLabel.textColor = [UIColor whiteColor];
+        
+        
         if ([mode isEqualToString:@"TRANSLATE"]) {
-            infoLabel.text = subStreamNameString;
+            //infoLabel.text = subStreamNameString;
+            infoLabel.text = [NSString stringWithFormat:@"%@: %li", listenersString,(long)numberOfListenersCount];
             infoLabel.textColor = [UIColor whiteColor];
         }
     }
