@@ -600,6 +600,9 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
 - (void) closeByUser
 {
     currentServerService = nil;
+    [serverService stop];
+    serverService = nil;
+    netService = nil;
 }
 
 - (void) reconnect
