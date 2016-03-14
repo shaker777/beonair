@@ -18,7 +18,7 @@
 #import "LocalizationSystem.h"
 #import "StoreView_iPhone.h"
 #import "FilesView_iPhone.h"
-
+#import "MBProgressHUD.h"
 
 @protocol FirstDelegate;
 @interface FirstView_iPhone : UIViewController<UINavigationBarDelegate, UITableViewDelegate, UITableViewDataSource, UITextFieldDelegate,SecondDelegate, ConnectionDelegate, MessageDelegate, VoteDelegate, UIApplicationDelegate, FilesDelegate>
@@ -82,6 +82,7 @@
     BOOL _beginAudioTransfer;
     
     NSString *wifiname;
+    
         
 }
 

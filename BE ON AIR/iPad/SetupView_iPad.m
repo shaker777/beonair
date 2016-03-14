@@ -14,6 +14,9 @@
 
 #define BLUE_COLOR [UIColor colorWithRed:0 green:.55 blue:1 alpha:1]
 
+@interface SetupView_iPad ()
+@property (nonatomic,strong) MBProgressHUD *hud;
+@end
 
 @implementation SetupView_iPad
 @synthesize header, mode;
@@ -359,6 +362,9 @@
 
 - (void) setupSession
 {
+    
+    [self.hud hide:YES afterDelay:0];
+    
 #ifdef CLIENT
     BOOL corporate = [[connection.sessionSetupData objectForKey:@"corporate"] boolValue] ;
     if (!corporate) {
@@ -447,6 +453,8 @@
 
 -(void) refresh
 {
+    [self.hud hide:YES afterDelay:0];
+    
     self.navigationItem.title = header;
     streamNameString = nil;
     [connection disconnect];
@@ -751,6 +759,12 @@
     // ============ FOR TRANSLATE MODE ======================
     
     if ([mode isEqualToString:@"TRANSLATE"]) {
+        if (subStreamNameString == nil) {
+            return;
+        }
+        
+        
+        
         if (streamNameString == nil) {
             streamNameString = [UIDevice currentDevice].name;
         }
@@ -761,6 +775,9 @@
         sessionSetupData = setupData;
         [connection connect];
         //[connection startServer];
+        
+        self.hud = [MBProgressHUD showHUDAddedTo:self.view animated:YES];
+        self.hud.mode = MBProgressHUDModeIndeterminate;
         
     }
     
