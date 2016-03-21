@@ -154,6 +154,11 @@
 #pragma mark -
 #pragma mark METHODS
 
+-(NSString *) savedStreamName {
+    NSString *strName = [[NSUserDefaults standardUserDefaults] objectForKey:@"lastStreamName"];
+    return strName;
+}
+
 -(BOOL) streamNameExist:(NSString*) name {
     if (!connection.serverList || connection.serverList.count == 0) {
         return NO;
@@ -268,11 +273,15 @@
     else if ([mode isEqualToString:@"SPEAK"]) {
         header = SMLocalizedString(@"Speak",nil);
         self.navigationItem.title = header;
+        if ([self savedStreamName]) {
+            streamNameString = [self savedStreamName];}
         
     }
     else if ([mode isEqualToString:@"TRANSLATE"]) {
         header = SMLocalizedString(@"Listen and Speak",nil);
         self.navigationItem.title = header;
+        if ([self savedStreamName]) {
+            streamNameString = [self savedStreamName];}
     }
     
     else if ([mode isEqualToString:@"VOICE_RECORDER"]) {
@@ -780,6 +789,16 @@
         self.hud.mode = MBProgressHUDModeIndeterminate;
         
     }
+    
+    
+    if ([mode isEqualToString:@"SPEAK"] || [mode isEqualToString:@"TRANSLATE"]) {
+        if (streamNameString != nil) {
+            [[NSUserDefaults standardUserDefaults] setObject:streamNameString forKey:@"lastStreamName"];
+            [[NSUserDefaults standardUserDefaults] synchronize];
+        }
+    }
+    
+    
     
     // =====================================================
     

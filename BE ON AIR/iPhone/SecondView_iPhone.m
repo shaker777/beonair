@@ -297,7 +297,10 @@
         infoLabel.text = infoLabelString;
         messagesArray = [[NSMutableArray alloc] init];
         
-        
+        if ([[sessionSetupData objectForKey:@"localRecording"] boolValue] ) {
+            [self record];
+        }
+
         
         
     }

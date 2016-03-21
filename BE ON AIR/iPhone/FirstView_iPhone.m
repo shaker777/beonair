@@ -141,6 +141,8 @@
         
     }
     if ([mode isEqualToString:@"SPEAK"]) {
+        if ([self savedStreamName]) {
+            streamNameString = [self savedStreamName];}
         speakModeView.hidden = NO;
         speakSetupTable.tableFooterView = footerView;
         connection._mode = mode;
@@ -149,6 +151,10 @@
         
     }
     if ([mode isEqualToString:@"TRANSLATE"]) {
+        
+        if ([self savedStreamName]) {
+            streamNameString = [self savedStreamName];}
+        
         translateModeView.hidden = NO;
 
         translateSetupTable.tableFooterView = footerView;
@@ -227,6 +233,12 @@
 
 #pragma mark -
 #pragma mark METHODS
+
+-(NSString *) savedStreamName {
+    NSString *strName = [[NSUserDefaults standardUserDefaults] objectForKey:@"lastStreamName"];
+    return strName;
+}
+
 
 -(BOOL) streamNameExist:(NSString*) name {
     if (!connection.serverList || connection.serverList.count == 0) {
@@ -799,7 +811,6 @@
     
     if ([mode isEqualToString:@"SPEAK"]) {
         
-        
         if (streamNameString == nil) {
             streamNameString = [UIDevice currentDevice].name;
         }
@@ -889,6 +900,13 @@
     //NSString *wifiname =[connection currentWifiName];
     secondViewController.wifiNameString =wifiname;
     
+    
+    if ([mode isEqualToString:@"SPEAK"] || [mode isEqualToString:@"TRANSLATE"]) {
+        if (streamNameString != nil) {
+            [[NSUserDefaults standardUserDefaults] setObject:streamNameString forKey:@"lastStreamName"];
+            [[NSUserDefaults standardUserDefaults] synchronize];
+        }
+    }
     
     
 

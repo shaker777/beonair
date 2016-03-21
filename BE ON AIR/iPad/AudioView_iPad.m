@@ -393,6 +393,10 @@
         messagesArray = [[NSMutableArray alloc] init];
         
         
+        if ([[sessionSetupData objectForKey:@"localRecording"] boolValue] ) {
+            [self record];
+        }
+        
         onAirLabel.hidden = NO;
         [self getOnAirStatus];
         checkOnAirTimer = [NSTimer scheduledTimerWithTimeInterval:3 target:self selector:@selector(getOnAirStatus)userInfo:nil repeats:YES];
