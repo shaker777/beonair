@@ -1160,7 +1160,7 @@
     {
         return [recorderSetupArray count];
     }
-    return [translateSetupArray count];
+    return 1;//[translateSetupArray count];
 }
 
 - (CGFloat)tableView:(UITableView *)tableView heightForHeaderInSection:(NSInteger)section{
@@ -1448,7 +1448,8 @@
                 [cell hideTitle:YES];
                 [cell hideTitleTextField:NO];
                 [cell setupTextFieldView:4];
-                //[cell setStreamName:subStreamNameString];
+                if (streamNameString) {
+                    [cell setStreamName:streamNameString];}
                 cell.selectionStyle = UITableViewCellSelectionStyleNone;
             }
         }

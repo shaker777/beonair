@@ -321,6 +321,10 @@
 #ifdef CORPORATE
     [setupData setObject:[NSNumber numberWithBool:YES] forKey:@"corporate"];
 #endif
+    
+    if ([self savedStreamName]) {
+        streamNameString = [self savedStreamName];}
+
 }
 
 - (void) registerForNotifications {
@@ -515,6 +519,19 @@
     
     wifiname =[connection currentWifiName];
     //NSLog(@"WIFI NAME: %@", wifiname);
+    
+    
+    if ([mode isEqualToString:@"SPEAK"]) {
+        if ([self savedStreamName]) {
+            streamNameString = [self savedStreamName];}
+        
+    }
+    else if ([mode isEqualToString:@"TRANSLATE"]) {
+        if ([self savedStreamName]) {
+            streamNameString = [self savedStreamName];}
+    }
+
+    
     
     [setupTable reloadData];
     [self.view setNeedsDisplay];
@@ -1108,7 +1125,7 @@
         [self dismissViewControllerAnimated:YES completion:nil];
         
     }
-    streamNameString = nil;
+    //streamNameString = nil;
     [self reloadSavedData];
 }
 
@@ -1186,7 +1203,7 @@
     }
     if ([mode isEqualToString:@"TRANSLATE"])
     {
-    return [translateSetupArray count];
+        return 1;//[translateSetupArray count];
     }
     //return [conferenceSetupArray count];
     return 0;
@@ -1476,7 +1493,8 @@
                 [cell hideTitle:YES];
                 [cell hideTitleTextField:NO];
                 [cell setupTextFieldView:4];
-                //[cell setStreamName:subStreamNameString];
+                if (streamNameString) {
+                    [cell setStreamName:streamNameString];}
                 cell.selectionStyle = UITableViewCellSelectionStyleNone;
             }
         }
