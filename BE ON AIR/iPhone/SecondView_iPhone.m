@@ -527,12 +527,16 @@
 }
 
 -(void) showWifiStatus {
-    //NSLog(@"BOOO: %@", self.wifiNameString);
+   // NSLog(@"BOOO: %@", self.wifiNameString);
+    
+    
+    
     if (self.wifiNameString) {
         onAirLabel.textColor = [UIColor colorWithHue:0.56 saturation:0.9 brightness:0.95 alpha:1.0];
         onAirLabel.text = self.wifiNameString;
         wifiIcon.hidden = NO;
     }
+    
 }
 
 
@@ -1186,7 +1190,11 @@
 }
 
 
-
+- (void) updatePortInfo:(NSInteger) port {
+    //onAirLabel.text  = [NSString stringWithFormat:@"%li", (long)port];
+    streamNameLabel.text = [NSString stringWithFormat:@"%@ - %li", self.streamNameString, (long)port];
+    NSLog(@"PORT: %li", port);
+}
 
 
 

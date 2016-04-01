@@ -96,6 +96,7 @@
 - (void) handlePlaybackStateChanged:        (id) notification;
 - (void) registerForAudioObjectNotifications;
 - (void) setOnAirStatus:                    (BOOL) status;
+- (void) updatePortInfo:                 (NSInteger) port;
 
 - (IBAction) speak:                 (UIButton*)sender;
 - (IBAction) play:                  (UIButton*)sender;
@@ -110,6 +111,7 @@
 @property (nonatomic, strong)               NSString *mode;
 @property (nonatomic, strong)               NSString *streamNameString;
 @property (nonatomic, strong)               NSString *wifiNameString;
+@property (nonatomic)               NSUInteger currentPort;
 @property (nonatomic, strong)               NSString *subStreamNameString;
 @property (nonatomic, strong)               NSString *soundFilePath;
 @property(nonatomic, unsafe_unretained)     id <SecondDelegate> delegate;

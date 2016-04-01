@@ -211,8 +211,17 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
 
     NSError *err = nil;
     
-    if (![tcpSocket_server acceptOnPort:tcpPort error:&err])
+    NSString *strName = [[NSUserDefaults standardUserDefaults] objectForKey:@"lastStreamName"];
+    if ([streamName isEqualToString:strName]) {
+        self.tcpPort = [[[NSUserDefaults standardUserDefaults] objectForKey:@"tcpPort"] integerValue];
+    }
+    
+    
+    NSLog(@"AcceptOnPort: -> %hu", self.tcpPort);
+    if (![tcpSocket_server acceptOnPort:self.tcpPort error:&err])
     {
+        [tcpSocket_server acceptOnPort:0 error:&err];
+        
         ////NSLog(@"Error in acceptOnPort:error: -> %@", err);
         /*
         CustomAlertView* alert = [[CustomAlertView alloc] initWithTitle:SMLocalizedString(@"Connection error", nil)
@@ -224,7 +233,15 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
         */
     }
     
-    tcpPort = [tcpSocket_server localPort];
+    self.tcpPort = [tcpSocket_server localPort];
+    NSLog(@"Final port: -> %hu", self.tcpPort);
+    
+    if (self.tcpPort !=0) {
+        [[NSUserDefaults standardUserDefaults] setObject:[NSNumber numberWithInteger:self.tcpPort ]forKey:@"tcpPort"];
+        [[NSUserDefaults standardUserDefaults] synchronize];
+    }
+    
+    //[self.connectionDelegate updatePortInfo:self.tcpPort];
     
     [tcpSocket_server performBlock:^{
         [tcpSocket_server enableBackgroundingOnSocket];
@@ -235,7 +252,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
     netService = [[NSNetService alloc] initWithDomain:@""
                                                  type:@"_beonair._tcp."
                                                  name:streamName
-                                                 port:tcpPort];
+                                                 port:self.tcpPort];
     [netService scheduleInRunLoop:[NSRunLoop currentRunLoop] forMode:NSRunLoopCommonModes];
 	[netService publish];
 	[netService setDelegate:self];
@@ -497,12 +514,16 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
 
 - (void) connect
 {
+    NSLog(@"connect...");
+    NSLog(@"serverList count: %i", serverList.count);
+    NSLog(@"currentServerService in  connect method: %@", [currentServerService name]);
+    
     if ([serverList count]>0) {
         
         if (restoreConnection == NO) {
             serverService = [serverList objectAtIndex:selectedStream];
             currentServerService = serverService;
-            
+            NSLog(@"connect to currentServerService: %@", [currentServerService name]);
             [currentServerService setDelegate:self];
             [currentServerService resolveWithTimeout:5.0];
             //[self openUDP];
@@ -510,21 +531,24 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
         else {
             for (int i=0; i<[serverList count]; i++) {
                 serverService = [serverList objectAtIndex:i];
+                NSLog(@"Check Service: %@", [serverService name]);
                 if ([[serverService name] isEqualToString:[currentServerService name]])
                     {
                         currentServerService = serverService;
+                        [currentServerService setDelegate:self];
+                        [currentServerService resolveWithTimeout:5.0];
+                        
                     }
-                else
-                    return;
+                //else
+                    //return;
             }
              
-            [currentServerService setDelegate:self];
-            [currentServerService resolveWithTimeout:5.0];
-            //[self openUDP];
+            //[currentServerService setDelegate:self];
+            //[currentServerService resolveWithTimeout:5.0];
             
         }
         
-        ////NSLog(@"Selected server: %@",[serverService name]);
+        //NSLog(@"Selected server: %@",[serverService name]);
        
     }
     
@@ -535,6 +559,8 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
 
 -(void) openUDP
 {
+    NSLog(@"+++++ openUDP");
+    
     //==========  OPEN UDP SOCKET ============
     udpSocket_client = [[GCDAsyncUdpSocket alloc] initWithDelegate:self delegateQueue:dispatch_get_main_queue()];
     NSError *error = nil;
@@ -542,14 +568,14 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
     uint16_t udpPort = [[sessionSetupData objectForKey:@"udpPort"] integerValue];
     if (![udpSocket_client bindToPort:udpPort error:&error])
         {
-            //NSLog(@"Error binding to port: %@", error);
+            NSLog(@"Error binding to port: %@", error);
             return;
         }
 
     // MULTICAST MODE
     if (!personalHotspotMode) {
         if(![udpSocket_client joinMulticastGroup:kBroadcastHost error:&error]){
-            //NSLog(@"Error connecting to multicast group: %@", error);
+            NSLog(@"Error connecting to multicast group: %@", error);
             return;
         }
     }
@@ -574,9 +600,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
         return;
     }
     else {
-        
-        
-        
+
         [connectionDelegate updateServerList];
         //[serverService stop];
         //serverService = nil;
@@ -599,6 +623,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
 
 - (void) closeByUser
 {
+    NSLog(@"Closed by user");
     currentServerService = nil;
     [serverService stop];
     serverService = nil;
@@ -607,6 +632,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
 
 - (void) reconnect
 {
+    NSLog(@"reconnect...");
     restoreConnection = YES;
     reconnectTimer = [NSTimer scheduledTimerWithTimeInterval:2 target:self selector:@selector(connect)userInfo:nil repeats:YES];
 }
@@ -690,7 +716,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
         //}
     }
     else if ([idString isEqualToString:@"setup"]) {
-        //NSLog(@"messageReceived - RECIEVED SETUP: %@", newMessage);
+        NSLog(@"messageReceived - RECIEVED SETUP: %@", newMessage);
         
         if (subStream == NO) {
             subStream= [[newMessage objectForKey:@"subStream"] boolValue];
@@ -702,13 +728,13 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
             [self openUDP];
             [self printSetupInfo];
             if (subStream == YES) {
-                [self openSecondTCPport];
+                [self openSecondtcpPort];
             }
         }
     }
 }
 
--(void) openSecondTCPport
+-(void) openSecondtcpPort
 {
     ////NSLog(@"Open second tcp port");
     
@@ -870,7 +896,9 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
          didRemoveService:(NSNetService *)net_Service
                moreComing:(BOOL)moreServicesComing
 {
-	NSLog(@"Did Remove Service: %@", [net_Service name]);
+	//NSLog(@"Did Remove Service: %@", [net_Service name]);
+    
+    NSLog(@"KILLED SERVICE: %@\nCURRENT SERVICE: %@", [net_Service name], [currentServerService name]);
     
     if (connected && [[net_Service name] isEqualToString:[currentServerService name]]) {
         connectStatus = NO;

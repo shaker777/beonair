@@ -23,7 +23,7 @@
 
 @interface Connect : NSObject <NSNetServiceDelegate,NSNetServiceBrowserDelegate>
 {
-    UInt16 tcpPort;
+    //UInt16 tcpPort;
     
     Reachability *reachability;
     
@@ -93,7 +93,7 @@
 @property (nonatomic) NSTimer *reconnectTimer;
 @property (nonatomic) BOOL personalHotspotMode;
 @property (nonatomic) BOOL onAir;
-
+@property (nonatomic) UInt16 tcpPort;
 //@property (nonatomic, assign) NSNetServiceBrowser *netServiceBrowser;
 
 - (void) startServer;
@@ -136,7 +136,7 @@
 - (void) recieveVotingResult;
 - (void) recieveVotingAnswer;
 
-//- (void) updateTestCounter: (int) newData;
+//- (void) updatePortInfo:(NSUInteger) port;
 
 @end
 

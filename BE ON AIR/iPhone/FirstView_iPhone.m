@@ -353,6 +353,7 @@
 {
     [connection monitorOnAirStatus];
     [secondViewController setOnAirStatus:connection.onAir];
+    //[secondViewController updatePortInfo:connection.tcpPort];
 }
 
 -(void) reloadSavedData
@@ -899,7 +900,7 @@
     
     //NSString *wifiname =[connection currentWifiName];
     secondViewController.wifiNameString =wifiname;
-    
+    [secondViewController updatePortInfo:connection.tcpPort];
     
     if ([mode isEqualToString:@"SPEAK"] || [mode isEqualToString:@"TRANSLATE"]) {
         if (streamNameString != nil) {
@@ -1108,6 +1109,12 @@
     }
 }
 
+/*
+- (void) updatePortInfo:(NSUInteger) port {
+    NSLog(@"FIRST PORT: %li", port);
+    [secondViewController updatePortInfo:port];
+}
+*/
 
 #pragma mark -
 #pragma mark TABLE
