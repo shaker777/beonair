@@ -717,20 +717,26 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
     }
     else if ([idString isEqualToString:@"setup"]) {
         NSLog(@"messageReceived - RECIEVED SETUP: %@", newMessage);
-        
+        sessionSetupData = [NSMutableDictionary dictionaryWithDictionary:newMessage];
+        subStream= [[newMessage objectForKey:@"subStream"] boolValue];
         if (subStream == NO) {
-            subStream= [[newMessage objectForKey:@"subStream"] boolValue];
+            
             // Process session setup
-            sessionSetupData = [NSMutableDictionary dictionaryWithDictionary:newMessage];
+            //sessionSetupData = [NSMutableDictionary dictionaryWithDictionary:newMessage];
             if (restoreConnection == NO ){
                 [connectionDelegate setupSession];
             }
-            [self openUDP];
+            //[self openUDP];
             [self printSetupInfo];
             if (subStream == YES) {
                 [self openSecondtcpPort];
             }
         }
+        else {
+            if (restoreConnection == NO) {
+                [self openSecondtcpPort];}
+        }
+        [self openUDP];
     }
 }
 
