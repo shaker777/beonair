@@ -1577,7 +1577,7 @@
             [appDelegate.detailNav pushViewController:savedViewController animated:YES];
         }
     }
-    
+    /*
     if ([mode isEqualToString:@"SPEAK"]) {
         if (indexPath.section == 0 && indexPath.row == 0) {
             NSLog(@"PICK FILE");
@@ -1587,7 +1587,7 @@
         }
         
     }
-    
+    */
     if ([mode isEqualToString:@"TRANSLATE"]) {
         if (indexPath.section == 0) {
             if ([connection.serverList count] > 0) {

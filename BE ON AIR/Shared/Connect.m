@@ -205,6 +205,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
     [self monitorOnAirStatus];
     
     tcpSocket_server = [[GCDAsyncSocket alloc] initWithDelegate:self delegateQueue:dispatch_get_main_queue()];
+    tcpSocket_server.delegate = self;
     if (connectedSockets == nil) {
         connectedSockets = [[NSMutableArray alloc] init];
     }
@@ -257,7 +258,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
 	[netService publish];
 	[netService setDelegate:self];
 
-    //NSLog(@"Server started on host %@ port: %hu", [self localWiFiIPAddress],[tcpSocket_server localPort]);
+    NSLog(@"Server started on host %@ port: %hu", [self localWiFiIPAddress],[tcpSocket_server localPort]);
     
     //==========  OPEN UDP SOCKET ============
     
@@ -419,8 +420,17 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
 // for server
 - (void)socketDidDisconnect:(GCDAsyncSocket *)sock withError:(NSError *)err
 {
+    
+    NSLog(@"Diconnect from server: %@ with error: %@", sock, err.localizedDescription);
+    /*
+    if (sock == tcpSocket_client_second) {
+        NSLog(@"Listener diconnect from speaker only");
+        return;
+    }
+    */
+    
     if ([_mode isEqualToString:@"LISTEN"]) {
-       // //NSLog(@"Diconnect from server with error:%@", err);
+       //
     }
     
     if ([_mode isEqualToString:@"SPEAK"] || [_mode isEqualToString:@"TRANSLATE"]) {
@@ -479,7 +489,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
 
  - (void)udpSocket:(GCDAsyncUdpSocket *)sock didSendDataWithTag:(long)tag
  {
-    // //NSLog(@"Data with tag:%ld sended!", tag);
+     //NSLog(@"Data with tag:%ld sended!", tag);
      //printf("Packet sended! Packet:%i\n", countPackets);
      //countPackets= countPackets+1;
  }
@@ -515,15 +525,15 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
 - (void) connect
 {
     NSLog(@"connect...");
-    NSLog(@"serverList count: %i", serverList.count);
-    NSLog(@"currentServerService in  connect method: %@", [currentServerService name]);
+    //NSLog(@"serverList count: %i", serverList.count);
+    //NSLog(@"currentServerService in  connect method: %@", [currentServerService name]);
     
     if ([serverList count]>0) {
         
         if (restoreConnection == NO) {
             serverService = [serverList objectAtIndex:selectedStream];
             currentServerService = serverService;
-            NSLog(@"connect to currentServerService: %@", [currentServerService name]);
+            //NSLog(@"connect to currentServerService: %@", [currentServerService name]);
             [currentServerService setDelegate:self];
             [currentServerService resolveWithTimeout:5.0];
             //[self openUDP];
@@ -531,7 +541,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
         else {
             for (int i=0; i<[serverList count]; i++) {
                 serverService = [serverList objectAtIndex:i];
-                NSLog(@"Check Service: %@", [serverService name]);
+                //NSLog(@"Check Service: %@", [serverService name]);
                 if ([[serverService name] isEqualToString:[currentServerService name]])
                     {
                         currentServerService = serverService;
@@ -595,15 +605,13 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
 
 - (void) disconnect
 {
-    NSLog(@"disconnect");
+    
     if ( netServiceBrowser == nil ) {
         return;
     }
     else {
-
+        NSLog(@"disconnect");
         [connectionDelegate updateServerList];
-        //[serverService stop];
-        //serverService = nil;
         [udpSocket_client close];
         [tcpSocket_client disconnect];
         [tcpSocket_client_second disconnect];
@@ -611,13 +619,20 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
         tcpSocket_client = nil;
         udpSocket_client = nil;
         connectedSockets = nil;
-        //netService = nil;
         
-        //[currentServerService stop];
-        
-        //currentServerService = nil;
         //serverAddresses = nil;
         //netServiceBrowser = nil;
+        
+        if ([_mode isEqualToString:@"TRANSLATE"]) {
+            [serverService stop];
+            serverService = nil;
+            netService = nil;
+            [currentServerService stop];
+            //currentServerService = nil;
+            [udpSocket_server close];
+            udpSocket_server = nil;
+        }
+        
     }
 }
 
@@ -665,20 +680,19 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
     // к зашифрованному сообщению добавляется разделитель пакетов
     NSString* stringToSend = [NSString stringWithFormat:@"%@%@",encryptedString, terminatorString];
     
-    //NSLog(@"Message sended:%@",stringToSend);
+    NSLog(@"Message sended:%@",stringToSend);
     //NSLog(@"Lenght:%i",stringToSend.length);
     
     // строка конвертируется в дату
     NSData* messageData = [stringToSend dataUsingEncoding:NSUTF8StringEncoding];
     
     // дата отправляется в сеть
-    if ([[sessionSetupData objectForKey:@"subStream"] boolValue] == YES) {
+    //if ([[sessionSetupData objectForKey:@"subStream"] boolValue] == YES) {
+        if (tcpSocket_client_second != nil){
         [tcpSocket_client_second writeData:messageData withTimeout:-1 tag:0];
-        //[tcpSocket_client_second readDataToData:[GCDAsyncSocket CRLFData] withTimeout:-1.0 tag:0];
     }
     else {
         [tcpSocket_client writeData:messageData withTimeout:-1 tag:0];
-        //[tcpSocket_client readDataToData:[GCDAsyncSocket CRLFData] withTimeout:-1.0 tag:0];
     }
     }
 }
@@ -726,14 +740,14 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
             if (restoreConnection == NO ){
                 [connectionDelegate setupSession];
             }
-            //[self openUDP];
             [self printSetupInfo];
             if (subStream == YES) {
                 [self openSecondtcpPort];
             }
         }
         else {
-            if (restoreConnection == NO) {
+            //if (restoreConnection == NO && [_mode isEqualToString:@"LISTEN"]) {
+            if ([_mode isEqualToString:@"LISTEN"]) {
                 [self openSecondtcpPort];}
         }
         [self openUDP];
@@ -742,11 +756,12 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
 
 -(void) openSecondtcpPort
 {
-    ////NSLog(@"Open second tcp port");
+    NSLog(@"Open second tcp port");
     
     if (tcpSocket_client_second == nil)
 	{
         tcpSocket_client_second = [[GCDAsyncSocket alloc] initWithDelegate:self delegateQueue:dispatch_get_main_queue()];
+        tcpSocket_client_second.delegate = self;
 		BOOL done = NO;
         
         CustomAlertView* alert = [[CustomAlertView alloc] initWithTitle:SMLocalizedString(@"No connection",nil)
@@ -876,8 +891,11 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
            didFindService:(NSNetService *)net_Service
                moreComing:(BOOL)moreServicesComing
 {
-    //NSLog(@"Did Find Service: %@", [net_Service name]);
+    NSLog(@"Did Find Service: %@", [net_Service name]);
+    [serverList addObject:net_Service];
+    [connectionDelegate updateServerList];
     
+    /*
     if ([[net_Service name] isEqualToString:[netService name]])
     {
         if ([_mode isEqualToString:@"SPEAK"]) {
@@ -892,8 +910,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
         [connectionDelegate updateServerList];
         //NSLog(@"Did Find Service: %@", [net_Service name]);
     }
-
-    
+     */
     
 }
 
@@ -928,6 +945,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
 	if (tcpSocket_client == nil)
 	{
         tcpSocket_client = [[GCDAsyncSocket alloc] initWithDelegate:self delegateQueue:dispatch_get_main_queue()];
+        tcpSocket_client.delegate = self;
 		
 		[self connectToAddress];
 	}
@@ -938,7 +956,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
 {
     NSLog(@"Unable connect to the stream. Error: %@. Resolve again", [errorDict objectForKey:NSNetServicesErrorCode]);
     //[self disconnect];
-    //[self connect];
+    [self connect];
 }
 
 
@@ -972,7 +990,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
         done = YES;
         connectStatus = YES;
         [connectionDelegate connectionStatus];
-        //NSLog(@"Connected!");
+        NSLog(@"Connected!");
         //restoreConnection = NO;
         [reconnectTimer invalidate];
         
@@ -1045,6 +1063,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
 - (void)udpSocket:(GCDAsyncUdpSocket *)sock didReceiveData:(NSData *)data fromAddress:(NSData *)address
 withFilterContext:(id)filterContext
 {
+    
     countPackets= countPackets+1;
     
     [self recieveUdpData:data];

@@ -1982,6 +1982,17 @@ enum GCDAsyncUdpSocketConfig
 			close(socketFD);
 			return SOCKET_NULL;
 		}
+        
+        unsigned char ttl = 3;  //where 7 is the user specified value or zero for default
+        setsockopt(socketFD, IPPROTO_IP, IP_MULTICAST_TTL, &ttl, sizeof(ttl));
+        if (status == -1)
+        {
+            if (errPtr)
+                *errPtr = [self errnoErrorWithReason:@"Error setting ttl (setsockopt)"];
+            
+            close(socketFD);
+            return SOCKET_NULL;
+        }
 		
 		return socketFD;
 	};
