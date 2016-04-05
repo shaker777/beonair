@@ -426,6 +426,7 @@
     if ([passwordField.text isEqualToString:[sessionSetupData objectForKey:@"passcode"]]) {
         passwordField.text = nil;
         warningLabel.hidden = YES;
+        connection.activeSession = YES;
         [self closePasswordView];
         UINavigationController *navigationController = [[UINavigationController alloc] initWithRootViewController:secondViewController];
         if (IS_IOS7_AND_UP) {
@@ -476,12 +477,13 @@
         [self showPasswordView];
     }
     else {
-        if (connection.restoreConnection == NO) {
+        
+        if (!connection.activeSession) {
+            connection.activeSession = YES;
         UINavigationController *navigationController = [[UINavigationController alloc] initWithRootViewController:secondViewController];
             if (IS_IOS7_AND_UP) {
                 navigationController.navigationBar.tintColor = BLUE_COLOR;
-                navigationController.navigationBar.barStyle = UIStatusBarStyleDefault;
-            }
+                navigationController.navigationBar.barStyle = UIStatusBarStyleDefault;}
             
         [self presentViewController:navigationController animated:YES completion:nil];
         }
@@ -912,6 +914,7 @@
     
 
     if (![mode isEqualToString:@"TRANSLATE"]) {
+        connection.activeSession = YES;
         UINavigationController *navigationController = [[UINavigationController alloc] initWithRootViewController:secondViewController];
         if (IS_IOS7_AND_UP) {
             navigationController.navigationBar.tintColor = BLUE_COLOR;

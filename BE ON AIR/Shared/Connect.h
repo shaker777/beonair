@@ -94,6 +94,7 @@
 @property (nonatomic) BOOL personalHotspotMode;
 @property (nonatomic) BOOL onAir;
 @property (nonatomic) UInt16 tcpPort;
+@property (nonatomic) BOOL activeSession;
 //@property (nonatomic, assign) NSNetServiceBrowser *netServiceBrowser;
 
 - (void) startServer;

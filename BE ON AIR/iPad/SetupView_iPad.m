@@ -419,7 +419,8 @@
         
     }
     else {
-        if (connection.restoreConnection == NO) {
+        if (!connection.activeSession) {
+            connection.activeSession = YES;
             UINavigationController *navigationController = [[UINavigationController alloc] initWithRootViewController:audioView];
             
             if (IS_IOS7_AND_UP) {
@@ -846,6 +847,7 @@
     
     
     if (![mode isEqualToString:@"TRANSLATE"]) {
+        connection.activeSession = YES;
         UINavigationController *navigationController = [[UINavigationController alloc] initWithRootViewController:audioView];
         
         if (IS_IOS7_AND_UP) {
@@ -1133,6 +1135,7 @@
 {
     if (pass) {
         ////NSLog(@"Ready to start");
+        connection.activeSession = YES;
         [self dismissViewControllerAnimated:NO completion:nil];
         UINavigationController *navigationController = [[UINavigationController alloc] initWithRootViewController:audioView];
         if (IS_IOS7_AND_UP) {

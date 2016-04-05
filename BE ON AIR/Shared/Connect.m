@@ -638,6 +638,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
 
 - (void) closeByUser
 {
+    self.activeSession = NO;
     NSLog(@"Closed by user");
     currentServerService = nil;
     [serverService stop];
@@ -991,7 +992,6 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
         connectStatus = YES;
         [connectionDelegate connectionStatus];
         NSLog(@"Connected!");
-        //restoreConnection = NO;
         [reconnectTimer invalidate];
         
         [tcpSocket_client readDataToData:[GCDAsyncSocket CRLFData] withTimeout:-1.0 tag:0];
