@@ -1186,7 +1186,41 @@ didFailToReceiveAdWithError:(GADRequestError *)error {
 
 - (void) connectionStatus:(BOOL) status
 {
+    NSLog(@"connectionStatus: %@", [NSNumber numberWithBool:status]);
     
+    
+    if (status) {
+        infoLabel.textColor = [UIColor whiteColor];
+        if ([mode isEqualToString:@"LISTEN_LIVE"]) {
+            infoLabel.text = SMLocalizedString(@"Connected", nil);}
+        
+        if ([mode isEqualToString:@"TRANSLATE"]) {
+            infoLabel.text = [NSString stringWithFormat:@"%@: %li", listenersString,(long)numberOfListenersCount];}
+        
+        [hud hide:YES afterDelay:0];
+        
+        streamNameLabel.hidden = NO;
+        timerLabel.hidden = NO;
+        firstLevelMeterView.hidden = NO;
+        secondLevelMeterView.hidden = NO;
+        
+    }
+    else {
+        infoLabel.text = SMLocalizedString(@"Waiting for stream...", nil);
+        infoLabel.textColor = [UIColor redColor];
+        
+        streamNameLabel.hidden = YES;
+        timerLabel.hidden = YES;
+        firstLevelMeterView.hidden = YES;
+        secondLevelMeterView.hidden = YES;
+        
+        hud = [MBProgressHUD showHUDAddedTo:blackBgLabel animated:YES];
+        hud.mode = MBProgressHUDModeIndeterminate;
+        hud.opacity = 0.0;
+        
+    }
+    
+    /*
     if (status) {
         infoLabel.text = SMLocalizedString(@"Connected", nil);
         infoLabel.textColor = [UIColor whiteColor];
@@ -1199,6 +1233,7 @@ didFailToReceiveAdWithError:(GADRequestError *)error {
         infoLabel.text = SMLocalizedString(@"Disconnected", nil);
         infoLabel.textColor = [UIColor redColor];
     }
+    */
 }
 
 - (void)updateMessages:(NSDictionary *) newMessage

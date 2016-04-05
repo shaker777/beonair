@@ -478,6 +478,13 @@
 #pragma mark -
 #pragma mark METHODS
 
+
+
+
+
+
+
+
 - (void)showStoreAlert:(NSString *) title
 {
     NSString *alertText = SMLocalizedString(@"You can add this option through in-app purchase", nil);
@@ -1150,26 +1157,42 @@
     numberOfListenersCount = (int)count;
 }
 
+#pragma mark Connection status
 
 - (void) connectionStatus:(BOOL) status
 {
     NSLog(@"connectionStatus: %@", [NSNumber numberWithBool:status]);
+    
+    
     if (status) {
+        infoLabel.textColor = [UIColor whiteColor];
         if ([mode isEqualToString:@"LISTEN_LIVE"]) {
             infoLabel.text = SMLocalizedString(@"Connected", nil);}
-        
-            infoLabel.textColor = [UIColor whiteColor];
-        
-        
+            
         if ([mode isEqualToString:@"TRANSLATE"]) {
-            //infoLabel.text = subStreamNameString;
-            infoLabel.text = [NSString stringWithFormat:@"%@: %li", listenersString,(long)numberOfListenersCount];
-            infoLabel.textColor = [UIColor whiteColor];
-        }
+            infoLabel.text = [NSString stringWithFormat:@"%@: %li", listenersString,(long)numberOfListenersCount];}
+        
+        [self.hud hide:YES afterDelay:0];
+        
+        streamNameLabel.hidden = NO;
+        timerLabel.hidden = NO;
+        firstLevelMeterView.hidden = NO;
+        secondLevelMeterView.hidden = NO;
+        
     }
     else {
-        infoLabel.text = SMLocalizedString(@"Disconnected", nil);
+        infoLabel.text = SMLocalizedString(@"Waiting for stream...", nil);
         infoLabel.textColor = [UIColor redColor];
+        
+        streamNameLabel.hidden = YES;
+        timerLabel.hidden = YES;
+        firstLevelMeterView.hidden = YES;
+        secondLevelMeterView.hidden = YES;
+        
+        self.hud = [MBProgressHUD showHUDAddedTo:blackBgLabel animated:YES];
+        self.hud.mode = MBProgressHUDModeIndeterminate;
+        self.hud.opacity = 0.0;
+        
     }
 }
 

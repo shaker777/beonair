@@ -32,6 +32,7 @@
 //@class AudioController;
 @interface AudioView_iPad : UIViewController <UINavigationControllerDelegate, UINavigationBarDelegate, UITableViewDelegate, UITableViewDataSource, UIScrollViewDelegate, UIActionSheetDelegate, MFMailComposeViewControllerDelegate, UIPopoverControllerDelegate, AudioPlayerDelegate, AudioControllerDelegate, DBRestClientDelegate, GADBannerViewDelegate>
 {
+    IBOutlet UILabel            *blackBgLabel;
     IBOutlet UITableView        *actionTable;
     IBOutlet UILabel            *streamNameLabel;
     IBOutlet UILabel            *timerLabel;

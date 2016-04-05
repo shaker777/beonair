@@ -28,6 +28,7 @@
 @interface SecondView_iPhone : UIViewController <UINavigationBarDelegate, UITableViewDelegate, UITableViewDataSource, UIScrollViewDelegate, UIActionSheetDelegate, MFMailComposeViewControllerDelegate, AudioPlayerDelegate, AudioControllerDelegate, DBRestClientDelegate>
 
 {
+    IBOutlet UILabel        *blackBgLabel;
     IBOutlet UITableView    *actionTable;
     IBOutlet UILabel        *streamNameLabel;
     IBOutlet UILabel        *timerLabel;
@@ -123,6 +124,8 @@
 @property (nonatomic)                       BOOL votingActive;
 @property (nonatomic)                       int recievedAnswersCount;
 @property (nonatomic, unsafe_unretained)    VoteView_iPhone *voteViewController;
+@property (nonatomic,strong) MBProgressHUD *hud;
+
 
 @end
 
