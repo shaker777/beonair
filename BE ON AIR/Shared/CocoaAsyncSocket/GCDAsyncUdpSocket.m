@@ -1982,8 +1982,9 @@ enum GCDAsyncUdpSocketConfig
 			close(socketFD);
 			return SOCKET_NULL;
 		}
+#warning Set TTL here
         
-        unsigned char ttl = 3;  //where 7 is the user specified value or zero for default
+        unsigned char ttl = 3;  //where 3 is the user specified value or zero for default
         setsockopt(socketFD, IPPROTO_IP, IP_MULTICAST_TTL, &ttl, sizeof(ttl));
         if (status == -1)
         {
