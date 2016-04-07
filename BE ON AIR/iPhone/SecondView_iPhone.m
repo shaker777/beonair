@@ -1181,8 +1181,8 @@
         
     }
     else {
-        infoLabel.text = SMLocalizedString(@"Waiting for stream...", nil);
-        infoLabel.textColor = [UIColor redColor];
+        infoLabel.text = SMLocalizedString(@"Waiting for stream", nil);
+        infoLabel.textColor = [UIColor colorWithHue:0 saturation:0.7 brightness:1.0 alpha:1.0];
         
         streamNameLabel.hidden = YES;
         timerLabel.hidden = YES;

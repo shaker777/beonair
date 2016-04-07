@@ -1206,7 +1206,7 @@ didFailToReceiveAdWithError:(GADRequestError *)error {
         
     }
     else {
-        infoLabel.text = SMLocalizedString(@"Waiting for stream...", nil);
+        infoLabel.text = SMLocalizedString(@"Waiting for stream", nil);
         infoLabel.textColor = [UIColor redColor];
         
         streamNameLabel.hidden = YES;
