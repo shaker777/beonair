@@ -520,7 +520,7 @@
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
     if (section == 0) {
-        return 1;
+        return 2;
     }
     else if (section == 1) {
         return 2;
@@ -603,15 +603,28 @@
             
         }
         if (indexPath.section == 0) {
-            cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
-            [cell hideInfoLabels:YES];
-            [cell setTitle:[settingsArray objectAtIndex:indexPath.row]];
-            [cell setIcon:[settingsIconsArray objectAtIndex:indexPath.row]];
-            [cell setAccount:[settingsAccountsArray objectAtIndex:indexPath.row]];
-            [cell hideButton:YES];
-            //[cell setupButton:(indexPath.row+1)];
-            [cell positionTitleLabel:NO];
-            [cell hideAccountLabel:NO];
+            // Languages
+            if (indexPath.row == 0) {
+                cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
+                [cell hideInfoLabels:YES];
+                [cell setTitle:[settingsArray objectAtIndex:indexPath.row]];
+                [cell setIcon:[settingsIconsArray objectAtIndex:indexPath.row]];
+                [cell setAccount:[settingsAccountsArray objectAtIndex:indexPath.row]];
+                [cell hideButton:YES];
+                //[cell setupButton:(indexPath.row+1)];
+                [cell positionTitleLabel:NO];
+                [cell hideAccountLabel:NO];
+            }
+            // Advanced settings
+            if (indexPath.row == 1) {
+                cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
+                [cell setTitle:SMLocalizedString(@"Advanced settings", nil)];
+                [cell setIcon:@"advanced.png"];
+                [cell hideInfoLabels:YES];
+                [cell hideButton:YES];
+                [cell positionTitleLabel:YES];
+                [cell hideAccountLabel:YES];
+            }
         }
         
         if (indexPath.section == 2 ) {
@@ -658,15 +671,28 @@
             
         }
         if (indexPath.section == 0) {
-            cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
-            [cell hideInfoLabels:YES];
-            [cell setTitle:[settingsArray objectAtIndex:indexPath.row]];
-            [cell setIcon:[settingsIconsArray objectAtIndex:indexPath.row]];
-            [cell setAccount:[settingsAccountsArray objectAtIndex:indexPath.row]];
-            [cell hideButton:YES];
-            //[cell setupButton:(indexPath.row+1)];
-            [cell positionTitleLabel:NO];
-            [cell hideAccountLabel:NO];
+            // Languages
+            if (indexPath.row == 0) {
+                cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
+                [cell hideInfoLabels:YES];
+                [cell setTitle:[settingsArray objectAtIndex:indexPath.row]];
+                [cell setIcon:[settingsIconsArray objectAtIndex:indexPath.row]];
+                [cell setAccount:[settingsAccountsArray objectAtIndex:indexPath.row]];
+                [cell hideButton:YES];
+                //[cell setupButton:(indexPath.row+1)];
+                [cell positionTitleLabel:NO];
+                [cell hideAccountLabel:NO];
+            }
+            // Advanced settings
+            if (indexPath.row == 1) {
+                cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
+                [cell setTitle:SMLocalizedString(@"Advanced settings", nil)];
+                [cell setIcon:@"advanced.png"];
+                [cell hideInfoLabels:YES];
+                [cell hideButton:YES];
+                [cell positionTitleLabel:YES];
+                [cell hideAccountLabel:YES];
+            }
         }
         
         if (indexPath.section == 3 ) {
@@ -717,13 +743,15 @@
     
     // Language
     if (indexPath.section == 0 ) {
-        //AudioServicesPlaySystemSound(0x450);
+        if (indexPath.row == 0) {
         [settingsTable deselectRowAtIndexPath:[settingsTable indexPathForSelectedRow] animated:YES];
-        
         LanguageView_iPad *languageView_iPad = [[LanguageView_iPad alloc] initWithNibName:@"LanguageView_iPad" bundle:[NSBundle mainBundle]];
         
         [self.navigationController pushViewController:languageView_iPad animated:YES];
-        
+    }
+        if (indexPath.row == 1) {
+            NSLog(@"Advanced settings view");
+        }
     }
     
     // Info block

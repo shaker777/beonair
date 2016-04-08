@@ -820,6 +820,11 @@
 		958A591517C1EA3600B71456 /* VoteView_iPhone.m in Sources */ = {isa = PBXBuildFile; fileRef = 958A58FD17C1EA3600B71456 /* VoteView_iPhone.m */; };
 		958A591617C1EA3600B71456 /* VoteView_iPhone.xib in Resources */ = {isa = PBXBuildFile; fileRef = 958A58FE17C1EA3600B71456 /* VoteView_iPhone.xib */; };
 		95929F331811A0AB00D4AE50 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 959F690B174B643D00DDC69F /* Localizable.strings */; };
+		959CE8AF1CB6AC9800380D6D /* AdvancedSettingsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 959CE8AE1CB6AC9800380D6D /* AdvancedSettingsViewController.m */; };
+		959CE8B01CB6AC9800380D6D /* AdvancedSettingsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 959CE8AE1CB6AC9800380D6D /* AdvancedSettingsViewController.m */; };
+		959CE8B11CB6AC9800380D6D /* AdvancedSettingsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 959CE8AE1CB6AC9800380D6D /* AdvancedSettingsViewController.m */; };
+		959CE8B21CB6AC9800380D6D /* AdvancedSettingsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 959CE8AE1CB6AC9800380D6D /* AdvancedSettingsViewController.m */; };
+		959CE8B31CB6AC9800380D6D /* AdvancedSettingsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 959CE8AE1CB6AC9800380D6D /* AdvancedSettingsViewController.m */; };
 		959F6909174B643D00DDC69F /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 959F690B174B643D00DDC69F /* Localizable.strings */; };
 		95A2200F15F5C166007F5CE1 /* MediaPlayer.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 95A2200E15F5C166007F5CE1 /* MediaPlayer.framework */; };
 		95A4AB501710C9BD00BB8583 /* MessageUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 95A4AB4F1710C9BD00BB8583 /* MessageUI.framework */; };
@@ -1728,6 +1733,8 @@
 		958A58FD17C1EA3600B71456 /* VoteView_iPhone.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = VoteView_iPhone.m; sourceTree = "<group>"; };
 		958A58FE17C1EA3600B71456 /* VoteView_iPhone.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = VoteView_iPhone.xib; sourceTree = "<group>"; };
 		959B721917E507DA00BE3E3E /* BE ON AIR CN-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = "BE ON AIR CN-Info.plist"; path = "BE ON AIR/BE ON AIR CN-Info.plist"; sourceTree = SOURCE_ROOT; };
+		959CE8AD1CB6AC9800380D6D /* AdvancedSettingsViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AdvancedSettingsViewController.h; sourceTree = "<group>"; };
+		959CE8AE1CB6AC9800380D6D /* AdvancedSettingsViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AdvancedSettingsViewController.m; sourceTree = "<group>"; };
 		959F690A174B643D00DDC69F /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
 		95A2200E15F5C166007F5CE1 /* MediaPlayer.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MediaPlayer.framework; path = System/Library/Frameworks/MediaPlayer.framework; sourceTree = SDKROOT; };
 		95A4AB4F1710C9BD00BB8583 /* MessageUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MessageUI.framework; path = System/Library/Frameworks/MessageUI.framework; sourceTree = SDKROOT; };
@@ -2105,6 +2112,8 @@
 				958A573617C1EA0900B71456 /* Reachability.m */,
 				958A573717C1EA0900B71456 /* Sharing.h */,
 				958A573817C1EA0900B71456 /* Sharing.m */,
+				959CE8AD1CB6AC9800380D6D /* AdvancedSettingsViewController.h */,
+				959CE8AE1CB6AC9800380D6D /* AdvancedSettingsViewController.m */,
 			);
 			name = Shared;
 			path = "BE ON AIR/Shared";
@@ -3652,6 +3661,7 @@
 				950F35ED180FF69E00F7BEE2 /* Connect.m in Sources */,
 				950F35EE180FF69E00F7BEE2 /* CustomAlertView.m in Sources */,
 				950F35EF180FF69E00F7BEE2 /* CustomHeader.m in Sources */,
+				959CE8B11CB6AC9800380D6D /* AdvancedSettingsViewController.m in Sources */,
 				950F35F0180FF69E00F7BEE2 /* CustomHeaderMessages.m in Sources */,
 				950F35F1180FF69E00F7BEE2 /* IAPHelper.m in Sources */,
 				950F35F3180FF69E00F7BEE2 /* LocalizationSystem.m in Sources */,
@@ -3718,6 +3728,7 @@
 				9531FA2D17DEF3CD00941A5B /* CustomHeaderMessages.m in Sources */,
 				9531FA2E17DEF3CD00941A5B /* IAPHelper.m in Sources */,
 				9531FA3017DEF3CD00941A5B /* LocalizationSystem.m in Sources */,
+				959CE8B01CB6AC9800380D6D /* AdvancedSettingsViewController.m in Sources */,
 				9531FA3117DEF3CD00941A5B /* MBProgressHUD.m in Sources */,
 				9531FA3217DEF3CD00941A5B /* NSObject+UINavigationController_KeyboardDismiss.m in Sources */,
 				9531FA3317DEF3CD00941A5B /* NSString+Crypt.m in Sources */,
@@ -3784,6 +3795,7 @@
 				958A575817C1EA0900B71456 /* CustomHeaderMessages.m in Sources */,
 				958A575A17C1EA0900B71456 /* IAPHelper.m in Sources */,
 				958A575C17C1EA0900B71456 /* LocalizationSystem.m in Sources */,
+				959CE8AF1CB6AC9800380D6D /* AdvancedSettingsViewController.m in Sources */,
 				958A575D17C1EA0900B71456 /* MBProgressHUD.m in Sources */,
 				958A575F17C1EA0900B71456 /* NSObject+UINavigationController_KeyboardDismiss.m in Sources */,
 				958A576017C1EA0900B71456 /* NSString+Crypt.m in Sources */,
@@ -3850,6 +3862,7 @@
 				95F9DD831B5CF00F00DA6E35 /* Connect.m in Sources */,
 				95F9DD841B5CF00F00DA6E35 /* CustomAlertView.m in Sources */,
 				95F9DD851B5CF00F00DA6E35 /* CustomHeader.m in Sources */,
+				959CE8B21CB6AC9800380D6D /* AdvancedSettingsViewController.m in Sources */,
 				95F9DD861B5CF00F00DA6E35 /* CustomHeaderMessages.m in Sources */,
 				95F9DD871B5CF00F00DA6E35 /* IAPHelper.m in Sources */,
 				95F9DD881B5CF00F00DA6E35 /* LocalizationSystem.m in Sources */,
@@ -3916,6 +3929,7 @@
 				95F9DEA21B5D0A4800DA6E35 /* Connect.m in Sources */,
 				95F9DEA31B5D0A4800DA6E35 /* CustomAlertView.m in Sources */,
 				95F9DEA41B5D0A4800DA6E35 /* CustomHeader.m in Sources */,
+				959CE8B31CB6AC9800380D6D /* AdvancedSettingsViewController.m in Sources */,
 				95F9DEA51B5D0A4800DA6E35 /* CustomHeaderMessages.m in Sources */,
 				95F9DEA61B5D0A4800DA6E35 /* IAPHelper.m in Sources */,
 				95F9DEA71B5D0A4800DA6E35 /* LocalizationSystem.m in Sources */,

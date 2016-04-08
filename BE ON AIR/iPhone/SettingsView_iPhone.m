@@ -9,6 +9,9 @@
 #import "SettingsView_iPhone.h"
 #import "SpeakermateAppDelegate_iPhone.h"
 
+#import "AdvancedSettingsViewController.h"
+
+
 #define IS_IOS7_AND_UP ([[UIDevice currentDevice].systemVersion floatValue] >= 7.0)
 #define IS_NOT_IOS7 ([[UIDevice currentDevice].systemVersion floatValue] < 7.0)
 
@@ -593,7 +596,7 @@ if (removeStore) {
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
     
     if (section == 0) {
-        return 1;
+        return 2;
     }
     else if (section == 1) {
         return 2;
@@ -687,6 +690,8 @@ if (removeStore) {
             
         }
         if (indexPath.section == 0) {
+            // Languages
+            if (indexPath.row == 0) {
             cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
             [cell hideInfoLabels:YES];
             [cell setTitle:[settingsArray objectAtIndex:indexPath.row]];
@@ -696,6 +701,18 @@ if (removeStore) {
             //[cell setupButton:(indexPath.row+1)];
             [cell positionTitleLabel:NO];
             [cell hideAccountLabel:NO];
+            }
+            // Advanced settings
+            if (indexPath.row == 1) {
+                cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
+                [cell setTitle:SMLocalizedString(@"Advanced settings", nil)];
+                [cell setIcon:@"advanced.png"];
+                [cell hideInfoLabels:YES];
+                [cell hideButton:YES];
+                [cell positionTitleLabel:YES];
+                [cell hideAccountLabel:YES];
+            }
+            
         }
         
         if (indexPath.section == 2 ) {
@@ -742,15 +759,28 @@ if (removeStore) {
     
     }
     if (indexPath.section == 0) {
-        cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
-        [cell hideInfoLabels:YES];
-        [cell setTitle:[settingsArray objectAtIndex:indexPath.row]];
-        [cell setIcon:[settingsIconsArray objectAtIndex:indexPath.row]];
-        [cell setAccount:[settingsAccountsArray objectAtIndex:indexPath.row]];
-        [cell hideButton:YES];
-        //[cell setupButton:(indexPath.row+1)];
-        [cell positionTitleLabel:NO];
-        [cell hideAccountLabel:NO];
+        // Languages
+        if (indexPath.row == 0) {
+            cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
+            [cell hideInfoLabels:YES];
+            [cell setTitle:[settingsArray objectAtIndex:indexPath.row]];
+            [cell setIcon:[settingsIconsArray objectAtIndex:indexPath.row]];
+            [cell setAccount:[settingsAccountsArray objectAtIndex:indexPath.row]];
+            [cell hideButton:YES];
+            //[cell setupButton:(indexPath.row+1)];
+            [cell positionTitleLabel:NO];
+            [cell hideAccountLabel:NO];
+        }
+        // Advanced settings
+        if (indexPath.row == 1) {
+            cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
+            [cell setTitle:SMLocalizedString(@"Advanced settings", nil)];
+            [cell setIcon:@"advanced.png"];
+            [cell hideInfoLabels:YES];
+            [cell hideButton:YES];
+            [cell positionTitleLabel:YES];
+            [cell hideAccountLabel:YES];
+        }
     }
     
     if (indexPath.section == 3 ) {
@@ -784,11 +814,18 @@ if (removeStore) {
     
     // Language
     if (indexPath.section == 0 ) {
-        //AudioServicesPlaySystemSound(0x450);
+        if (indexPath.row == 0) {
         [settingsTable deselectRowAtIndexPath:[settingsTable indexPathForSelectedRow] animated:YES];
         
         LanguageView_iPhone *languageView_iPhone = [[LanguageView_iPhone alloc] initWithNibName:@"LanguageView_iPhone" bundle:[NSBundle mainBundle]];
         [self.navigationController pushViewController:languageView_iPhone animated:YES];
+        }
+        if (indexPath.row == 1) {
+            NSLog(@"Advanced settings view");
+            [settingsTable deselectRowAtIndexPath:[settingsTable indexPathForSelectedRow] animated:YES];
+            AdvancedSettingsViewController *v = [[AdvancedSettingsViewController alloc] init];
+            [self.navigationController pushViewController:v animated:YES];
+        }
     }
     
     // Info block

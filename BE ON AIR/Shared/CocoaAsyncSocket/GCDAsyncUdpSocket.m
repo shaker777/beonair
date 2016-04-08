@@ -1984,7 +1984,16 @@ enum GCDAsyncUdpSocketConfig
 		}
 #warning Set TTL here
         
-        unsigned char ttl = 3;  //where 3 is the user specified value or zero for default
+        unsigned char ttl = 0;
+        
+        if ([[NSUserDefaults standardUserDefaults] objectForKey:@"udp_ttl"]) {
+            NSNumber *ttlNum = [[NSUserDefaults standardUserDefaults] objectForKey:@"udp_ttl"];
+            ttl = [ttlNum integerValue];
+        }
+        
+        NSLog(@"Started with TTL: %i", ttl);
+        
+        //unsigned char ttl = 3;  //where 3 is the user specified value or zero for default
         setsockopt(socketFD, IPPROTO_IP, IP_MULTICAST_TTL, &ttl, sizeof(ttl));
         if (status == -1)
         {
