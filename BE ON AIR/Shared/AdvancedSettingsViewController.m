@@ -27,7 +27,15 @@
     self.numberFormatter = [[NSNumberFormatter alloc] init];
     self.numberFormatter.numberStyle = NSNumberFormatterDecimalStyle;
     
-    self.titleLabel = [[UILabel alloc] initWithFrame:CGRectMake(15, 20, 200, 40)];
+    float vshift = 0;
+    float xpos = self.view.frame.size.width-65;
+    if (UI_USER_INTERFACE_IDIOM() == UIUserInterfaceIdiomPad) {
+        vshift = 44;
+        xpos = 230;
+    }
+    
+    
+    self.titleLabel = [[UILabel alloc] initWithFrame:CGRectMake(15, 20+vshift, 200, 40)];
     self.titleLabel.font = [UIFont fontWithName:@"Roboto-Regular" size:15];
     self.titleLabel.textColor = [UIColor darkTextColor];
     self.titleLabel.numberOfLines = 0;
@@ -35,7 +43,7 @@
     self.titleLabel.text = SMLocalizedString(@"UDP Time-to-live (TTL)", nil);
     [self.view addSubview:self.titleLabel];
     
-    self.textField = [[UITextField alloc] initWithFrame:CGRectMake(self.view.frame.size.width-65, 25, 60, 30)];
+    self.textField = [[UITextField alloc] initWithFrame:CGRectMake(xpos, 25+vshift, 60, 30)];
     self.textField.delegate = self;
     self.textField.tintColor = [UIColor blueColor];
     self.textField.clearButtonMode = UITextFieldViewModeWhileEditing;

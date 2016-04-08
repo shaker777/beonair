@@ -7,6 +7,7 @@
 //
 
 #import "SettingsView_iPad.h"
+#import "AdvancedSettingsViewController.h"
 
 #define IS_IOS7_AND_UP ([[UIDevice currentDevice].systemVersion floatValue] >= 7.0)
 #define IS_NOT_IOS7 ([[UIDevice currentDevice].systemVersion floatValue] < 7.0)
@@ -727,14 +728,7 @@
             navigationController.navigationBar.tintColor = BLUE_COLOR;
             navigationController.navigationBar.barStyle = UIStatusBarStyleDefault;
         }
-        /*
-        navigationController.navigationBar.titleTextAttributes=[NSDictionary dictionaryWithObjectsAndKeys:
-                                                                [UIColor darkGrayColor], UITextAttributeTextColor,
-                                                                [UIFont fontWithName:@"HelveticaNeue-Light" size:22], UITextAttributeFont,
-                                                                [UIColor colorWithWhite:0 alpha:1],UITextAttributeTextShadowColor,
-                                                                [NSValue valueWithCGSize:CGSizeMake(0.0,0.0)], UITextAttributeTextShadowOffset, nil];
-         */
-        navigationController.modalPresentationStyle = UIModalPresentationFormSheet;
+                navigationController.modalPresentationStyle = UIModalPresentationFormSheet;
         
         [self presentViewController:navigationController animated:YES completion:nil];
 
@@ -751,6 +745,9 @@
     }
         if (indexPath.row == 1) {
             NSLog(@"Advanced settings view");
+            [settingsTable deselectRowAtIndexPath:[settingsTable indexPathForSelectedRow] animated:YES];
+            AdvancedSettingsViewController *v = [[AdvancedSettingsViewController alloc] init];
+            [self.navigationController pushViewController:v animated:YES];
         }
     }
     
