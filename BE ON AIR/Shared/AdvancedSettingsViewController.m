@@ -13,6 +13,9 @@
 @property (nonatomic, strong) UILabel *titleLabel;
 @property (nonatomic, strong) UITextField *textField;
 @property (nonatomic, strong) NSNumberFormatter *numberFormatter;
+@property (nonatomic, strong) UITextView *infoTextView;
+
+@property (nonatomic, strong) UIStepper *stepper;
 
 @end
 
@@ -28,77 +31,59 @@
     self.numberFormatter.numberStyle = NSNumberFormatterDecimalStyle;
     
     float vshift = 0;
-    float xpos = self.view.frame.size.width-65;
+    float xpos = self.view.frame.size.width-114;
+    float txtW = self.view.frame.size.width-40;
     if (UI_USER_INTERFACE_IDIOM() == UIUserInterfaceIdiomPad) {
         vshift = 44;
-        xpos = 230;
+        xpos = 206;
+        txtW = 280;
     }
     
     
-    self.titleLabel = [[UILabel alloc] initWithFrame:CGRectMake(15, 20+vshift, 200, 40)];
-    self.titleLabel.font = [UIFont fontWithName:@"Roboto-Regular" size:15];
+    self.titleLabel = [[UILabel alloc] initWithFrame:CGRectMake(20, 25+vshift, 190, 30)];
+    self.titleLabel.font = [UIFont fontWithName:@"Roboto-Medium" size:18];
     self.titleLabel.textColor = [UIColor darkTextColor];
-    self.titleLabel.numberOfLines = 0;
-    self.titleLabel.lineBreakMode = NSLineBreakByWordWrapping;
-    self.titleLabel.text = SMLocalizedString(@"UDP Time-to-live (TTL)", nil);
     [self.view addSubview:self.titleLabel];
     
-    self.textField = [[UITextField alloc] initWithFrame:CGRectMake(xpos, 25+vshift, 60, 30)];
-    self.textField.delegate = self;
-    self.textField.tintColor = [UIColor blueColor];
-    self.textField.clearButtonMode = UITextFieldViewModeWhileEditing;
-    self.textField.placeholder = @"0";
-    self.textField.borderStyle = UITextBorderStyleRoundedRect;
-    [self.view addSubview:self.textField];
-    
-    self.textField.text = @"0";
+   
+    self.stepper = [[UIStepper alloc]initWithFrame:CGRectMake(xpos, 25+vshift, 94, 30)];
+    self.stepper.minimumValue = 1;
+    self.stepper.tintColor = [UIColor blueColor];
+    self.stepper.stepValue = 1;
+    self.stepper.value = 1;
     if ([[NSUserDefaults standardUserDefaults] objectForKey:@"udp_ttl"]) {
         NSNumber *ttlNum = [[NSUserDefaults standardUserDefaults] objectForKey:@"udp_ttl"];
-        self.textField.text = [NSString stringWithFormat:@"%@", ttlNum];
+        self.stepper.value = [ttlNum doubleValue];}
+    [self.stepper addTarget:self action:@selector(updateValue:) forControlEvents:UIControlEventValueChanged];
+    
+    [self.view addSubview:self.stepper];
+    
+    self.titleLabel.text = [NSString stringWithFormat:@"%@:  %i", @"UDP TTL", (int)self.stepper.value];
+    
+    self.infoTextView = [[UITextView alloc] initWithFrame:CGRectMake(15, self.titleLabel.frame.size.height+vshift+40, txtW, 300)];
+    self.infoTextView.userInteractionEnabled = NO;
+    self.infoTextView.font = [UIFont fontWithName:@"Roboto-Light" size:18];
+    self.infoTextView.textColor = [UIColor grayColor];
+    self.infoTextView.text = @"When working in WiFi infrastructure consisting of more than one router, like router->repeater or main switch with lot of access points it's recommended to try different setting from 1 to 2 or 3 to determine which settings allow maximum packets reach listener's device";
+    [self.view addSubview:self.infoTextView];
+
+}
+
+- (void) updateValue:(UIStepper *) sender {
+    
+    self.titleLabel.text = [NSString stringWithFormat:@"%@:  %i", @"UDP TTL", (int)self.stepper.value];
+    
+    NSNumber *myNumber = [NSNumber numberWithDouble:sender.value];
+    if (myNumber) {
+        [[NSUserDefaults standardUserDefaults] setObject:myNumber forKey:@"udp_ttl"];
+        [[NSUserDefaults standardUserDefaults] synchronize];
     }
     
-
-}
-
-#pragma mark -
-#pragma mark TEXT FIELD
-
-- (BOOL)textFieldShouldBeginEditing:(UITextField *)textField {
-    return YES;
-}
-
--(void) textFieldDidBeginEditing:(UITextField *)textField {
     
-   
-}
-
-- (void)textFieldDidEndEditing:(UITextField *)textField {
     
-    [self processTextInput:textField];
+    NSLog(@"updateValue : %f", self.stepper.value);
+
 }
-
-
-- (BOOL)textFieldShouldReturn:(UITextField *)currentTextField {
-    
-    [self processTextInput:currentTextField];
-    
-    [currentTextField resignFirstResponder];
-    return YES;
-}
-
-
--(void) processTextInput: (UITextField *) currentTextField
-{
-    if (currentTextField.text.length>0) {
-        NSNumber *myNumber = [self.numberFormatter numberFromString:currentTextField.text];
-        if (myNumber) {
-            [[NSUserDefaults standardUserDefaults] setObject:myNumber forKey:@"udp_ttl"];
-            [[NSUserDefaults standardUserDefaults] synchronize];
-        }
-        
-    }
-}
-
 
 
 @end

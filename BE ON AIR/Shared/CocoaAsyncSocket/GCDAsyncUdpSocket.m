@@ -1984,7 +1984,7 @@ enum GCDAsyncUdpSocketConfig
 		}
 #warning Set TTL here
         
-        unsigned char ttl = 0;
+        unsigned char ttl = 1;
         
         if ([[NSUserDefaults standardUserDefaults] objectForKey:@"udp_ttl"]) {
             NSNumber *ttlNum = [[NSUserDefaults standardUserDefaults] objectForKey:@"udp_ttl"];
