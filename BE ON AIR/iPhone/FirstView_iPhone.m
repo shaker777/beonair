@@ -1311,7 +1311,7 @@
             [cell hideIcon:YES];
             [cell hideInfoLabel:YES];
             [cell setSwitchTag:4];
-            [cell setSwitchState:NO];
+            [cell setSwitchState:listenLiveLocalRecording];
         }
         
         if (indexPath.section == 2) {

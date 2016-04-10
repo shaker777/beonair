@@ -1098,7 +1098,7 @@
     
     if ([mode isEqualToString:@"LISTEN"]) {
 
-        listenLiveLocalRecording = NO;
+        //listenLiveLocalRecording = NO;
         [setupTable reloadData];
         [connection disconnect];
         [connection closeByUser];
@@ -1349,7 +1349,7 @@
             [cell hideIcon:YES];
             [cell hideInfoLabel:YES];
             [cell setSwitchTag:4];
-            [cell setSwitchState:NO];
+            [cell setSwitchState:listenLiveLocalRecording];
         }
         
         if (indexPath.section == 2) {
