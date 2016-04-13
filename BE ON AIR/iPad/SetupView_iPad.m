@@ -66,6 +66,7 @@
     
     connection = [[Connect alloc] init];
     connection.connectionDelegate = self;
+    //[connection setupReachability];
     
     mode = @"LISTEN";
     [self refresh];
@@ -153,6 +154,28 @@
 
 #pragma mark -
 #pragma mark METHODS
+
+-(void) getOnAirStatus {
+    [connection updateInterfaceWithReachability:connection.wifiReachability];
+}
+
+-(void) updateWiFiStatus:(BOOL) connected withName:(NSString*) name {
+    if (connected) {
+        if (name) {
+            NSLog(@"NETWORK NAME: %@", name);
+            wifiname = name;
+        }
+    }
+    else {
+        NSLog(@"NO WIFI!!!");
+        wifiname = nil;
+    }
+    
+    [setupTable reloadData];
+    
+    [audioView setOnAirStatus:connected withName:name];
+}
+
 
 -(NSString *) savedStreamName {
     NSString *strName = [[NSUserDefaults standardUserDefaults] objectForKey:@"lastStreamName"];
@@ -342,11 +365,6 @@
     }
 }
 
-- (void) getOnAirStatus
-{
-    [connection monitorOnAirStatus];
-    [audioView setOnAirStatus:connection.onAir];
-}
 
 -(void) reloadSavedData
 {

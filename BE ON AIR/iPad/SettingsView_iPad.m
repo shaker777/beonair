@@ -189,7 +189,7 @@
     NSString * version = [[NSBundle mainBundle] objectForInfoDictionaryKey: @"CFBundleVersion"];
     //NSString *versionText= SMLocalizedString(@"version",nil);
     appVersionLabel.text = [NSString stringWithFormat:@"%@ %@",appname,version ];
-    copyrightLabel.text = [NSString stringWithFormat:@"2015 \u00A9 Speakermate"];
+    copyrightLabel.text = [NSString stringWithFormat:@"2016 \u00A9 Speakermate"];
     
     [settingsTable reloadData];
 

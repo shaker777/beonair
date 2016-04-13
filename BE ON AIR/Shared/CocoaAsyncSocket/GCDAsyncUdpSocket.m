@@ -1991,7 +1991,7 @@ enum GCDAsyncUdpSocketConfig
             ttl = [ttlNum integerValue];
         }
         
-        NSLog(@"Started with TTL: %i", ttl);
+        //NSLog(@"Started with TTL: %i", ttl);
         
         //unsigned char ttl = 3;  //where 3 is the user specified value or zero for default
         setsockopt(socketFD, IPPROTO_IP, IP_MULTICAST_TTL, &ttl, sizeof(ttl));

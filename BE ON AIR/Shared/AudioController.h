@@ -29,10 +29,10 @@
 #define LOWPASSFILTERTIMESLICE .001
 
 // Ring buffers lenght
-#define kCircularBufferLength 4 * 1024
+#define kCircularBufferLength 12 * 1024
 
 // Hardware Buffer Duration
-#define kHardwareBufferDuration 0.01
+//#define kHardwareBufferDuration 0.01
 
 @protocol AudioControllerDelegate;
 

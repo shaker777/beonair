@@ -25,7 +25,6 @@
 {
     //UInt16 tcpPort;
     
-    Reachability *reachability;
     
     GCDAsyncUdpSocket *udpSocket_server;
     GCDAsyncUdpSocket *udpSocket_client;
@@ -115,10 +114,11 @@
 - (void) sendUdpData:(NSData *) audioData;
 - (void) recieveUdpData:(NSData *) audioData;
 
+
+@property (nonatomic) Reachability *wifiReachability;
+- (void)updateInterfaceWithReachability:(Reachability *)reach;
 - (BOOL) activePersonalHotspot;
-
 - (void) monitorOnAirStatus;
-
 - (NSString *)currentWifiName;
 
 
@@ -136,6 +136,8 @@
 - (void) recieveVotingData;
 - (void) recieveVotingResult;
 - (void) recieveVotingAnswer;
+
+-(void) updateWiFiStatus:(BOOL) connected withName:(NSString*) name;
 
 //- (void) updatePortInfo:(NSUInteger) port;
 

@@ -96,7 +96,7 @@
 - (void) recieveUdpData:                    (NSData *) audioData;
 - (void) handlePlaybackStateChanged:        (id) notification;
 - (void) registerForAudioObjectNotifications;
-- (void) setOnAirStatus:                    (BOOL) status;
+- (void) setOnAirStatus:                    (BOOL) status withName:(NSString*) name;
 - (void) updatePortInfo:                 (NSInteger) port;
 
 - (IBAction) speak:                 (UIButton*)sender;

@@ -36,7 +36,7 @@
         
         self.navigationController.navigationBar.tintColor = BLUE_COLOR;
     }
-     self.navigationItem.title = @"BE ON AIR";
+     self.navigationItem.title = @"BeONAIR";
     
     LocalizationSetLanguage(LocalizationGetLanguage);
     

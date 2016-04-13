@@ -17,6 +17,7 @@
 @implementation SecondView_iPhone
 @synthesize header,
             mode,
+            hud,
             streamNameString,
             subStreamNameString,
             delegate,
@@ -58,7 +59,7 @@
     UIBarButtonItem *doneButtonItem = [[UIBarButtonItem alloc]initWithImage:[UIImage imageNamed:@"bar-button-close.png"] style:UIBarButtonItemStylePlain target:self action:@selector(done)];
     self.navigationItem.rightBarButtonItem = doneButtonItem;
   
-    onAirLabel.hidden = YES;
+    //onAirLabel.hidden = YES;
     recLabel.hidden = YES;
     muteLabel.hidden = YES;
     
@@ -194,10 +195,6 @@
 
     if ([mode isEqualToString:@"LISTEN_LIVE"]) {
         //streamNameLabel.textColor = [UIColor colorWithHue:0.55 saturation:0.9 brightness:1.0 alpha:1.0];
-        [self showWifiStatus];
-        onAirLabel.hidden = NO;
-        [self getOnAirStatus];
-        checkOnAirTimer = [NSTimer scheduledTimerWithTimeInterval:3 target:self selector:@selector(getOnAirStatus)userInfo:nil repeats:YES];
         
         //actionTable.frame = CGRectMake(0, 145, 320, 40);
         
@@ -272,13 +269,7 @@
     
     if ([mode isEqualToString:@"SPEAK"]) {
         
-#warning HERE WIFI LABEL!
-        
-        [self showWifiStatus];
-        onAirLabel.hidden = NO;
-        [self getOnAirStatus];
-        checkOnAirTimer = [NSTimer scheduledTimerWithTimeInterval:3 target:self selector:@selector(getOnAirStatus)userInfo:nil repeats:YES];
-        
+
         
         votingActive = NO;
         recievedAnswersCount = 0;
@@ -309,10 +300,6 @@
         
         //streamNameLabel.textColor = [UIColor colorWithHue:0.55 saturation:0.9 brightness:1.0 alpha:1.0];
         
-        [self showWifiStatus];
-        onAirLabel.hidden = NO;
-        [self getOnAirStatus];
-        checkOnAirTimer = [NSTimer scheduledTimerWithTimeInterval:3 target:self selector:@selector(getOnAirStatus)userInfo:nil repeats:YES];
         
         micButton.hidden = NO;
        // bigButtonBg.hidden = NO;
@@ -341,6 +328,10 @@
     if ([mode isEqualToString:@"VOICE_RECORDER"])
     {
         wifiIcon.hidden = YES;
+        onAirLabel.hidden = YES;
+        [wifiIcon removeFromSuperview];
+        [onAirLabel removeFromSuperview];
+        
         screenIcon.image = [UIImage imageNamed:@"icon_mic_on.png"];
         
         [micButton setTitle:nil forState:UIControlStateNormal];
@@ -367,6 +358,9 @@
         
         //[micButton setImage:[UIImage imageNamed:@"button_big_on.png"] forState:UIControlStateNormal];
     }
+    
+    if ([mode isEqualToString:@"LISTEN_LIVE"] || [mode isEqualToString:@"SPEAK"] || [mode isEqualToString:@"TRANSLATE"]) {
+        [self getOnAirStatus];}
     
     [self checkInputDevice];
     
@@ -521,10 +515,15 @@
     [self.delegate getOnAirStatus];
 }
 
-- (void) setOnAirStatus:(BOOL) status
+- (void) setOnAirStatus:(BOOL) status withName:(NSString*) name
 {
+    NSLog(@"+++++++++++++++++++++setOnAirStatus");
     if (status) {
-        [self showWifiStatus];
+        if (name) {
+            onAirLabel.textColor = [UIColor colorWithHue:0.56 saturation:0.9 brightness:0.95 alpha:1.0];
+            onAirLabel.text = name;
+            wifiIcon.hidden = NO;
+        }
     }
     else {
         onAirLabel.text = SMLocalizedString(@"offline", nil);
@@ -533,18 +532,7 @@
     }
 }
 
--(void) showWifiStatus {
-   // NSLog(@"BOOO: %@", self.wifiNameString);
-    
-    
-    
-    if (self.wifiNameString) {
-        onAirLabel.textColor = [UIColor colorWithHue:0.56 saturation:0.9 brightness:0.95 alpha:1.0];
-        onAirLabel.text = self.wifiNameString;
-        wifiIcon.hidden = NO;
-    }
-    
-}
+
 
 
 - (IBAction) muteVolume

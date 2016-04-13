@@ -44,7 +44,7 @@
     LocalizationSetLanguage(@"zh-Hans");
 #endif
     
-    self.navigationItem.title = @"BE ON AIR";
+    self.navigationItem.title = @"BeONAIR";
     
     UIBarButtonItem *settingsButtonItem = [[UIBarButtonItem alloc]initWithImage:[UIImage imageNamed:@"bar-button-settings.png"]
         style:UIBarButtonItemStyleBordered target:self action:@selector(settings)];

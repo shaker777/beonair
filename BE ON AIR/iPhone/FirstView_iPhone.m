@@ -29,17 +29,19 @@
 #pragma mark -
 #pragma mark LOAD
 
+-(void) awakeFromNib {
+    NSLog(@"awakeFromNib");
+}
+
 - (void)viewDidLoad
 {
     [super viewDidLoad];
-    /*
-    if (IS_IOS7_AND_UP) {
-        [[UIApplication sharedApplication] setStatusBarStyle:UIStatusBarStyleLightContent
-                                                    animated:NO];
-    }
-     */
     
-    //self.navigationController.navigationBar.barStyle = UIBarStyleBlackOpaque;
+    NSLog(@"viewDidLoad");
+    
+    connection = [[Connect alloc] init];
+    connection.connectionDelegate = self;
+    
     self.navigationItem.title = header;
     
     listenSetupTable.tintColor = BLUE_COLOR;
@@ -110,8 +112,6 @@
     translateModeView.hidden = YES;
     recorderModeView.hidden = YES;
     
-    connection = [[Connect alloc] init];
-    connection.connectionDelegate = self;
 
     
     if ([mode isEqualToString:@"LISTEN"]) {
@@ -220,10 +220,8 @@
 
 - (void) viewDidAppear: (BOOL) animated
 {
-    //if ([mode isEqualToString:@"LISTEN"] || [mode isEqualToString:@"TRANSLATE"]) {
-        [connection refreshBrowser];
-    //}
-    
+    [connection refreshBrowser];
+    [connection updateInterfaceWithReachability:connection.wifiReachability];
     wifiname =[connection currentWifiName];
     //NSLog(@"WIFI NAME: %@", wifiname);
     [listenSetupTable reloadData];
@@ -233,6 +231,27 @@
 
 #pragma mark -
 #pragma mark METHODS
+
+-(void) getOnAirStatus {
+    [connection updateInterfaceWithReachability:connection.wifiReachability];
+}
+
+-(void) updateWiFiStatus:(BOOL) connected withName:(NSString*) name {
+    if (connected) {
+        if (name) {
+            NSLog(@"NETWORK NAME: %@", name);
+            wifiname = name;
+        }
+    }
+    else {
+        NSLog(@"NO WIFI!!!");
+        wifiname = nil;
+    }
+    
+    [listenSetupTable reloadData];
+    
+    [secondViewController setOnAirStatus:connected withName:name];
+}
 
 -(NSString *) savedStreamName {
     NSString *strName = [[NSUserDefaults standardUserDefaults] objectForKey:@"lastStreamName"];
@@ -349,12 +368,6 @@
     }
 }
 
-- (void) getOnAirStatus
-{
-    [connection monitorOnAirStatus];
-    [secondViewController setOnAirStatus:connection.onAir];
-    //[secondViewController updatePortInfo:connection.tcpPort];
-}
 
 -(void) reloadSavedData
 {

@@ -107,7 +107,8 @@
 - (void) recieveUdpData:(NSData *) audioData;
 - (void) handlePlaybackStateChanged: (id) notification;
 - (void) registerForAudioObjectNotifications;
-- (void) setOnAirStatus:(BOOL) status;
+- (void) setOnAirStatus:                    (BOOL) status withName:(NSString*) name;
+
 
 - (IBAction) play:                  (UIButton*)sender;
 - (IBAction) rewindPressed:         (UIButton*)sender;
