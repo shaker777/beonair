@@ -653,7 +653,8 @@ static OSStatus playbackCallback_Translate(void *inRefCon,
 	// We define the audio component
 	AudioComponentDescription desc;
 	desc.componentType = kAudioUnitType_Output;
-    desc.componentSubType = kAudioUnitSubType_RemoteIO;
+    //desc.componentSubType = kAudioUnitSubType_RemoteIO;
+    desc.componentSubType = kAudioUnitSubType_VoiceProcessingIO;
 	desc.componentFlags = 0; 
 	desc.componentFlagsMask = 0; 
 	desc.componentManufacturer = kAudioUnitManufacturer_Apple; 
