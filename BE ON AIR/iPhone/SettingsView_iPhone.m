@@ -823,7 +823,7 @@ if (removeStore) {
         if (indexPath.row == 1) {
             NSLog(@"Advanced settings view");
             [settingsTable deselectRowAtIndexPath:[settingsTable indexPathForSelectedRow] animated:YES];
-            AdvancedSettingsViewController *v = [[AdvancedSettingsViewController alloc] init];
+            AdvancedSettingsViewController *v = [[AdvancedSettingsViewController alloc] initWithStyle:UITableViewStyleGrouped];
             [self.navigationController pushViewController:v animated:YES];
         }
     }

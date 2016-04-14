@@ -451,6 +451,7 @@ static OSStatus playbackCallback_Translate(void *inRefCon,
 {
     self = [super init];
     if (!self) return nil;
+    
     self.interruptedDuringPlayback = NO;
     mute = NO;
     
@@ -486,8 +487,16 @@ static OSStatus playbackCallback_Translate(void *inRefCon,
     
     [self setupAudioSession];
     
-    inCircularBuffer = [[CircularBuffer alloc] initWithLength:kCircularBufferLength];
-    outCircularBuffer = [[CircularBuffer alloc] initWithLength:kCircularBufferLength];
+    
+    int bufLenght = 4;
+    if ([[NSUserDefaults standardUserDefaults] objectForKey:@"buffer_size"]) {
+        NSNumber *bufNum = [[NSUserDefaults standardUserDefaults] objectForKey:@"buffer_size"];
+        bufLenght = [bufNum intValue];}
+    
+    NSLog(@"Buffer lenght: %i", bufLenght);
+    
+    inCircularBuffer = [[CircularBuffer alloc] initWithLength:bufLenght*1024];
+    outCircularBuffer = [[CircularBuffer alloc] initWithLength:bufLenght*1024];
     inConversionBuffer16 = (void *) malloc(512 * sizeof(SInt16));
     outConversionBuffer16 = (void *) malloc(512 * sizeof(SInt16));
     

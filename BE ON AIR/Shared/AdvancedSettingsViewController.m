@@ -10,12 +10,6 @@
 #import "LocalizationSystem.h"
 
 @interface AdvancedSettingsViewController () <UITextFieldDelegate>
-@property (nonatomic, strong) UILabel *titleLabel;
-@property (nonatomic, strong) UITextField *textField;
-@property (nonatomic, strong) NSNumberFormatter *numberFormatter;
-@property (nonatomic, strong) UITextView *infoTextView;
-
-@property (nonatomic, strong) UIStepper *stepper;
 
 @end
 
@@ -24,65 +18,99 @@
 
 - (void)viewDidLoad {
     [super viewDidLoad];
-    self.view.backgroundColor = [UIColor whiteColor];
+    self.tableView.backgroundColor = [UIColor colorWithWhite:0.98 alpha:1.0];
     self.title = SMLocalizedString(@"Advanced settings", nil);
     
-    self.numberFormatter = [[NSNumberFormatter alloc] init];
-    self.numberFormatter.numberStyle = NSNumberFormatterDecimalStyle;
+    self.tableView.tintColor = [UIColor colorWithHue:.6 saturation:.9 brightness:.7 alpha:1.0];
+    self.tableView.rowHeight = 50;
     
-    float vshift = 0;
-    float xpos = self.view.frame.size.width-114;
-    float txtW = self.view.frame.size.width-40;
-    if (UI_USER_INTERFACE_IDIOM() == UIUserInterfaceIdiomPad) {
-        vshift = 44;
-        xpos = 206;
-        txtW = 280;
-    }
-    
-    
-    self.titleLabel = [[UILabel alloc] initWithFrame:CGRectMake(20, 25+vshift, 190, 30)];
-    self.titleLabel.font = [UIFont fontWithName:@"Roboto-Medium" size:18];
-    self.titleLabel.textColor = [UIColor darkTextColor];
-    [self.view addSubview:self.titleLabel];
-    
-   
-    self.stepper = [[UIStepper alloc]initWithFrame:CGRectMake(xpos, 25+vshift, 94, 30)];
-    self.stepper.minimumValue = 1;
-    self.stepper.tintColor = [UIColor blueColor];
-    self.stepper.stepValue = 1;
-    self.stepper.value = 1;
-    if ([[NSUserDefaults standardUserDefaults] objectForKey:@"udp_ttl"]) {
-        NSNumber *ttlNum = [[NSUserDefaults standardUserDefaults] objectForKey:@"udp_ttl"];
-        self.stepper.value = [ttlNum doubleValue];}
-    [self.stepper addTarget:self action:@selector(updateValue:) forControlEvents:UIControlEventValueChanged];
-    
-    [self.view addSubview:self.stepper];
-    
-    self.titleLabel.text = [NSString stringWithFormat:@"%@:  %i", @"UDP TTL", (int)self.stepper.value];
-    
-    self.infoTextView = [[UITextView alloc] initWithFrame:CGRectMake(15, self.titleLabel.frame.size.height+vshift+40, txtW, 300)];
-    self.infoTextView.userInteractionEnabled = NO;
-    self.infoTextView.font = [UIFont fontWithName:@"Roboto-Light" size:18];
-    self.infoTextView.textColor = [UIColor grayColor];
-    self.infoTextView.text = @"When working in WiFi infrastructure consisting of more than one router, like router->repeater or main switch with lot of access points it's recommended to try different setting from 1 to 2 or 3 to determine which settings allow maximum packets reach listener's device";
-    [self.view addSubview:self.infoTextView];
-
 }
 
 - (void) updateValue:(UIStepper *) sender {
     
-    self.titleLabel.text = [NSString stringWithFormat:@"%@:  %i", @"UDP TTL", (int)self.stepper.value];
+    NSIndexPath *indexPath = [NSIndexPath indexPathForRow:0 inSection:sender.tag];
+    UITableViewCell *cell = [self.tableView cellForRowAtIndexPath:indexPath];
+    if (sender.tag == 0) {
+        cell.textLabel.text = [NSString stringWithFormat:@"%@:  %i", @"UDP TTL", (int)sender.value];
+        NSNumber *myNumber = [NSNumber numberWithDouble:sender.value];
+        if (myNumber) {
+            [[NSUserDefaults standardUserDefaults] setObject:myNumber forKey:@"udp_ttl"];
+            [[NSUserDefaults standardUserDefaults] synchronize];
+        }
+    }
+    else {
+        cell.textLabel.text = [NSString stringWithFormat:@"%@:  %i", @"Audio buffer size", (int)sender.value];
+        NSNumber *myNumber = [NSNumber numberWithDouble:sender.value];
+        if (myNumber) {
+            [[NSUserDefaults standardUserDefaults] setObject:myNumber forKey:@"buffer_size"];
+            [[NSUserDefaults standardUserDefaults] synchronize];
+        }
+    }
+
+}
+
+#pragma mark - TableView DataSource Implementation
+
+- (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView
+{
+    return 2;
+}
+
+- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
     
-    NSNumber *myNumber = [NSNumber numberWithDouble:sender.value];
-    if (myNumber) {
-        [[NSUserDefaults standardUserDefaults] setObject:myNumber forKey:@"udp_ttl"];
-        [[NSUserDefaults standardUserDefaults] synchronize];
+    return 1;
+}
+
+-(NSString *) tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section {
+    if (section == 0) {
+        return @"When working in WiFi infrastructure consisting of more than one router, like router->repeater or main switch with lot of access points it's recommended to try different setting from 1 to 2 or 3 to determine which settings allow maximum packets reach listener's device. Default value is 1";
+    
+    }
+    return @"Audiobuffer size. It may affect delay of audio. Default value is 4";
+}
+        
+- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
+    static NSString *cellIdentifier = @"Cell";
+    
+    UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:cellIdentifier];
+    if (cell == nil)
+        cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:cellIdentifier];
+    
+    cell.selectionStyle = UITableViewCellSelectionStyleNone;
+    cell.textLabel.font = [UIFont fontWithName:@"Roboto-Medium" size:18];
+
+    
+    if (indexPath.section == 0) {
+        UIStepper *stepper = [[UIStepper alloc]initWithFrame:CGRectMake(0, 0, 94, 30)];
+        stepper.tag = 0;
+        stepper.minimumValue = 1;
+        stepper.stepValue = 1;
+        stepper.value = 1;
+        if ([[NSUserDefaults standardUserDefaults] objectForKey:@"udp_ttl"]) {
+            NSNumber *ttlNum = [[NSUserDefaults standardUserDefaults] objectForKey:@"udp_ttl"];
+            stepper.value = [ttlNum doubleValue];}
+        [stepper addTarget:self action:@selector(updateValue:) forControlEvents:UIControlEventValueChanged];
+        
+        cell.accessoryView = stepper;
+        
+        cell.textLabel.text = [NSString stringWithFormat:@"%@:  %i", @"UDP TTL", (int)stepper.value];
+    }
+    else {
+        UIStepper *stepper = [[UIStepper alloc]initWithFrame:CGRectMake(0, 0, 94, 30)];
+        stepper.tag = 1;
+        stepper.minimumValue = 4;
+        stepper.stepValue = 1;
+        stepper.value = 4;
+        if ([[NSUserDefaults standardUserDefaults] objectForKey:@"buffer_size"]) {
+            NSNumber *ttlNum = [[NSUserDefaults standardUserDefaults] objectForKey:@"buffer_size"];
+            stepper.value = [ttlNum doubleValue];}
+        [stepper addTarget:self action:@selector(updateValue:) forControlEvents:UIControlEventValueChanged];
+        cell.accessoryView = stepper;
+        
+        cell.textLabel.text = [NSString stringWithFormat:@"%@:  %i", @"Audio buffer size", (int)stepper.value];
     }
     
-    
-    
-    NSLog(@"updateValue : %f", self.stepper.value);
-
+    return cell;
 }
 
 

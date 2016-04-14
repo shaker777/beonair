@@ -8,6 +8,6 @@
 
 #import <UIKit/UIKit.h>
 
-@interface AdvancedSettingsViewController : UIViewController
+@interface AdvancedSettingsViewController : UITableViewController
 
 @end
