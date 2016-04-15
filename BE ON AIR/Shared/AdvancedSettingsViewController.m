@@ -63,10 +63,10 @@
 
 -(NSString *) tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section {
     if (section == 0) {
-        return @"When working in WiFi infrastructure consisting of more than one router, like router->repeater or main switch with lot of access points it's recommended to try different setting from 1 to 2 or 3 to determine which settings allow maximum packets reach listener's device. Default value is 1";
+        return @"\nWhen working in WiFi infrastructure consisting of more than one router, like router->repeater or main switch with lot of access points it's recommended to try different setting from 1 to 2 or 3 to determine which settings allow maximum packets reach listener's device.";
     
     }
-    return @"Audiobuffer size. It may affect delay of audio. Default value is 4";
+    return @"Increase buffer size in case of weak wifi network to avoid audio glitches. Warning - increasing buffer will increase audio latency.";
 }
         
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {

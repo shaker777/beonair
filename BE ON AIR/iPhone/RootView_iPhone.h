@@ -24,7 +24,7 @@
 
 
 
-@interface RootView_iPhone : UIViewController <UITableViewDelegate,UINavigationBarDelegate, SettingsDelegate, FirstDelegate, GADBannerViewDelegate>
+@interface RootView_iPhone : UIViewController <UITableViewDelegate,UINavigationBarDelegate, SettingsDelegate, FirstDelegate, GADBannerViewDelegate, UIAlertViewDelegate>
 {
     IBOutlet UITableView *actionTable;
     IBOutlet CellRoot *cellRoot;

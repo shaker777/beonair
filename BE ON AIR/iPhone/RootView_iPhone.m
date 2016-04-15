@@ -34,10 +34,7 @@
 - (void)viewDidLoad
 {
     [super viewDidLoad];
-    
-    
-    
-    
+
     LocalizationSetLanguage(LocalizationGetLanguage);
     
 #ifdef CN
@@ -63,10 +60,7 @@
     [self setupView];
 
     
-    //[self.view addSubview:footerView];
-    
     CGRect frame = [[UIScreen mainScreen] bounds];
-    NSLog(@"screen h: %f", frame.size.height);
     if (frame.size.height == 480) {
         actionTable.tableFooterView = nil;
     }
@@ -117,6 +111,12 @@
     }
  */
 #endif
+    
+    if (([[UIDevice currentDevice].systemVersion floatValue] >= 9.0)) {
+        
+        if (![[NSUserDefaults standardUserDefaults] boolForKey:@"showWifiAssistWarning"])
+        [self showWifiAssistWarning];
+    }
 
     
 }
@@ -279,6 +279,30 @@ didFailToReceiveAdWithError:(GADRequestError *)error {
 
 #pragma mark -
 #pragma mark METHODS
+
+-(void) showWifiAssistWarning {
+    UIAlertView* alert = [[UIAlertView alloc]
+                              initWithTitle:SMLocalizedString(@"Attention", nil)
+                            message:SMLocalizedString(@"Please go to \"Settings - > Mobile Data (Cellular) \", scroll to very bottom and disable \"WiFi assist\" switch. \n\"WiFi assist\" can turn your wifi off at any moment preventing BeONAIR to work properly.",nil)
+                                                           delegate:self
+                                                  cancelButtonTitle:@"Ok"
+                                                  otherButtonTitles:SMLocalizedString(@"Settings",nil),nil];
+    alert.tag = 11;
+    [alert show];
+}
+
+- (void)alertView:(UIAlertView *)alertView didDismissWithButtonIndex:(NSInteger)buttonIndex
+{
+    [[NSUserDefaults standardUserDefaults] setBool:YES forKey:@"showWifiAssistWarning"];
+    [[NSUserDefaults standardUserDefaults] synchronize];
+    
+    
+    if (alertView.tag == 11 && buttonIndex == 1) {
+        NSURL *settingsURL = [NSURL URLWithString:UIApplicationOpenSettingsURLString];
+        [[UIApplication sharedApplication] openURL:settingsURL];
+    }
+}
+
 
 - (void) pollTime
 {

@@ -22,7 +22,7 @@
 //#endif
 
 
-@interface RootView_iPad : UIViewController <UITableViewDelegate,UINavigationBarDelegate, UISplitViewControllerDelegate, GADBannerViewDelegate>
+@interface RootView_iPad : UIViewController <UITableViewDelegate,UINavigationBarDelegate, UISplitViewControllerDelegate, GADBannerViewDelegate, UIAlertViewDelegate>
 {
     IBOutlet UITableView *actionTable;
     IBOutlet UITableView *setupTable;

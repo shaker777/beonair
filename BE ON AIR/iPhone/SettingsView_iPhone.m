@@ -821,7 +821,6 @@ if (removeStore) {
         [self.navigationController pushViewController:languageView_iPhone animated:YES];
         }
         if (indexPath.row == 1) {
-            NSLog(@"Advanced settings view");
             [settingsTable deselectRowAtIndexPath:[settingsTable indexPathForSelectedRow] animated:YES];
             AdvancedSettingsViewController *v = [[AdvancedSettingsViewController alloc] initWithStyle:UITableViewStyleGrouped];
             [self.navigationController pushViewController:v animated:YES];
