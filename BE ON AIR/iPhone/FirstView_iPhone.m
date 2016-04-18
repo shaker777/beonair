@@ -239,12 +239,12 @@
 -(void) updateWiFiStatus:(BOOL) connected withName:(NSString*) name {
     if (connected) {
         if (name) {
-            NSLog(@"NETWORK NAME: %@", name);
+            //NSLog(@"NETWORK NAME: %@", name);
             wifiname = name;
         }
     }
     else {
-        NSLog(@"NO WIFI!!!");
+        //NSLog(@"NO WIFI!!!");
         wifiname = nil;
     }
     

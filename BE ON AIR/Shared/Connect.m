@@ -145,11 +145,11 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
                 break;
             }
             case ReachableViaWWAN:        {
-                NSLog(@"Reachable WWAN");
+                //NSLog(@"Reachable WWAN");
                 break;
             }
             case ReachableViaWiFi:        {
-                NSLog(@"Reachable WiFi: %@", self.currentWifiName);
+                //NSLog(@"Reachable WiFi: %@", self.currentWifiName);
                 [self.connectionDelegate updateWiFiStatus:YES withName:self.currentWifiName];
                 
                 
@@ -808,7 +808,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
         
         
         BOOL alreadyRecieved = NO;
-        if (sessionSetupData && [[sessionSetupData objectForKey:@"subStream"] boolValue] != [[newMessage objectForKey:@"subStream"] boolValue]) {
+        if (sessionSetupData && [[sessionSetupData objectForKey:@"subStream"] boolValue] != [[newMessage objectForKey:@"subStream"] boolValue] && [_mode isEqualToString:@"LISTEN"]) {
             NSLog(@"Seesion already recieved, skip this");
             alreadyRecieved = YES;
             subStream= [[sessionSetupData objectForKey:@"subStream"] boolValue];
