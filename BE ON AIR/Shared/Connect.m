@@ -255,6 +255,8 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
     NSLog (@"Speaker port: %@",[NSString stringWithFormat:@"%@",[NSNumber numberWithInt:[[sessionSetupData objectForKey:@"speakerPort"] integerValue]]]);
     
     */
+    
+    NSLog (@"printSetupInfo UDP port: %@",[NSString stringWithFormat:@"%@",[NSNumber numberWithInt:[[sessionSetupData objectForKey:@"udpPort"] integerValue]]]);
 }
 
 
@@ -593,6 +595,9 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
 - (void) connect
 {
     NSLog(@"connect...");
+    //NSLog(@"+++++++++what in sessionSetupData: %@",sessionSetupData);
+    
+    
     //NSLog(@"serverList count: %i", serverList.count);
     //NSLog(@"currentServerService in  connect method: %@", [currentServerService name]);
     
@@ -706,6 +711,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
 
 - (void) closeByUser
 {
+    sessionSetupData = nil;
     self.activeSession = NO;
     NSLog(@"Closed by user");
     currentServerService = nil;
@@ -799,28 +805,43 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
         //}
     }
     else if ([idString isEqualToString:@"setup"]) {
-        NSLog(@"messageReceived - RECIEVED SETUP: %@", newMessage);
-        sessionSetupData = [NSMutableDictionary dictionaryWithDictionary:newMessage];
-        subStream= [[newMessage objectForKey:@"subStream"] boolValue];
+        
+        
+        BOOL alreadyRecieved = NO;
+        if (sessionSetupData && [[sessionSetupData objectForKey:@"subStream"] boolValue] != [[newMessage objectForKey:@"subStream"] boolValue]) {
+            NSLog(@"Seesion already recieved, skip this");
+            alreadyRecieved = YES;
+            subStream= [[sessionSetupData objectForKey:@"subStream"] boolValue];
+        }
+        else {
+            NSLog(@"messageReceived - RECIEVED SETUP: %@", newMessage);
+            sessionSetupData = [NSMutableDictionary dictionaryWithDictionary:newMessage];
+            subStream= [[newMessage objectForKey:@"subStream"] boolValue];
+        }
+        
+        
         if (subStream == NO) {
             
             // Process session setup
-            //sessionSetupData = [NSMutableDictionary dictionaryWithDictionary:newMessage];
             if (restoreConnection == NO ){
                 [connectionDelegate setupSession];
             }
-            [self printSetupInfo];
-            if (subStream == YES) {
+            if (subStream == YES && alreadyRecieved == NO) {
                 [self openSecondtcpPort];
             }
         }
         else {
             //if (restoreConnection == NO && [_mode isEqualToString:@"LISTEN"]) {
-            if ([_mode isEqualToString:@"LISTEN"]) {
+            if ([_mode isEqualToString:@"LISTEN"] && alreadyRecieved == NO) {
                 [self openSecondtcpPort];}
         }
-        [self openUDP];
+        
+        if (alreadyRecieved == NO) {
+            [self openUDP];}
     }
+    
+    
+    
 }
 
 -(void) openSecondtcpPort
@@ -845,6 +866,10 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
             done = YES;
             //NSLog(@"Connected!");
             [tcpSocket_client_second readDataToData:[GCDAsyncSocket CRLFData] withTimeout:-1.0 tag:0];
+            if (restoreConnection == NO ){
+                [connectionDelegate setupSession];
+            }
+            
         }
         else
         {
@@ -1105,12 +1130,10 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
 - (void)socket:(GCDAsyncSocket *)sock didReadData:(NSData *)data withTag:(long)tag
 {
     // Правильный код
-    
     NSString *recievedDataString = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
     
     NSString* decryptedString = [recievedDataString decryptWithKey:KEY];
-    //NSMutableDictionary* receivedData = (NSMutableDictionary*)[decryptedString mutableObjectFromJSONString];
-    
+
 //#warning HERE JSON LOGIC
     NSData* decryptedStringData = [decryptedString dataUsingEncoding:NSUTF8StringEncoding];
     NSMutableDictionary* receivedData = (NSMutableDictionary*)[NSJSONSerialization JSONObjectWithData:decryptedStringData options:0 error:nil];

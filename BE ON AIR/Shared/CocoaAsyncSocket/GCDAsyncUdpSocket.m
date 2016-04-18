@@ -1983,7 +1983,7 @@ enum GCDAsyncUdpSocketConfig
 			return SOCKET_NULL;
 		}
 #warning Set TTL here
-        
+        /*
         unsigned char ttl = 1;
         
         if ([[NSUserDefaults standardUserDefaults] objectForKey:@"udp_ttl"]) {
@@ -2003,10 +2003,12 @@ enum GCDAsyncUdpSocketConfig
             close(socketFD);
             return SOCKET_NULL;
         }
-		
+		*/
+        
 		return socketFD;
 	};
 	
+        
 	// Create sockets depending upon given configuration.
 	
 	if (useIPv4)

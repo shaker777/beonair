@@ -1119,16 +1119,15 @@ static OSStatus playbackCallback_Translate(void *inRefCon,
 - (void) start
 {
     if (![currentMode isEqualToString:@"TRANSLATE"]){
-        CheckError(AudioOutputUnitStart(audioUnit),"Error Audio Unit Start");
-    }
+        CheckError(AudioOutputUnitStart(audioUnit),"Error Audio Unit Start");}
     isPlaying = YES;
 }
 
 - (void) stop
 {
     if (![currentMode isEqualToString:@"TRANSLATE"]){
-        CheckError(AudioOutputUnitStop(audioUnit),"Error Audio Unit Stop");
-    }
+        CheckError(AudioOutputUnitStop(audioUnit),"Error Audio Unit Stop");}
+    
     isPlaying = NO;
     decibels = 0;
     decibels2 = 0;
