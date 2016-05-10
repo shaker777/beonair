@@ -24,7 +24,6 @@
     
     self.navigationItem.title = SMLocalizedString(@"Voting", nil);
     
-    //self.navigationController.navigationBar.barStyle = UIBarStyleBlackOpaque;
     
     if (IS_NOT_IOS7)
     {
@@ -56,7 +55,6 @@
     answerType = NO;
     questionText = @"";
     
-    //voteResultsArray = [[NSMutableArray alloc] init];
     
     voteResultView_iPhone = [[VoteResultView_iPhone alloc] initWithNibName:@"VoteResultView_iPhone" bundle:[NSBundle mainBundle]];
     voteResultView_iPhone.delegate = self;
@@ -142,10 +140,7 @@
 
 - (IBAction) switchAction:(id)sender
 {
-    //AudioServicesPlaySystemSound(0x450);
-
     anonymous = !anonymous;
-    //NSLog (@"Anonymous voting: %@",[NSString stringWithFormat:@"%@",[NSNumber numberWithBool:anonymous]]);
 }
 
 
@@ -229,12 +224,6 @@
     
     cell.accessoryView = nil;
     cell.accessoryType = UITableViewCellAccessoryNone;
-    /*
-    CGRect frame = CGRectMake(0.0, 0.0, 30, 30);
-    UIImageView* checkmarkView = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"checkmark.png"]];
-    checkmarkView.frame = frame;
-    */
-    //[cell hideCounter:YES];
     
     if (indexPath.section == 3) {
         if (indexPath.row == answerType) {
@@ -249,13 +238,7 @@
         [cell hideTextView:YES];
         [cell hideTitle:NO];
         [cell hideSwitch:YES];
-        /*
-        if (votingActive) {
-            [cell hideCounter:NO];
-            NSString *counterString = [NSString stringWithFormat:@"%i/%i", [voteResultArray count], numberOfListenersCount];
-            [cell setCounter:counterString];
-        }
-         */
+
     }
     
     if (indexPath.section == 1) {
@@ -288,7 +271,6 @@
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     
-    //AudioServicesPlaySystemSound(0x450);
     [voteTable deselectRowAtIndexPath:[voteTable indexPathForSelectedRow] animated:YES];
     
     if (indexPath.section == 0) {
@@ -306,16 +288,6 @@
 }
 
 
-
-#pragma mark -
-#pragma mark OTHER
-
-- (void)viewDidUnload
-{
-    [super viewDidUnload];
-    // Release any retained subviews of the main view.
-    // e.g. self.myOutlet = nil;
-}
 
 
 @end

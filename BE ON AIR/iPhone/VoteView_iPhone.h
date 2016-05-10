@@ -30,7 +30,6 @@
     BOOL answerType;
     NSString *questionText;
     
-    //NSMutableArray *voteResultsArray;
     
     VoteResultView_iPhone *voteResultView_iPhone;
     

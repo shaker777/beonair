@@ -24,7 +24,6 @@
 #import "StoreView_iPhone.h"
 
 @protocol SecondDelegate;
-//@class AudioController;
 @interface SecondView_iPhone : UIViewController <UINavigationBarDelegate, UITableViewDelegate, UITableViewDataSource, UIScrollViewDelegate, UIActionSheetDelegate, MFMailComposeViewControllerDelegate, AudioPlayerDelegate, AudioControllerDelegate, DBRestClientDelegate>
 
 {

@@ -7,7 +7,6 @@
 //
 
 #import <UIKit/UIKit.h>
-//#import <iAd/iAd.h>
 #import "StoreView_iPhone.h"
 #import "SettingsView_iPhone.h"
 #import "FirstView_iPhone.h"
@@ -16,11 +15,11 @@
 #import <AudioToolbox/AudioToolbox.h>
 #import "LocalizationSystem.h"
 
-//#ifdef CN
-//#import <GoogleMobileAds>
+#ifdef CN
+#import <GoogleMobileAds>
 #import "GADBannerView.h"
 #import "GADRequest.h"
-//#endif
+#endif
 
 
 
@@ -42,10 +41,6 @@
     NSTimer *pollingTimer;
 
 #ifdef CN
-/*
-    ADBannerView *_bannerView;
-    BOOL iADStatus;
-*/
  GADBannerView *bannerView_;
 #endif
 

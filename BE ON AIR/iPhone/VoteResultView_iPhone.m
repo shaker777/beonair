@@ -26,7 +26,6 @@
     
     self.navigationItem.title = SMLocalizedString(@"Voting results", nil);
     
-    //self.navigationController.navigationBar.barStyle = UIBarStyleBlackOpaque;
     if (IS_NOT_IOS7) {
         UIBarButtonItem *backButtonItem = [[UIBarButtonItem alloc]initWithImage:[UIImage imageNamed:@"bar-button-arrow.png"] style:UIBarButtonItemStyleBordered target:self action:nil];
         self.navigationItem.backBarButtonItem = backButtonItem;
@@ -37,16 +36,7 @@
     self.navigationItem.rightBarButtonItem.enabled = NO;
     
     voteResultTable.backgroundColor = [UIColor clearColor];
-    /*
-    if (!self.voteResultsArray) {
 
-    self.voteResultsArray = [[NSMutableArray alloc] init];
-    }
-     */
-    //[self.voteResultsArray addObject:@""];
-    //NSLog(@"count in startup:%i", [voteResultsArray count]);
-    //[self.voteResultsArray removeAllObjects];
-    
     voteDetailsView_iPhone = [[VoteDetailsView_iPhone alloc] initWithNibName:@"VoteDetailsView_iPhone" bundle:[NSBundle mainBundle]];
     
     [self registerForNotifications];
@@ -60,7 +50,6 @@
     }
     
     [self scrollToBottom];
-    //[self checker];
 }
 
 #pragma mark -
@@ -175,7 +164,6 @@
 
 - (void) share
 {
-    //AudioServicesPlaySystemSound(0x450);
     sharing = [[Sharing alloc]  init];
     sharing.broadcastTitleString = broadcastTitleString;
 
@@ -185,7 +173,6 @@
                                                destructiveButtonTitle:nil
                                                     otherButtonTitles:SMLocalizedString(@"Send by mail",nil),
                                                                       SMLocalizedString(@"Upload to Dropbox",nil), nil];
-	//actionSheet.actionSheetStyle = UIActionSheetStyleBlackTranslucent;
 	[actionSheet showInView:self.view];
 }
 
@@ -240,14 +227,7 @@
         picker.navigationBar.tintColor = BLUE_COLOR;
         picker.navigationBar.barStyle = UIStatusBarStyleDefault;
     }
-    /*
-    picker.navigationBar.titleTextAttributes=[NSDictionary dictionaryWithObjectsAndKeys:
-                                              [UIColor darkGrayColor], UITextAttributeTextColor,
-                                              [UIFont fontWithName:@"HelveticaNeue-Light" size:22], UITextAttributeFont,
-                                              [UIColor colorWithWhite:0 alpha:1],UITextAttributeTextShadowColor,
-                                              [NSValue valueWithCGSize:CGSizeMake(0.0,0.0)], UITextAttributeTextShadowOffset, nil];
-    
-    */
+   
     [self presentViewController:picker animated:YES completion:nil];
 }
 
@@ -301,21 +281,6 @@
 -(void) uploadFile
 {
     // Save to file
-    /*
-    NSArray *paths = NSSearchPathForDirectoriesInDomains
-    (NSDocumentDirectory, NSUserDomainMask, YES);
-    NSString *documentsDirectory = [paths objectAtIndex:0];
-    
-    NSString *fileName = [NSString stringWithFormat:@"%@/Voting-%@.html",
-                          documentsDirectory, broadcastTitleString];
-    NSString *generatedString = [sharing setMailBody:SHARE_DATA_VOTING withAttachmentFileSize:0];
-    
-    [generatedString writeToFile:fileName
-              atomically:NO
-                encoding:NSStringEncodingConversionAllowLossy
-                   error:nil];
-    */
-    
     NSString *generatedString = [sharing setMailBody:SHARE_DATA_VOTING withAttachmentFileSize:0];
     NSData* voteData = [generatedString dataUsingEncoding:NSUnicodeStringEncoding];
     
@@ -525,7 +490,6 @@
         
         [voteResultsArray removeObjectAtIndex:indexPath.section ];
         [tableView deleteSections:[NSIndexSet indexSetWithIndex:indexPath.section] withRowAnimation:UITableViewRowAnimationFade];
-        //[self refreshFilteredArray];
         [voteResultTable reloadData];
     }
 }
@@ -547,8 +511,7 @@
 {
     [super viewDidUnload];
     [self unregisterForNotifications];
-    // Release any retained subviews of the main view.
-    // e.g. self.myOutlet = nil;
+
 }
 
 

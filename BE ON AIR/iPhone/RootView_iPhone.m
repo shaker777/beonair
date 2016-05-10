@@ -49,7 +49,6 @@
     
     if (IS_NOT_IOS7)
     {
-        //actionTable.frame = CGRectMake(0, 44, 320, [[UIScreen mainScreen] bounds].size.height-64);
         self.navigationController.navigationBar.translucent = NO;
         
         UIBarButtonItem *backButtonItem = [[UIBarButtonItem alloc]initWithImage:[UIImage imageNamed:@"bar-button-arrow.png"] style:UIBarButtonItemStyleBordered target:self action:nil];
@@ -98,18 +97,7 @@
                                                object:nil];
     
     
- /*
-    // iAD
-    if (iADStatus == YES) {
-        if ([ADBannerView instancesRespondToSelector:@selector(initWithAdType:)]) {
-            _bannerView = [[ADBannerView alloc] initWithAdType:ADAdTypeBanner];
-        } else {
-            _bannerView = [[ADBannerView alloc] init];
-        }
-        _bannerView.delegate = self;
-        [self.view addSubview:_bannerView];
-    }
- */
+
 #endif
     
     if (([[UIDevice currentDevice].systemVersion floatValue] >= 9.0)) {
@@ -123,119 +111,16 @@
 
 - (void) viewWillAppear: (BOOL) animated
 {
-    /*
-    //NSLog (@"Listener Pack: %@",[NSString stringWithFormat:@"%@",[NSNumber numberWithBool:[[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.listenerpack"]]]);
-    
-    //NSLog (@"Speaker Pack: %@",[NSString stringWithFormat:@"%@",[NSNumber numberWithBool:[[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.speakerpack"]]]);
-    
-    //NSLog (@"Full version: %@",[NSString stringWithFormat:@"%@",[NSNumber numberWithBool:[[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.fullversion"]]]);
-     */
     [self setupView];
-    /*
-    int count = 0;
-    if ([[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.fullversion"] == YES) {
-        count = ([actionArray count]-1);
-    }
-    else {
-        count = ([actionArray count]-2);
-    }
-    */
-    //footerView.frame = CGRectMake(0, 60*count-22+(self.view.bounds.size.height-60*count+44)/2-55-25, 320, 110);
-    //footerView.frame = CGRectMake(0, self.view.bounds.size.height-110-50, 320, 170);
-
     [super viewWillAppear: animated];
 }
 
 - (void)viewDidAppear:(BOOL)animated
 {
     [super viewDidAppear:animated];
-/*
-#ifdef CN
-    if (iADStatus == YES) {
-        [self layoutAnimated:NO];
-    }
-#endif
-*/
-}
-/*
-#pragma mark -
-#pragma mark iAD 
-
-#ifdef CN
-- (void) checkiADstatus
-{
-    if (!([[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.cn.listenerpack"] == YES ||
-          [[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.cn.fullversion"] == YES ||
-          [[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.cn.fullversion"] == YES))   {
-        
-        iADStatus = YES;
-       // NSLog(@"iAd enabled");
-    }
-    else {
-        iADStatus = NO;
-        //NSLog(@"iAd disabled");
-    }
-}
-
-- (void)layoutAnimated:(BOOL)animated
-{
-    
-    // As of iOS 6.0, the banner will automatically resize itself based on its width.
-    // To support iOS 5.0 however, we continue to set the currentContentSizeIdentifier appropriately.
-    CGRect contentFrame = self.view.bounds;
-    if (contentFrame.size.width < contentFrame.size.height) {
-        _bannerView.currentContentSizeIdentifier = ADBannerContentSizeIdentifierPortrait;
-    } else {
-        _bannerView.currentContentSizeIdentifier = ADBannerContentSizeIdentifierLandscape;
-    }
-    
-    CGRect bannerFrame = _bannerView.frame;
-    if (_bannerView.bannerLoaded) {
-        contentFrame.size.height -= _bannerView.frame.size.height;
-        bannerFrame.origin.y = contentFrame.size.height;
-    } else {
-        bannerFrame.origin.y = contentFrame.size.height;
-    }
-    
-    [UIView animateWithDuration:animated ? 0.25 : 0.0 animations:^{
-        //_contentView.frame = contentFrame;
-        //[_contentView layoutIfNeeded];
-        _bannerView.frame = bannerFrame;
-    }];
-     
-}
-
-- (void)viewDidLayoutSubviews
-{
-    if (iADStatus == YES) {
-        [self layoutAnimated:[UIView areAnimationsEnabled]];
-    }
-}
-
-- (void)bannerViewDidLoadAd:(ADBannerView *)banner
-{
-    [self layoutAnimated:YES];
-    //NSLog(@"iAd loaded");
-}
-
-- (void)bannerView:(ADBannerView *)banner didFailToReceiveAdWithError:(NSError *)error
-{
-    [self layoutAnimated:YES];
-    //NSLog(@"iAd load failed: %@", error);
-}
-
-- (BOOL)bannerViewActionShouldBegin:(ADBannerView *)banner willLeaveApplication:(BOOL)willLeave
-{
-    return YES;
-}
-
-- (void)bannerViewActionDidFinish:(ADBannerView *)banner
-{
 
 }
 
-#endif
-*/
 
 #ifdef CN
 #pragma mark GADRequest generation
@@ -360,38 +245,20 @@ didFailToReceiveAdWithError:(GADRequestError *)error {
     NSDate *date =[NSDate date];
     NSString *formattedDateString = [dateFormatter2 stringFromDate:date];
     dateLabel.text = [NSString stringWithFormat:@"%@",formattedDateString];
-/*
-#ifdef CN    
-    [self checkiADstatus];
-    
-    if (iADStatus == NO) {
-        _bannerView.hidden = YES;
-    }
-#endif
-*/
+
     [self.view setNeedsDisplay];
 }
 
 
 - (void)settings
 {
-    //AudioServicesPlaySystemSound(0x450);
     SettingsView_iPhone *settingsView = [[SettingsView_iPhone alloc] initWithNibName:@"SettingsView_iPhone" bundle:nil];
     settingsView.delegate = self;
-	//settingsView.header = SMLocalizedString(@"Settings", nil);
     UINavigationController *navigationController = [[UINavigationController alloc] initWithRootViewController:settingsView];
-    //navigationController.navigationBar.tintColor = [UIColor whiteColor];
     if (IS_IOS7_AND_UP) {
         navigationController.navigationBar.tintColor = BLUE_COLOR;
         navigationController.navigationBar.barStyle = UIStatusBarStyleDefault;
     }
-    /*
-    navigationController.navigationBar.titleTextAttributes=[NSDictionary dictionaryWithObjectsAndKeys:
-                                                            [UIColor darkGrayColor], UITextAttributeTextColor,
-                                                            [UIFont fontWithName:@"HelveticaNeue-Light" size:22], UITextAttributeFont,
-                                                            [UIColor colorWithWhite:0 alpha:1],UITextAttributeTextShadowColor,
-                                                            [NSValue valueWithCGSize:CGSizeMake(0.0,0.0)], UITextAttributeTextShadowOffset, nil];
-    */
     [self presentViewController:navigationController animated:YES completion:nil];
 }
 
@@ -517,9 +384,7 @@ didFailToReceiveAdWithError:(GADRequestError *)error {
 #pragma mark Table view delegate
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
-    
-    //AudioServicesPlaySystemSound(0x450);
-    
+        
     FirstView_iPhone *firstViewController = [[FirstView_iPhone alloc] initWithNibName:@"FirstView_iPhone" bundle:[NSBundle mainBundle]];
     
     firstViewController.header = [actionArray objectAtIndex:indexPath.row];

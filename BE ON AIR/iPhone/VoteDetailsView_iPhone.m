@@ -22,7 +22,6 @@
     [super viewDidLoad];
     
     self.navigationItem.title = SMLocalizedString(@"Voting details", nil);
-    //self.navigationController.navigationBar.barStyle = UIBarStyleBlackOpaque;
     
     if (IS_NOT_IOS7) {
         UIBarButtonItem *backButtonItem = [[UIBarButtonItem alloc]initWithImage:[UIImage imageNamed:@"bar-button-arrow.png"] style:UIBarButtonItemStyleBordered target:self action:nil];
@@ -41,7 +40,6 @@
                        [UIColor colorWithRed:0.04 green:0.4 blue:0.85 alpha:1],
                        nil];
 
-    //voteDetailsArray = [[NSArray alloc] init];
     yesArray = [[NSMutableArray alloc] init];
     noArray = [[NSMutableArray alloc] init];
     refrainArray = [[NSMutableArray alloc] init];

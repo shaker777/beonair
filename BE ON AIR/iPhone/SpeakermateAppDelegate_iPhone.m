@@ -103,25 +103,6 @@ NSString *const FBSessionStateChangedNotification =
     [[UIBarButtonItem appearance] setBackButtonBackgroundImage:backButton forState:UIControlStateHighlighted
                                                     barMetrics:UIBarMetricsDefault];
      
-    
-    
-    /*
-    [[UIBarButtonItem appearance] setTitleTextAttributes:[NSDictionary dictionaryWithObjectsAndKeys:
-                                                          [UIColor darkGrayColor], UITextAttributeTextColor,
-                                                          [UIFont boldSystemFontOfSize:10.0f], UITextAttributeFont, nil] forState:UIControlStateNormal];
-    */
- /*
-    [[UINavigationBar appearance] setTitleTextAttributes:[NSDictionary dictionaryWithObjectsAndKeys:
-                                                         [UIColor darkGrayColor], UITextAttributeTextColor,
-                                                         [UIFont fontWithName:@"HelveticaNeue-Medium" size:17], UITextAttributeFont,
-                                                         [UIColor colorWithWhite:0 alpha:1],UITextAttributeTextShadowColor,
-                                                         [NSValue valueWithCGSize:CGSizeMake(0.0,0)], UITextAttributeTextShadowOffset, nil]];
-*/
-    //[[UINavigationBar appearance] setTitleVerticalPositionAdjustment:-3 forBarMetrics:UIBarMetricsDefault];
-    
-    //}
-    
-    
         
     [[UISlider appearance] setMaximumTrackImage:[[UIImage imageNamed:@"slider_maximum.png"] resizableImageWithCapInsets:UIEdgeInsetsMake(0, 12, 0, 12)] forState:UIControlStateNormal];
     [[UISlider appearance] setMinimumTrackImage:[[UIImage imageNamed:@"slider_minimum.png"] resizableImageWithCapInsets:UIEdgeInsetsMake(0, 12, 0, 12)] forState:UIControlStateNormal];
@@ -188,19 +169,6 @@ NSString *const FBSessionStateChangedNotification =
     [[NSUserDefaults standardUserDefaults] setBool:YES forKey:@"com.speakermate.beonair.fullversion"];
     [[NSUserDefaults standardUserDefaults] synchronize];
 #endif
-
-    //NSLog(@"It's Chinese version");
-    /*
-    if (IS_IOS7_AND_UP)
-    {
-        NSLog(@"It's ios 7");
-    }
-    
-    if (IS_NOT_IOS7)
-    {
-        NSLog(@"It's not ios 7!");
-    }
-    */
     return YES;
 }
 

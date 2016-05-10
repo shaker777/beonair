@@ -39,21 +39,12 @@
     
     self.navigationItem.title = header;
     
-    //self.navigationController.navigationBar.barStyle = UIBarStyleBlackOpaque;
     
     UIBarButtonItem *editButtonItem = [[UIBarButtonItem alloc]initWithImage:[UIImage imageNamed:@"bar-button-edit.png"] style:UIBarButtonItemStyleBordered target:self action:@selector(setEditing:)];
     self.navigationItem.rightBarButtonItem = editButtonItem;
-    /*
-    if (IS_NOT_IOS7) {
-        recordsTable.frame = CGRectMake(0, 44, 320, [[UIScreen mainScreen] bounds].size.height-64);
-    }
-    */
+    
     recordsTable.backgroundColor = [UIColor clearColor];
-    //recordsTable.separatorStyle= UITableViewCellSeparatorStyleNone;
-    
     personalHotspotMode = [self activePersonalHotspot];
-    
-
 
     NSArray*  recordsArray_sorted;
     recordsArray_sorted = [recordsArray sortedArrayUsingComparator:^NSComparisonResult(id obj1, id obj2) {
@@ -190,13 +181,7 @@
 #pragma mark TABLE
 
 - (CGFloat)tableView:(UITableView *)tableView heightForHeaderInSection:(NSInteger)section{
-    float headerHeight= 20;
-    /*
-    if (IS_IOS7_AND_UP) {
-        headerHeight = 1;
-    }
-     */
-    return headerHeight;
+    return 20;
 }
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
@@ -236,7 +221,6 @@
     [dateFormat setDateFormat:@"yyyyMMddHHmmss"];
     NSDate *dateFormated = [dateFormat dateFromString:fixedDateText];
     NSDateFormatter *dateFormatter = [[NSDateFormatter alloc] init];
-    //[dateFormatter setDateFormat:@"yyyy-MM-dd, HH:mm"];
     [dateFormatter setDateStyle:NSDateFormatterLongStyle];
     [dateFormatter setTimeStyle:NSDateFormatterShortStyle];
     NSString *formattedDateString = [NSString stringWithFormat:@"%@", [dateFormatter stringFromDate:dateFormated]];
@@ -266,7 +250,6 @@
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
    
-    //AudioServicesPlaySystemSound(0x450);
     [recordsTable deselectRowAtIndexPath:[recordsTable indexPathForSelectedRow] animated:YES];
     
     if(!self.editing) {
@@ -349,40 +332,6 @@
 		
     }
 	
-}
-
-/*
-#pragma mark Row reordering
-
-- (BOOL)tableView:(UITableView *)tableView canMoveRowAtIndexPath:(NSIndexPath *)indexPath {
-    return YES;
-}
-
-- (void)tableView:(UITableView *)tableView moveRowAtIndexPath:(NSIndexPath *)fromIndexPath
-	  toIndexPath:(NSIndexPath *)toIndexPath {
-    
-    //NSFileManager *fileManager = [NSFileManager defaultManager];
-    //NSError *err = nil;
-    
-    NSString *currentPath = [recordsArray objectAtIndex:fromIndexPath.row];
-    
-    [recordsArray removeObject:currentPath];
-    
-	[recordsArray insertObject:currentPath atIndex:toIndexPath.row];
-
-    [recordsTable reloadData];
-}
-
-*/
-
-#pragma mark -
-#pragma mark OTHER
-
-- (void)viewDidUnload
-{
-    [super viewDidUnload];
-    // Release any retained subviews of the main view.
-    // e.g. self.myOutlet = nil;
 }
 
 

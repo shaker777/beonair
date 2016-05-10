@@ -147,7 +147,6 @@
 	CATransition *transition = [CATransition animation];
 	transition.duration = 0.4;
 	transition.timingFunction = [CAMediaTimingFunction functionWithName:kCAMediaTimingFunctionEaseInEaseOut];
-    //transition.type = kCATransitionFade;
 
 	transition.type = kCATransitionPush;
 	transition.subtype = kCATransitionFromTop;
@@ -173,7 +172,6 @@
 
 - (IBAction)textFieldFinished:(id)sender
 {
-    //NSLog(@"BAMS");
     [nameField resignFirstResponder];
     [[NSUserDefaults standardUserDefaults] setObject:nameField.text forKey:@"userName"];
     [[NSUserDefaults standardUserDefaults] synchronize];
@@ -210,7 +208,6 @@
 
 - (IBAction) send:(id)sender
 {
-     //AudioServicesPlaySystemSound(0x450);
     if (textView.text.length >0) {
         [self sendMessage:nil];
     }
@@ -236,19 +233,16 @@
         NSNumber *starEnabled = [NSNumber numberWithBool:star];
 
         [messageItem setValue:starEnabled forKey:@"star"];
-        //[filteredMessagesArray addObject:messageItem];
     }
     if (star == NO) {
         [sButton setImage:[UIImage imageNamed:@"star_gray.png"] forState:UIControlStateNormal];
         [sButton setImage:[UIImage imageNamed:@"star_gray.png"] forState:UIControlStateHighlighted];
         NSNumber *starEnabled = [NSNumber numberWithBool:star];
         [messageItem setValue:starEnabled forKey:@"star"];
-        //[filteredMessagesArray removeObject:messageItem];
         if (filterEnable) {
             [messagesTable reloadData];
         }
     }
-    //[self refreshFilteredArray];
 }
 
 - (void) sendMessage: (NSDictionary *) message
@@ -390,7 +384,6 @@
     } 
 
     cell.backgroundColor = [UIColor whiteColor];
-    //NSDictionary *messageItem = [messagesArray objectAtIndex:indexPath.section];
     
     NSDictionary *messageItem;
     
@@ -432,7 +425,6 @@
         
         [messagesArray removeObjectAtIndex:indexPath.section ];
         [tableView deleteSections:[NSIndexSet indexSetWithIndex:indexPath.section] withRowAnimation:UITableViewRowAnimationFade];
-        //[self refreshFilteredArray];
         [messagesTable reloadData];
         [self updateMessagesCounter];
     }
@@ -456,12 +448,9 @@
 #pragma mark -
 #pragma mark OTHER
 
-- (void)viewDidUnload
+- (void)dealloc
 {
-    [super viewDidUnload];
-    
     [[NSNotificationCenter defaultCenter] removeObserver: self];
-   
 }
 
 

@@ -20,8 +20,6 @@
     [super viewDidLoad];
     
     self.title = SMLocalizedString(@"Saved data",nil);
-    //SMLocalizedString(@"Streams", nil),
-    //SMLocalizedString(@"Voice recordings", nil),
     
     self.dataArray = [self filesArray];
    
@@ -218,10 +216,8 @@
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     NSArray *items = [self.dataArray objectAtIndex:indexPath.section];
     NSURL *audioRecordPath = [items objectAtIndex:indexPath.row];
-    //NSLog(@"SELECTED FILE: %@",audioRecordPath);
     
     [self.delegate setFile:audioRecordPath];
-    //[self.navigationController popToRootViewControllerAnimated:YES];
 }
 
 

@@ -28,8 +28,6 @@
 {
     [super viewDidLoad];
     
-    //self.navigationController.navigationBar.barStyle = UIBarStyleBlackOpaque;
-    
     
     if (IS_NOT_IOS7)
     {
@@ -182,14 +180,11 @@
                           nil];
     }
     
-    //settingsTable.backgroundColor = [UIColor clearColor];
     
     [settingsTable reloadData];
     
-    //NSString * version = [[NSBundle mainBundle] objectForInfoDictionaryKey: @"CFBundleShortVersionString"];
     NSString * appname = [[NSBundle mainBundle] objectForInfoDictionaryKey: @"CFBundleDisplayName"];
     NSString * version = [[NSBundle mainBundle] objectForInfoDictionaryKey: @"CFBundleVersion"];
-    //NSString *versionText= SMLocalizedString(@"version",nil);
     appVersionLabel.text = [NSString stringWithFormat:@"%@ %@",appname,version ];
     copyrightLabel.text = [NSString stringWithFormat:@"2016 \u00A9 Speakermate"];
     
@@ -204,13 +199,11 @@
 
 - (void)done
 {
-    //AudioServicesPlaySystemSound(0x450);
 	[self.delegate settingsViewController:self didSettings:YES];
 }
 
 - (IBAction)loginAction:(UIButton *) currentButton
 {
-    //AudioServicesPlaySystemSound(0x450);
     if (currentButton.tag == 1) {
         if (dropboxConnected == NO) {
             [[DBSession sharedSession] linkFromController:self];
@@ -221,7 +214,6 @@
                                                             cancelButtonTitle:SMLocalizedString(@"Cancel", nil)
                                                        destructiveButtonTitle:SMLocalizedString(@"Log Off",nil)
                                                             otherButtonTitles:nil];
-            //actionSheet.actionSheetStyle = UIActionSheetStyleBlackTranslucent;
             actionSheet.tag = 1;
             [actionSheet showInView:self.view];
         }
@@ -295,68 +287,7 @@
 
     }
 }
-/*
-- (void) publishAction {
-    // Put together the dialog parameters
-    NSMutableDictionary *params =
-    [NSMutableDictionary dictionaryWithObjectsAndKeys:
-     @"Speakermate for iOS", @"name",
-     @"Be heared!", @"caption",
-     @"Voice streaming app for iOS", @"description",
-     @"https://www.facebook.com/Speakermate", @"link",
-     //@"https://fbcdn-sphotos-a-a.akamaihd.net/hphotos-ak-ash3/66700_612713948762868_190177026_n.png", @"picture",
-     nil];
-    
-    // Invoke the dialog
-    [FBWebDialogs presentFeedDialogModallyWithSession:nil
-                                           parameters:params
-                                              handler:
-     ^(FBWebDialogResult result, NSURL *resultURL, NSError *error) {
-         if (error) {
-             // Error launching the dialog or publishing a story.
-             //NSLog(@"Error publishing story.");
-         } else {
-             if (result == FBWebDialogResultDialogNotCompleted) {
-                 // User clicked the "x" icon
-                 //NSLog(@"User canceled story publishing.");
-             } else {
-                 // Handle the publish feed callback
-                 NSDictionary *urlParams = [self parseURLParams:[resultURL query]];
-                 if (![urlParams valueForKey:@"post_id"]) {
-                     // User clicked the Cancel button
-                     //NSLog(@"User canceled story publishing.");
-                 } else {
-                     // User clicked the Share button
-                     NSString *msg = [NSString stringWithFormat:
-                                      @"Posted story, id: %@",
-                                      [urlParams valueForKey:@"post_id"]];
-                     //NSLog(@"%@", msg);
-                     // Show the result in an alert
-                     [[[UIAlertView alloc] initWithTitle:@"Result"
-                                                 message:msg
-                                                delegate:nil
-                                       cancelButtonTitle:@"OK!"
-                                       otherButtonTitles:nil]
-                      show];
-                 }
-             }
-         }
-     }];
-}
 
-// A function for parsing URL parameters.
-- (NSDictionary*)parseURLParams:(NSString *)query {
-    NSArray *pairs = [query componentsSeparatedByString:@"&"];
-    NSMutableDictionary *params = [[NSMutableDictionary alloc] init];
-    for (NSString *pair in pairs) {
-        NSArray *kv = [pair componentsSeparatedByString:@"="];
-        NSString *val =
-        [kv[1] stringByReplacingPercentEscapesUsingEncoding:NSUTF8StringEncoding];
-        params[kv[0]] = val;
-    }
-    return params;
-}
-*/
 
 -(BOOL) shareLink
 {
@@ -449,13 +380,7 @@
         [picker addAttachmentData:myData mimeType:@"image/png" fileName:@"speakermate_128"];
 
     }
-    /*
-    picker.navigationBar.titleTextAttributes=[NSDictionary dictionaryWithObjectsAndKeys:
-                                                            [UIColor darkGrayColor], UITextAttributeTextColor,
-                                                            [UIFont fontWithName:@"HelveticaNeue-Light" size:22], UITextAttributeFont,
-                                                            [UIColor colorWithWhite:0 alpha:1],UITextAttributeTextShadowColor,
-                                                            [NSValue valueWithCGSize:CGSizeMake(0.0,0.0)], UITextAttributeTextShadowOffset, nil];
-    */
+    
     [self presentViewController:picker animated:YES completion:nil];
 }
 
@@ -614,18 +539,8 @@ if (removeStore) {
 
 - (CGFloat)tableView:(UITableView *)tableView heightForHeaderInSection:(NSInteger)section{
     
-    float headerHeight= 10;
-    /*
-    if (IS_IOS7_AND_UP) {
-        if (section == 0) {
-            headerHeight = 1;
-        }
-        else {
-        headerHeight = 14;
-        }
-    }
-     */
-    return headerHeight;
+    
+    return 10;
 }
 
 -(NSString *) tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section {

@@ -7,7 +7,6 @@
 //
 
 #import "SecondView_iPhone.h"
-//#import "AudioController.h"
 #define IS_IPHONE5 (([[UIScreen mainScreen] bounds].size.height-568)?NO:YES)
 #define IS_IOS7_AND_UP ([[UIDevice currentDevice].systemVersion floatValue] >= 7.0)
 #define IS_NOT_IOS7 ([[UIDevice currentDevice].systemVersion floatValue] < 7.0)
@@ -37,21 +36,9 @@
 - (void)viewDidLoad
 {
     [super viewDidLoad];
-    //self.navigationController.navigationBar.barStyle = UIBarStyleBlackOpaque;
     
     self.navigationItem.title = header;
-    //[UIDevice currentDevice].proximityMonitoringEnabled= YES;
-   /*
-#ifdef CORPORATE
-    streamNameLabel.textColor = [UIColor colorWithHue:0.55 saturation:0.9 brightness:1.0 alpha:1.0];
-#endif
-    
-#ifdef CLIENT
-    streamNameLabel.textColor = [UIColor colorWithHue:0.55 saturation:0.9 brightness:1.0 alpha:1.0];
-#endif
-    */
-    //streamNameLabel.textColor = [UIColor colorWithHue:0.4 saturation:0.9 brightness:1.0 alpha:1.0];
-    
+
     if (IS_NOT_IOS7){
     UIBarButtonItem *backButtonItem = [[UIBarButtonItem alloc]initWithImage:[UIImage imageNamed:@"bar-button-arrow.png"] style:UIBarButtonItemStyleBordered target:self action:nil];
     self.navigationItem.backBarButtonItem = backButtonItem;
@@ -59,13 +46,10 @@
     UIBarButtonItem *doneButtonItem = [[UIBarButtonItem alloc]initWithImage:[UIImage imageNamed:@"bar-button-close.png"] style:UIBarButtonItemStylePlain target:self action:@selector(done)];
     self.navigationItem.rightBarButtonItem = doneButtonItem;
   
-    //onAirLabel.hidden = YES;
     recLabel.hidden = YES;
     muteLabel.hidden = YES;
-    
     muteLabel.text = SMLocalizedString(@"mute", nil);
     
-    //bigButtonBg.hidden = YES;
 
     if ([mode isEqualToString:@"LISTEN_SAVED"])
     {
@@ -87,24 +71,11 @@
         UIBarButtonItem *saveButtonItem = [[UIBarButtonItem alloc]initWithImage:[UIImage imageNamed:@"bar-button-done.png"] style:UIBarButtonItemStyleBordered target:self action:@selector(save)];
         self.navigationItem.rightBarButtonItem = saveButtonItem;
         
-        //UIBarButtonItem *cancelButtonItem = [[UIBarButtonItem alloc]initWithImage:[UIImage imageNamed:@"bar-button-close.png"] style:UIBarButtonItemStyleBordered target:self action:@selector(cancel)];
-        
-        //self.navigationItem.leftBarButtonItem = cancelButtonItem;
-        
-        //bigButtonBg.hidden = NO;
-        
     }
     
     
     seconds = 0;
     progressView.hidden = YES;
-    
-   // UIImage *minImage = [[UIImage imageNamed:@"slider_minimum.png"] resizableImageWithCapInsets:UIEdgeInsetsMake(0, 12, 0, 12)];
-   // [progressSlider setMinimumTrackImage:minImage forState:UIControlStateNormal];
-    
-    //UIImage *maxImage = [[UIImage imageNamed:@"slider_maximum.png"] resizableImageWithCapInsets:UIEdgeInsetsMake(0, 12, 0, 12)];
-    //[progressSlider setMaximumTrackImage:maxImage forState:UIControlStateNormal];
-    
     // Setup volume view
     
     volumeParentView.backgroundColor = [UIColor clearColor];
@@ -135,7 +106,6 @@
     
     // Init images for buttons
     
-    //[micButton setImage:[UIImage imageNamed:@"button_big_mic_on.png"] forState:UIControlStateNormal];
     [playButton setImage:[UIImage imageNamed:@"button_mid_play.png"] forState:UIControlStateNormal];
     [rewindButton setImage:[UIImage imageNamed:@"button_small_rewind.png"] forState:UIControlStateNormal];
     [forwardButton setImage:[UIImage imageNamed:@"button_small_fwd.png"] forState:UIControlStateNormal];
@@ -194,9 +164,6 @@
      }
 
     if ([mode isEqualToString:@"LISTEN_LIVE"]) {
-        //streamNameLabel.textColor = [UIColor colorWithHue:0.55 saturation:0.9 brightness:1.0 alpha:1.0];
-        
-        //actionTable.frame = CGRectMake(0, 145, 320, 40);
         
         micButton.hidden = YES;
         
@@ -213,7 +180,6 @@
         
         screenIcon.image = [UIImage imageNamed:@"icon_online.png"];;
         if ([[sessionSetupData objectForKey:@"localRecording"] boolValue] && [[sessionSetupData objectForKey:@"allowRecording"] boolValue]) {
-            //screenIcon.image = nil;
             [self record];
         }
         
@@ -259,18 +225,12 @@
         
     }
     
-    //wifiNameLabel.hidden = YES;
-    
     onAirLabel.textColor = [UIColor colorWithHue:0.56 saturation:0.9 brightness:0.95 alpha:1.0];
-    //wifiIcon.hidden = YES;
     
     wifiIcon.image = [[UIImage imageNamed:@"wifi.png"] imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate];
     wifiIcon.tintColor = [UIColor colorWithHue:0.56 saturation:0.9 brightness:0.95 alpha:1.0];
     
     if ([mode isEqualToString:@"SPEAK"]) {
-        
-
-        
         votingActive = NO;
         recievedAnswersCount = 0;
         
@@ -297,30 +257,20 @@
     }
     
     if ([mode isEqualToString:@"TRANSLATE"]) {
-        
-        //streamNameLabel.textColor = [UIColor colorWithHue:0.55 saturation:0.9 brightness:1.0 alpha:1.0];
-        
-        
+
         micButton.hidden = NO;
-       // bigButtonBg.hidden = NO;
-        
         playButton.hidden = YES;
         rewindButton.hidden = YES;
         forwardButton.hidden = YES;
         
         actionTable.hidden = YES;
         progressSlider.hidden = YES;
-#warning info label interpreter
-        //infoLabelString = subStreamNameString;
-        //infoLabel.text = infoLabelString;
-        
+
         infoLabelString= [NSString stringWithFormat:@"%@: %i", listenersString, 0];
         infoLabel.text = infoLabelString;
         
         streamNameLabel.text = [NSString stringWithFormat:@"%@ (%@)",  streamNameString, subStreamNameString];
-        
-        //[self.audioController resetAudioBuffer];
-        //[self beginAudioTransfer];
+
         [self performSelector:@selector(beginAudioTransfer) withObject:nil afterDelay:1];
 
     }
@@ -338,12 +288,9 @@
         [micButton setBackgroundImage:[UIImage imageNamed:@"button_big_rec_on.png"] forState:UIControlStateNormal];
         
         micButton.hidden = NO;
-        //bigButtonBg.hidden = NO;
-        
         playButton.hidden = YES;
         rewindButton.hidden = YES;
         forwardButton.hidden = YES;
-        
         actionTable.hidden = YES;
         progressSlider.hidden = YES;
         
@@ -355,8 +302,6 @@
         NSString *formattedDateString = [dateFormatter stringFromDate:date];
         infoLabelString = [NSString stringWithFormat:@"%@",formattedDateString];;
         infoLabel.text = infoLabelString;
-        
-        //[micButton setImage:[UIImage imageNamed:@"button_big_on.png"] forState:UIControlStateNormal];
     }
     
     if ([mode isEqualToString:@"LISTEN_LIVE"] || [mode isEqualToString:@"SPEAK"] || [mode isEqualToString:@"TRANSLATE"]) {
@@ -368,7 +313,7 @@
 
 - (void) viewWillAppear:(BOOL)animated
 {
-    ////NSLog (@"Dropbox linked from audio view: %@",[NSString stringWithFormat:@"%@",[NSNumber numberWithBool:[[DBSession sharedSession] isLinked]]]);
+
     [self setupLevelMeters];
     [self positionButtons];
     [actionTable reloadData];
@@ -379,9 +324,6 @@
     [super viewDidAppear: animated];
     [[UIApplication sharedApplication] beginReceivingRemoteControlEvents];
     [self becomeFirstResponder];
-    
-    //[self setupLevelMeters];
-    //[self positionButtons];
     
 }
 
@@ -412,7 +354,6 @@
 -(void) setupLevelMeters {
     
     // Setup First Level Meter
-    
     firstLevelMeterView = [[UIView alloc] initWithFrame:CGRectMake(self.view.frame.size.width-65, 40, 50, 35)];
     
     if ([mode isEqualToString:@"TRANSLATE"]) {
@@ -473,12 +414,6 @@
 #pragma mark METHODS
 
 
-
-
-
-
-
-
 - (void)showStoreAlert:(NSString *) title
 {
     NSString *alertText = SMLocalizedString(@"You can add this option through in-app purchase", nil);
@@ -488,7 +423,6 @@
                                                         cancelButtonTitle:SMLocalizedString(@"Cancel",nil)
                                                         otherButtonTitles:SMLocalizedString(@"Add",nil),
                                     nil];
-    //storeAlert.tag = 3;
     [storeAlert show];
 }
 
@@ -517,7 +451,6 @@
 
 - (void) setOnAirStatus:(BOOL) status withName:(NSString*) name
 {
-    NSLog(@"+++++++++++++++++++++setOnAirStatus");
     if (status) {
         if (name) {
             onAirLabel.textColor = [UIColor colorWithHue:0.56 saturation:0.9 brightness:0.95 alpha:1.0];
@@ -537,7 +470,6 @@
 
 - (IBAction) muteVolume
 {
-    //AudioServicesPlaySystemSound(0x450);
     if (![mode isEqualToString:@"LISTEN_SAVED"]) {
         [audioController muteVolume];
         if (audioController.mute) {
@@ -573,26 +505,14 @@
             micButton.enabled = NO;
             screenIcon.image = [UIImage imageNamed:@"icon_mic_off.png"];
             [updateTimer invalidate];
-            /*
-            if ([mode isEqualToString:@"VOICE_RECORDER"])
-            {
-                self.navigationItem.rightBarButtonItem.enabled = NO;
-            }
-             */
+
         }
         else
         {
             infoLabel.text = infoLabelString;
             infoLabel.textColor = [UIColor colorWithRed:1 green:1 blue:1 alpha:1];
             micButton.enabled = YES;
-            //[micButton setImage:[UIImage imageNamed:@"button_big_mic_on.png"] forState:UIControlStateNormal];
-            //screenIcon.image = [UIImage imageNamed:@"icon_mic_on.png"];
-            /*
-            if ([mode isEqualToString:@"VOICE_RECORDER"])
-            {
-                self.navigationItem.rightBarButtonItem.enabled = YES;
-            }
-             */
+
         }
         
     }
@@ -625,11 +545,8 @@
 
 -(void) updateLevelMeter
 {
-    
-    //float level;
     float level1 = audioController.decibels;
     float level2 = audioController.decibels2;
-   // printf("Cureent level: %f\n", level);
     greenLevel1.frame = CGRectMake(0, 0, 50*level1, 32);
     greenLevel2.frame = CGRectMake(0, 0, 50*level2, 32);
     
@@ -640,10 +557,7 @@
     if (self.audioController.isPlaying) {
         
         [self.audioController stop];
-        //[updateTimer invalidate];
-        
-        
-        
+
         [micButton setBackgroundImage:[UIImage imageNamed:@"button_big_off.png"] forState:UIControlStateNormal];
         [micButton setTitleColor:[UIColor colorWithRed:.9 green:.9 blue:.9 alpha:.75] forState:UIControlStateNormal];
         screenIcon.image = [UIImage imageNamed:@"icon_mic_off.png"];
@@ -652,18 +566,13 @@
         {
             [updateTimer invalidate];
             [micButton setBackgroundImage:[UIImage imageNamed:@"button_big_rec_off.png"] forState:UIControlStateNormal];
-            //NSLog(@"off");
         }
         
     }
     else
     {
-        
         [self.audioController start];
-        //updateTimer = [NSTimer scheduledTimerWithTimeInterval:1 target:self selector:@selector(updateSessionTime)userInfo:nil repeats:YES];
-        
-        
-        
+
         [micButton setBackgroundImage:[UIImage imageNamed:@"button_big_on.png"] forState:UIControlStateNormal];
         [micButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
         screenIcon.image = [UIImage imageNamed:@"icon_mic_on.png"];
@@ -672,7 +581,6 @@
         {
             updateTimer = [NSTimer scheduledTimerWithTimeInterval:1 target:self selector:@selector(updateSessionTime)userInfo:nil repeats:YES];
             [micButton setBackgroundImage:[UIImage imageNamed:@"button_big_rec_on.png"] forState:UIControlStateNormal];
-            //NSLog(@"on");
         }
     }
 }
@@ -690,7 +598,6 @@
 
 // Respond to remote control events
 - (void) remoteControlReceivedWithEvent: (UIEvent *) receivedEvent {
-    ////NSLog(@"babaka!");
     if (receivedEvent.type == UIEventTypeRemoteControl) {
         
         switch (receivedEvent.subtype) {
@@ -727,19 +634,14 @@
 
 - (void) done
 {
-    
-    //[UIDevice currentDevice].proximityMonitoringEnabled= NO;
-    
     if ([mode isEqualToString:@"LISTEN_SAVED"]) {
         [audioPlayer stop];
         [audioPlayer.playerTimer invalidate];
         audioPlayer.playerTimer = nil;
         [audioPlayer closeAudioSession];
-        //audioPlayer = nil;
         [self unregisterForNotifications];
     }
     
-    //if ([mode isEqualToString:@"SPEAK"])
     else
     {
         
@@ -761,9 +663,7 @@
                 [fileManager removeItemAtPath:fullNewFilePath error:nil];
             }
         }
-        //audioController = nil;
     }
-    //AudioServicesPlaySystemSound(0x450);
 	[self.delegate secondViewController:self didSecond:YES];
     
 }
@@ -860,12 +760,6 @@
     if ([mode isEqualToString:@"LISTEN_SAVED"]) {
         timerLabel.text = [self formatTime:(int)currTime];
         progressSlider.value = currTime;
-        /*
-        if (currTime == 0) {
-            screenIcon.image = [UIImage imageNamed:@""];
-            isPlay = NO;
-        }
-         */
     }
 }
 
@@ -878,7 +772,6 @@
 #pragma mark sharing methods
 - (void) share
 {
-    //AudioServicesPlaySystemSound(0x450);
     
     if ([[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.listenerpack"] == YES ||
         [[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.speakerpack"] == YES ||
@@ -894,7 +787,6 @@
                                                destructiveButtonTitle:nil
                                                     otherButtonTitles:SMLocalizedString(@"Send by mail",nil),
                                                                       SMLocalizedString(@"Upload to Dropbox",nil), nil];
-	//actionSheet.actionSheetStyle = UIActionSheetStyleBlackTranslucent;
 	[actionSheet showInView:self.view];
     }
     else {
@@ -962,13 +854,7 @@
         picker.navigationBar.tintColor = BLUE_COLOR;
         picker.navigationBar.barStyle = UIStatusBarStyleDefault;
     }
-    /*
-    picker.navigationBar.titleTextAttributes=[NSDictionary dictionaryWithObjectsAndKeys:
-                                              [UIColor darkGrayColor], UITextAttributeTextColor,
-                                              [UIFont fontWithName:@"HelveticaNeue-Light" size:22], UITextAttributeFont,
-                                              [UIColor colorWithWhite:0 alpha:1],UITextAttributeTextShadowColor,
-                                              [NSValue valueWithCGSize:CGSizeMake(0.0,0.0)], UITextAttributeTextShadowOffset, nil];
-	*/
+
     [self presentViewController:picker animated:YES completion:nil];
 }
 
@@ -1086,8 +972,6 @@
 - (void) save
 {
     
-    //[UIDevice currentDevice].proximityMonitoringEnabled= NO;
-    
     [audioController closeAudioSession];
     // Stop timer
     [timerForLevelMeter invalidate];
@@ -1099,7 +983,6 @@
         
     NSFileManager *fileManager = [NSFileManager defaultManager];
     [fileManager moveItemAtPath:fullFilePath toPath:fullNewFilePath error:nil];
-    //AudioServicesPlaySystemSound(0x450);
     [self.delegate secondViewController:self didSecond:YES];
     
 
@@ -1108,18 +991,14 @@
 - (void) cancel
 {
     
-    //[UIDevice currentDevice].proximityMonitoringEnabled= NO;
-    
     [audioController closeAudioSession];
     // Stop timer
     [timerForLevelMeter invalidate];
     timerForLevelMeter = nil;
     
     NSFileManager *fileManager = [NSFileManager defaultManager];
-    //if (![fileManager fileExistsAtPath: soundFilePath]) {
-        [fileManager removeItemAtPath:soundFilePath error:nil];
-    //}
-    //AudioServicesPlaySystemSound(0x450);
+    [fileManager removeItemAtPath:soundFilePath error:nil];
+
     [self.delegate secondViewController:self didSecond:YES];
 }
 
@@ -1201,12 +1080,6 @@
 }
 
 
-- (void) updatePortInfo:(NSInteger) port {
-    //onAirLabel.text  = [NSString stringWithFormat:@"%li", (long)port];
-    streamNameLabel.text = [NSString stringWithFormat:@"%@ - %li", self.streamNameString, (long)port];
-    NSLog(@"PORT: %li", port);
-}
-
 
 
 #pragma mark -
@@ -1260,21 +1133,7 @@
 
     
     cell.backgroundColor = [UIColor whiteColor];
-    
-    /*
-    // Configure the cell...
-	cell.backgroundView = [[UIImageView alloc] init];	
-	cell.selectedBackgroundView = [[UIImageView alloc] init];	
-	
-	UIImage *rowBackground;
-	UIImage *selectionBackground;
-	
-    rowBackground = [UIImage imageNamed:@"bg_action_cell.png"];
-    selectionBackground = [UIImage imageNamed:@"bg_slider.png"];
-    
-	((UIImageView *)cell.backgroundView).image = rowBackground;
-	((UIImageView *)cell.selectedBackgroundView).image = selectionBackground;
-  */
+
 	return cell;
     
 }
@@ -1359,17 +1218,12 @@
 
 - (void)viewDidUnload
 {
-    //printf("Kill!");
-    
     [super viewDidUnload];
-    //sessionSetupData = nil;
     
     [self unregisterForAudioObjectNotifications];
     audioController = nil;
     
     [self unregisterForNotifications];
-    
-    //[UIDevice currentDevice].proximityMonitoringEnabled= NO;
 
 }
 

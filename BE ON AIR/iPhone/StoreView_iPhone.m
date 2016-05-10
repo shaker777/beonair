@@ -27,7 +27,6 @@
     [super viewDidLoad];
     
     self.navigationItem.title = header;
-    //self.navigationController.navigationBar.barStyle = UIBarStyleBlackOpaque;
     
     if (IS_NOT_IOS7)
     {
@@ -79,7 +78,6 @@
 
     [self loadProducts];
     
-    //restoreCounter = 0;
 }
 
 - (void)viewWillAppear:(BOOL)animated {
@@ -120,7 +118,6 @@
     _products = nil;
     [[BeonairIAPHelper sharedInstance] requestProductsWithCompletionHandler:^(BOOL success, NSArray *products) {
         if (success) {
-            //_products = products;
             _products = [products sortedArrayUsingComparator:^(id a, id b) {
                 NSDecimalNumber *first = [(SKProduct*)a price];
                 NSDecimalNumber *second = [(SKProduct*)b price];
@@ -128,13 +125,11 @@
             }];
             [itemsTable reloadData];
             [self dismissHud];
-            //[MBProgressHUD hideHUDForView:self.navigationController.view animated:YES];
-            //self.hud = nil;
+
         }
         else {
             [self dismissHud];
         }
-        //[self.refreshControl endRefreshing];
         //NSLog(@"count of products: %i", _products.count);
     }];
 }
@@ -146,7 +141,6 @@
     UIButton *buyButton = (UIButton *)sender;
     SKProduct *product = _products[buyButton.tag];
     
-    //NSLog(@"Покупаем %@...", product.productIdentifier);
     [[BeonairIAPHelper sharedInstance] buyProduct:product];
     
 }
@@ -157,29 +151,9 @@
     
     self.hud = [MBProgressHUD showHUDAddedTo:self.navigationController.view animated:YES];
     _hud.labelText = SMLocalizedString(@"Restore purchases", nil);
-    /*
-    restoreProgressView = [[UIProgressView alloc] initWithProgressViewStyle:UIProgressViewStyleDefault];
-    restoreProgressView.progressImage = [[UIImage imageNamed:@"voting-progress-blue.png"]
-                                         resizableImageWithCapInsets:UIEdgeInsetsMake(0, 12, 0, 12)];
-    restoreProgressView.trackImage = [[UIImage imageNamed:@"voting-progress-white.png"]
-                                      resizableImageWithCapInsets:UIEdgeInsetsMake(0, 12, 0, 12)];
-    
-    _hud.customView = restoreProgressView;
-    _hud.mode = MBProgressHUDModeCustomView;
-     */
-    [[BeonairIAPHelper sharedInstance] restoreCompletedTransactions];    
+        [[BeonairIAPHelper sharedInstance] restoreCompletedTransactions];
 }
 
-/*
-- (void) updateRestoreProgress
-{
-    restoreCounter = restoreCounter + 1;
-    [restoreProgressView setProgress:(float) restoreCounter/3 animated:YES];
-    if (restoreCounter == 3) {
-        [self dismissHud];
-    }
-}
-*/
 
 - (void) dismissHud
 {
@@ -193,19 +167,7 @@
 #pragma mark TABLE
 
 - (CGFloat)tableView:(UITableView *)tableView heightForHeaderInSection:(NSInteger)section{
-    
-    float headerHeight= 8;
-    /*
-    if (IS_IOS7_AND_UP) {
-        if (section == 0) {
-            headerHeight = 4;
-        }
-        else {
-            headerHeight = 8;
-        }
-    }
-     */
-    return headerHeight;
+    return 8;
 }
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
@@ -235,17 +197,7 @@
     return rowHeight;
 }
 
-/*
-- (UIView *)tableView:(UITableView *)tableView viewForFooterInSection:(NSInteger)section
-{
-    
-    CGRect frame = CGRectMake(0, 0, 320, 15);
-    UIImageView* shadowView = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"shadow.png"]];
-    shadowView.frame = frame;
-    return shadowView;
-     
-}
-*/
+
 
 // Customize the appearance of table view cells.
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
@@ -275,13 +227,8 @@
     } else {
         [cell setStatus:NO];
     }
-    
-    //cell.textLabel.text = product.localizedTitle;
-    
-    //BOOL status = [[NSUserDefaults standardUserDefaults] boolForKey:@"full_version"];
-    //BOOL status = NO;
+
     [cell setupButton:(int)indexPath.section];
-    //[cell setStatus:status];
     [cell setItemName:[itemsArray objectAtIndex:indexPath.section]];
     [cell setItemDescription:[itemsDescriptonArray objectAtIndex:indexPath.section]];
     [cell setupView:NO];
@@ -303,16 +250,5 @@
 }
 
 
-
-#pragma mark -
-#pragma mark OTHER
-
-- (void)viewDidUnload
-{
-    [super viewDidUnload];
-    //restoreCounter= 0;
-    // Release any retained subviews of the main view.
-    // e.g. self.myOutlet = nil;
-}
 
 @end

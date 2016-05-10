@@ -26,11 +26,7 @@
 #ifdef CN
     languagesArray = [[NSArray alloc] initWithObjects:@"zh-Hans", @"zh-Hant", nil];
 #endif
-    /*
-    for (int i =0; i<[languagesArray count]; i++) {
-        NSLog(@"Localization %i: %@", i, [languagesArray objectAtIndex:i]);
-    }
-    */
+
 }
 
 -(void) refreshView

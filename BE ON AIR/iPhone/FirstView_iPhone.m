@@ -7,7 +7,6 @@
 //
 
 #import "FirstView_iPhone.h"
-//#import "CustomAlertView.h"
 
 @interface FirstView_iPhone ()
 
@@ -29,15 +28,10 @@
 #pragma mark -
 #pragma mark LOAD
 
--(void) awakeFromNib {
-    NSLog(@"awakeFromNib");
-}
 
 - (void)viewDidLoad
 {
     [super viewDidLoad];
-    
-    NSLog(@"viewDidLoad");
     
     connection = [[Connect alloc] init];
     connection.connectionDelegate = self;
@@ -48,24 +42,12 @@
     speakSetupTable.tintColor = BLUE_COLOR;
     translateSetupTable.tintColor = BLUE_COLOR;
     recorderSetupTable.tintColor = BLUE_COLOR;
-    
-    /*
-    speakSetupTable.tableHeaderView = speakSetupHeaderView;
-    self.fromFile = NO;
-    speakSetupSegmentedControl.tintColor = BLUE_COLOR;
-    [speakSetupSegmentedControl setTitle:SMLocalizedString(@"Microphone", nil) forSegmentAtIndex:0];
-    [speakSetupSegmentedControl setTitle:SMLocalizedString(@"File", nil) forSegmentAtIndex:1];
-    
-    [speakSetupSegmentedControl addTarget:self
-                           action:@selector(toggleView:)
-                 forControlEvents:UIControlEventValueChanged];
-    */
+ 
     if (IS_NOT_IOS7)
     {
     UIBarButtonItem *backButtonItem = [[UIBarButtonItem alloc]initWithImage:[UIImage imageNamed:@"bar-button-arrow.png"] style:UIBarButtonItemStyleBordered target:self action:nil];
     self.navigationItem.backBarButtonItem = backButtonItem;
         
-        //listenSetupTable.frame = CGRectMake(0, 44, 320, [[UIScreen mainScreen] bounds].size.height-64);
     }
     _beginAudioTransfer = NO;
     
@@ -123,8 +105,6 @@
         needsActivityIndicator = YES;
         
         listenLiveLocalRecording = NO;
-        //[self showPasswordView];
-        
         
         savedDataArray = [[NSMutableArray alloc] init];
         listenSavedStreamsArray = [[NSMutableArray alloc] init];
@@ -165,15 +145,12 @@
         
         needsActivityIndicator = YES;
         
-        //[self showPasswordView];
     }
     
     if ([mode isEqualToString:@"VOICE_RECORDER"]) {
         recorderModeView.hidden = NO;
         recorderSetupTable.tableFooterView = footerView;
 
-        //[setupData setObject:SMLocalizedString(@"Recording", nil) forKey:@"streamName"];
-        //streamNameString = SMLocalizedString(@"Recording", nil);
     }
 
     listenLiveStreamsArray = [NSMutableArray arrayWithObjects:SMLocalizedString(@"Searching...",nil), nil];
@@ -321,7 +298,7 @@
 }
 
 - (void)setFile:(NSURL*) fileURL {
-    NSLog(@"SELECTED FILE: %@",fileURL);
+    //NSLog(@"SELECTED FILE: %@",fileURL);
     self.selectedFileURL = fileURL;
     [self.navigationController popToRootViewControllerAnimated:YES];
     [speakSetupTable reloadData];
@@ -456,7 +433,6 @@
     }
 }
 
-#warning iPhone - ЗДЕСЬ ПРОВЕРЯТЬ ВЕРСИЮ CORPORATE
 - (void) setupSession
 {
     [self.hud hide:YES afterDelay:0];
@@ -505,7 +481,6 @@
 
 - (IBAction) switchAction:(id)sender
 {
-    //AudioServicesPlaySystemSound(0x450);
     UISwitch *setSwitch = sender;
     BOOL myBool;
     switch (setSwitch.tag)
@@ -617,9 +592,6 @@
 
 
 - (void)updateServerList {
-    
-    //NSLog(@"UPDATE SERVER LIST %@", connection.serverList);
-    
     if (![mode isEqualToString:@"SPEAK"]) {
         
     needsActivityIndicator = NO;
@@ -691,7 +663,6 @@
 
 - (void)sendVotingResult:(NSDictionary *) newVotingResult
 {
-    ////NSLog(@"sended");
     [connection sendVotingData:newVotingResult];
 }
 
@@ -807,7 +778,6 @@
     }
     else if (alertView.tag == 3) {
         if (buttonIndex == 1) {
-           ////NSLog(@"go to store");
             StoreView_iPhone *storeViewController = [[StoreView_iPhone alloc] initWithNibName:@"StoreView_iPhone" bundle:[NSBundle mainBundle]];
             
             storeViewController.header = SMLocalizedString(@"Store", nil);
@@ -821,7 +791,6 @@
 
 - (IBAction) start:(id)sender
 {
-    //AudioServicesPlaySystemSound(0x450);
     
     // ============ FOR SPEAK MODE ======================
     
@@ -880,7 +849,6 @@
         connection.sessionSetupData = setupData;
         sessionSetupData = setupData;
         [connection connect];
-        //[connection startServer];
         
         self.hud = [MBProgressHUD showHUDAddedTo:self.view animated:YES];
         self.hud.mode = MBProgressHUDModeIndeterminate;
@@ -913,7 +881,6 @@
     secondViewController.voteViewController = voteViewController;
     secondViewController.sessionSetupData = setupData;
     
-    //NSString *wifiname =[connection currentWifiName];
     secondViewController.wifiNameString =wifiname;
     [secondViewController updatePortInfo:connection.tcpPort];
     
@@ -943,7 +910,6 @@
 
 - (void)done
 {
-    //AudioServicesPlaySystemSound(0x450);
     
     if ([mode isEqualToString:@"LISTEN"] || [mode isEqualToString:@"TRANSLATE"]) {
         [connection disconnect];
@@ -971,12 +937,6 @@
 - (void)secondViewController:(SecondView_iPhone *)secondViewController didSecond:(BOOL) second
 {
     if ([mode isEqualToString:@"LISTEN"]) {
-        NSLog(@"DONE!");
-        //[self updateServerList];
-        ////NSLog(@"array count: %i", [connection.serverList count]);
-        ////NSLog(@"Name: %@", [connection.serverList objectAtIndex:0]);
-        //listenLiveStreamsArray = connection.serverList;
-        //[listenSetupTable reloadData];
         [connection disconnect];
         [connection closeByUser];
         connection.restoreConnection = NO;
@@ -996,7 +956,6 @@
     }
     
     if ([mode isEqualToString:@"TRANSLATE"]) {
-        //[self updateServerList];
         [translateSetupTable reloadData];
         [connection disconnect];
         [connection closeByUser];
@@ -1125,12 +1084,6 @@
     }
 }
 
-/*
-- (void) updatePortInfo:(NSUInteger) port {
-    NSLog(@"FIRST PORT: %li", port);
-    [secondViewController updatePortInfo:port];
-}
-*/
 
 #pragma mark -
 #pragma mark TABLE
@@ -1440,11 +1393,7 @@
                 
                 cell.accessoryView = nil;
                 cell.accessoryType = UITableViewCellAccessoryNone;
-                /*
-                CGRect frame = CGRectMake(0.0, 0.0, 30, 30);
-                UIImageView* checkmarkView = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"checkmark.png"]];
-                checkmarkView.frame = frame;
-                */
+                
                 if (indexPath.row == connection.selectedStream) {
                     cell.accessoryType = UITableViewCellAccessoryCheckmark;
                 }
@@ -1494,53 +1443,6 @@
         [cell setTextFieldPlaceholder:SMLocalizedString(@"SET TITLE", nil)];
     }
 
-
-    /*
-    // Configure the cell...
-	cell.backgroundView = [[UIImageView alloc] init];	
-	cell.selectedBackgroundView = [[UIImageView alloc] init];	
-	
-	UIImage *rowBackground;
-	UIImage *selectionBackground;
-    NSInteger sectionRows;
-	if ([mode isEqualToString:@"LISTEN"]) {
-        sectionRows = [listenSetupTable numberOfRowsInSection:[indexPath section]];}
-    if ([mode isEqualToString:@"SPEAK"]) {
-        sectionRows = [speakSetupTable numberOfRowsInSection:[indexPath section]];}
-    if ([mode isEqualToString:@"TRANSLATE"]) {
-        sectionRows = [translateSetupTable numberOfRowsInSection:[indexPath section]];}
-    if ([mode isEqualToString:@"VOICE_RECORDER"]) {
-        sectionRows = [recorderSetupTable numberOfRowsInSection:[indexPath section]];}
-	NSInteger row = [indexPath row];
-    
-    
-    
-    if (row == 0 && row == (sectionRows - 1))
-	{
-        rowBackground = [UIImage imageNamed:@"cells60_single.png"];
-        selectionBackground = [UIImage imageNamed:@"cells60_single-sel.png"];
-	}
-	else if (row == 0)
-	{
-		rowBackground = [UIImage imageNamed:@"cells60_top.png"];
-        selectionBackground = [UIImage imageNamed:@"cells60_top-sel.png"];
-	}
-	else if (row == (sectionRows - 1))
-	{
-		rowBackground = [UIImage imageNamed:@"cells60_bottom.png"];
-        selectionBackground = [UIImage imageNamed:@"cells60_bottom-sel.png"];
-	}
-	else
-	{
-		rowBackground = [UIImage imageNamed:@"cells60_center.png"];
-        selectionBackground = [UIImage imageNamed:@"cells60_center-sel.png"];
-	}
-    
-    
-	((UIImageView *)cell.backgroundView).image = rowBackground;
-	((UIImageView *)cell.selectedBackgroundView).image = selectionBackground;
-    */
-
 	return cell;
     
     
@@ -1550,8 +1452,6 @@
 #pragma mark Table view delegate
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
-    
-    //AudioServicesPlaySystemSound(0x450);
     
     [listenSetupTable deselectRowAtIndexPath:[listenSetupTable indexPathForSelectedRow] animated:YES];
     [speakSetupTable deselectRowAtIndexPath:[speakSetupTable indexPathForSelectedRow] animated:YES];
@@ -1575,17 +1475,13 @@
                 
                 NSNetService* server = [listenLiveStreamsArray objectAtIndex:indexPath.row];
                 secondViewController.streamNameString = [server name];
-               // //NSLog(@"Selected server: %@",[server name]);
                 secondViewController.mode = @"LISTEN_LIVE";
                 secondViewController.messageViewController = messageViewController;
                 secondViewController.sessionSetupData = sessionSetupData;
-                
-                //NSString *wifiname =[connection currentWifiName];
                 secondViewController.wifiNameString =wifiname;
                 
                 
                 // While connecting
-                
                 needsActivityIndicator = YES;
                 listenLiveStreamsArray = [NSMutableArray arrayWithObjects:@"Connecting...", nil];
                 [listenSetupTable reloadData];
@@ -1607,19 +1503,7 @@
             [self.navigationController pushViewController:savedViewController animated:YES];
         }
     }
-    
-    /*
-    if ([mode isEqualToString:@"SPEAK"]) {
-        if (indexPath.section == 0 && indexPath.row == 0) {
-            NSLog(@"PICK FILE");
-            FilesView_iPhone *filesView_iPhone = [[FilesView_iPhone alloc] initWithNibName:@"FilesView_iPhone" bundle:[NSBundle mainBundle]];
-            filesView_iPhone.delegate = self;
-            [self.navigationController pushViewController:filesView_iPhone animated:YES];
-            
-        }
-        
-    }
-     */
+
     
     if ([mode isEqualToString:@"TRANSLATE"]) {
         if (indexPath.section == 0) {
@@ -1631,9 +1515,7 @@
                 secondViewController.sessionSetupData = sessionSetupData;
                 
                 connection.selectedStream = indexPath.row;
-                //[connection connect];
 
-                //[translateSetupTable reloadData];
                 [translateSetupTable reloadSections:[NSIndexSet indexSetWithIndex:0] withRowAnimation:UITableViewRowAnimationAutomatic];
             }
         }
@@ -1647,8 +1529,7 @@
 - (void)didMoveToParentViewController:(UIViewController *)parent
 {
     if (![parent isEqual:self.parentViewController]) {
-        //if ([mode isEqualToString:@"LISTEN"] || [mode isEqualToString:@"TRANSLATE"]) {
-        //NSLog(@"Back pressed");
+
         setupData = nil;
         sessionSetupData = nil;
         [self closePasswordView];
@@ -1664,9 +1545,7 @@
 - (void)viewDidUnload
 {
     [super viewDidUnload];
-    
-    // Release any retained subviews of the main view.
-    // e.g. self.myOutlet = nil;
+
 }
 
 
