@@ -34,10 +34,7 @@
     [descriptionBody appendString:@"</body></html>"];
 
     [descriptionView loadHTMLString:descriptionBody baseURL:nil];
-    /*
-    NSData* descriptionData = [descriptionBody dataUsingEncoding:NSUTF8StringEncoding];
-    [descriptionView loadData:descriptionData MIMEType:@"text/html" textEncodingName:@"UTF-8" baseURL:[NSURL URLWithString:nil]];
-     */
+
 }
 
 - (void)setItemPrice:(NSString *)newItemPrice

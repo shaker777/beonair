@@ -12,7 +12,6 @@
 {
     IBOutlet UILabel *titleLabel;
     IBOutlet UILabel *counterLabel;
-    //IBOutlet UIImageView *counterBg;
 }
 
 - (void)setTitle:(NSString *)newTitle;

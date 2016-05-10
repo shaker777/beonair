@@ -37,43 +37,16 @@
         // File path
        
         NSURL *soundFileURL = [NSURL fileURLWithPath:filePath];
-        
-        // Audio Session Setup
-         /*
-        OSStatus result = AudioSessionInitialize(NULL, NULL, NULL, NULL);
-        if (result)
-            //NSLog(@"Error initializing audio session! %ld", result);
-        
-        [[AVAudioSession sharedInstance] setDelegate: self];
-        
-        */
+       
         NSError *audioSessionError = nil;
         mySession = [AVAudioSession sharedInstance];
-#warning AV DELEGATE HERE
-        //[mySession setDelegate: self];
-        
-        
         [mySession setCategory: AVAudioSessionCategoryPlayback error: &audioSessionError];
         
-        //[mySession setCategory:AVAudioSessionCategoryPlayAndRecord withOptions:AVAudioSessionCategoryOptionAllowBluetooth error:&audioSessionError];
-        //[mySession setMode:AVAudioSessionModeVoiceChat error:&audioSessionError];
-        
-        /*
-        UInt32 audioRouteOverride = kAudioSessionOverrideAudioRoute_Speaker;
-        AudioSessionSetProperty(kAudioSessionProperty_OverrideAudioRoute,
-                                    sizeof(audioRouteOverride), &audioRouteOverride);
-        */
         AudioSessionAddPropertyListener (kAudioSessionProperty_AudioRouteChange, RouteChangeListener, (__bridge void *)(self));
         
         [mySession setActive:YES error:&audioSessionError];
-        //NSLog (@"Audio Session Activate error: %@\n", audioSessionError);
-        
-        
-        //if (audioSessionError)
-            //NSLog(@"Audio Session Error! %@", audioSessionError);
         
         // Player Setup
-       
         player = [[AVAudioPlayer alloc] initWithContentsOfURL:soundFileURL error:&error];
         player.meteringEnabled = YES;
         player.delegate = self;
@@ -129,8 +102,6 @@
 - (void)updateCurrentTime
 {
 	[self updateCurrentTimeForPlayer:self.player];
-    //self.levelValue = [player peakPowerForChannel:1];
-    //[self updateCurrentTimeForRecorder:self.recorder];
 }
 
 - (void)updateViewForPlayerState:(AVAudioPlayer *)p
@@ -165,7 +136,6 @@
 	[player play];
     [audioPlayerDelegate updateButton];
     [self updateViewForPlayerState:self.player];
-     //NSLog(@"Play!");
 }
 -(void) pause
 {
@@ -175,18 +145,13 @@
     }
     [audioPlayerDelegate updateButton];
     [self updateViewForPlayerState:self.player];
-    //NSLog(@"Pause!");
 }
 -(void) stop
 {
-    //if (player.playing)    {
-        [player stop];
-        self.player.currentTime = 0;
-   // }
+    [player stop];
+    self.player.currentTime = 0;
     [audioPlayerDelegate updateButton];
     [self updateViewForPlayerState:self.player];
-     //NSLog(@"Stop!");
-    
 }
 
 
@@ -245,8 +210,6 @@
                                                     name: UIApplicationWillEnterForegroundNotification
                                                   object: nil];
 
-   // [playerTimer invalidate];
-   // playerTimer = nil;
 }
 
 - (void)closeAudioSession
@@ -301,13 +264,11 @@ void RouteChangeListener(	void *                  inClientData,
 		[self updateViewForPlayerState:p];
 	}
     
-    //NSLog(@"BEGIN INTERRUPTION!");
 }
 
 -(void)audioPlayerEndInterruption:(AVAudioPlayer *)p
 {
     [self play];
-        //NSLog(@"END INTERRUPTION!");
 }
 
 

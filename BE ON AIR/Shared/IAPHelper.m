@@ -25,18 +25,13 @@ NSString *const IAPHelperProductPurchasedNotification = @"IAPHelperProductPurcha
     
     if ((self = [super init])) {
         
-        // Сохраняем идентификаторы продуктов
         _productIdentifiers = productIdentifiers;
         
-        // Проверяем ранее купленные продукты
         _purchasedProductIdentifiers = [NSMutableSet set];
         for (NSString * productIdentifier in _productIdentifiers) {
             BOOL productPurchased = [[NSUserDefaults standardUserDefaults] boolForKey:productIdentifier];
             if (productPurchased) {
                 [_purchasedProductIdentifiers addObject:productIdentifier];
-                ////NSLog(@"Ранее купленный: %@", productIdentifier);
-            } else {
-                ////NSLog(@"Не купленный: %@", productIdentifier);
             }
         }
         [[SKPaymentQueue defaultQueue] addTransactionObserver:self];
@@ -46,18 +41,14 @@ NSString *const IAPHelperProductPurchasedNotification = @"IAPHelperProductPurcha
 
 - (void)requestProductsWithCompletionHandler:(RequestProductsCompletionHandler)completionHandler {
     
-    // 1
     _completionHandler = [completionHandler copy];
     
-    // 2
     _productsRequest = [[SKProductsRequest alloc] initWithProductIdentifiers:_productIdentifiers];
     _productsRequest.delegate = self;
     [_productsRequest start];
     
 }
 - (void)buyProduct:(SKProduct *)product {
-    
-   // NSLog(@"Покупаем %@...", product.productIdentifier);
     
     SKPayment * payment = [SKPayment paymentWithProduct:product];
     [[SKPaymentQueue defaultQueue] addPayment:payment];
@@ -130,13 +121,9 @@ NSString *const IAPHelperProductPurchasedNotification = @"IAPHelperProductPurcha
 #pragma mark - SKProductsRequestDelegate
 - (void)productsRequest:(SKProductsRequest *)request didReceiveResponse:(SKProductsResponse *)response {
     
-    ////NSLog(@"Загруженый список продуктов...");
     _productsRequest = nil;
     
     NSArray * skProducts = response.products;
-   // for (SKProduct * skProduct in skProducts) {
-        //NSLog(@"Найден продукт: %@ %@ %0.2f",skProduct.productIdentifier,skProduct.localizedTitle,skProduct.price.floatValue);
-   // }
     
     _completionHandler(YES, skProducts);
     _completionHandler = nil;
@@ -144,7 +131,6 @@ NSString *const IAPHelperProductPurchasedNotification = @"IAPHelperProductPurcha
 }
 - (void)request:(SKRequest *)request didFailWithError:(NSError *)error {
     
-    ////NSLog(@"Не смог загрузить список продуктов.");
     _productsRequest = nil;
     
     _completionHandler(NO, nil);

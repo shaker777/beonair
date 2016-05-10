@@ -18,14 +18,12 @@
 @interface Sharing : NSObject 
 {    
     NSString                    *broadcastTitleString;
-    //NSString                    *audioTitleString;
     NSString                    *soundFilePath;
     
     NSString                    *generatedHTMLString;
 }
 
 @property(nonatomic,retain)     NSString *broadcastTitleString;
-//@property(nonatomic,retain)     NSString *audioTitleString;
 @property(nonatomic,retain)     NSString *soundFilePath;
 
 -(NSString*) setMailSubject:(int) sharingType;

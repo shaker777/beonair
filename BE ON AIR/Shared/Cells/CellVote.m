@@ -37,15 +37,5 @@
 {
     [setSwitch setOn:state];
 }
-/*
-- (void)setCounter:(NSString *)newCounter
-{
-    counterLabel.text = newCounter;
-}
 
-- (void)hideCounter:(BOOL) show
-{
-    counterLabel.hidden = show;
-}
-*/
 @end

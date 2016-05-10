@@ -1,8 +1,5 @@
 #import "VerificationController.h"
-//#import "NSData+Base64.h"
 #import "NSData+MKBase64.h"
-
-//#import "Base64.h"
 
 static VerificationController *singleton;
 

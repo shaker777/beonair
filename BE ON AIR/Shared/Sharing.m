@@ -10,7 +10,6 @@
 
 @implementation Sharing
 @synthesize broadcastTitleString,
-            //audioTitleString,
             soundFilePath;
 
 -(NSString *) formatTime:(NSUInteger) sec
@@ -94,7 +93,6 @@
     else if (sharingType == SHARE_DATA_FRIEND) {
         
         // Setup strings
-        //NSString* appIconFilePath = [[NSBundle mainBundle] pathForResource:@"Icon" ofType:@"png"];
         NSString *appName = @"Be On Air";
         NSString *appDescription = SMLocalizedString(@"Voice streaming app for iOS",nil);
         NSString *appStoreLink = SMLocalizedString(@"View in App Store",nil);

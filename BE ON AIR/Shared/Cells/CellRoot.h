@@ -12,7 +12,6 @@
 {
     IBOutlet UILabel *cellLabel;
     IBOutlet UILabel *cellCommentLabel;
-   // IBOutlet UIImageView *cellImage;
 }
 
 - (void)setIcon:(NSString *)newIcon;

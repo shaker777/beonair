@@ -26,15 +26,6 @@
 
 - (void)setSavedDuration:(NSString *)newDuration
 {
-    /*
-    int dur = [newDuration intValue];
-    if (dur >= 3600) {
-        savedDurationLabel.text = [NSString stringWithFormat:@"%02d:%02d:%02d", dur / 3600,dur / 60, dur % 60, nil];
-    }
-    if (dur < 3600) {
-        savedDurationLabel.text = [NSString stringWithFormat:@"%02d:%02d",dur / 60, dur % 60, nil];
-    }
-     */
     savedDurationLabel.text = newDuration;
 }
 

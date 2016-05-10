@@ -10,10 +10,8 @@
 #import "GCDAsyncSocket.h"
 #import "GCDAsyncUdpSocket.h"
 #import "Reachability.h"
-//#import "JSONKit.h"
 #import "CustomAlertView.h"
 #import "LocalizationSystem.h"
-//#import "NSString+Crypt.h"
 
 
 
@@ -23,13 +21,9 @@
 
 @interface Connect : NSObject <NSNetServiceDelegate,NSNetServiceBrowserDelegate>
 {
-    //UInt16 tcpPort;
-    
     
     GCDAsyncUdpSocket *udpSocket_server;
     GCDAsyncUdpSocket *udpSocket_client;
-    
-    //GCDAsyncUdpSocket *udpSocket_monitoring;
     
     GCDAsyncSocket *tcpSocket_server;
     GCDAsyncSocket *tcpSocket_client;
@@ -76,7 +70,6 @@
 }
 
 @property(nonatomic,retain) id<ConnectionDelegate> connectionDelegate;
-//@property(nonatomic,retain) GCDAsyncSocket *tcpSocket;
 @property(nonatomic,readonly) NSMutableArray *serverList;
 @property(nonatomic,readonly) NSMutableArray *connectedSockets;
 
@@ -94,7 +87,6 @@
 @property (nonatomic) BOOL onAir;
 @property (nonatomic) UInt16 tcpPort;
 @property (nonatomic) BOOL activeSession;
-//@property (nonatomic, assign) NSNetServiceBrowser *netServiceBrowser;
 
 - (void) startServer;
 - (void) stopServer;
@@ -138,8 +130,6 @@
 - (void) recieveVotingAnswer;
 
 -(void) updateWiFiStatus:(BOOL) connected withName:(NSString*) name;
-
-//- (void) updatePortInfo:(NSUInteger) port;
 
 @end
 

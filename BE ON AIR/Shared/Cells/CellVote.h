@@ -13,7 +13,6 @@
     IBOutlet UITextView *questionText;
     IBOutlet UILabel *titleLabel;
     IBOutlet UISwitch *setSwitch;
-    //IBOutlet UILabel *counterLabel;
 }
 
 - (void)setQuestion:(NSString *)newQuestion;
@@ -25,7 +24,5 @@
 - (void)hideSwitch:(BOOL) show;
 - (void)setSwitchState:(BOOL) state;
 
-//- (void)setCounter:(NSString *)newCounter;
-//- (void)hideCounter:(BOOL) show;
 
 @end

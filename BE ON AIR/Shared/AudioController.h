@@ -28,11 +28,6 @@
 #define DBOFFSET -74.0
 #define LOWPASSFILTERTIMESLICE .001
 
-// Ring buffers lenght
-//#define kCircularBufferLength 12 * 1024
-
-// Hardware Buffer Duration
-//#define kHardwareBufferDuration 0.01
 
 @protocol AudioControllerDelegate;
 
@@ -116,15 +111,10 @@
 - (void) stop;
 - (void) sendAudioData:(AudioBufferList*) audioBufferList;
 - (void) recieveAudioData:(NSData *)audioData;
-
 - (void) localRecordToFile:(AudioBufferList*) audioBufferList;
 - (void) remoteRecordToFile:(NSData *)audioData;
-
--(void) checkInputDevice;
+- (void) checkInputDevice;
 - (NSString*) machineName;
-
-//- (void) resetAudioBuffer;
-
 - (void) muteVolume;
 
 @end

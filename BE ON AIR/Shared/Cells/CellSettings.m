@@ -35,7 +35,6 @@
 
 - (void) setButtonStatus:(BOOL) status
 {
-    ////NSLog (@"status from cell: %@",[NSString stringWithFormat:@"%@",[NSNumber numberWithBool:status]]);
     if (connectButton.tag == 1) {
         if (!status) {
             [connectButton setTitle:SMLocalizedString(@"Log In", nil) forState:UIControlStateNormal];

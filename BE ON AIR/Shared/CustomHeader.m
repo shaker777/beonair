@@ -15,8 +15,7 @@
 - (id)init {
     if ((self = [super init])) {
         self.backgroundColor = [UIColor clearColor];
-        //self.opaque = NO;
-        //self.clipsToBounds = YES;
+
         
         titleLabel = [[UILabel alloc] init];
         titleLabel.autoresizingMask = UIViewAutoresizingFlexibleWidth;

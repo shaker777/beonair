@@ -26,7 +26,6 @@
 - (void)hideCounter:(BOOL) show
 {
     counterLabel.hidden = show;
-   // counterBg.hidden = show;
 }
 
 @end

@@ -1,14 +1,5 @@
-//
-//  NSString+Crypt.m
-//  SPMCrypt
-//
-//  Created by dimich on 8/11/13.
-//  Copyright (c) 2013 funnycodes.com. All rights reserved.
-//
 
 #import "NSString+Crypt.h"
-//#import "NSData+Base64.h"
-//#import "NSData+MKBase64.h"
 #import "Base64.h"
 
 

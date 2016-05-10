@@ -7,7 +7,6 @@
 //
 
 #import "AudioController.h"
-//#import <Foundation/NSObjCRuntime.h>
 #pragma mark -
 #pragma mark Level meter
 
@@ -29,14 +28,10 @@ float getMeanVolumeSint16( SInt16 * vector , int length )
     
     averageVolume = sum / length;
     
-    //printf("\naverageVolume before scale = %i for lenght %i", averageVolume, length );
-    
-    // now convert to logarithm and scale log10(0->32768) into 0->1 for display
+    //Сonvert to logarithm and scale log10(0->32768) into 0->1 for display
 
     logVolume = log10f( (float) averageVolume );
     logVolume = logVolume / log10(32768);
-    
-    //printf("\nVolume = %f", logVolume );
     
     return (logVolume);
     
@@ -85,7 +80,6 @@ int alaw2linear(unsigned a_val)
 
 
 #pragma mark -
-
 #pragma mark Error check
 
 static void CheckError(OSStatus error, const char *operation)
@@ -116,41 +110,16 @@ void audioRouteChangeListenerCallback (
                                        ) {
     
     if (inPropertyID != kAudioSessionProperty_AudioRouteChange) return;
-    //else {
     AudioController *audioObject = (__bridge AudioController *) inUserData;
     [audioObject checkInputDevice];
     
     if (audioObject.inputDeviceIsAvailable == YES) {
-        /*
-        UInt32 audioCategory = kAudioSessionCategory_PlayAndRecord;
-        CheckError(AudioSessionSetProperty(kAudioSessionProperty_AudioCategory,
-                                           sizeof(audioCategory),
-                                           &audioCategory),
-                   "couldn't set audio category");
-         */
-        /*
-        // Enable bluetooth
-        UInt32 allowBluetoothInput = 1;
-        AudioSessionSetProperty (
-                                 kAudioSessionProperty_OverrideCategoryEnableBluetoothInput,
-                                 sizeof (allowBluetoothInput),
-                                 &allowBluetoothInput
-                                 );
-         */
-       // [[NSNotificationCenter defaultCenter] postNotificationName: @"inputDeviceIsAvailableNotification" object: audioObject];
-    //}
-    
-    
-    
-    //else {
-    
-    // if application sound is not playing, there's nothing to do, so return.
-    if (NO == audioObject.isPlaying) {
-       // //NSLog (@"Audio route change while application audio is stopped.");
-        [[NSNotificationCenter defaultCenter] postNotificationName: @"inputDeviceIsAvailableNotification" object: audioObject];
-        return;
+        if (NO == audioObject.isPlaying) {
+            //NSLog (@"Audio route change while application audio is stopped.");
+            [[NSNotificationCenter defaultCenter] postNotificationName: @"inputDeviceIsAvailableNotification" object: audioObject];
+            return;
         
-    } else {
+        } else {
         
         // Determine the specific type of audio route change that occurred.
         CFDictionaryRef routeChangeDictionary = inPropertyValue;
@@ -168,27 +137,17 @@ void audioRouteChangeListenerCallback (
                           );
         
         if (routeChangeReason == kAudioSessionRouteChangeReason_OldDeviceUnavailable) {
-           // //NSLog (@"Audio output device was removed; stopping audio playback.");
             [[NSNotificationCenter defaultCenter] postNotificationName: @"PlaybackStateDidChangeNotification" object: audioObject];
             
-        } else {
-          //  //NSLog (@"A route change occurred that does not require stopping application audio.");
         }
     }
     }
     
     else if (audioObject.inputDeviceIsAvailable == NO) {
-        /*
-        UInt32 audioCategory = kAudioSessionCategory_MediaPlayback;
-        CheckError(AudioSessionSetProperty(kAudioSessionProperty_AudioCategory,
-                                           sizeof(audioCategory),
-                                           &audioCategory),
-                   "couldn't set audio category");
-         */
+       
         [audioObject stop];
         [[NSNotificationCenter defaultCenter] postNotificationName: @"inputDeviceIsAvailableNotification" object: audioObject];
     }
-    //}
 }
 
 #pragma mark Recording callback
@@ -268,7 +227,6 @@ static OSStatus recordingCallback_Dictaphone(void *inRefCon,
     alaw_decode(sampleBuffer16, bufferList.mBuffers[0].mData, inNumberFrames);
     audioController.decibels = getMeanVolumeSint16(sampleBuffer16, inNumberFrames);
 
-    
     //if we are recording write the data to a file
     if (audioController->isRecording){
         ExtAudioFileWriteAsync(audioController->myRecordFile, inNumberFrames, &bufferList);
@@ -455,21 +413,16 @@ static OSStatus playbackCallback_Translate(void *inRefCon,
     self.interruptedDuringPlayback = NO;
     mute = NO;
     
-    //NSLog(@"Current device: %@", [self machineName]);
-    
     currentMode = mode;
     allowLocalRecording = allowLocalRec;
     allowRemoteRecording = allowRemoteRec;
     recordingFilePath = soundFilePath;
-    
-    //NSLog(@"Current mode: %@", currentMode);
     
     isPlaying = NO;
     isRecording = YES;
     outputFilePos = 0;
     cancel = NO;
 
-#warning Sample rate change to 10000
     // ALaw
     myAudioFormat.mSampleRate         = 10000;
     myAudioFormat.mFormatID           = kAudioFormatALaw;
@@ -493,7 +446,7 @@ static OSStatus playbackCallback_Translate(void *inRefCon,
         NSNumber *bufNum = [[NSUserDefaults standardUserDefaults] objectForKey:@"buffer_size"];
         bufLenght = [bufNum intValue];}
     
-    NSLog(@"Buffer lenght: %i", bufLenght);
+    //NSLog(@"Buffer lenght: %i", bufLenght);
     
     inCircularBuffer = [[CircularBuffer alloc] initWithLength:bufLenght*1024];
     outCircularBuffer = [[CircularBuffer alloc] initWithLength:bufLenght*1024];
@@ -533,10 +486,7 @@ static OSStatus playbackCallback_Translate(void *inRefCon,
 - (void) setupAudioSession {
     
     mySession = [AVAudioSession sharedInstance];
-#warning AV DELEGATE HERE
-    //mySession.delegate= self;
     NSError *audioSessionError = nil;
-    
     [mySession setCategory:AVAudioSessionCategoryPlayAndRecord  error:&audioSessionError];
     
     // Set hardware buffer
@@ -558,7 +508,6 @@ static OSStatus playbackCallback_Translate(void *inRefCon,
     
     if(!inputDeviceIsAvailable)
         {
-            ////NSLog(@"Input device not available on startup");
             isRecording = NO;
             isPlaying = NO;
             
@@ -578,44 +527,6 @@ static OSStatus playbackCallback_Translate(void *inRefCon,
     
     AudioSessionSetActive(true);
     
-    /*
-    //-------------------------------------------------------------------------------
-    // ---- For debug ---------------------------------------------------------------
-    printf("\nAudio Session settings:\n");
-    UInt32 category;
-    UInt32 siz = sizeof(category);
-    AudioSessionGetProperty(kAudioSessionProperty_AudioCategory,
-                            &siz,
-                            &category);
-    char categoryString[5];
-    UInt32 formatID = CFSwapInt32HostToBig (category);
-    bcopy (&formatID, categoryString, 4);
-    categoryString[4] = '\0';
-    printf("AudioCategory: %s\n", categoryString);
-    
-    UInt32 mode;
-    UInt32 sizm = sizeof(mode);
-    AudioSessionGetProperty(kAudioSessionProperty_Mode,
-                            &sizm,
-                            &mode);
-    char modeString[5];
-    UInt32 fmtID = CFSwapInt32HostToBig (mode);
-    bcopy (&fmtID, modeString, 4);
-    modeString[4] = '\0';
-    printf("Mode: %s\n", modeString);
-    
-    Float32 preferredBuff;
-    UInt32 size = sizeof(preferredBuff);
-    AudioSessionGetProperty(kAudioSessionProperty_PreferredHardwareIOBufferDuration,
-                            &size,
-                            &preferredBuff);
-    printf("HardwareIOBufferDuration: %f\n\n", preferredBuff);
-    
-    //-------------------------------------------------------------------------------
-    //-------------------------------------------------------------------------------
-     */
-    
-    //return ;
 }
 
 - (void) registerForNotifications {
@@ -634,9 +545,7 @@ static OSStatus playbackCallback_Translate(void *inRefCon,
 
 - (void) restoreAudioSession
 {
-    //if ([[AVAudioSession sharedInstance] isActive] == NO) {
-        [[AVAudioSession sharedInstance] setActive: YES error: nil];
-    //}
+    [[AVAudioSession sharedInstance] setActive: YES error: nil];
 }
 
 -(void) checkInputDevice
@@ -646,7 +555,6 @@ static OSStatus playbackCallback_Translate(void *inRefCon,
 
 - (void) setupAudioProcessor
 {
-    ////NSLog(@"Audio Procesor setup.....");
 
     OSStatus status;
 	
@@ -914,11 +822,7 @@ static OSStatus playbackCallback_Translate(void *inRefCon,
 	status = AudioUnitInitialize(audioUnit);
     
     CheckError(AudioOutputUnitStart(audioUnit),"Error Audio Unit Start");
-    //[inCircularBuffer resetBuffer];
-    
-    //[self start];
-    
-    ////NSLog(@"Started");
+
 }
 
 
@@ -927,15 +831,6 @@ static OSStatus playbackCallback_Translate(void *inRefCon,
 #pragma mark -
 #pragma mark processing
 
-
-
-#pragma mark - My methods
-
-- (void) resetAudioBuffer
-{
-    //NSLog(@"Reset buffer");
-    [inCircularBuffer resetBuffer];
-}
 - (void) muteVolume
 {
     mute = !mute;
@@ -954,15 +849,6 @@ static OSStatus playbackCallback_Translate(void *inRefCon,
 
 -(float) getHardwareBufferDuration
 {
-    /*
-    NSString *currentDeviceType = [self machineName];
-    if ([currentDeviceType isEqualToString:@"iPod3,1"] ||
-        [currentDeviceType isEqualToString:@"iPhone2,1"] ||
-        [currentDeviceType isEqualToString:@"iPad1,1"])
-    {
-        return 0.023;
-    }
-     */
     return 0.02;
 }
 
@@ -998,15 +884,11 @@ static OSStatus playbackCallback_Translate(void *inRefCon,
     
     NSData *audioData = [NSData dataWithBytes:audioBufferList->mBuffers[0].mData length:audioBufferList->mBuffers[0].mDataByteSize];
     [self.audioControllerDelegate sendUDP:audioData];
-    //printf("AudioController: Data sended!, size: %u\n", (unsigned int)audioBufferList->mBuffers[0].mDataByteSize);
 }
 
 - (void) recieveAudioData:(NSData *)audioData
 {
-    //if (isPlaying) {
-
     [inCircularBuffer produceToBuffer:[audioData bytes] ofLength:(int)[audioData length]];
-    //printf("Data recieved!, size: %u\n", (unsigned int)[audioData length]);
     
     //if we are recording write the data to a file
     if (allowRemoteRecording){
@@ -1014,7 +896,6 @@ static OSStatus playbackCallback_Translate(void *inRefCon,
             [self remoteRecordToFile:audioData];
         }
     }
-    //}
 }
 
 - (void) record
@@ -1068,14 +949,11 @@ static OSStatus playbackCallback_Translate(void *inRefCon,
 - (void)closeAudioSession
 {
     if ([currentMode isEqualToString:@"SPEAK"] || [currentMode isEqualToString:@"TRANSLATE"] || [currentMode isEqualToString:@"VOICE_RECORDER"]) {
-        
-        //if (inputDeviceIsAvailable == YES){
             [self stop];
             if (allowLocalRecording) {
                 isRecording = false;
                 ExtAudioFileDispose(myRecordFile);
                 fileDuration = (int)[self getDuration];
-               // //NSLog(@"Duration: %i",fileDuration);
             }
             if ([currentMode isEqualToString:@"VOICE_RECORDER"]){
                 // end recording
@@ -1083,11 +961,9 @@ static OSStatus playbackCallback_Translate(void *inRefCon,
                 ExtAudioFileDispose(myRecordFile);
                 
                 fileDuration = (int)[self getDuration];
-                ////NSLog(@"Duration: %i",fileDuration);
                 myRecordFile = NULL;
             }
         CheckError(AudioComponentInstanceDispose(audioUnit),"Error Audio Unit Dispose");
-        //}
     }
     
     if ([currentMode isEqualToString:@"LISTEN_LIVE"]) {
@@ -1097,12 +973,8 @@ static OSStatus playbackCallback_Translate(void *inRefCon,
         if (allowRemoteRecording){
             isRecording = false;
             ExtAudioFileDispose(myRecordFile);
-            
             fileDuration = (int)[self getDuration];
-            ////NSLog(@"Duration: %i",fileDuration);
-            
             CheckError(AudioComponentInstanceDispose(audioUnit),"Error Audio Unit Dispose");
-            
             myRecordFile = NULL;
         }
 
@@ -1138,22 +1010,13 @@ static OSStatus playbackCallback_Translate(void *inRefCon,
 #pragma mark Interruption Methods
 
 - (void) beginInterruption {
-    
-    //NSLog (@"Audio session was interrupted.");
-    
     [[NSNotificationCenter defaultCenter] postNotificationName: @"PlaybackStateDidChangeNotification" object: self];
-    
-    //if ([currentMode isEqualToString:@"SPEAK"] || [currentMode isEqualToString:@"TRANSLATE"]) {
-        [[NSNotificationCenter defaultCenter] postNotificationName: @"BeginInterruptionNotification" object: self];
-    //}
+    [[NSNotificationCenter defaultCenter] postNotificationName: @"BeginInterruptionNotification" object: self];
     
     if (isPlaying) {
-        
         self.interruptedDuringPlayback = YES;
         self.isRecording = NO;
         [self stop];
-        
-        
     }
 }
 
@@ -1161,31 +1024,23 @@ static OSStatus playbackCallback_Translate(void *inRefCon,
 - (void) endInterruptionWithFlags: (NSUInteger) flags {
     if (flags & AVAudioSessionInterruptionOptionShouldResume) {
         
-       // if ([currentMode isEqualToString:@"SPEAK"] || [currentMode isEqualToString:@"TRANSLATE"]) {
-            [[NSNotificationCenter defaultCenter] postNotificationName: @"EndInterruptionNotification" object: self];
-       // }
+        [[NSNotificationCenter defaultCenter] postNotificationName: @"EndInterruptionNotification" object: self];
         
         NSError *endInterruptionError = nil;
         [[AVAudioSession sharedInstance] setActive: YES
                                              error: &endInterruptionError];
         if (endInterruptionError != nil) {
-            
             //NSLog (@"Unable to reactivate the audio session after the interruption ended.");
             return;
             
         } else {
-            
             //NSLog (@"Audio session reactivated after interruption.");
-            
             [[NSNotificationCenter defaultCenter] postNotificationName: @"PlaybackStateDidChangeNotification" object: self];
-            
             if (interruptedDuringPlayback) {
-                
                 [self start];
                 self.interruptedDuringPlayback = NO;
                 self.isRecording = YES;
                 self.isPlaying = YES;
-                
             }
         }
     }
