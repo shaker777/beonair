@@ -60,7 +60,6 @@
 
 -(void) closePasswordView
 {
-    //AudioServicesPlaySystemSound(0x450);
     [self.delegate passwordViewController:self didPass:success];
 }
 

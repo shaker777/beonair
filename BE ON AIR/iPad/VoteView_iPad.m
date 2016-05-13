@@ -24,10 +24,7 @@
     
     self.navigationItem.title = SMLocalizedString(@"Voting", nil);
     
-    //self.navigationController.navigationBar.barStyle = UIBarStyleBlackOpaque;
-    
-    //[self.navigationController.navigationBar setBackgroundImage:nil forBarMetrics:UIBarMetricsDefault];
-    
+
     if (IS_NOT_IOS7) {
         UIBarButtonItem *backButtonItem = [[UIBarButtonItem alloc]initWithImage:[UIImage imageNamed:@"bar-button-arrow.png"] style:UIBarButtonItemStyleBordered target:self action:nil];
         self.navigationItem.backBarButtonItem = backButtonItem;
@@ -57,7 +54,6 @@
     questionText = @"";
         
     voteResultView_iPad = [[VoteResultView_iPad alloc] initWithNibName:@"VoteResultView_iPad" bundle:[NSBundle mainBundle]];
-    //voteResultView_iPad.view.frame = CGRectMake(0, 0, 320, 420);
     voteResultView_iPad.delegate = self;
     
 }
@@ -79,7 +75,6 @@
 {
     voteResultView_iPad.numberOfListenersCount = numberOfListenersCount;
     [voteTable reloadData];
-    //[voteResultView_iPad updateNumberOfListeners];
 }
 
 - (void)sendVotingResultData:(NSDictionary *) newVotingResultData
@@ -105,7 +100,6 @@
 
 - (IBAction) switchAction:(id)sender
 {
-    //AudioServicesPlaySystemSound(0x450);
     
     anonymous = !anonymous;
     //NSLog (@"Anonymous voting: %@",[NSString stringWithFormat:@"%@",[NSNumber numberWithBool:anonymous]]);
@@ -233,13 +227,7 @@
     cell.accessoryType = UITableViewCellAccessoryNone;
     
     cell.backgroundColor = [UIColor whiteColor];
-    /*
-    CGRect frame = CGRectMake(0.0, 0.0, 30, 30);
-    UIImageView* checkmarkView = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"checkmark.png"]];
-    checkmarkView.frame = frame;
-    */
-    //[cell hideCounter:YES];
-    
+   
     if (indexPath.section == 3) {
         
         if (indexPath.row == answerType) {
@@ -254,13 +242,7 @@
         [cell hideTextView:YES];
         [cell hideTitle:NO];
         [cell hideSwitch:YES];
-        /*
-        if (votingActive) {
-            [cell hideCounter:NO];
-            NSString *counterString = [NSString stringWithFormat:@"%i/%i", [voteResultArray count], numberOfListenersCount];
-            [cell setCounter:counterString];
-        }
-        */
+       
     }
     
     if (indexPath.section == 1) {
@@ -293,7 +275,6 @@
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     
-    //AudioServicesPlaySystemSound(0x450);
     [voteTable deselectRowAtIndexPath:[voteTable indexPathForSelectedRow] animated:YES];
     
     if (indexPath.section == 0) {
@@ -307,7 +288,6 @@
         [voteTable reloadData];
         [voteTable setNeedsDisplay];
         
-       // //NSLog (@"Answer type: %@",[NSString stringWithFormat:@"%@",[NSNumber numberWithBool:answerType]]);
     }
 }
 

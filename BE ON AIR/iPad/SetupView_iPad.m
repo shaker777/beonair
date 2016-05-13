@@ -66,7 +66,6 @@
     
     connection = [[Connect alloc] init];
     connection.connectionDelegate = self;
-    //[connection setupReachability];
     
     mode = @"LISTEN";
     [self refresh];
@@ -109,24 +108,13 @@
     
     UINavigationController *settingsNavbar = [[UINavigationController alloc]  initWithRootViewController:settingsView];
     [settingsNavbar.navigationBar setBackgroundImage:nil forBarMetrics:UIBarMetricsDefault];
-    /*
-    if (IS_IOS7_AND_UP) {
-        settingsNavbar.navigationBar.tintColor = [UIColor blackColor];
-        settingsNavbar.navigationBar.barStyle = UIStatusBarStyleDefault;
-    }
-    */
+   
     
     if (IS_IOS7_AND_UP) {
         settingsNavbar.navigationBar.tintColor = BLUE_COLOR;
         settingsNavbar.navigationBar.barStyle = UIStatusBarStyleDefault;
     }
-    /*
-    settingsNavbar.navigationBar.titleTextAttributes=[NSDictionary dictionaryWithObjectsAndKeys:
-                                                            [UIColor darkGrayColor], UITextAttributeTextColor,
-                                                            [UIFont fontWithName:@"HelveticaNeue-Light" size:22], UITextAttributeFont,
-                                                            [UIColor colorWithWhite:0 alpha:1],UITextAttributeTextShadowColor,
-                                                            [NSValue valueWithCGSize:CGSizeMake(0.0,0.0)], UITextAttributeTextShadowOffset, nil];
-    */
+
     self.settingsViewPopover = [[UIPopoverController alloc] initWithContentViewController:settingsNavbar];
 	self.settingsViewPopover.popoverContentSize = CGSizeMake(320, 570+44);
 	self.settingsViewPopover.delegate = self;
@@ -136,10 +124,7 @@
     votingID = 0;
     
     listenLiveLocalRecording = NO;
-    
-    //[setupData setObject:SMLocalizedString(@"Recording", nil) forKey:@"streamName"];
-    //streamNameString = SMLocalizedString(@"Recording", nil);
-    
+
     
     wifiname =[connection currentWifiName];
 
@@ -202,7 +187,6 @@
     NSString *res= name;
     BOOL exist = [self streamNameExist:name];
     if (exist == YES) {
-        //NSLog(@"Stream name exist!!!!");
         res = [NSString stringWithFormat:@"%@-%@", name,[UIDevice currentDevice].name];
     }
     return res;
@@ -361,7 +345,6 @@
 {
     if ([mode isEqualToString:@"LISTEN"] || [mode isEqualToString:@"TRANSLATE"]) {
         [connection startBrowser];
-        //NSLog(@"Browser restarted!");
     }
 }
 
@@ -399,7 +382,6 @@
 #ifdef CLIENT
     BOOL corporate = [[connection.sessionSetupData objectForKey:@"corporate"] boolValue] ;
     if (!corporate) {
-        // NSLog (@"IT'S NOT CORPORATE VERSION");
         [self updateServerList];
         needsActivityIndicator = NO;
         [setupTable reloadData];
@@ -458,8 +440,6 @@
 
 -(void) settings:(id)sender {
     
-   // //NSLog(@"Babaka");
-	// Set the sender to a UIBarButtonItem.
 	UIBarButtonItem *tappedButton = (UIBarButtonItem *)sender;
 	
 	// If the master list popover is showing, dismiss it before presenting the popover from the bar button item.
@@ -505,16 +485,7 @@
     if ([mode isEqualToString:@"SPEAK"]) {
         setupTable.tableFooterView = footerView;
         self.fromFile = NO;
-        /*
-        setupTable.tableHeaderView = speakSetupHeaderView;
         
-        speakSetupSegmentedControl.tintColor = BLUE_COLOR;
-        [speakSetupSegmentedControl setTitle:SMLocalizedString(@"Microphone", nil) forSegmentAtIndex:0];
-        [speakSetupSegmentedControl setTitle:SMLocalizedString(@"File", nil) forSegmentAtIndex:1];
-        [speakSetupSegmentedControl addTarget:self
-                                       action:@selector(toggleView:)
-                             forControlEvents:UIControlEventValueChanged];
-         */
     }
     if ([mode isEqualToString:@"TRANSLATE"]) {
         setupTable.tableFooterView = footerView;
@@ -537,7 +508,6 @@
         [connection refreshBrowser];}
     
     wifiname =[connection currentWifiName];
-    //NSLog(@"WIFI NAME: %@", wifiname);
     
     
     if ([mode isEqualToString:@"SPEAK"]) {
@@ -717,7 +687,6 @@
 - (void)alertView:(CustomAlertView *)alertView didDismissWithButtonIndex:(NSInteger)buttonIndex
 {
     if (alertView.tag == 1) {
-        //NSLog(@"bams");
     NSMutableDictionary *newAnswerObject = [[NSMutableDictionary alloc] init];
     [newAnswerObject setObject:@"votingAnswer" forKey:@"id"];
     [newAnswerObject setObject:[NSNumber numberWithInt:(int)votingID] forKey:@"votingID"];
@@ -737,19 +706,12 @@
     [connection sendVotingAnswer:newAnswerObject];
     }
     else if (alertView.tag == 3) {
-        //AudioServicesPlaySystemSound(0x450);
         if (buttonIndex == 1) {
-            ////NSLog(@"go to store");
             StoreView_iPad *storeViewController = [[StoreView_iPad alloc] initWithNibName:@"StoreView_iPad" bundle:[NSBundle mainBundle]];
             storeViewController.header = SMLocalizedString(@"Store", nil);
             
             UINavigationController *navigationController = [[UINavigationController alloc] initWithRootViewController:storeViewController];
-            if (IS_IOS7_AND_UP) {
-                //navigationController.navigationBar.tintColor = [UIColor whiteColor];
-                //navigationController.navigationBar.barStyle = UIStatusBarStyleLightContent;
-            }
             navigationController.modalPresentationStyle = UIModalPresentationFormSheet;
-            
             [self presentViewController:navigationController animated:YES completion:nil];
         }
         
@@ -761,9 +723,6 @@
 
 - (IBAction) start:(id)sender
 {
-    //AudioServicesPlaySystemSound(0x450);
-    
-    
     
     // ============ FOR SPEAK MODE ======================
     
@@ -798,7 +757,6 @@
         [connection startServer];
         
     }
-    // =====================================================
     
     
     // ============ FOR TRANSLATE MODE ======================
@@ -819,7 +777,6 @@
         connection.sessionSetupData = setupData;
         sessionSetupData = setupData;
         [connection connect];
-        //[connection startServer];
         
         self.hud = [MBProgressHUD showHUDAddedTo:self.view animated:YES];
         self.hud.mode = MBProgressHUDModeIndeterminate;
@@ -860,7 +817,6 @@
     audioView.voteViewController = voteViewController;
     audioView.sessionSetupData = setupData;
     
-    //NSString *wifiname =[connection currentWifiName];
     audioView.wifiNameString =wifiname;
     
     
@@ -900,7 +856,6 @@
 
 - (IBAction) switchAction:(id)sender
 {
-    //AudioServicesPlaySystemSound(0x450);
     UISwitch *setSwitch = sender;
     BOOL myBool;
     switch (setSwitch.tag)
@@ -917,7 +872,7 @@
 
             myBool = [[setupData objectForKey:@"localRecording"] boolValue];
             [setupData setObject:[NSNumber numberWithBool:!myBool] forKey:@"localRecording"];
-            //NSLog (@"LocalRecording: %@",[NSString stringWithFormat:@"%@",[NSNumber numberWithBool:[[setupData objectForKey:@"localRecording"] boolValue]]]);
+
             }
             else {
                 [self showStoreAlert:SMLocalizedString(@"Recording", nil)];
@@ -934,7 +889,7 @@
                 [[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.fullversion"] == YES) {
                 myBool = [[setupData objectForKey:@"allowRecording"] boolValue];
                 [setupData setObject:[NSNumber numberWithBool:!myBool] forKey:@"allowRecording"];
-                //NSLog (@"AllowRecording: %@",[NSString stringWithFormat:@"%@",[NSNumber numberWithBool:[[setupData objectForKey:@"allowRecording"] boolValue]]]);
+
             }
             else {
                 [self showStoreAlert:SMLocalizedString(@"Forbid recording", nil)];
@@ -951,7 +906,6 @@
                 [[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.fullversion"] == YES) {
                 myBool = [[setupData objectForKey:@"accessByPasscode"] boolValue];
                 [setupData setObject:[NSNumber numberWithBool:!myBool] forKey:@"accessByPasscode"];
-                //NSLog (@"AccessByPasscode: %@",[NSString stringWithFormat:@"%@",[NSNumber numberWithBool:[[setupData objectForKey:@"accessByPasscode"] boolValue]]]);
             
                 NSMutableArray *insertIndexPaths = [[NSMutableArray alloc] init];
             
@@ -986,7 +940,6 @@
             if ([[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.listenerpack"] == YES ||
                 [[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.fullversion"] == YES) {
                 listenLiveLocalRecording = !listenLiveLocalRecording;
-                //NSLog (@"LocalRecording: %@",[NSString stringWithFormat:@"%@",[NSNumber numberWithBool:listenLiveLocalRecording]]);
             }
             else {
                 [self showStoreAlert:SMLocalizedString(@"Recording", nil)];
@@ -1111,12 +1064,9 @@
 
 - (void)audioViewController:(AudioView_iPad *)audioViewController didAudio:(BOOL) audio
 {
-    //[connection stopServer];
-    //[self dismissViewControllerAnimated:YES completion:nil];
-    
+
     if ([mode isEqualToString:@"LISTEN"]) {
 
-        //listenLiveLocalRecording = NO;
         [setupTable reloadData];
         [connection disconnect];
         [connection closeByUser];
@@ -1134,7 +1084,6 @@
     }
     
     if ([mode isEqualToString:@"TRANSLATE"]) {
-        //[self updateServerList];
         [setupTable reloadData];
         [connection disconnect];
         [connection closeByUser];
@@ -1145,26 +1094,21 @@
         [self dismissViewControllerAnimated:YES completion:nil];
         
     }
-    //streamNameString = nil;
     [self reloadSavedData];
 }
 
 - (void)passwordViewController:(PasswordView_iPad *)passwordViewController didPass:(BOOL) pass
 {
     if (pass) {
-        ////NSLog(@"Ready to start");
         connection.activeSession = YES;
         [self dismissViewControllerAnimated:NO completion:nil];
         UINavigationController *navigationController = [[UINavigationController alloc] initWithRootViewController:audioView];
-        if (IS_IOS7_AND_UP) {
-            //navigationController.navigationBar.tintColor = [UIColor whiteColor];
-            //navigationController.navigationBar.barStyle = UIStatusBarStyleLightContent;
-        }
+        
         navigationController.modalPresentationStyle = UIModalPresentationFormSheet;
         [self presentViewController:navigationController animated:YES completion:nil];
     }
     else {
-        ////NSLog(@"Just close");
+        //NSLog(@"Just close");
         [self refresh];
         [self dismissViewControllerAnimated:YES completion:nil];
     }
@@ -1224,9 +1168,8 @@
     }
     if ([mode isEqualToString:@"TRANSLATE"])
     {
-        return 1;//[translateSetupArray count];
+        return 1;
     }
-    //return [conferenceSetupArray count];
     return 0;
 }
 
@@ -1423,7 +1366,6 @@
                     [cell hideTitleTextField:NO];
                     [cell setupTextFieldView:1];
                     [cell setStreamName:streamNameString];
-                    //[cell setTitle:[listenLiveStreamsArray objectAtIndex:0]];
                     [cell setTitleColor:NO];
                     cell.selectionStyle = UITableViewCellSelectionStyleNone;
                 }
@@ -1483,11 +1425,7 @@
                 
                 cell.accessoryView = nil;
                 cell.accessoryType = UITableViewCellAccessoryNone;
-                /*
-                CGRect frame = CGRectMake(0.0, 0.0, 30, 30);
-                UIImageView* checkmarkView = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"checkmark.png"]];
-                checkmarkView.frame = frame;
-                */
+                
                 if (indexPath.row == connection.selectedStream) {
                     cell.accessoryType = UITableViewCellAccessoryCheckmark;
                 }
@@ -1549,7 +1487,6 @@
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     
-    //AudioServicesPlaySystemSound(0x450);
     
     [setupTable deselectRowAtIndexPath:[setupTable indexPathForSelectedRow] animated:YES];
     
@@ -1572,11 +1509,9 @@
                 audioView.mode = @"LISTEN_LIVE";
                 audioView.messageViewController = messageViewController;
                 audioView.sessionSetupData = sessionSetupData;
-                //NSString *wifiname =[connection currentWifiName];
                 audioView.wifiNameString =wifiname;
                 
                 // While connecting
-                
                 needsActivityIndicator = YES;
                 listenLiveStreamsArray = [NSMutableArray arrayWithObjects:@"Connecting...", nil];
                 [setupTable reloadData];
@@ -1598,17 +1533,7 @@
             [appDelegate.detailNav pushViewController:savedViewController animated:YES];
         }
     }
-    /*
-    if ([mode isEqualToString:@"SPEAK"]) {
-        if (indexPath.section == 0 && indexPath.row == 0) {
-            NSLog(@"PICK FILE");
-            FilesView_iPad *filesView_iPhone = [[FilesView_iPad alloc] initWithNibName:@"FilesView_iPad" bundle:[NSBundle mainBundle]];
-            filesView_iPhone.delegate = self;
-            [self.navigationController pushViewController:filesView_iPhone animated:YES];
-        }
-        
-    }
-    */
+
     if ([mode isEqualToString:@"TRANSLATE"]) {
         if (indexPath.section == 0) {
             if ([connection.serverList count] > 0) {
@@ -1617,11 +1542,7 @@
                 subStreamNameString = [server name];
                 audioView.mode = @"TRANSLATE";
                 audioView.sessionSetupData = sessionSetupData;
-                
                 connection.selectedStream = indexPath.row;
-                //[connection connect];
-                
-                //[setupTable reloadData];
                 [setupTable reloadSections:[NSIndexSet indexSetWithIndex:0] withRowAnimation:UITableViewRowAnimationAutomatic];
             }
         }
@@ -1641,41 +1562,23 @@
 #pragma mark - Split view support
 
 - (void)splitViewController: (UISplitViewController*)svc willHideViewController:(UIViewController *)aViewController withBarButtonItem:(UIBarButtonItem*)barButtonItem forPopoverController: (UIPopoverController*)pc {
-    /*
-    barButtonItem.title = @"Master List";
-    NSMutableArray *items = [[self.toolbar items] mutableCopy];
-    [items insertObject:barButtonItem atIndex:0];
-    [self.toolbar setItems:items animated:YES];
-    self.mainPopoverController = pc;
-     */
+    
 }
 
 // Called when the view is shown again in the split view, invalidating the button and popover controller.
 - (void)splitViewController: (UISplitViewController*)svc willShowViewController:(UIViewController *)aViewController invalidatingBarButtonItem:(UIBarButtonItem *)barButtonItem {
-    /*
-    NSMutableArray *items = [[self.toolbar items] mutableCopy];
-    [items removeObjectAtIndex:0];
-    [self.toolbar setItems:items animated:YES];
-    self.mainPopoverController = nil;
-     */
+    
 }
 
 // Called when the hidden view controller is about to be displayed in a popover.
 - (void)splitViewController:(UISplitViewController*)svc popoverController:(UIPopoverController*)pc willPresentViewController:(UIViewController *)aViewController {
-    /*
-	// Check to see if the popover presented from the "Tap" UIBarButtonItem is visible.
-	if ([self.barButtonItemPopover isPopoverVisible]) {
-		// Dismiss the popover.
-        [self.barButtonItemPopover dismissPopoverAnimated:YES];
-    }
-     */
+    
 }
 
 - (BOOL)splitViewController:(UISplitViewController *)svc
    shouldHideViewController:(UIViewController *)vc
               inOrientation:(UIInterfaceOrientation)orientation
 {
-    //return UIInterfaceOrientationIsPortrait(orientation);
     return NO;
 }
 
@@ -1683,21 +1586,11 @@
 #pragma mark - Rotation support
 
 - (void)willRotateToInterfaceOrientation:(UIInterfaceOrientation)toInterfaceOrientation duration:(NSTimeInterval)duration {
-	/*
-    // If the detail popover is presented, dismiss it.
-	if (self.detailViewPopover != nil) {
-		[self.detailViewPopover dismissPopoverAnimated:YES];
-	}
-     */
+	
 }
 
 - (void)didRotateFromInterfaceOrientation:(UIInterfaceOrientation)fromInterfaceOrientation {
-    /*
-	// If the last button tapped is not nil, present the popover from that button.
-	if (self.lastTappedButton != nil) {
-		[self showPopover:self.lastTappedButton];
-	}
-     */
+   
 }
 
 // Ensure that the view controller supports rotation and that the split view can

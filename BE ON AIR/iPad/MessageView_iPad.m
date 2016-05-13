@@ -37,9 +37,6 @@
     filteredMessagesArray = [[NSMutableArray alloc] init];
     // Position views
     
-    //sendButton.frame = CGRectMake(5, 150, 310, 50);
-    //sendButtonBGView.frame = CGRectMake(0, 150, 320, 50);
-    
     [self.view addSubview:animationView];
     [animationView addSubview:idCardView];
     [animationView addSubview:messageView];
@@ -61,33 +58,6 @@
         self.navigationItem.rightBarButtonItem = doneButtonItem;
         filterEnable = NO;
     }
-    /*
-    else if ([mode isEqualToString:@"LISTEN_LIVE"]) {
-        
-        nameField.placeholder = SMLocalizedString(@"YOUR NAME", nil);
-        loginLabel.text = SMLocalizedString(@"To send a message, please login to your Facebook account or enter your name", nil);
-        
-        if ([[NSUserDefaults standardUserDefaults] boolForKey:@"facebookConnected"] == YES) {
-            
-            [textView becomeFirstResponder];
-            [textView setDelegate:self];
-            [textView setReturnKeyType:UIReturnKeyDefault];
-            
-            idCardView.hidden = YES;
-            messageView.hidden = NO;
-            
-        }
-        else {
-            
-            // Ask for the required permissions
-            self.loginView.readPermissions = @[@"basic_info"];
-            // Login to Facebook!
-            idCardView.hidden = NO;
-            messageView.hidden = YES;
-            
-        }
-    }
-     */
 }
 
 -(void) viewWillAppear:(BOOL)animated {
@@ -121,8 +91,6 @@
                 messageView.hidden = NO;
             }
             else {
-                
-                //loginLabel.text = SMLocalizedString(@"To send a message, please login to your Facebook account or enter your name", nil);
                 
                 // Ask for the required permissions
                 self.loginView.readPermissions = @[@"basic_info"];
@@ -159,14 +127,7 @@
 
 - (void)textViewDidBeginEditing:(UITextView *)textV
 {
-    
     [self repositionView];
-     
-    //if (textView.text.length >0) {
-    //    sendButton.enabled = YES;
-    //}
-    //return YES;
-    
 }
 
 - (BOOL)textViewShouldEndEditing:(UITextView *)textV
@@ -178,13 +139,7 @@
 
 -(void) repositionView
 {
-    /*
-    textView.frame = CGRectMake(0, 30, 320, self.view.frame.size.height-80);
-    sendButtonBGView.frame = CGRectMake(0, self.view.frame.size.height-50, 320, 50);
-    sendButton.frame = CGRectMake(5, self.view.frame.size.height-50, 310, 50);
-    */
-    //[sendButton setNeedsDisplay];
-    //[textView resignFirstResponder];
+
 }
 
 
@@ -217,7 +172,6 @@
 	CATransition *transition = [CATransition animation];
 	transition.duration = 0.4;
 	transition.timingFunction = [CAMediaTimingFunction functionWithName:kCAMediaTimingFunctionEaseInEaseOut];
-    //transition.type = kCATransitionFade;
     
 	transition.type = kCATransitionPush;
 	transition.subtype = kCATransitionFromTop;
@@ -235,7 +189,7 @@
 
 - (void)textFieldDidEndEditing:(UITextField *)textField
 {
-    //[self textFieldFinished:textField];
+
 }
 
 - (BOOL)textFieldShouldReturn:(UITextField *)currentTextField {
@@ -248,7 +202,6 @@
 
 - (IBAction) textFieldFinished:(id)sender
 {
-   // //NSLog(@"BAMS");
     
     [sender resignFirstResponder];
     [[NSUserDefaults standardUserDefaults] setObject:nameField.text forKey:@"userName"];
@@ -284,11 +237,9 @@
 
 - (IBAction) send:(id)sender
 {
-    //AudioServicesPlaySystemSound(0x450);
     if (textView.text.length >0) {
         [self sendMessage:nil];
     }
-    //[textView resignFirstResponder];
 }
 
 - (IBAction) markStar:(id)sender
@@ -311,19 +262,16 @@
         NSNumber *starEnabled = [NSNumber numberWithBool:star];
         
         [messageItem setValue:starEnabled forKey:@"star"];
-        //[filteredMessagesArray addObject:messageItem];
     }
     if (star == NO) {
         [sButton setImage:[UIImage imageNamed:@"star_gray.png"] forState:UIControlStateNormal];
         [sButton setImage:[UIImage imageNamed:@"star_gray.png"] forState:UIControlStateHighlighted];
         NSNumber *starEnabled = [NSNumber numberWithBool:star];
         [messageItem setValue:starEnabled forKey:@"star"];
-        //[filteredMessagesArray removeObject:messageItem];
         if (filterEnable) {
             [messagesTable reloadData];
         }
     }
-    //[self refreshFilteredArray];
 }
 
 - (void) sendMessage: (NSDictionary *) message
@@ -457,7 +405,6 @@
     
     cell.backgroundColor = [UIColor whiteColor];
     
-    //NSDictionary *messageItem = [messagesArray objectAtIndex:indexPath.section];
     
     NSDictionary *messageItem;
     
@@ -499,7 +446,6 @@
         
         [messagesArray removeObjectAtIndex:indexPath.section ];
         [tableView deleteSections:[NSIndexSet indexSetWithIndex:indexPath.section] withRowAnimation:UITableViewRowAnimationFade];
-        //[self refreshFilteredArray];
         [messagesTable reloadData];
         [self updateMessagesCounter];
     }

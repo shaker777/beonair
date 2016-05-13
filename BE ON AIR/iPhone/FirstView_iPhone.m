@@ -200,7 +200,6 @@
     [connection refreshBrowser];
     [connection updateInterfaceWithReachability:connection.wifiReachability];
     wifiname =[connection currentWifiName];
-    //NSLog(@"WIFI NAME: %@", wifiname);
     [listenSetupTable reloadData];
     [super viewDidAppear: animated];
     
@@ -216,12 +215,10 @@
 -(void) updateWiFiStatus:(BOOL) connected withName:(NSString*) name {
     if (connected) {
         if (name) {
-            //NSLog(@"NETWORK NAME: %@", name);
             wifiname = name;
         }
     }
     else {
-        //NSLog(@"NO WIFI!!!");
         wifiname = nil;
     }
     
@@ -256,7 +253,6 @@
     NSString *res= name;
     BOOL exist = [self streamNameExist:name];
     if (exist == YES) {
-        //NSLog(@"Stream name exist!!!!");
         res = [NSString stringWithFormat:@"%@-%@", name,[UIDevice currentDevice].name];
     }
     return res;
@@ -298,7 +294,6 @@
 }
 
 - (void)setFile:(NSURL*) fileURL {
-    //NSLog(@"SELECTED FILE: %@",fileURL);
     self.selectedFileURL = fileURL;
     [self.navigationController popToRootViewControllerAnimated:YES];
     [speakSetupTable reloadData];
@@ -341,7 +336,6 @@
 {
     if ([mode isEqualToString:@"LISTEN"]) {
         [connection startBrowser];
-        //NSLog(@"Browser restarted!");
     }
 }
 

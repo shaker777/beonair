@@ -142,7 +142,7 @@ NSString *const FBSessionStateChangedNotification =
     
     
     // Store
-    //[BeonairIAPHelper sharedInstance];
+    [BeonairIAPHelper sharedInstance];
     
     
 #ifdef CN

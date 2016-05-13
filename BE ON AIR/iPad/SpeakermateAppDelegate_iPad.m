@@ -48,20 +48,12 @@ NSString *const FacebookSessionStateChangedNotification =
     
     [window makeKeyAndVisible];
     
-    
-    
-    // Custom navbar
-
-    //[[UINavigationBar appearance] setBackgroundImage:[UIImage imageNamed: @"navbar.png"] forBarMetrics:UIBarMetricsDefault];
-    //[rootNav.navigationBar setBackgroundImage:[UIImage imageNamed: @"navbar.png"] forBarMetrics:UIBarMetricsDefault];
-    //[detailNav.navigationBar setBackgroundImage:[UIImage imageNamed: @"navbar.png"] forBarMetrics:UIBarMetricsDefault];
-    
+ 
     // Custom navbar
     if (IS_NOT_IOS7)
     {
         [[UIApplication sharedApplication] setStatusBarStyle:UIStatusBarStyleDefault
                                                     animated:NO];
-        //self.splitViewController.navigationController.navigationBar.barStyle = UIBarStyleBlackOpaque;
         self.splitViewController.navigationController.navigationBar.translucent = NO;
         self.splitViewController.navigationController.navigationBar.tintColor = [UIColor darkGrayColor];
         
@@ -90,26 +82,12 @@ NSString *const FacebookSessionStateChangedNotification =
         
         self.rootViewController.navigationController.navigationBar.barStyle = UIStatusBarStyleDefault;
         self.setupViewController.navigationController.navigationBar.barStyle = UIStatusBarStyleDefault;
-        /*
-        self.rootViewController.navigationController.navigationBar.titleTextAttributes=[NSDictionary dictionaryWithObjectsAndKeys:
-                                                                [UIColor darkGrayColor], UITextAttributeTextColor,
-                                                                [UIFont fontWithName:@"HelveticaNeue-Light" size:22], UITextAttributeFont,
-                                                                [UIColor colorWithWhite:0 alpha:1],UITextAttributeTextShadowColor,
-                                                                [NSValue valueWithCGSize:CGSizeMake(0.0,0.0)], UITextAttributeTextShadowOffset, nil];
-        self.setupViewController.navigationController.navigationBar.titleTextAttributes=[NSDictionary dictionaryWithObjectsAndKeys:
-                                                                                        [UIColor darkGrayColor], UITextAttributeTextColor,
-                                                                                        [UIFont fontWithName:@"HelveticaNeue-Light" size:22], UITextAttributeFont,
-                                                                                        [UIColor colorWithWhite:0 alpha:1],UITextAttributeTextShadowColor,
-                                                                                        [NSValue valueWithCGSize:CGSizeMake(0.0,0.0)], UITextAttributeTextShadowOffset, nil];
-        */
+       
     }
     
     
     if (IS_NOT_IOS7){
-    /*
-    UIBarButtonItem *backButtonItem = [[UIBarButtonItem alloc]initWithImage:[UIImage imageNamed:@"bar-button-arrow.png"] style:UIBarButtonItemStyleBordered target:self action:nil];
-    detailNav.navigationItem.backBarButtonItem = backButtonItem;
-    */
+    
     UIImage *barButton = [[UIImage imageNamed:@"bar-button-bg-right.png"] resizableImageWithCapInsets:UIEdgeInsetsMake(0, 0, 0, 0)];
     [[UIBarButtonItem appearance] setBackgroundImage:barButton forState:UIControlStateNormal
                                           barMetrics:UIBarMetricsDefault];
@@ -129,17 +107,7 @@ NSString *const FacebookSessionStateChangedNotification =
      [NSDictionary dictionaryWithObjectsAndKeys:
       [UIColor whiteColor], UITextAttributeTextColor,
       [UIFont boldSystemFontOfSize:10.0f], UITextAttributeFont, nil] forState:UIControlStateNormal];
-    /*
-        [[UINavigationBar appearance] setTitleTextAttributes:[NSDictionary dictionaryWithObjectsAndKeys:
-                                                              [UIColor darkGrayColor], UITextAttributeTextColor,
-                                                              [UIFont fontWithName:@"HelveticaNeue-Light" size:22], UITextAttributeFont,
-                                                              [UIColor colorWithWhite:0 alpha:1],UITextAttributeTextShadowColor,
-                                                              [NSValue valueWithCGSize:CGSizeMake(0.0,0)], UITextAttributeTextShadowOffset, nil]];
-    
-    */
-    
-    
-    
+        
     [[UISlider appearance] setMaximumTrackImage:[[UIImage imageNamed:@"slider_maximum.png"] resizableImageWithCapInsets:UIEdgeInsetsMake(0, 12, 0, 12)] forState:UIControlStateNormal];
     [[UISlider appearance] setMinimumTrackImage:[[UIImage imageNamed:@"slider_minimum.png"] resizableImageWithCapInsets:UIEdgeInsetsMake(0, 12, 0, 12)] forState:UIControlStateNormal];
     
@@ -175,7 +143,7 @@ NSString *const FacebookSessionStateChangedNotification =
     
     // Store
     
-    //[BeonairIAPHelper sharedInstance];
+    [BeonairIAPHelper sharedInstance];
     
 #ifdef CN
     //NSLog(@"It's Chinese version");
@@ -201,17 +169,7 @@ NSString *const FacebookSessionStateChangedNotification =
     [[NSUserDefaults standardUserDefaults] setBool:YES forKey:@"com.speakermate.beonair.fullversion"];
     [[NSUserDefaults standardUserDefaults] synchronize];
 #endif
-    /*
-    if (IS_IOS7_AND_UP)
-    {
-        NSLog(@"It's ios 7");
-    }
     
-    if (IS_NOT_IOS7)
-    {
-        NSLog(@"It's not ios 7!");
-    }
-     */
     return YES;
 }
 

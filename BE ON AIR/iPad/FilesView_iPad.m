@@ -20,9 +20,7 @@
     [super viewDidLoad];
     
     self.title = SMLocalizedString(@"Saved data",nil);
-    //SMLocalizedString(@"Streams", nil),
-    //SMLocalizedString(@"Voice recordings", nil),
-    
+
     self.dataArray = [self filesArray];
     
 }
@@ -221,7 +219,6 @@
     //NSLog(@"SELECTED FILE: %@",audioRecordPath);
     
     [self.delegate setFile:audioRecordPath];
-    //[self.navigationController popToRootViewControllerAnimated:YES];
 }
 
 

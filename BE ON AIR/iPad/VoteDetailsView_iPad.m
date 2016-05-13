@@ -21,7 +21,6 @@
     [super viewDidLoad];
     
     self.navigationItem.title = SMLocalizedString(@"Voting details", nil);
-    //self.navigationController.navigationBar.barStyle = UIBarStyleBlackOpaque;
     [self.navigationController.navigationBar setBackgroundImage:nil forBarMetrics:UIBarMetricsDefault];
     
     if (IS_NOT_IOS7) {
@@ -45,7 +44,6 @@
     noArray = [[NSMutableArray alloc] init];
     refrainArray = [[NSMutableArray alloc] init];
     
-    //voteDetailsArray = [[NSArray alloc] init];
     
 }
 

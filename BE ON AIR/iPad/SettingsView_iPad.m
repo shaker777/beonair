@@ -33,11 +33,6 @@
     self.navigationItem.title = SMLocalizedString(@"Settings", nil);
     
 
-    
-    //settingsTable.tableFooterView = footerView;
-    
-    // ===============================================================================================
-    
     removeStore = NO;
     
 #ifdef CN
@@ -214,7 +209,6 @@
 
 - (IBAction)loginAction:(UIButton *) currentButton
 {
-    //AudioServicesPlaySystemSound(0x450);
     if (currentButton.tag == 1) {
         if (dropboxConnected == NO) {
             [[DBSession sharedSession] linkFromController:self];
@@ -226,7 +220,6 @@
                                                             cancelButtonTitle:SMLocalizedString(@"Cancel", nil)
                                                        destructiveButtonTitle:SMLocalizedString(@"Log Off",nil)
                                                             otherButtonTitles:nil];
-            //actionSheet.actionSheetStyle = UIActionSheetStyleBlackTranslucent;
             actionSheet.tag = 1;
             [actionSheet showInView:self.view];
         }
@@ -239,7 +232,6 @@
                                                             cancelButtonTitle:SMLocalizedString(@"Cancel", nil)
                                                        destructiveButtonTitle:SMLocalizedString(@"Log Off",nil)
                                                             otherButtonTitles:nil];
-            //actionSheet.actionSheetStyle = UIActionSheetStyleBlackTranslucent;
             actionSheet.tag = 2;
             [actionSheet showInView:self.view];
             
@@ -355,11 +347,7 @@
     picker.modalPresentationStyle = UIModalPresentationFormSheet;
     picker.navigationBar.barStyle = UIBarStyleBlack;
     
-    if (IS_IOS7_AND_UP) {
-        //picker.navigationBar.tintColor = [UIColor whiteColor];
-        //picker.navigationBar.barStyle = UIStatusBarStyleLightContent;
 
-    }
     
     // Set up recipients
     [picker setToRecipients:nil];
@@ -396,13 +384,7 @@
         picker.navigationBar.tintColor = BLUE_COLOR;
         picker.navigationBar.barStyle = UIStatusBarStyleDefault;
     }
-    /*
-    picker.navigationBar.titleTextAttributes=[NSDictionary dictionaryWithObjectsAndKeys:
-                                                            [UIColor darkGrayColor], UITextAttributeTextColor,
-                                                            [UIFont fontWithName:@"HelveticaNeue-Light" size:22], UITextAttributeFont,
-                                                            [UIColor colorWithWhite:0 alpha:1],UITextAttributeTextShadowColor,
-                                                            [NSValue valueWithCGSize:CGSizeMake(0.0,0.0)], UITextAttributeTextShadowOffset, nil];
-    */
+    
     [self presentViewController:picker animated:YES completion:nil];
 }
 
@@ -477,12 +459,7 @@
         //facebookConnected = !facebookConnected;
         //[[NSUserDefaults standardUserDefaults] setBool:YES forKey:@"facebookConnected"];
         [self getInfo];
-    } else {
-        // [self.authButton setTitle:@"Login" forState:UIControlStateNormal];
-        
-        
     }
-    //[settingsTable reloadData];
 }
 
 -(void) getInfo
@@ -680,7 +657,6 @@
                 [cell setIcon:[settingsIconsArray objectAtIndex:indexPath.row]];
                 [cell setAccount:[settingsAccountsArray objectAtIndex:indexPath.row]];
                 [cell hideButton:YES];
-                //[cell setupButton:(indexPath.row+1)];
                 [cell positionTitleLabel:NO];
                 [cell hideAccountLabel:NO];
             }
@@ -716,7 +692,6 @@
     if (!removeStore) {
     
     if (indexPath.section == 2 && indexPath.row == 0) {
-        //AudioServicesPlaySystemSound(0x450);
         [settingsTable deselectRowAtIndexPath:[settingsTable indexPathForSelectedRow] animated:YES];
         
         
@@ -755,7 +730,6 @@
     if (removeStore) {
         
         if (indexPath.section == 2 ) {
-            //AudioServicesPlaySystemSound(0x450);
             [settingsTable deselectRowAtIndexPath:[settingsTable indexPathForSelectedRow] animated:YES];
             // Share with Friends
             if (indexPath.row ==0) {
@@ -766,14 +740,11 @@
                                                            destructiveButtonTitle:nil
                                                                 otherButtonTitles:SMLocalizedString(@"Mail", nil),
                                               @"Facebook", nil];
-                //actionSheet.actionSheetStyle = UIActionSheetStyleAutomatic;
                 actionSheet.tag = 3;
                 [actionSheet showInView:self.view];
             }
             // Open facebook page
             else if (indexPath.row ==1) {
-                //NSString * link = [settingsAccountsArray objectAtIndex:indexPath.row+3];
-                ////NSLog(@"Open facebook page: %@", link);
                 
                 NSURL *facebookURL = [NSURL URLWithString:@"fb://profile/608144582553138"];
                 if ([[UIApplication sharedApplication] canOpenURL:facebookURL]) {
@@ -796,7 +767,6 @@
     
     
     if (indexPath.section == 3 ) {
-        //AudioServicesPlaySystemSound(0x450);
         [settingsTable deselectRowAtIndexPath:[settingsTable indexPathForSelectedRow] animated:YES];
         // Share with Friends
         if (indexPath.row ==0) {
@@ -807,14 +777,11 @@
                                                        destructiveButtonTitle:nil
                                                             otherButtonTitles:SMLocalizedString(@"Mail", nil),
                                                                               @"Facebook", nil];
-            //actionSheet.actionSheetStyle = UIActionSheetStyleBlackTranslucent;
             actionSheet.tag = 3;
             [actionSheet showInView:self.view];
         }
         // Open facebook page
         else if (indexPath.row ==1) {
-            //NSString * link = [settingsAccountsArray objectAtIndex:indexPath.row+3];
-            ////NSLog(@"Open facebook page: %@", link);
             
             NSURL *facebookURL = [NSURL URLWithString:@"fb://profile/608144582553138"];
             if ([[UIApplication sharedApplication] canOpenURL:facebookURL]) {

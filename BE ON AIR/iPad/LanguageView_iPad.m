@@ -101,7 +101,6 @@
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     
-    //AudioServicesPlaySystemSound(0x450);
     [languagesTable deselectRowAtIndexPath:[languagesTable indexPathForSelectedRow] animated:YES];
     
     NSString *langID = [languagesArray objectAtIndex:indexPath.row];

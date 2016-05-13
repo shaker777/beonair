@@ -30,20 +30,8 @@
 - (void)viewDidLoad
 {
     [super viewDidLoad];
-    //self.navigationController.navigationBar.barStyle = UIBarStyleBlackOpaque;
     
     self.navigationItem.title = header;
-    //[UIDevice currentDevice].proximityMonitoringEnabled= YES;
-  
-    /*
-#ifdef CORPORATE
-    streamNameLabel.textColor = [UIColor colorWithHue:0.55 saturation:0.9 brightness:1.0 alpha:1.0];
-#endif
- 
-#ifdef CLIENT
-    streamNameLabel.textColor = [UIColor colorWithHue:0.55 saturation:0.9 brightness:1.0 alpha:1.0];
-#endif
-    */
     
     if (IS_NOT_IOS7) {
         UIBarButtonItem *backButtonItem = [[UIBarButtonItem alloc]initWithImage:[UIImage imageNamed:@"bar-button-arrow.png"] style:UIBarButtonItemStyleBordered target:self action:nil];
@@ -53,14 +41,10 @@
     muteLabel.hidden = YES;
     
     muteLabel.text = SMLocalizedString(@"mute", nil);
-    
-    //if ([mode isEqualToString:@"SPEAK"] || [mode isEqualToString:@"LISTEN_LIVE"] || [mode isEqualToString:@"TRANSLATE"])
-    //{
+
     UIBarButtonItem *doneButtonItem = [[UIBarButtonItem alloc]initWithImage:[UIImage imageNamed:@"bar-button-close.png"] style:UIBarButtonItemStylePlain target:self action:@selector(done)];
     self.navigationItem.rightBarButtonItem = doneButtonItem;
-    //}
-    
-    
+
     onAirLabel.textColor = [UIColor colorWithHue:0.56 saturation:0.9 brightness:0.95 alpha:1.0];
     
     wifiIcon.image = [[UIImage imageNamed:@"wifi.png"] imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate];
@@ -71,9 +55,7 @@
     {
         wifiIcon.hidden = YES;
         UIBarButtonItem *shareButtonItem = [[UIBarButtonItem alloc]initWithImage:[UIImage imageNamed:@"bar-button-share.png"] style:UIBarButtonItemStylePlain target:self action:@selector(share)];
-        
-        //UIImage *leftButton = [[UIImage imageNamed:@"bar-button-bg-left.png"] resizableImageWithCapInsets:UIEdgeInsetsMake(0,0,0,15)];
-        //[shareButtonItem setBackgroundImage:leftButton forState:UIControlStateNormal barMetrics:UIBarMetricsDefault];
+
         self.navigationItem.leftBarButtonItem = shareButtonItem;
         
         if (personalHotspotMode) {
@@ -89,11 +71,7 @@
         wifiIcon.hidden = YES;
         UIBarButtonItem *saveButtonItem = [[UIBarButtonItem alloc]initWithImage:[UIImage imageNamed:@"bar-button-done.png"] style:UIBarButtonItemStyleBordered target:self action:@selector(save)];
         self.navigationItem.rightBarButtonItem = saveButtonItem;
-        
-        //UIBarButtonItem *cancelButtonItem = [[UIBarButtonItem alloc]initWithImage:[UIImage imageNamed:@"bar-button-close.png"] style:UIBarButtonItemStyleBordered target:self action:@selector(cancel)];
-       
-        //self.navigationItem.leftBarButtonItem = cancelButtonItem;
-        
+ 
     }
     
     seconds = 0;
@@ -169,9 +147,7 @@
         
     }
     
-    
-    
-    
+
     // Setup action table array
     
     actionArray = [[NSMutableArray alloc] init];
@@ -186,8 +162,6 @@
     // Position buttons
     
     micButton.frame = CGRectMake(188, 270+44, 165, 165);
-    //bigButtonBg.frame = CGRectMake(188, 270+44, 165, 165);
-    
     playButton.frame = CGRectMake(215, 288, 115, 115);
     rewindButton.frame = CGRectMake(120, 300, 85, 85);
     forwardButton.frame = CGRectMake(335, 300, 85, 85);
@@ -195,7 +169,6 @@
     
     // Init images for buttons
     
-    //[micButton setImage:[UIImage imageNamed:@"button_big_mic_on.png"] forState:UIControlStateNormal];
     [playButton setImage:[UIImage imageNamed:@"button_mid_play.png"] forState:UIControlStateNormal];
     [rewindButton setImage:[UIImage imageNamed:@"button_small_rewind.png"] forState:UIControlStateNormal];
     [forwardButton setImage:[UIImage imageNamed:@"button_small_fwd.png"] forState:UIControlStateNormal];
@@ -205,13 +178,11 @@
     streamNameLabel.text = streamNameString;
     listenersString = SMLocalizedString(@"listeners", nil);
     
-    ////////////////////////////////////////////////////////////////////////////////////
     
     
     if (![mode isEqualToString:@"LISTEN_SAVED"])
     {
         // Audio file path
-        
         NSArray *dirPaths = NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES);
         NSString *docsDir = [dirPaths objectAtIndex:0];
         
@@ -249,7 +220,6 @@
                                                             userInfo:audioController
                                                              repeats: YES];
         
-        //bigButtonBg.hidden = NO;
         
 #ifdef CN
         
@@ -259,8 +229,6 @@
         self.adBanner = [[GADBannerView alloc] initWithAdSize:kGADAdSizeBanner origin:bannerOrigin];
         self.adBanner.autoresizingMask = UIViewAutoresizingFlexibleBottomMargin;
         
-        // Note: Edit SampleConstants.h to provide a definition for kSampleAdUnitID
-        // before compiling.
         self.adBanner.adUnitID = MY_BANNER_UNIT_ID;
         self.adBanner.delegate = self;
         [self.adBanner setRootViewController:self];
@@ -284,7 +252,6 @@
         actionTable.frame = CGRectMake(0, 155, 540, 40);
         
         micButton.hidden = YES;
-        //bigButtonBg.hidden = YES;
         playButton.hidden = YES;
         rewindButton.hidden = YES;
         forwardButton.hidden = YES;
@@ -302,7 +269,6 @@
         }
         
         if ([[sessionSetupData objectForKey:@"localRecording"] boolValue] && [[sessionSetupData objectForKey:@"allowRecording"] boolValue]) {
-            //screenIcon.image = nil;
             [self record];
         }
         
@@ -344,8 +310,6 @@
         progressSlider.value = audioPlayer.player.currentTime;
         progressSlider.maximumValue = audioPlayer.player.duration;
         progressSlider.minimumValue = 0.0;
-        
-        //bigButtonBg.hidden = YES;
         
     }
     
@@ -399,17 +363,13 @@
         
         actionTable.hidden = YES;
         progressSlider.hidden = YES;
-        
-        //infoLabelString = subStreamNameString;
-        //infoLabel.text = infoLabelString;
-        
+
         infoLabelString= [NSString stringWithFormat:@"%@: %i", listenersString, 0];
         infoLabel.text = infoLabelString;
         
         streamNameLabel.text = [NSString stringWithFormat:@"%@ (%@)",  streamNameString, subStreamNameString];
         
         micButton.frame = CGRectMake(188, 270, 165, 165);
-        //bigButtonBg.frame = CGRectMake(188, 270, 165, 165);
         
         [self performSelector:@selector(beginAudioTransfer) withObject:nil afterDelay:1];
     }
@@ -425,7 +385,6 @@
         
         screenIcon.image = [UIImage imageNamed:@"icon_mic_on.png"];
         micButton.frame = CGRectMake(188, 270, 165, 165);
-        //bigButtonBg.frame = CGRectMake(188, 270, 165, 165);
         
         micButton.hidden = NO;
         playButton.hidden = YES;
@@ -476,9 +435,7 @@
 #ifdef CN
 #pragma mark GADRequest generation
 
-// Here we're creating a simple GADRequest and whitelisting the application
-// for test ads. You should request test ads during development to avoid
-// generating invalid impressions and clicks.
+
 - (GADRequest *)createRequest {
     GADRequest *request = [GADRequest request];
     // Make the request for a test ad. Put in an identifier for the simulator as
@@ -524,7 +481,6 @@ didFailToReceiveAdWithError:(GADRequestError *)error {
                                                        cancelButtonTitle:SMLocalizedString(@"Cancel",nil)
                                                        otherButtonTitles:SMLocalizedString(@"Add",nil),
                                    nil];
-    //storeAlert.tag = 3;
     [storeAlert show];
 }
 
@@ -532,7 +488,6 @@ didFailToReceiveAdWithError:(GADRequestError *)error {
 - (void)alertView:(CustomAlertView *)alertView didDismissWithButtonIndex:(NSInteger)buttonIndex
 {
     if (buttonIndex == 1) {
-        ////NSLog(@"go to store");
         StoreView_iPhone *storeViewController = [[StoreView_iPhone alloc] initWithNibName:@"StoreView_iPhone" bundle:[NSBundle mainBundle]];
         storeViewController.header = SMLocalizedString(@"Store", nil);
         [self.navigationController pushViewController:storeViewController animated:YES];
@@ -568,7 +523,6 @@ didFailToReceiveAdWithError:(GADRequestError *)error {
 
 - (IBAction) muteVolume
 {
-    //AudioServicesPlaySystemSound(0x450);
     if (![mode isEqualToString:@"LISTEN_SAVED"]) {
         [audioController muteVolume];
         if (audioController.mute) {
@@ -624,7 +578,6 @@ didFailToReceiveAdWithError:(GADRequestError *)error {
             infoLabel.text = infoLabelString;
             infoLabel.textColor = [UIColor colorWithRed:1 green:1 blue:1 alpha:1];
             micButton.enabled = YES;
-            //screenIcon.image = [UIImage imageNamed:@"icon_mic_on.png"];
             if ([mode isEqualToString:@"VOICE_RECORDER"])
             {
                 self.navigationItem.rightBarButtonItem.enabled = YES;
@@ -661,11 +614,8 @@ didFailToReceiveAdWithError:(GADRequestError *)error {
 
 -(void) updateLevelMeter
 {
-    
-    //float level;
     float level1 = audioController.decibels;
     float level2 = audioController.decibels2;
-    // printf("Cureent level: %f\n", level);
     greenLevel1.frame = CGRectMake(0, 0, 50*level1, 32);
     greenLevel2.frame = CGRectMake(0, 0, 50*level2, 32);
     
@@ -676,7 +626,6 @@ didFailToReceiveAdWithError:(GADRequestError *)error {
     if (self.audioController.isPlaying) {
         
         [self.audioController stop];
-        //[updateTimer invalidate];
         
         [micButton setBackgroundImage:[UIImage imageNamed:@"button_big_off.png"] forState:UIControlStateNormal];
         [micButton setTitleColor:[UIColor colorWithRed:.9 green:.9 blue:.9 alpha:.75] forState:UIControlStateNormal];
@@ -693,8 +642,7 @@ didFailToReceiveAdWithError:(GADRequestError *)error {
     {
         
         [self.audioController start];
-        //updateTimer = [NSTimer scheduledTimerWithTimeInterval:1 target:self selector:@selector(updateSessionTime)userInfo:nil repeats:YES];
-         
+        
         [micButton setBackgroundImage:[UIImage imageNamed:@"button_big_on.png"] forState:UIControlStateNormal];
         [micButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
         screenIcon.image = [UIImage imageNamed:@"icon_mic_on.png"];
@@ -767,10 +715,8 @@ didFailToReceiveAdWithError:(GADRequestError *)error {
         audioPlayer.playerTimer = nil;
         [audioPlayer closeAudioSession];
         [self unregisterForNotifications];
-        //audioPlayer = nil;
     }
     
-    //if ([mode isEqualToString:@"SPEAK"])
     else
     {
         
@@ -795,7 +741,6 @@ didFailToReceiveAdWithError:(GADRequestError *)error {
         }
         audioController = nil;
     }
-    //AudioServicesPlaySystemSound(0x450);
 	[self.delegate audioViewController:self didAudio:YES];
     
 }
@@ -903,7 +848,6 @@ didFailToReceiveAdWithError:(GADRequestError *)error {
 
 - (void) share
 {    
-    //AudioServicesPlaySystemSound(0x450);
     if ([[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.listenerpack"] == YES ||
         [[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.speakerpack"] == YES ||
         [[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.fullversion"] == YES) {
@@ -986,13 +930,7 @@ didFailToReceiveAdWithError:(GADRequestError *)error {
         picker.navigationBar.tintColor = BLUE_COLOR;
         picker.navigationBar.barStyle = UIStatusBarStyleDefault;
     }
-    /*
-    picker.navigationBar.titleTextAttributes=[NSDictionary dictionaryWithObjectsAndKeys:
-                                                      [UIColor darkGrayColor], UITextAttributeTextColor,
-                                                      [UIFont fontWithName:@"HelveticaNeue-Light" size:22], UITextAttributeFont,
-                                                      [UIColor colorWithWhite:0 alpha:1],UITextAttributeTextShadowColor,
-                                                      [NSValue valueWithCGSize:CGSizeMake(0.0,0.0)], UITextAttributeTextShadowOffset, nil];
-	*/
+    
     [self presentViewController:picker animated:YES completion:nil];
 }
 
@@ -1120,7 +1058,6 @@ didFailToReceiveAdWithError:(GADRequestError *)error {
     
     NSFileManager *fileManager = [NSFileManager defaultManager];
     [fileManager moveItemAtPath:fullFilePath toPath:fullNewFilePath error:nil];
-    //AudioServicesPlaySystemSound(0x450);
     [self.delegate audioViewController:self didAudio:YES];
     
     
@@ -1129,7 +1066,6 @@ didFailToReceiveAdWithError:(GADRequestError *)error {
 - (void) cancel
 {
     
-    //[UIDevice currentDevice].proximityMonitoringEnabled= NO;
     
     [audioController closeAudioSession];
     // Stop timer
@@ -1137,10 +1073,9 @@ didFailToReceiveAdWithError:(GADRequestError *)error {
     timerForLevelMeter = nil;
     
     NSFileManager *fileManager = [NSFileManager defaultManager];
-    //if (![fileManager fileExistsAtPath: soundFilePath]) {
+    if (![fileManager fileExistsAtPath: soundFilePath]) {
     [fileManager removeItemAtPath:soundFilePath error:nil];
-    //}
-    //AudioServicesPlaySystemSound(0x450);
+    }
     [self.delegate audioViewController:self didAudio:YES];
 }
 
@@ -1203,20 +1138,7 @@ didFailToReceiveAdWithError:(GADRequestError *)error {
         
     }
     
-    /*
-    if (status) {
-        infoLabel.text = SMLocalizedString(@"Connected", nil);
-        infoLabel.textColor = [UIColor whiteColor];
-        if ([mode isEqualToString:@"TRANSLATE"]) {
-            infoLabel.text = subStreamNameString;
-            infoLabel.textColor = [UIColor whiteColor];
-        }
-    }
-    else {
-        infoLabel.text = SMLocalizedString(@"Disconnected", nil);
-        infoLabel.textColor = [UIColor redColor];
-    }
-    */
+    
 }
 
 - (void)updateMessages:(NSDictionary *) newMessage
@@ -1291,20 +1213,7 @@ didFailToReceiveAdWithError:(GADRequestError *)error {
     
     cell.backgroundColor = [UIColor whiteColor];
     
-    /*
-    // Configure the cell...
-	cell.backgroundView = [[UIImageView alloc] init];
-	cell.selectedBackgroundView = [[UIImageView alloc] init];
-	
-	UIImage *rowBackground;
-	UIImage *selectionBackground;
-	
-    rowBackground = [UIImage imageNamed:@"bg_action_cell.png"];
-    selectionBackground = [UIImage imageNamed:@"bg_slider.png"];
     
-	((UIImageView *)cell.backgroundView).image = rowBackground;
-	((UIImageView *)cell.selectedBackgroundView).image = selectionBackground;
-    */
 	return cell;
     
 }
@@ -1355,19 +1264,7 @@ didFailToReceiveAdWithError:(GADRequestError *)error {
         navbar.navigationBar.tintColor = BLUE_COLOR;
         navbar.navigationBar.barStyle = UIStatusBarStyleDefault;
     }
-    /*
-    navbar.navigationBar.titleTextAttributes=[NSDictionary dictionaryWithObjectsAndKeys:
-                                                      [UIColor darkGrayColor], UITextAttributeTextColor,
-                                                      [UIFont fontWithName:@"HelveticaNeue-Light" size:22], UITextAttributeFont,
-                                                      [UIColor colorWithWhite:0 alpha:1],UITextAttributeTextShadowColor,
-                                                      [NSValue valueWithCGSize:CGSizeMake(0.0,0.0)], UITextAttributeTextShadowOffset, nil];
-    */
-    /*
-    if (IS_IOS7_AND_UP) {
-        navbar.navigationBar.tintColor = [UIColor whiteColor];
-        navbar.navigationBar.barStyle = UIStatusBarStyleLightContent;
-    }
-     */
+    
     messagesViewPopover = [[UIPopoverController alloc] initWithContentViewController:navbar];
     CGSize size = CGSizeMake(320, 276);
     if ([mode isEqualToString:@"SPEAK"]) {
@@ -1396,13 +1293,7 @@ didFailToReceiveAdWithError:(GADRequestError *)error {
         voteNavbar.navigationBar.tintColor = BLUE_COLOR;
         voteNavbar.navigationBar.barStyle = UIStatusBarStyleDefault;
     }
-    /*
-    voteNavbar.navigationBar.titleTextAttributes=[NSDictionary dictionaryWithObjectsAndKeys:
-                                                      [UIColor darkGrayColor], UITextAttributeTextColor,
-                                                      [UIFont fontWithName:@"HelveticaNeue-Light" size:22], UITextAttributeFont,
-                                                      [UIColor colorWithWhite:0 alpha:1],UITextAttributeTextShadowColor,
-                                                      [NSValue valueWithCGSize:CGSizeMake(0.0,0.0)], UITextAttributeTextShadowOffset, nil];
-    */
+    
     voteViewPopover = [[UIPopoverController alloc] initWithContentViewController:voteNavbar];
     CGSize   size = CGSizeMake(320, 420+44);
     voteViewPopover.popoverContentSize = size;
@@ -1430,24 +1321,20 @@ didFailToReceiveAdWithError:(GADRequestError *)error {
 - (void)didRotateFromInterfaceOrientation:(UIInterfaceOrientation)fromInterfaceOrientation
 {
     if (messagesViewPopover.popoverVisible == YES) {
-        //[messagesViewPopover dismissPopoverAnimated:YES];
         CGRect displayFrom = CGRectMake(460, 22, 1, 1);
         [messagesViewPopover presentPopoverFromRect:displayFrom inView:actionTable permittedArrowDirections:UIPopoverArrowDirectionAny animated:YES];
         [messageViewController repositionView];
     }
     
     if (voteViewPopover.popoverVisible == YES) {
-        //[messagesViewPopover dismissPopoverAnimated:YES];
         CGRect displayFrom = CGRectMake(460, 22, 1, 1);
         [voteViewPopover presentPopoverFromRect:displayFrom inView:actionTable permittedArrowDirections:UIPopoverArrowDirectionAny animated:YES];
     }
 }
 
 - (void) didReceiveMemoryWarning {
-    // Releases the view if it doesn't have a superview.
     [super didReceiveMemoryWarning];
     
-    // Release any cached data, images, etc that aren't in use.
 }
 
 
@@ -1484,17 +1371,13 @@ didFailToReceiveAdWithError:(GADRequestError *)error {
 
 - (void)viewDidUnload
 {
-   // printf("Kill!");
     
     [super viewDidUnload];
-    //sessionSetupData = nil;
     
     [self unregisterForAudioObjectNotifications];
     audioController = nil;
     
     [self unregisterForNotifications];
-    
-    //[UIDevice currentDevice].proximityMonitoringEnabled= NO;
     
 }
 

@@ -26,7 +26,6 @@
         
     self.navigationItem.title = SMLocalizedString(@"Voting results", nil);
     
-    //self.navigationController.navigationBar.barStyle = UIBarStyleBlackOpaque;
     [self.navigationController.navigationBar setBackgroundImage:nil forBarMetrics:UIBarMetricsDefault];
     
     if (IS_NOT_IOS7) {
@@ -39,8 +38,6 @@
     self.navigationItem.rightBarButtonItem.enabled = NO;
     
     voteResultTable.backgroundColor = [UIColor clearColor];
-    
-    //voteResultsArray = [[NSMutableArray alloc] init];
     
     voteDetailsView_iPad = [[VoteDetailsView_iPad alloc] initWithNibName:@"VoteDetailsView_iPad" bundle:[NSBundle mainBundle]];
     
@@ -164,7 +161,6 @@
 
 - (void) share
 {
-    //AudioServicesPlaySystemSound(0x450);
     
     sharing = [[Sharing alloc]  init];
     sharing.broadcastTitleString = broadcastTitleString;
@@ -175,7 +171,6 @@
                                                destructiveButtonTitle:nil
                                                     otherButtonTitles:SMLocalizedString(@"Send by mail",nil),
                                                                       SMLocalizedString(@"Upload to Dropbox",nil), nil];
-	//actionSheet.actionSheetStyle = UIActionSheetStyleBlackTranslucent;
 	CGRect buttonFrame = CGRectMake(25, -10, 1, 1);
     [actionSheet showFromRect: buttonFrame inView: self.view animated: YES];
 }
@@ -218,10 +213,6 @@
     picker.modalPresentationStyle = UIModalPresentationFormSheet;
     picker.navigationBar.barStyle = UIBarStyleBlack;
     
-    if (IS_IOS7_AND_UP) {
-        //picker.navigationBar.tintColor = [UIColor whiteColor];
-        //picker.navigationBar.barStyle = UIStatusBarStyleLightContent;
-    }
     
     // Set up recipients
     [picker setToRecipients:nil];
@@ -238,13 +229,7 @@
         picker.navigationBar.tintColor = BLUE_COLOR;
         picker.navigationBar.barStyle = UIStatusBarStyleDefault;
     }
-    /*
-    picker.navigationBar.titleTextAttributes=[NSDictionary dictionaryWithObjectsAndKeys:
-                                              [UIColor darkGrayColor], UITextAttributeTextColor,
-                                              [UIFont fontWithName:@"HelveticaNeue-Light" size:22], UITextAttributeFont,
-                                              [UIColor colorWithWhite:0 alpha:1],UITextAttributeTextShadowColor,
-                                              [NSValue valueWithCGSize:CGSizeMake(0.0,0.0)], UITextAttributeTextShadowOffset, nil];
-    */
+    
     [self presentViewController:picker animated:YES completion:nil];
 }
 
@@ -476,11 +461,9 @@
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     
-    //AudioServicesPlaySystemSound(0x450);
     NSMutableDictionary *currentVoteObject = [voteResultsArray objectAtIndex:indexPath.section];
     
     if (![[currentVoteObject objectForKey:@"anonymous"] boolValue]) {
-        ////NSLog(@"Section: %d",indexPath.section);
         NSArray *answers = [currentVoteObject objectForKey:@"answers"];
         //NSLog(@"answers count: %i", [answers count]);
     
@@ -513,7 +496,6 @@
         
         [voteResultsArray removeObjectAtIndex:indexPath.section ];
         [tableView deleteSections:[NSIndexSet indexSetWithIndex:indexPath.section] withRowAnimation:UITableViewRowAnimationFade];
-        //[self refreshFilteredArray];
         [voteResultTable reloadData];
     }
 }

@@ -25,7 +25,6 @@
     [super viewDidLoad];
     
     self.navigationItem.title = header;
-    //self.navigationController.navigationBar.barStyle = UIBarStyleBlackOpaque;
     
     UIBarButtonItem *saveButtonItem = [[UIBarButtonItem alloc]initWithImage:[UIImage imageNamed:@"bar-button-close.png"] style:UIBarButtonItemStyleBordered target:self action:@selector(close)];
     self.navigationItem.rightBarButtonItem = saveButtonItem;
@@ -106,7 +105,6 @@
     _products = nil;
     [[BeonairIAPHelper sharedInstance] requestProductsWithCompletionHandler:^(BOOL success, NSArray *products) {
         if (success) {
-            //_products = products;
             _products = [products sortedArrayUsingComparator:^(id a, id b) {
                 NSDecimalNumber *first = [(SKProduct*)a price];
                 NSDecimalNumber *second = [(SKProduct*)b price];
@@ -114,14 +112,12 @@
             }];
             [itemsTable reloadData];
             [self dismissHud];
-            //[MBProgressHUD hideHUDForView:self.navigationController.view animated:YES];
-            //self.hud = nil;
+
         }
         else {
             [self dismissHud];
         }
-        //[self.refreshControl endRefreshing];
-        //NSLog(@"count of products: %i", _products.count);
+
     }];
 }
 
@@ -135,7 +131,6 @@
     if (fullStatus == YES) {
     
     
-    //if ([[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.fullversion"] == YES) {
         [[NSNotificationCenter defaultCenter] postNotificationName: @"fullversionBuyedNotification" object: self];
     }
 	[self dismissViewControllerAnimated:YES completion:nil];
@@ -146,7 +141,6 @@
     UIButton *buyButton = (UIButton *)sender;
     SKProduct *product = _products[buyButton.tag];
     
-    //NSLog(@"Покупаем %@...", product.productIdentifier);
     [[BeonairIAPHelper sharedInstance] buyProduct:product];
     
 }
@@ -157,29 +151,10 @@
     
     self.hud = [MBProgressHUD showHUDAddedTo:self.navigationController.view animated:YES];
     _hud.labelText = SMLocalizedString(@"Restore purchases", nil);
-    /*
-    restoreProgressView = [[UIProgressView alloc] initWithProgressViewStyle:UIProgressViewStyleDefault];
-    restoreProgressView.progressImage = [[UIImage imageNamed:@"voting-progress-blue.png"]
-                                         resizableImageWithCapInsets:UIEdgeInsetsMake(0, 12, 0, 12)];
-    restoreProgressView.trackImage = [[UIImage imageNamed:@"voting-progress-white.png"]
-                                      resizableImageWithCapInsets:UIEdgeInsetsMake(0, 12, 0, 12)];
     
-    _hud.customView = restoreProgressView;
-    _hud.mode = MBProgressHUDModeCustomView;
-    */
     [[BeonairIAPHelper sharedInstance] restoreCompletedTransactions];
 }
 
-/*
-- (void) updateRestoreProgress
-{
-    restoreCounter = restoreCounter + 1;
-    [restoreProgressView setProgress:(float) restoreCounter/3 animated:YES];
-    if (restoreCounter == 3) {
-        [self dismissHud];
-    }
-}
-*/
 
 - (void) dismissHud
 {
@@ -217,17 +192,7 @@
     
     return rowHeight;}
 
-/*
- - (UIView *)tableView:(UITableView *)tableView viewForFooterInSection:(NSInteger)section
- {
- 
- CGRect frame = CGRectMake(0, 0, 320, 15);
- UIImageView* shadowView = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"shadow.png"]];
- shadowView.frame = frame;
- return shadowView;
- 
- }
- */
+
 
 // Customize the appearance of table view cells.
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {

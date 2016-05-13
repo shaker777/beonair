@@ -61,18 +61,7 @@
     
     [recordsArray removeAllObjects];
     [recordsArray addObjectsFromArray:recordsArray_sorted];
-    /*
-    [[NSNotificationCenter defaultCenter] addObserver:self
-                                             selector:@selector(keyboardWillShow:)
-                                                 name:@"UIKeyboardWillShowNotification"
-                                               object:nil];
     
-    [[NSNotificationCenter defaultCenter] addObserver:self
-                                             selector:@selector(keyboardDidHide:)
-                                                 name:@"UIKeyboardDidHideNotification"
-                                               object:nil];
-    
-    */
 }
 
 #pragma mark -
@@ -181,28 +170,7 @@
     
     return YES;
 }
-/*
-- (void) keyboardWillShow:(NSNotification *)note {
-    NSDictionary *userInfo = [note userInfo];
-    CGSize kbSize = [[userInfo objectForKey:UIKeyboardFrameBeginUserInfoKey] CGRectValue].size;
-    
-    //NSLog(@"Keyboard Height: %f Width: %f", kbSize.height, kbSize.width);
-    keyboardHeight = kbSize.height;
-    
 
-}
-
-- (void) keyboardDidHide:(NSNotification *)note {
-    
-    // move the view back to the origin
-    CGRect frame = self.view.frame;
-    frame.origin.y = 0;
-    
-    [UIView animateWithDuration:0.3 animations:^{
-        self.view.frame = frame;
-    }];
-}
-*/
 
 -(NSString *) formatTime:(NSUInteger) sec
 {
@@ -264,7 +232,6 @@
     [dateFormat setDateFormat:@"yyyyMMddHHmmss"];
     NSDate *dateFormated = [dateFormat dateFromString:fixedDateText];
     NSDateFormatter *dateFormatter = [[NSDateFormatter alloc] init];
-    //[dateFormatter setDateFormat:@"yyyy-MM-dd, HH:mm"];
     [dateFormatter setDateStyle:NSDateFormatterLongStyle];
     [dateFormatter setTimeStyle:NSDateFormatterShortStyle];
     NSString *formattedDateString = [NSString stringWithFormat:@"%@", [dateFormatter stringFromDate:dateFormated]];
@@ -294,7 +261,6 @@
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     
-    //AudioServicesPlaySystemSound(0x450);
     [recordsTable deselectRowAtIndexPath:[recordsTable indexPathForSelectedRow] animated:YES];
     
     if(!self.editing) {
@@ -316,20 +282,12 @@
             navigationController.navigationBar.tintColor = BLUE_COLOR;
             navigationController.navigationBar.barStyle = UIStatusBarStyleDefault;
         }
-        /*
-        navigationController.navigationBar.titleTextAttributes=[NSDictionary dictionaryWithObjectsAndKeys:
-                                                                [UIColor darkGrayColor], UITextAttributeTextColor,
-                                                                [UIFont fontWithName:@"HelveticaNeue-Light" size:22], UITextAttributeFont,
-                                                                [UIColor colorWithWhite:0 alpha:1],UITextAttributeTextShadowColor,
-                                                                [NSValue valueWithCGSize:CGSizeMake(0.0,0.0)], UITextAttributeTextShadowOffset, nil];
-        */
+        
         navigationController.modalPresentationStyle = UIModalPresentationFormSheet;
 
         [self presentViewController:navigationController animated:YES completion:nil];
     }
-    else {
-        ////NSLog(@"Rename");
-    }
+
 }
 
 - (IBAction)setEditing:(BOOL)editing animated:(BOOL)animated {

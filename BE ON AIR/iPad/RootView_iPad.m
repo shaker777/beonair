@@ -61,7 +61,6 @@
     footerView.frame = CGRectMake(0, self.view.bounds.size.height-50, 320, 40);
     [self.view addSubview:footerView];
     
-    //actionTable.rowHeight = 60;
     actionTable.backgroundColor = [UIColor clearColor];
 
     selectedRow = 0;
@@ -72,21 +71,7 @@
     footerView.frame = CGRectMake(0, self.view.bounds.size.height-180, 320, 110);
     [self.view addSubview:footerView];
     
-/*
-#ifdef CN    
-    // iAD
-    
-    if (iADStatus == YES) {
-          if ([ADBannerView instancesRespondToSelector:@selector(initWithAdType:)]) {
-                _bannerView = [[ADBannerView alloc] initWithAdType:ADAdTypeBanner];
-            } else {
-                _bannerView = [[ADBannerView alloc] init];
-            }
-        _bannerView.delegate = self;    
-        [self.splitViewController.view addSubview:_bannerView];
-    }
-#endif
-    */
+
     
 #ifdef CN
 
@@ -102,7 +87,6 @@
     self.adBanner.delegate = self;
     [self.adBanner setRootViewController:self];
     [self.splitViewController.view addSubview:self.adBanner];
-    //self.adBanner.center = CGPointMake(self.view.center.x, self.adBanner.center.y);
     [self.adBanner loadRequest:[self createRequest]];
     
     [[NSNotificationCenter defaultCenter] addObserver:self
@@ -117,107 +101,9 @@
 - (void)viewDidAppear:(BOOL)animated
 {
     [super viewDidAppear:animated];
-/*
-#ifdef CN
-    if (iADStatus == YES) {
-        [self layoutAnimated:NO];
-    }
-#endif
-*/
+
 }
 
-/*
-#pragma mark -
-#pragma mark iAD
-
-#ifdef CN 
-- (void) checkiADstatus
-{
-
-    if (!([[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.cn.listenerpack"] == YES ||
-          [[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.cn.fullversion"] == YES ||
-          [[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.cn.fullversion"] == YES))   {
-        
-        iADStatus = YES;
-       // NSLog(@"iAd enabled");
-    }
-    else {
-        iADStatus = NO;
-        //NSLog(@"iAd disabled");
-    }
-}
-
-- (void)willRotateToInterfaceOrientation:(UIInterfaceOrientation)toInterfaceOrientation duration:(NSTimeInterval)duration
-{
-    if (iADStatus == YES) {
-    if (UIInterfaceOrientationIsLandscape(toInterfaceOrientation)){
-        _bannerView.currentContentSizeIdentifier =
-        ADBannerContentSizeIdentifierLandscape;}
-    else {
-        _bannerView.currentContentSizeIdentifier =
-        ADBannerContentSizeIdentifierPortrait;}
-    [self layoutAnimated:NO];
-    }
-}
-
-- (void)layoutAnimated:(BOOL)animated
-{
-    
-    // As of iOS 6.0, the banner will automatically resize itself based on its width.
-    // To support iOS 5.0 however, we continue to set the currentContentSizeIdentifier appropriately.
-    CGRect contentFrame = self.splitViewController.view.bounds;
-    
-    if (contentFrame.size.width < contentFrame.size.height) {
-        _bannerView.currentContentSizeIdentifier = ADBannerContentSizeIdentifierPortrait;
-    } else {
-        _bannerView.currentContentSizeIdentifier = ADBannerContentSizeIdentifierLandscape;
-    }
-    
-    CGRect bannerFrame = _bannerView.frame;
-    if (_bannerView.bannerLoaded) {
-        contentFrame.size.height -= _bannerView.frame.size.height;
-        bannerFrame.origin.y = contentFrame.size.height;
-    } else {
-        bannerFrame.origin.y = contentFrame.size.height;
-    }
-    
-    [UIView animateWithDuration:animated ? 0.25 : 0.0 animations:^{
-        //_contentView.frame = contentFrame;
-        //[_contentView layoutIfNeeded];
-        _bannerView.frame = bannerFrame;
-    }];
-}
-
-- (void)viewDidLayoutSubviews
-{
-    if (iADStatus == YES) {
-    [self layoutAnimated:[UIView areAnimationsEnabled]];
-    }
-}
-
-- (void)bannerViewDidLoadAd:(ADBannerView *)banner
-{
-    [self layoutAnimated:YES];
-    //NSLog(@"iAd loaded");
-}
-
-- (void)bannerView:(ADBannerView *)banner didFailToReceiveAdWithError:(NSError *)error
-{
-    [self layoutAnimated:YES];
-    //NSLog(@"iAd load failed: %@", error);
-}
-
-- (BOOL)bannerViewActionShouldBegin:(ADBannerView *)banner willLeaveApplication:(BOOL)willLeave
-{
-    return YES;
-}
-
-- (void)bannerViewActionDidFinish:(ADBannerView *)banner
-{
-    
-}
-#endif
-*/
 
 
 #ifdef CN
@@ -254,11 +140,9 @@ didFailToReceiveAdWithError:(GADRequestError *)error {
     // Set a new frame to update the origin on orientation change. Remember to set
     // adSize first before you update the frame.
     if (UIInterfaceOrientationIsLandscape(toInt)) {
-        //self.adBanner.adSize = kGADAdSizeSmartBannerLandscape;
         yLocation = self.splitViewController.view.frame.size.width -
         CGSizeFromGADAdSize(kGADAdSizeBanner).height;
     } else {
-        //self.adBanner.adSize = kGADAdSizeSmartBannerPortrait;
         yLocation = self.splitViewController.view.frame.size.height -
         CGSizeFromGADAdSize(kGADAdSizeBanner).height;
     }
@@ -270,7 +154,6 @@ didFailToReceiveAdWithError:(GADRequestError *)error {
 
 -(void) requestBanner
 {
-    //NSLog(@"Request new banner content!");
     [self.adBanner loadRequest:[self createRequest]];
 }
 
@@ -332,15 +215,7 @@ didFailToReceiveAdWithError:(GADRequestError *)error {
     NSDate *date =[NSDate date];
     NSString *formattedDateString = [dateFormatter2 stringFromDate:date];
     dateLabel.text = [NSString stringWithFormat:@"%@",formattedDateString];
-/*
-#ifdef CN 
-    [self checkiADstatus];
-    
-    if (iADStatus == NO) {
-        _bannerView.hidden = YES;
-    }
-#endif
- */
+
     [actionTable reloadData];
     [actionTable selectRowAtIndexPath:[NSIndexPath indexPathForRow:selectedRow inSection:0] animated:NO scrollPosition:UITableViewScrollPositionTop];
 
@@ -451,9 +326,7 @@ didFailToReceiveAdWithError:(GADRequestError *)error {
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     
-    //AudioServicesPlaySystemSound(0x450);
     selectedRow = (int)indexPath.row;
-    //[actionTable deselectRowAtIndexPath:[actionTable indexPathForSelectedRow] animated:YES];
     
     appDelegate.setupViewController.header = [actionArray objectAtIndex:indexPath.row];
     appDelegate.setupViewController.mode = [modeArray objectAtIndex:indexPath.row];
@@ -467,8 +340,7 @@ didFailToReceiveAdWithError:(GADRequestError *)error {
 - (void)viewDidUnload
 {
     [super viewDidUnload];
-    // Release any retained subviews of the main view.
-    // e.g. self.myOutlet = nil;
+
 }
 
 - (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation
