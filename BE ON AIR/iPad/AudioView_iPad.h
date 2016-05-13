@@ -23,10 +23,10 @@
 #import "LocalizationSystem.h"
 #import "StoreView_iPhone.h"
 
-#ifdef CN
+//#ifdef CN
 #import "GADBannerView.h"
 #import "GADRequest.h"
-#endif
+//#endif
 
 @protocol AudioViewDelegate;
 @interface AudioView_iPad : UIViewController <UINavigationControllerDelegate, UINavigationBarDelegate, UITableViewDelegate, UITableViewDataSource, UIScrollViewDelegate, UIActionSheetDelegate, MFMailComposeViewControllerDelegate, UIPopoverControllerDelegate, AudioPlayerDelegate, AudioControllerDelegate, DBRestClientDelegate, GADBannerViewDelegate>

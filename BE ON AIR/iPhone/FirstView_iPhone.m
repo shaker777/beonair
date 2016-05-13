@@ -185,7 +185,6 @@
     
     votingID = 0;
     
-#warning iPHONE:    ADD CORP KEY HERE FOR SPEAK
     [setupData setObject:[NSNumber numberWithBool:NO] forKey:@"corporate"];
 #ifdef CORPORATE
     [setupData setObject:[NSNumber numberWithBool:YES] forKey:@"corporate"];

@@ -96,7 +96,6 @@
 - (void) handlePlaybackStateChanged:        (id) notification;
 - (void) registerForAudioObjectNotifications;
 - (void) setOnAirStatus:                    (BOOL) status withName:(NSString*) name;
-- (void) updatePortInfo:                 (NSInteger) port;
 
 - (IBAction) speak:                 (UIButton*)sender;
 - (IBAction) play:                  (UIButton*)sender;
