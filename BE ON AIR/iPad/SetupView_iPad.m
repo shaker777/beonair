@@ -323,7 +323,6 @@
     [setupData setObject:@"" forKey:@"speakerHost"];
     [setupData setObject:[NSNumber numberWithInt:0] forKey:@"speakerPort"];
     
-#warning iPAD:    ADD CORP KEY HERE FOR SPEAK
     [setupData setObject:[NSNumber numberWithBool:NO] forKey:@"corporate"];
 #ifdef CORPORATE
     [setupData setObject:[NSNumber numberWithBool:YES] forKey:@"corporate"];

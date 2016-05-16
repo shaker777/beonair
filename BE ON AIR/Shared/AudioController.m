@@ -610,7 +610,9 @@ static OSStatus playbackCallback_Translate(void *inRefCon,
 								  kAudioUnitScope_Input,
 								  kOutputBus,
 								  &myAudioFormat,
-								  sizeof(myAudioFormat));	
+								  sizeof(myAudioFormat));
+        
+    [self setSamplesValueDuringScreenLock];
 	        
          
     AURenderCallbackStruct callbackStruct;
@@ -647,6 +649,7 @@ static OSStatus playbackCallback_Translate(void *inRefCon,
 	
     }
     
+    
     /////////////////////////////////////////////////////////////////////////////////////////////
     
      if ([currentMode isEqualToString:@"LISTEN_LIVE"]) {
@@ -668,6 +671,8 @@ static OSStatus playbackCallback_Translate(void *inRefCon,
                                        kOutputBus,
                                        &myAudioFormat,
                                        sizeof(myAudioFormat));
+         
+         [self setSamplesValueDuringScreenLock];
          
          AURenderCallbackStruct callbackStruct;
 
@@ -719,6 +724,8 @@ static OSStatus playbackCallback_Translate(void *inRefCon,
                                       kOutputBus,
                                       &myAudioFormat,
                                       sizeof(myAudioFormat));
+        
+        [self setSamplesValueDuringScreenLock];
         
         
         AURenderCallbackStruct callbackStruct;
@@ -791,6 +798,8 @@ static OSStatus playbackCallback_Translate(void *inRefCon,
                                       &myAudioFormat,
                                       sizeof(myAudioFormat));
         
+        [self setSamplesValueDuringScreenLock];
+        
         AURenderCallbackStruct callbackStruct;
         
         // set input callback to recording callback on the input bus
@@ -823,6 +832,13 @@ static OSStatus playbackCallback_Translate(void *inRefCon,
     
     CheckError(AudioOutputUnitStart(audioUnit),"Error Audio Unit Start");
 
+}
+
+-(void) setSamplesValueDuringScreenLock {
+    // set the audioUnit to handle 4096 samples per slice since we want to keep rendering during screen lock
+    UInt32 maxFPS = 4096;
+    AudioUnitSetProperty(audioUnit, kAudioUnitProperty_MaximumFramesPerSlice, kAudioUnitScope_Global, 0,
+                         &maxFPS, sizeof(maxFPS));
 }
 
 

@@ -875,7 +875,6 @@
     secondViewController.sessionSetupData = setupData;
     
     secondViewController.wifiNameString =wifiname;
-    [secondViewController updatePortInfo:connection.tcpPort];
     
     if ([mode isEqualToString:@"SPEAK"] || [mode isEqualToString:@"TRANSLATE"]) {
         if (streamNameString != nil) {
