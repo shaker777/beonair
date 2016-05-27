@@ -285,7 +285,6 @@
 		9528C1CC1B5B80BC0072C898 /* EventKitUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 957734991A14B81E00521E22 /* EventKitUI.framework */; };
 		9528C1CD1B5B80BD0072C898 /* EventKitUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 957734991A14B81E00521E22 /* EventKitUI.framework */; };
 		9528C1CE1B5B8E3E0072C898 /* Launch Screen.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9528C1C71B5B74AA0072C898 /* Launch Screen.xib */; };
-		9528C1D01B5BA5F80072C898 /* GoogleMobileAds.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9528C1CF1B5BA5F80072C898 /* GoogleMobileAds.framework */; };
 		9528C1D21B5BA73F0072C898 /* CoreMedia.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9528C1D11B5BA73F0072C898 /* CoreMedia.framework */; };
 		952B51431810734E009E56D4 /* NSData+MKBase64.m in Sources */ = {isa = PBXBuildFile; fileRef = 95FCA7C418082964009617DA /* NSData+MKBase64.m */; };
 		952B514418107354009E56D4 /* Base64.m in Sources */ = {isa = PBXBuildFile; fileRef = 95FCA7C11808269E009617DA /* Base64.m */; };
@@ -543,9 +542,6 @@
 		9534646E15E6E06A002112BA /* Accelerate.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9534646D15E6E06A002112BA /* Accelerate.framework */; };
 		9537DF9615AC92D300C655F4 /* Security.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9537DF9515AC92D300C655F4 /* Security.framework */; settings = {ATTRIBUTES = (Weak, ); }; };
 		9537DF9D15AC968500C655F4 /* CFNetwork.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9537DF9C15AC968500C655F4 /* CFNetwork.framework */; };
-		953A0287198E520B005C886B /* FacebookSDK.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 953A0286198E520B005C886B /* FacebookSDK.framework */; };
-		953A0288198E520B005C886B /* FacebookSDK.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 953A0286198E520B005C886B /* FacebookSDK.framework */; };
-		953A0289198E520B005C886B /* FacebookSDK.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 953A0286198E520B005C886B /* FacebookSDK.framework */; };
 		9544ACF61B094562006A8FDC /* FilesView_iPhone.m in Sources */ = {isa = PBXBuildFile; fileRef = 9544ACF41B094562006A8FDC /* FilesView_iPhone.m */; };
 		9544ACF71B094562006A8FDC /* FilesView_iPhone.m in Sources */ = {isa = PBXBuildFile; fileRef = 9544ACF41B094562006A8FDC /* FilesView_iPhone.m */; };
 		9544ACF81B094562006A8FDC /* FilesView_iPhone.m in Sources */ = {isa = PBXBuildFile; fileRef = 9544ACF41B094562006A8FDC /* FilesView_iPhone.m */; };
@@ -832,6 +828,12 @@
 		95A6F5E215CE95CB001C62D9 /* CoreAudio.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 95A6F5E115CE95CB001C62D9 /* CoreAudio.framework */; };
 		95A6F5FA15CEC465001C62D9 /* AudioToolbox.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 95A6F5F915CEC465001C62D9 /* AudioToolbox.framework */; };
 		95BE822117C727940092A06A /* VerificationController.m in Sources */ = {isa = PBXBuildFile; fileRef = 95BE822017C727940092A06A /* VerificationController.m */; };
+		95C9692E1CF8977600288ACB /* FacebookSDK.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 95C9692D1CF8977600288ACB /* FacebookSDK.framework */; };
+		95C9692F1CF8977600288ACB /* FacebookSDK.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 95C9692D1CF8977600288ACB /* FacebookSDK.framework */; };
+		95C969301CF8977600288ACB /* FacebookSDK.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 95C9692D1CF8977600288ACB /* FacebookSDK.framework */; };
+		95C969311CF8977600288ACB /* FacebookSDK.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 95C9692D1CF8977600288ACB /* FacebookSDK.framework */; };
+		95C969321CF8977600288ACB /* FacebookSDK.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 95C9692D1CF8977600288ACB /* FacebookSDK.framework */; };
+		95C969341CF897D300288ACB /* GoogleMobileAds.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 95C969331CF897D300288ACB /* GoogleMobileAds.framework */; };
 		95DBC09515B17E870032AF06 /* SystemConfiguration.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 95DBC09415B17E870032AF06 /* SystemConfiguration.framework */; };
 		95DF16EC15F6592700668D6B /* CoreMIDI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 95DF16EB15F6592700668D6B /* CoreMIDI.framework */; };
 		95E7C81A17EB0F2A0018D9A8 /* navbar_7.png in Resources */ = {isa = PBXBuildFile; fileRef = 95E7C81817EB0F2A0018D9A8 /* navbar_7.png */; };
@@ -914,7 +916,6 @@
 		95F9DDBC1B5CF00F00DA6E35 /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9545B9251587606A001DEEDD /* QuartzCore.framework */; };
 		95F9DDBD1B5CF00F00DA6E35 /* DropboxSDK.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9577348D1A14B40200521E22 /* DropboxSDK.framework */; };
 		95F9DDBE1B5CF00F00DA6E35 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 956788651580D7E1003BF279 /* UIKit.framework */; };
-		95F9DDBF1B5CF00F00DA6E35 /* FacebookSDK.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 953A0286198E520B005C886B /* FacebookSDK.framework */; };
 		95F9DDC01B5CF00F00DA6E35 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 956788671580D7E1003BF279 /* Foundation.framework */; };
 		95F9DDC11B5CF00F00DA6E35 /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 956788691580D7E1003BF279 /* CoreGraphics.framework */; };
 		95F9DDC31B5CF00F00DA6E35 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 959F690B174B643D00DDC69F /* Localizable.strings */; };
@@ -1184,7 +1185,6 @@
 		95F9DEDB1B5D0A4800DA6E35 /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9545B9251587606A001DEEDD /* QuartzCore.framework */; };
 		95F9DEDC1B5D0A4800DA6E35 /* DropboxSDK.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9577348D1A14B40200521E22 /* DropboxSDK.framework */; };
 		95F9DEDD1B5D0A4800DA6E35 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 956788651580D7E1003BF279 /* UIKit.framework */; };
-		95F9DEDE1B5D0A4800DA6E35 /* FacebookSDK.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 953A0286198E520B005C886B /* FacebookSDK.framework */; };
 		95F9DEDF1B5D0A4800DA6E35 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 956788671580D7E1003BF279 /* Foundation.framework */; };
 		95F9DEE01B5D0A4800DA6E35 /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 956788691580D7E1003BF279 /* CoreGraphics.framework */; };
 		95F9DEE21B5D0A4800DA6E35 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 959F690B174B643D00DDC69F /* Localizable.strings */; };
@@ -1398,7 +1398,6 @@
 		951D8CE317CAA6140093E4D1 /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/Localizable.strings; sourceTree = "<group>"; };
 		9528C1C71B5B74AA0072C898 /* Launch Screen.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = "Launch Screen.xib"; sourceTree = "<group>"; };
 		9528C1CA1B5B74B90072C898 /* Launch Screen.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = "Launch Screen.xib"; sourceTree = "<group>"; };
-		9528C1CF1B5BA5F80072C898 /* GoogleMobileAds.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = GoogleMobileAds.framework; path = "../SDK/GoogleMobileAdsSdkiOS-7.3.1/GoogleMobileAds.framework"; sourceTree = "<group>"; };
 		9528C1D11B5BA73F0072C898 /* CoreMedia.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreMedia.framework; path = System/Library/Frameworks/CoreMedia.framework; sourceTree = SDKROOT; };
 		952EB20E178DF3DA00FBA3D6 /* Social.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Social.framework; path = System/Library/Frameworks/Social.framework; sourceTree = SDKROOT; };
 		952EB210178DF3E800FBA3D6 /* Accounts.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Accounts.framework; path = System/Library/Frameworks/Accounts.framework; sourceTree = SDKROOT; };
@@ -1410,7 +1409,6 @@
 		9534646D15E6E06A002112BA /* Accelerate.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Accelerate.framework; path = System/Library/Frameworks/Accelerate.framework; sourceTree = SDKROOT; };
 		9537DF9515AC92D300C655F4 /* Security.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Security.framework; path = System/Library/Frameworks/Security.framework; sourceTree = SDKROOT; };
 		9537DF9C15AC968500C655F4 /* CFNetwork.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CFNetwork.framework; path = System/Library/Frameworks/CFNetwork.framework; sourceTree = SDKROOT; };
-		953A0286198E520B005C886B /* FacebookSDK.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = FacebookSDK.framework; path = ../../../Documents/FacebookSDK/FacebookSDK.framework; sourceTree = "<group>"; };
 		9544ACF31B094562006A8FDC /* FilesView_iPhone.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FilesView_iPhone.h; sourceTree = "<group>"; };
 		9544ACF41B094562006A8FDC /* FilesView_iPhone.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FilesView_iPhone.m; sourceTree = "<group>"; };
 		9544ACF51B094562006A8FDC /* FilesView_iPhone.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = FilesView_iPhone.xib; sourceTree = "<group>"; };
@@ -1745,6 +1743,8 @@
 		95BE821F17C727940092A06A /* VerificationController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = VerificationController.h; sourceTree = "<group>"; };
 		95BE822017C727940092A06A /* VerificationController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = VerificationController.m; sourceTree = "<group>"; };
 		95C7256517C7A24F001EE27C /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/Localizable.strings; sourceTree = "<group>"; };
+		95C9692D1CF8977600288ACB /* FacebookSDK.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = FacebookSDK.framework; sourceTree = "<group>"; };
+		95C969331CF897D300288ACB /* GoogleMobileAds.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = GoogleMobileAds.framework; sourceTree = "<group>"; };
 		95CCEBF518104077005AD925 /* BE ON AIR PRO-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = "BE ON AIR PRO-Info.plist"; path = "BE ON AIR/BE ON AIR PRO-Info.plist"; sourceTree = SOURCE_ROOT; };
 		95DBC09415B17E870032AF06 /* SystemConfiguration.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SystemConfiguration.framework; path = System/Library/Frameworks/SystemConfiguration.framework; sourceTree = SDKROOT; };
 		95DDE76C17CA6C4A0092D8E8 /* it */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = it; path = it.lproj/Localizable.strings; sourceTree = "<group>"; };
@@ -1785,6 +1785,7 @@
 				950F361F180FF69E00F7BEE2 /* Accelerate.framework in Frameworks */,
 				950F3620180FF69E00F7BEE2 /* AudioToolbox.framework in Frameworks */,
 				950F3621180FF69E00F7BEE2 /* CoreAudio.framework in Frameworks */,
+				95C969301CF8977600288ACB /* FacebookSDK.framework in Frameworks */,
 				95F9DFAD1B5D1AD200DA6E35 /* StoreKit.framework in Frameworks */,
 				950F3622180FF69E00F7BEE2 /* AVFoundation.framework in Frameworks */,
 				950F3623180FF69E00F7BEE2 /* SystemConfiguration.framework in Frameworks */,
@@ -1793,7 +1794,6 @@
 				950F3626180FF69E00F7BEE2 /* QuartzCore.framework in Frameworks */,
 				957734901A14B40300521E22 /* DropboxSDK.framework in Frameworks */,
 				950F3627180FF69E00F7BEE2 /* UIKit.framework in Frameworks */,
-				953A0289198E520B005C886B /* FacebookSDK.framework in Frameworks */,
 				950F3628180FF69E00F7BEE2 /* Foundation.framework in Frameworks */,
 				950F3629180FF69E00F7BEE2 /* CoreGraphics.framework in Frameworks */,
 			);
@@ -1803,8 +1803,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				95C969341CF897D300288ACB /* GoogleMobileAds.framework in Frameworks */,
 				9528C1D21B5BA73F0072C898 /* CoreMedia.framework in Frameworks */,
-				9528C1D01B5BA5F80072C898 /* GoogleMobileAds.framework in Frameworks */,
 				9528C1CD1B5B80BD0072C898 /* EventKitUI.framework in Frameworks */,
 				957734961A14B6D900521E22 /* CoreTelephony.framework in Frameworks */,
 				957734951A14B6D100521E22 /* EventKit.framework in Frameworks */,
@@ -1826,7 +1826,7 @@
 				9531FA6217DEF3CD00941A5B /* Security.framework in Frameworks */,
 				9531FA6317DEF3CD00941A5B /* QuartzCore.framework in Frameworks */,
 				9577348F1A14B40300521E22 /* DropboxSDK.framework in Frameworks */,
-				953A0288198E520B005C886B /* FacebookSDK.framework in Frameworks */,
+				95C9692F1CF8977600288ACB /* FacebookSDK.framework in Frameworks */,
 				9531FA6417DEF3CD00941A5B /* UIKit.framework in Frameworks */,
 				9531FA6517DEF3CD00941A5B /* Foundation.framework in Frameworks */,
 				9531FA6617DEF3CD00941A5B /* CoreGraphics.framework in Frameworks */,
@@ -1849,6 +1849,7 @@
 				95A2200F15F5C166007F5CE1 /* MediaPlayer.framework in Frameworks */,
 				9534646E15E6E06A002112BA /* Accelerate.framework in Frameworks */,
 				95A6F5FA15CEC465001C62D9 /* AudioToolbox.framework in Frameworks */,
+				95C9692E1CF8977600288ACB /* FacebookSDK.framework in Frameworks */,
 				95A6F5E215CE95CB001C62D9 /* CoreAudio.framework in Frameworks */,
 				95A6F5E015CE95C2001C62D9 /* AVFoundation.framework in Frameworks */,
 				95DBC09515B17E870032AF06 /* SystemConfiguration.framework in Frameworks */,
@@ -1857,7 +1858,6 @@
 				9545B9261587606A001DEEDD /* QuartzCore.framework in Frameworks */,
 				9577348E1A14B40200521E22 /* DropboxSDK.framework in Frameworks */,
 				956788661580D7E1003BF279 /* UIKit.framework in Frameworks */,
-				953A0287198E520B005C886B /* FacebookSDK.framework in Frameworks */,
 				956788681580D7E1003BF279 /* Foundation.framework in Frameworks */,
 				9567886A1580D7E1003BF279 /* CoreGraphics.framework in Frameworks */,
 			);
@@ -1879,6 +1879,7 @@
 				95F9DDB41B5CF00F00DA6E35 /* MediaPlayer.framework in Frameworks */,
 				95F9DDB51B5CF00F00DA6E35 /* Accelerate.framework in Frameworks */,
 				95F9DDB61B5CF00F00DA6E35 /* AudioToolbox.framework in Frameworks */,
+				95C969311CF8977600288ACB /* FacebookSDK.framework in Frameworks */,
 				95F9DDB71B5CF00F00DA6E35 /* CoreAudio.framework in Frameworks */,
 				95F9DDB81B5CF00F00DA6E35 /* AVFoundation.framework in Frameworks */,
 				95F9DDB91B5CF00F00DA6E35 /* SystemConfiguration.framework in Frameworks */,
@@ -1887,7 +1888,6 @@
 				95F9DDBC1B5CF00F00DA6E35 /* QuartzCore.framework in Frameworks */,
 				95F9DDBD1B5CF00F00DA6E35 /* DropboxSDK.framework in Frameworks */,
 				95F9DDBE1B5CF00F00DA6E35 /* UIKit.framework in Frameworks */,
-				95F9DDBF1B5CF00F00DA6E35 /* FacebookSDK.framework in Frameworks */,
 				95F9DDC01B5CF00F00DA6E35 /* Foundation.framework in Frameworks */,
 				95F9DDC11B5CF00F00DA6E35 /* CoreGraphics.framework in Frameworks */,
 			);
@@ -1909,6 +1909,7 @@
 				95F9DED31B5D0A4800DA6E35 /* MediaPlayer.framework in Frameworks */,
 				95F9DED41B5D0A4800DA6E35 /* Accelerate.framework in Frameworks */,
 				95F9DED51B5D0A4800DA6E35 /* AudioToolbox.framework in Frameworks */,
+				95C969321CF8977600288ACB /* FacebookSDK.framework in Frameworks */,
 				95F9DED61B5D0A4800DA6E35 /* CoreAudio.framework in Frameworks */,
 				95F9DED71B5D0A4800DA6E35 /* AVFoundation.framework in Frameworks */,
 				95F9DED81B5D0A4800DA6E35 /* SystemConfiguration.framework in Frameworks */,
@@ -1917,7 +1918,6 @@
 				95F9DEDB1B5D0A4800DA6E35 /* QuartzCore.framework in Frameworks */,
 				95F9DEDC1B5D0A4800DA6E35 /* DropboxSDK.framework in Frameworks */,
 				95F9DEDD1B5D0A4800DA6E35 /* UIKit.framework in Frameworks */,
-				95F9DEDE1B5D0A4800DA6E35 /* FacebookSDK.framework in Frameworks */,
 				95F9DEDF1B5D0A4800DA6E35 /* Foundation.framework in Frameworks */,
 				95F9DEE01B5D0A4800DA6E35 /* CoreGraphics.framework in Frameworks */,
 			);
@@ -1968,14 +1968,14 @@
 		956788641580D7E1003BF279 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				95C969331CF897D300288ACB /* GoogleMobileAds.framework */,
+				95C9692D1CF8977600288ACB /* FacebookSDK.framework */,
 				95F9DFAA1B5D0C7E00DA6E35 /* StoreKit.framework */,
 				9528C1D11B5BA73F0072C898 /* CoreMedia.framework */,
-				9528C1CF1B5BA5F80072C898 /* GoogleMobileAds.framework */,
 				957734991A14B81E00521E22 /* EventKitUI.framework */,
 				957734931A14B6C500521E22 /* CoreTelephony.framework */,
 				957734911A14B6B800521E22 /* EventKit.framework */,
 				9577348D1A14B40200521E22 /* DropboxSDK.framework */,
-				953A0286198E520B005C886B /* FacebookSDK.framework */,
 				954ABFFB17DD8DEA004074F4 /* iAd.framework */,
 				952EB218178DFFAD00FBA3D6 /* libsqlite3.dylib */,
 				952EB216178DFF6300FBA3D6 /* AdSupport.framework */,
