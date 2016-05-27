@@ -62,9 +62,7 @@
     
     BOOL personalHotspotMode;
     BOOL wifiStatus;
-    
     BOOL onAir;
-    
     BOOL subStream;
     
 }

@@ -1386,6 +1386,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		5A4823EB1CF8229000B4C81B /* ReadMe.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = ReadMe.txt; sourceTree = SOURCE_ROOT; };
 		950AA7D01890DF0B00F8BA2D /* big_button.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = big_button.png; sourceTree = "<group>"; };
 		950AA7D11890DF0B00F8BA2D /* big_button@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "big_button@2x.png"; sourceTree = "<group>"; };
 		950F3701180FF69E00F7BEE2 /* Be On Air Pro - Conference System.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Be On Air Pro - Conference System.app"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -2002,6 +2003,7 @@
 		9567886B1580D7E1003BF279 /* BE ON AIR */ = {
 			isa = PBXGroup;
 			children = (
+				5A4823EB1CF8229000B4C81B /* ReadMe.txt */,
 				95F9DFA71B5D0C4300DA6E35 /* BeonairCorpClient */,
 				95F9DE861B5CF5EB00DA6E35 /* BeonairCorp */,
 				9528C1C91B5B74B90072C898 /* BeonairPro */,

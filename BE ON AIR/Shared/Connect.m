@@ -568,8 +568,6 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
 
 -(void) openUDP
 {
-    //NSLog(@"+++++ openUDP");
-    
     //==========  OPEN UDP SOCKET ============
     udpSocket_client = [[GCDAsyncUdpSocket alloc] initWithDelegate:self delegateQueue:dispatch_get_main_queue()];
     NSError *error = nil;
@@ -756,8 +754,6 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
 
 -(void) openSecondtcpPort
 {
-    //NSLog(@"Open second tcp port");
-    
     if (tcpSocket_client_second == nil)
 	{
         tcpSocket_client_second = [[GCDAsyncSocket alloc] initWithDelegate:self delegateQueue:dispatch_get_main_queue()];
