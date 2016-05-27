@@ -44,4 +44,9 @@ BE ON AIR CORPORATE 1.8
 BE ON AIR CLIENT 1.7
 
 ===========================================================================
+NOTES:
+Project use Facebook and Dropbox API
+Need replace API keys in project AppDelegate and in *-Info.plist files
+
+===========================================================================
 Copyright (C) 2016 Speakermate OU. All rights reserved.
