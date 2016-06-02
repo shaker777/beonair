@@ -429,6 +429,19 @@
 - (void) setupSession
 {
     [self.hud hide:YES afterDelay:0];
+    
+    if (!connection.activeSession) {
+        connection.activeSession = YES;
+        UINavigationController *navigationController = [[UINavigationController alloc] initWithRootViewController:secondViewController];
+        if (IS_IOS7_AND_UP) {
+            navigationController.navigationBar.tintColor = BLUE_COLOR;
+            navigationController.navigationBar.barStyle = UIStatusBarStyleDefault;}
+        
+        [self presentViewController:navigationController animated:YES completion:nil];
+    }
+
+    
+    /*
 #ifdef CLIENT
      BOOL corporate = [[connection.sessionSetupData objectForKey:@"corporate"] boolValue] ;
      if (!corporate) {
@@ -470,6 +483,7 @@
         [self presentViewController:navigationController animated:YES completion:nil];
         }
     }
+    */
 }
 
 - (IBAction) switchAction:(id)sender

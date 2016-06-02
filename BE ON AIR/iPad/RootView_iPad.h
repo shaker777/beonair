@@ -17,12 +17,12 @@
 //#import <iAd/iAd.h>
 
 //#ifdef CN
-#import "GADBannerView.h"
-#import "GADRequest.h"
+//#import "GADBannerView.h"
+//#import "GADRequest.h"
 //#endif
 
 
-@interface RootView_iPad : UIViewController <UITableViewDelegate,UINavigationBarDelegate, UISplitViewControllerDelegate, GADBannerViewDelegate, UIAlertViewDelegate>
+@interface RootView_iPad : UIViewController <UITableViewDelegate,UINavigationBarDelegate, UISplitViewControllerDelegate, UIAlertViewDelegate>
 {
     IBOutlet UITableView *actionTable;
     IBOutlet UITableView *setupTable;

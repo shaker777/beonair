@@ -30,7 +30,7 @@
 
 
 #warning Check for the correct KEY
-/*
+
 // Test
 static NSString* KEY =
 @"MIIEowIBAAKCAQEAu8nYSXWp8X284IAf9cXhN6JBKwrPBSGcZ1HnPt7oPMtjfKJ3\
@@ -58,9 +58,9 @@ Jn1V26MJy3TUA13NgL7E/j08LEExBGDRoGMCyntAew7GRmcT+V7+jObZ000zZGh7\
 r/GEtwKBgFYV90keMZSRrLGwZxkg+JgHTdOGStZvg2thXa/3p3Xive+fawtPe6tE\
 S+SebpJJqeW3XRaAKfp5ShDEW4K7tSoLr+n5dbayUf+UGFJiExpxFkhQEniNvnYq\
 NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
-*/
 
 
+/*
 // Production
 
 static NSString* KEY =
@@ -89,7 +89,7 @@ Jn1V26MJy3TUA13NgL7E/j08LEExBGDRoGMCyntAew7GRmcT+V7+jObZ000zZGh7\
 r/GEtwKBgFYV90keMZSRrLGwZxkg+JgHTdOGStZvg2thXa/3p3Xive+fawtPe6tE\
 S+SebpJJqeW3XRaAKfp5ShDEW4K7tSoLr+n5dbayUf+UGFJiExpxFkhQEniNvnYq\
 NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
-
+*/
 
 @implementation Connect
 @synthesize _mode, selectedStream, connectionDelegate, serverList, connectedSockets, connectStatus, receivedMessage, streamName, sessionSetupData, countPackets, restoreConnection, reconnectTimer, personalHotspotMode, receivedVotingData, onAir;
@@ -263,16 +263,16 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
 
 - (void) startServer
 {
+    NSError *err = nil;
     
-    [self monitorOnAirStatus];
-    
+    /*
     tcpSocket_server = [[GCDAsyncSocket alloc] initWithDelegate:self delegateQueue:dispatch_get_main_queue()];
     tcpSocket_server.delegate = self;
     if (connectedSockets == nil) {
         connectedSockets = [[NSMutableArray alloc] init];
     }
 
-    NSError *err = nil;
+    
     
     NSString *strName = [[NSUserDefaults standardUserDefaults] objectForKey:@"lastStreamName"];
     if ([streamName isEqualToString:strName]) {
@@ -280,14 +280,14 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
     }
     
     
-    NSLog(@"AcceptOnPort: -> %hu", self.tcpPort);
+    //NSLog(@"AcceptOnPort: -> %hu", self.tcpPort);
     if (![tcpSocket_server acceptOnPort:self.tcpPort error:&err])
     {
         [tcpSocket_server acceptOnPort:0 error:&err];
     }
     
     self.tcpPort = [tcpSocket_server localPort];
-    NSLog(@"Final port: -> %hu", self.tcpPort);
+    //NSLog(@"Final port: -> %hu", self.tcpPort);
     
     if (self.tcpPort !=0) {
         [[NSUserDefaults standardUserDefaults] setObject:[NSNumber numberWithInteger:self.tcpPort ]forKey:@"tcpPort"];
@@ -298,15 +298,9 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
         [tcpSocket_server enableBackgroundingOnSocket];
     }];
     
-    [tcpSocket_server setAutoDisconnectOnClosedReadStream:NO];
+    [tcpSocket_server setAutoDisconnectOnClosedReadStream:YES];
+    */
     
-    netService = [[NSNetService alloc] initWithDomain:@""
-                                                 type:@"_beonair._tcp."
-                                                 name:streamName
-                                                 port:self.tcpPort];
-    [netService scheduleInRunLoop:[NSRunLoop currentRunLoop] forMode:NSRunLoopCommonModes];
-	[netService publish];
-	[netService setDelegate:self];
 
     //NSLog(@"Server started on host %@ port: %hu", [self localWiFiIPAddress],[tcpSocket_server localPort]);
     
@@ -318,8 +312,21 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
         [udpSocket_server enableBroadcast:YES error:&err];
     }
     
-    [self registerForAudioObjectNotifications];
     
+    // NET SERVICE
+    NSString * composedName = [NSString stringWithFormat:@"%@==%i", streamName, [udpSocket_server localPort]];
+    
+    netService = [[NSNetService alloc] initWithDomain:@""
+                                                 type:@"_beonair._tcp."
+                                                 name:composedName
+                                                 port:0];
+    [netService scheduleInRunLoop:[NSRunLoop currentRunLoop] forMode:NSRunLoopCommonModes];
+    [netService publishWithOptions:NSNetServiceListenForConnections];
+    [netService setDelegate:self];
+    //-------------
+    
+    
+    /*
     [sessionSetupData setObject:[NSNumber numberWithInt:[udpSocket_server localPort]] forKey:@"udpPort"];
     
     if ([_mode isEqualToString:@"TRANSLATE"]) {
@@ -336,10 +343,17 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
         }
         [sessionSetupData setObject:[NSNumber numberWithInt:speakerPort] forKey:@"speakerPort"];
     }
+    */
     
     
     
-    [self printSetupInfo];
+    
+    
+    
+    
+    
+    [self monitorOnAirStatus];
+    [self registerForAudioObjectNotifications];
 
 }
 
@@ -347,6 +361,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
 {
     [udpSocket_server closeAfterSending];
     [serverService stop];
+    /*
     [tcpSocket_server disconnect];
     
     NSUInteger i;
@@ -356,6 +371,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
     }
     [connectedSockets removeAllObjects];
     connectedSockets = nil;
+     */
     if (netService) {
 		//NSLog(@"NetService: stop");
 		[netService stop];
@@ -426,14 +442,14 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
 // for server
 - (void)netServiceDidPublish:(NSNetService *)ns
 {
-	//NSLog(@"Service published: domain(%@) type(%@) name(%@) port(%i)", [ns domain], [ns type], [ns name], (int)[ns port]);
+	NSLog(@"Service published: domain(%@) type(%@) name(%@) port(%i)", [ns domain], [ns type], [ns name], (int)[ns port]);
     
    // [self printSetupInfo];
 }
 
 - (void)netServiceDidStop:(NSNetService *)ns
 {
-    //NSLog(@"Service stoped: domain(%@) type(%@) name(%@) port(%i)", [ns domain], [ns type], [ns name], (int)[ns port]);
+    NSLog(@"Service stoped: domain(%@) type(%@) name(%@) port(%i)", [ns domain], [ns type], [ns name], (int)[ns port]);
 
 }
 
@@ -441,8 +457,8 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
 // for server
 - (void)netService:(NSNetService *)ns didNotPublish:(NSDictionary *)errorDict
 {
-    //NSString *errorCode = [errorDict objectForKey:@"NSNetServicesErrorCode"];
-    //NSLog(@"Service %@ did not publish! Error code: %@", [ns name], errorCode);
+    NSString *errorCode = [errorDict objectForKey:@"NSNetServicesErrorCode"];
+    NSLog(@"Service %@ did not publish! Error code: %@", [ns name], errorCode);
 }
 
 #pragma mark Socket delegate for server
@@ -470,6 +486,8 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
 // for server
 - (void)socket:(GCDAsyncSocket *)sock didAcceptNewSocket:(GCDAsyncSocket *)newSocket
 {
+    NSLog(@"didAcceptNewSocket with port: %i", newSocket.localPort);
+    
     if ([_mode isEqualToString:@"SPEAK"] || [_mode isEqualToString:@"TRANSLATE"]) {
         @synchronized(connectedSockets)
         {
@@ -599,6 +617,41 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
     
     restoreConnection = NO;
 }
+
+-(void) openUDPwithPort:(NSString *) udpPortString
+{
+    //==========  OPEN UDP SOCKET ============
+    udpSocket_client = [[GCDAsyncUdpSocket alloc] initWithDelegate:self delegateQueue:dispatch_get_main_queue()];
+    NSError *error = nil;
+    
+    uint16_t udpPort = [udpPortString integerValue];
+    if (![udpSocket_client bindToPort:udpPort error:&error])
+    {
+        NSLog(@"Error binding to port: %@", error);
+        return;
+    }
+    
+    // MULTICAST MODE
+    if (!personalHotspotMode) {
+        if(![udpSocket_client joinMulticastGroup:kBroadcastHost error:&error]){
+            NSLog(@"Error connecting to multicast group: %@", error);
+            return;
+        }
+    }
+    
+    if (![udpSocket_client beginReceiving:&error])
+    {
+        //NSLog(@"Error receiving: %@", error);
+        return;
+    }
+    
+    if ([_mode isEqualToString:@"TRANSLATE"]) {
+        [self startServer];
+    }
+    
+    restoreConnection = NO;
+}
+
 
 - (void) disconnect
 {
@@ -908,7 +961,15 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
 - (void)netServiceDidResolveAddress:(NSNetService *)sender
 {
     serverAddresses = [[sender addresses] mutableCopy];
+
+    NSString *portStringValue = [[sender.name componentsSeparatedByString:@"=="] objectAtIndex:1];
+    NSLog(@"Resolve Service: %@ with port: %@",sender.name, portStringValue);
     
+    [self openUDPwithPort:portStringValue];
+    
+    [connectionDelegate setupSession];
+    
+    /*
 	if (tcpSocket_client == nil)
 	{
         tcpSocket_client = [[GCDAsyncSocket alloc] initWithDelegate:self delegateQueue:dispatch_get_main_queue()];
@@ -916,6 +977,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
 		
 		[self connectToAddress];
 	}
+     */
 }
 
 // for client

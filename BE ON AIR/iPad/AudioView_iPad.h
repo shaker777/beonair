@@ -24,12 +24,12 @@
 #import "StoreView_iPhone.h"
 
 //#ifdef CN
-#import "GADBannerView.h"
-#import "GADRequest.h"
+//#import "GADBannerView.h"
+//#import "GADRequest.h"
 //#endif
 
 @protocol AudioViewDelegate;
-@interface AudioView_iPad : UIViewController <UINavigationControllerDelegate, UINavigationBarDelegate, UITableViewDelegate, UITableViewDataSource, UIScrollViewDelegate, UIActionSheetDelegate, MFMailComposeViewControllerDelegate, UIPopoverControllerDelegate, AudioPlayerDelegate, AudioControllerDelegate, DBRestClientDelegate, GADBannerViewDelegate>
+@interface AudioView_iPad : UIViewController <UINavigationControllerDelegate, UINavigationBarDelegate, UITableViewDelegate, UITableViewDataSource, UIScrollViewDelegate, UIActionSheetDelegate, MFMailComposeViewControllerDelegate, UIPopoverControllerDelegate, AudioPlayerDelegate, AudioControllerDelegate, DBRestClientDelegate>
 {
     IBOutlet UILabel            *blackBgLabel;
     IBOutlet UITableView        *actionTable;

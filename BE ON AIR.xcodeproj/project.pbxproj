@@ -580,9 +580,6 @@
 		95743FE21B8B1D5200B819DD /* Roboto-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 95743FD51B8B1D5200B819DD /* Roboto-Regular.ttf */; };
 		95743FE31B8B1D5200B819DD /* Roboto-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 95743FD51B8B1D5200B819DD /* Roboto-Regular.ttf */; };
 		95743FE41B8B1D5200B819DD /* Roboto-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 95743FD51B8B1D5200B819DD /* Roboto-Regular.ttf */; };
-		957734861A14AEF200521E22 /* README.txt in Resources */ = {isa = PBXBuildFile; fileRef = 957734821A14AEF100521E22 /* README.txt */; };
-		957734871A14AEF200521E22 /* README.txt in Resources */ = {isa = PBXBuildFile; fileRef = 957734821A14AEF100521E22 /* README.txt */; };
-		957734881A14AEF200521E22 /* README.txt in Resources */ = {isa = PBXBuildFile; fileRef = 957734821A14AEF100521E22 /* README.txt */; };
 		9577348E1A14B40200521E22 /* DropboxSDK.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9577348D1A14B40200521E22 /* DropboxSDK.framework */; };
 		9577348F1A14B40300521E22 /* DropboxSDK.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9577348D1A14B40200521E22 /* DropboxSDK.framework */; };
 		957734901A14B40300521E22 /* DropboxSDK.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9577348D1A14B40200521E22 /* DropboxSDK.framework */; };
@@ -989,7 +986,6 @@
 		95F9DE071B5CF00F00DA6E35 /* icon_conference@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 958A57A817C1EA1A00B71456 /* icon_conference@2x.png */; };
 		95F9DE081B5CF00F00DA6E35 /* icon_dictaphone.png in Resources */ = {isa = PBXBuildFile; fileRef = 958A57A917C1EA1A00B71456 /* icon_dictaphone.png */; };
 		95F9DE091B5CF00F00DA6E35 /* icon_dictaphone@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 958A57AA17C1EA1A00B71456 /* icon_dictaphone@2x.png */; };
-		95F9DE0A1B5CF00F00DA6E35 /* README.txt in Resources */ = {isa = PBXBuildFile; fileRef = 957734821A14AEF100521E22 /* README.txt */; };
 		95F9DE0B1B5CF00F00DA6E35 /* icon_dropbox.png in Resources */ = {isa = PBXBuildFile; fileRef = 958A57AB17C1EA1A00B71456 /* icon_dropbox.png */; };
 		95F9DE0C1B5CF00F00DA6E35 /* icon_dropbox@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 958A57AC17C1EA1A00B71456 /* icon_dropbox@2x.png */; };
 		95F9DE0D1B5CF00F00DA6E35 /* icon_facebook.png in Resources */ = {isa = PBXBuildFile; fileRef = 958A57AD17C1EA1A00B71456 /* icon_facebook.png */; };
@@ -1258,7 +1254,6 @@
 		95F9DF271B5D0A4800DA6E35 /* icon_conference@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 958A57A817C1EA1A00B71456 /* icon_conference@2x.png */; };
 		95F9DF281B5D0A4800DA6E35 /* icon_dictaphone.png in Resources */ = {isa = PBXBuildFile; fileRef = 958A57A917C1EA1A00B71456 /* icon_dictaphone.png */; };
 		95F9DF291B5D0A4800DA6E35 /* icon_dictaphone@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 958A57AA17C1EA1A00B71456 /* icon_dictaphone@2x.png */; };
-		95F9DF2A1B5D0A4800DA6E35 /* README.txt in Resources */ = {isa = PBXBuildFile; fileRef = 957734821A14AEF100521E22 /* README.txt */; };
 		95F9DF2B1B5D0A4800DA6E35 /* icon_dropbox.png in Resources */ = {isa = PBXBuildFile; fileRef = 958A57AB17C1EA1A00B71456 /* icon_dropbox.png */; };
 		95F9DF2C1B5D0A4800DA6E35 /* icon_dropbox@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 958A57AC17C1EA1A00B71456 /* icon_dropbox@2x.png */; };
 		95F9DF2D1B5D0A4800DA6E35 /* icon_facebook.png in Resources */ = {isa = PBXBuildFile; fileRef = 958A57AD17C1EA1A00B71456 /* icon_facebook.png */; };
@@ -1435,20 +1430,6 @@
 		95743FD41B8B1D5200B819DD /* Roboto-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Roboto-Medium.ttf"; sourceTree = "<group>"; };
 		95743FD51B8B1D5200B819DD /* Roboto-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Roboto-Regular.ttf"; sourceTree = "<group>"; };
 		95763A9A17C90EF4000CA478 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/Localizable.strings; sourceTree = "<group>"; };
-		957734751A14AEF100521E22 /* GADAdMobExtras.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GADAdMobExtras.h; sourceTree = "<group>"; };
-		957734761A14AEF100521E22 /* GADAdNetworkExtras.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GADAdNetworkExtras.h; sourceTree = "<group>"; };
-		957734771A14AEF100521E22 /* GADAdSize.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GADAdSize.h; sourceTree = "<group>"; };
-		957734781A14AEF100521E22 /* GADBannerView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GADBannerView.h; sourceTree = "<group>"; };
-		957734791A14AEF100521E22 /* GADBannerViewDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GADBannerViewDelegate.h; sourceTree = "<group>"; };
-		9577347A1A14AEF100521E22 /* GADInAppPurchase.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GADInAppPurchase.h; sourceTree = "<group>"; };
-		9577347B1A14AEF100521E22 /* GADInAppPurchaseDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GADInAppPurchaseDelegate.h; sourceTree = "<group>"; };
-		9577347C1A14AEF100521E22 /* GADInterstitial.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GADInterstitial.h; sourceTree = "<group>"; };
-		9577347D1A14AEF100521E22 /* GADInterstitialDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GADInterstitialDelegate.h; sourceTree = "<group>"; };
-		9577347E1A14AEF100521E22 /* GADModules.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GADModules.h; sourceTree = "<group>"; };
-		9577347F1A14AEF100521E22 /* GADRequest.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GADRequest.h; sourceTree = "<group>"; };
-		957734801A14AEF100521E22 /* GADRequestError.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GADRequestError.h; sourceTree = "<group>"; };
-		957734811A14AEF100521E22 /* libGoogleAdMobAds.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; path = libGoogleAdMobAds.a; sourceTree = "<group>"; };
-		957734821A14AEF100521E22 /* README.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = README.txt; sourceTree = "<group>"; };
 		9577348D1A14B40200521E22 /* DropboxSDK.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = DropboxSDK.framework; sourceTree = "<group>"; };
 		957734911A14B6B800521E22 /* EventKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = EventKit.framework; path = System/Library/Frameworks/EventKit.framework; sourceTree = SDKROOT; };
 		957734931A14B6C500521E22 /* CoreTelephony.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreTelephony.framework; path = System/Library/Frameworks/CoreTelephony.framework; sourceTree = SDKROOT; };
@@ -2051,32 +2032,9 @@
 			path = "BE ON AIR/Fonts";
 			sourceTree = SOURCE_ROOT;
 		};
-		957734611A14AEF100521E22 /* GoogleMobileAdsSdkiOS-6.12.2 */ = {
-			isa = PBXGroup;
-			children = (
-				957734751A14AEF100521E22 /* GADAdMobExtras.h */,
-				957734761A14AEF100521E22 /* GADAdNetworkExtras.h */,
-				957734771A14AEF100521E22 /* GADAdSize.h */,
-				957734781A14AEF100521E22 /* GADBannerView.h */,
-				957734791A14AEF100521E22 /* GADBannerViewDelegate.h */,
-				9577347A1A14AEF100521E22 /* GADInAppPurchase.h */,
-				9577347B1A14AEF100521E22 /* GADInAppPurchaseDelegate.h */,
-				9577347C1A14AEF100521E22 /* GADInterstitial.h */,
-				9577347D1A14AEF100521E22 /* GADInterstitialDelegate.h */,
-				9577347E1A14AEF100521E22 /* GADModules.h */,
-				9577347F1A14AEF100521E22 /* GADRequest.h */,
-				957734801A14AEF100521E22 /* GADRequestError.h */,
-				957734811A14AEF100521E22 /* libGoogleAdMobAds.a */,
-				957734821A14AEF100521E22 /* README.txt */,
-			);
-			name = "GoogleMobileAdsSdkiOS-6.12.2";
-			path = "../SDK/GoogleMobileAdsSdkiOS-6.12.2";
-			sourceTree = SOURCE_ROOT;
-		};
 		958A56ED17C1EA0900B71456 /* Shared */ = {
 			isa = PBXGroup;
 			children = (
-				957734611A14AEF100521E22 /* GoogleMobileAdsSdkiOS-6.12.2 */,
 				95FCA7C318082964009617DA /* NSData+MKBase64.h */,
 				95FCA7C418082964009617DA /* NSData+MKBase64.m */,
 				95FCA7BF1808269E009617DA /* Base64 */,
@@ -2714,7 +2672,6 @@
 				950F367F180FF69E00F7BEE2 /* icon_conference@2x.png in Resources */,
 				950F3680180FF69E00F7BEE2 /* icon_dictaphone.png in Resources */,
 				950F3681180FF69E00F7BEE2 /* icon_dictaphone@2x.png in Resources */,
-				957734881A14AEF200521E22 /* README.txt in Resources */,
 				950F3682180FF69E00F7BEE2 /* icon_dropbox.png in Resources */,
 				950F3683180FF69E00F7BEE2 /* icon_dropbox@2x.png in Resources */,
 				950F3684180FF69E00F7BEE2 /* icon_facebook.png in Resources */,
@@ -2912,7 +2869,6 @@
 				9531FAB917DEF3CD00941A5B /* icon_conference.png in Resources */,
 				9531FABA17DEF3CD00941A5B /* icon_conference@2x.png in Resources */,
 				9531FABB17DEF3CD00941A5B /* icon_dictaphone.png in Resources */,
-				957734871A14AEF200521E22 /* README.txt in Resources */,
 				9531FABC17DEF3CD00941A5B /* icon_dictaphone@2x.png in Resources */,
 				9531FABD17DEF3CD00941A5B /* icon_dropbox.png in Resources */,
 				9531FABE17DEF3CD00941A5B /* icon_dropbox@2x.png in Resources */,
@@ -3110,7 +3066,6 @@
 				958A584217C1EA1A00B71456 /* icon_conference@2x.png in Resources */,
 				958A584317C1EA1A00B71456 /* icon_dictaphone.png in Resources */,
 				958A584417C1EA1A00B71456 /* icon_dictaphone@2x.png in Resources */,
-				957734861A14AEF200521E22 /* README.txt in Resources */,
 				958A584517C1EA1A00B71456 /* icon_dropbox.png in Resources */,
 				958A584617C1EA1A00B71456 /* icon_dropbox@2x.png in Resources */,
 				958A584717C1EA1A00B71456 /* icon_facebook.png in Resources */,
@@ -3310,7 +3265,6 @@
 				95F9DE071B5CF00F00DA6E35 /* icon_conference@2x.png in Resources */,
 				95F9DE081B5CF00F00DA6E35 /* icon_dictaphone.png in Resources */,
 				95F9DE091B5CF00F00DA6E35 /* icon_dictaphone@2x.png in Resources */,
-				95F9DE0A1B5CF00F00DA6E35 /* README.txt in Resources */,
 				95F9DE0B1B5CF00F00DA6E35 /* icon_dropbox.png in Resources */,
 				95F9DE0C1B5CF00F00DA6E35 /* icon_dropbox@2x.png in Resources */,
 				95F9DE0D1B5CF00F00DA6E35 /* icon_facebook.png in Resources */,
@@ -3509,7 +3463,6 @@
 				95F9DF271B5D0A4800DA6E35 /* icon_conference@2x.png in Resources */,
 				95F9DF281B5D0A4800DA6E35 /* icon_dictaphone.png in Resources */,
 				95F9DF291B5D0A4800DA6E35 /* icon_dictaphone@2x.png in Resources */,
-				95F9DF2A1B5D0A4800DA6E35 /* README.txt in Resources */,
 				95F9DF2B1B5D0A4800DA6E35 /* icon_dropbox.png in Resources */,
 				95F9DF2C1B5D0A4800DA6E35 /* icon_dropbox@2x.png in Resources */,
 				95F9DF2D1B5D0A4800DA6E35 /* icon_facebook.png in Resources */,
