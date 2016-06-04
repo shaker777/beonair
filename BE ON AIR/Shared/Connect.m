@@ -338,6 +338,10 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
     }
     
     
+    // Info about version
+    [sessionSetupData setObject:[NSNumber numberWithInt:1] forKey:@"version"];
+    
+    
     
     [self printSetupInfo];
 
@@ -723,8 +727,14 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
             subStream= [[sessionSetupData objectForKey:@"subStream"] boolValue];
         }
         else {
-            //NSLog(@"messageReceived - RECIEVED SETUP: %@", newMessage);
+            NSLog(@"messageReceived - RECIEVED SETUP: %@", newMessage);
             sessionSetupData = [NSMutableDictionary dictionaryWithDictionary:newMessage];
+            if ([self checkAPIVersion] == YES) {
+                [self closeByUser];
+                [self showVersionWarning];
+                return;
+            };
+            
             subStream= [[newMessage objectForKey:@"subStream"] boolValue];
         }
         
@@ -751,6 +761,30 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
     
     
 }
+
+#pragma mark Check API version
+
+-(BOOL) checkAPIVersion {
+    BOOL res = NO;
+    NSNumber *v = [sessionSetupData objectForKey:@"version"];
+    if ([v integerValue] == 2) {
+        res = YES;
+    }
+    return res;
+}
+
+-(void) showVersionWarning {
+    UIAlertView* alert = [[UIAlertView alloc]
+                          initWithTitle:SMLocalizedString(@"Incompatible version", nil)
+                          message:SMLocalizedString(@"Please update the application",nil)
+                          delegate:self
+                          cancelButtonTitle:@"Ok"
+                          otherButtonTitles:nil];
+    alert.tag = 2222;
+    [alert show];
+}
+
+#pragma mark -
 
 -(void) openSecondtcpPort
 {

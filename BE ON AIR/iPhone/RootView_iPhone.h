@@ -17,13 +17,13 @@
 
 //#ifdef CN
 //#import <GoogleMobileAds>
-#import "GADBannerView.h"
-#import "GADRequest.h"
+//#import "GADBannerView.h"
+//#import "GADRequest.h"
 //#endif
 
 
 
-@interface RootView_iPhone : UIViewController <UITableViewDelegate,UINavigationBarDelegate, SettingsDelegate, FirstDelegate, GADBannerViewDelegate, UIAlertViewDelegate>
+@interface RootView_iPhone : UIViewController <UITableViewDelegate,UINavigationBarDelegate, SettingsDelegate, FirstDelegate, UIAlertViewDelegate>
 {
     IBOutlet UITableView *actionTable;
     IBOutlet CellRoot *cellRoot;
