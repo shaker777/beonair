@@ -176,7 +176,7 @@
     //[setupData setObject:[@"setup" dataUsingEncoding:NSUTF8StringEncoding] forKey:@"id"];
     [setupData setObject:[[UIDevice currentDevice].name dataUsingEncoding:NSUTF8StringEncoding] forKey:@"streamName"];
     [setupData setObject:[[NSString stringWithFormat:@"%@", @0] dataUsingEncoding:NSUTF8StringEncoding] forKey:@"localRecording"];
-    [setupData setObject:[[NSString stringWithFormat:@"%@", @1] dataUsingEncoding:NSUTF8StringEncoding] forKey:@"allowRecording"];
+    [setupData setObject:[[NSString stringWithFormat:@"%@", @0] dataUsingEncoding:NSUTF8StringEncoding] forKey:@"allowRecording"];
     [setupData setObject:[[NSString stringWithFormat:@"%@", @0] dataUsingEncoding:NSUTF8StringEncoding] forKey:@"accessByPasscode"];
     [setupData setObject:[[NSString stringWithFormat:@"%@", @1] dataUsingEncoding:NSUTF8StringEncoding] forKey:@"multicast"];
     if ([connection activePersonalHotspot] == YES) {

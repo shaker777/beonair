@@ -435,6 +435,7 @@ static OSStatus playbackCallback_Translate(void *inRefCon,
     myAudioFormat.mBytesPerFrame      = 1;
     */
     
+    /*
     // wav
     myAudioFormat.mSampleRate = 16000;
     myAudioFormat.mFormatID = kAudioFormatLinearPCM;
@@ -445,6 +446,17 @@ static OSStatus playbackCallback_Translate(void *inRefCon,
     myAudioFormat.mBitsPerChannel = 16;
     myAudioFormat.mReserved = 0;
     myAudioFormat.mFormatFlags = kAudioFormatFlagIsPacked | kAudioFormatFlagIsSignedInteger;
+    */
+    
+    myAudioFormat.mSampleRate			= 16000.00;
+    myAudioFormat.mFormatID			= kAudioFormatLinearPCM;
+    myAudioFormat.mFormatFlags		= kAudioFormatFlagIsSignedInteger | kAudioFormatFlagIsPacked;
+    myAudioFormat.mFramesPerPacket	= 1;
+    myAudioFormat.mChannelsPerFrame	= 1;
+    myAudioFormat.mBitsPerChannel		= 8;
+    myAudioFormat.mBytesPerPacket		= 1;
+    myAudioFormat.mBytesPerFrame		= 1;
+    
     
     ////NSLog(@"My audio format:");
     //[self printASBD:myAudioFormat];
@@ -454,7 +466,7 @@ static OSStatus playbackCallback_Translate(void *inRefCon,
     [self setupAudioSession];
     
     
-    int bufLenght = 4;
+    int bufLenght = 16;
     if ([[NSUserDefaults standardUserDefaults] objectForKey:@"buffer_size"]) {
         NSNumber *bufNum = [[NSUserDefaults standardUserDefaults] objectForKey:@"buffer_size"];
         bufLenght = [bufNum intValue];}

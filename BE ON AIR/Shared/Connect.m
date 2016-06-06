@@ -436,6 +436,8 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 // for server
 - (void) sendUdpData:(NSData *) audioData
 {
+    //NSLog(@"DATA SEND: %i", audioData.length);
+    
     // UNICAST MODE
     if (personalHotspotMode) {
         if ([connectedSockets count]>0) {
@@ -936,7 +938,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 // for client
 - (void) recieveUdpData:(NSData *) audioData
 {
-    
+   // NSLog(@"DATA RECIEVED: %i", audioData.length);
     if ([_mode isEqualToString:@"SPEAK"]) {
         // //NSLog(@"Audio recieved!");
     }
