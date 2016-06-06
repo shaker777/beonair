@@ -187,7 +187,7 @@
     [setupData setObject:[[NSString stringWithFormat:@"%@", @1] dataUsingEncoding:NSUTF8StringEncoding] forKey:@"corporate"];
 #endif
     
-    NSLog(@"setupData in LOAD: %@", setupData);
+    //NSLog(@"setupData in LOAD: %@", setupData);
     
 
     votingID = 0;
@@ -313,7 +313,7 @@
         case 1:
         {
             self.fromFile = YES;
-            [setupData setObject:[[NSString stringWithFormat:@"%i", 0] dataUsingEncoding:NSUTF8StringEncoding] forKey:@"localRecording"];
+            [setupData setObject:[[NSString stringWithFormat:@"%@", @0] dataUsingEncoding:NSUTF8StringEncoding] forKey:@"localRecording"];
             break;
         }
     }
@@ -447,7 +447,7 @@
     
     
 #ifdef CLIENT
-    BOOL corporate = [[NSString stringWithUTF8String:[[connection.sessionSetupData objectForKey:@"corporate"] bytes]] boolValue]
+    BOOL corporate = [[NSString stringWithUTF8String:[[connection.sessionSetupData objectForKey:@"corporate"] bytes]] boolValue];
      if (!corporate) {
          NSLog (@"IT'S NOT CORPORATE VERSION");
          [self updateServerList];
@@ -568,7 +568,7 @@
             }
             else {
                 [self showStoreAlert:SMLocalizedString(@"Access by passcode", nil)];
-                [setupData setObject:[[NSString stringWithFormat:@"%i", 0] dataUsingEncoding:NSUTF8StringEncoding] forKey:@"accessByPasscode"];
+                [setupData setObject:[[NSString stringWithFormat:@"%@", @0] dataUsingEncoding:NSUTF8StringEncoding] forKey:@"accessByPasscode"];
                 [speakSetupTable reloadData];
             }
             break;
@@ -1007,7 +1007,7 @@
     }
     if (textField.tag== 2) {
         if ([setupData objectForKey:@"passcode"]) {
-            textField.text = [setupData objectForKey:@"passcode"];
+            textField.text = [NSString stringWithUTF8String:[[setupData objectForKey:@"passcode"] bytes]];
         }
         else {
             textField.text = nil;
@@ -1056,16 +1056,16 @@
     if (currentTextField.tag == 1) {
         
         streamNameString = [self checkText:currentTextField.text];
-        [setupData setObject:streamNameString forKey:@"streamName"];
+        [setupData setObject:[streamNameString dataUsingEncoding:NSUTF8StringEncoding] forKey:@"streamName"];
         if (currentTextField.text == nil || currentTextField.text.length ==0) {
             
             if ([mode isEqualToString:@"VOICE_RECORDER"])
             {
-                [setupData setObject:SMLocalizedString(@"Recording", nil) forKey:@"streamName"];
+                [setupData setObject:[SMLocalizedString(@"Recording", nil) dataUsingEncoding:NSUTF8StringEncoding] forKey:@"streamName"];
                 streamNameString = SMLocalizedString(@"Recording", nil);
             }
             else {
-                [setupData setObject:[UIDevice currentDevice].name forKey:@"streamName"];
+                [setupData setObject:[[UIDevice currentDevice].name dataUsingEncoding:NSUTF8StringEncoding] forKey:@"streamName"];
                 streamNameString = [UIDevice currentDevice].name;
             }
         }
@@ -1089,9 +1089,9 @@
     // Substream name
     else if (currentTextField.tag == 4) {
         streamNameString = [self checkText:currentTextField.text];
-        [setupData setObject:streamNameString forKey:@"streamName"];
+        [setupData setObject:[streamNameString dataUsingEncoding:NSUTF8StringEncoding] forKey:@"streamName"];
         if (currentTextField.text == nil || currentTextField.text.length ==0) {
-            [setupData setObject:[UIDevice currentDevice].name forKey:@"streamName"];
+            [setupData setObject:[[UIDevice currentDevice].name dataUsingEncoding:NSUTF8StringEncoding] forKey:@"streamName"];
             streamNameString = [UIDevice currentDevice].name;
         }
     }

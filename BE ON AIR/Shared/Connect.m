@@ -999,7 +999,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     
     
     
-    NSLog(@"netServiceDidResolveAddress TXT dictionary: %@", txtDic);
+    //NSLog(@"netServiceDidResolveAddress TXT dictionary: %@", txtDic);
     
     for (id key in txtDic.allKeys) {
         NSLog(@"KEY: %@", key);
