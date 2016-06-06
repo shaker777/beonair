@@ -315,16 +315,16 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     [sessionSetupData setObject:[[NSString stringWithFormat:@"%i",[udpSocket_server localPort]] dataUsingEncoding:NSUTF8StringEncoding] forKey:@"udpPortAudio"];
     
     if ([_mode isEqualToString:@"TRANSLATE"]) {
-        [sessionSetupData setObject:[[NSString stringWithFormat:@"%i", 1] dataUsingEncoding:NSUTF8StringEncoding] forKey:@"subStream"];
+        [sessionSetupData setObject:[[NSString stringWithFormat:@"%@", @1] dataUsingEncoding:NSUTF8StringEncoding] forKey:@"subStream"];
     }
     
     
     // NET SERVICE
-    NSString * composedName = [NSString stringWithFormat:@"%@==%i", streamName, [udpSocket_server localPort]];
+    //NSString * composedName = [NSString stringWithFormat:@"%@==%i", streamName, [udpSocket_server localPort]];
     
     netService = [[NSNetService alloc] initWithDomain:@""
                                                  type:@"_beonair._tcp."
-                                                 name:composedName
+                                                 name:streamName
                                                  port:0];
     [netService scheduleInRunLoop:[NSRunLoop currentRunLoop] forMode:NSRunLoopCommonModes];
     
@@ -333,12 +333,12 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     [netService setDelegate:self];
     
     
-    NSLog(@"sessionSetupData in start: %@", sessionSetupData);
+    //NSLog(@"sessionSetupData in start: %@", sessionSetupData);
     
     NSDictionary *testTXT = [NSDictionary dictionaryWithDictionary:sessionSetupData];
     
     [netService setTXTRecordData:[NSNetService dataFromTXTRecordDictionary:testTXT]];
-    NSLog(@"Service TXT: %@", [netService TXTRecordData]);
+    //NSLog(@"Service TXT: %@", [netService TXTRecordData]);
     
     [netService publishWithOptions:NSNetServiceListenForConnections];
     
@@ -989,17 +989,12 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 {
     serverAddresses = [[sender addresses] mutableCopy];
     
-    NSString *portStringValue = [[sender.name componentsSeparatedByString:@"=="] objectAtIndex:1];
-    NSLog(@"Resolve Service: %@ with port: %@",sender.name, portStringValue);
+    //NSString *portStringValue = [[sender.name componentsSeparatedByString:@"=="] objectAtIndex:1];
+    //NSLog(@"Resolve Service: %@ with port: %@",sender.name, portStringValue);
     
     NSData* data = sender.TXTRecordData;
     NSDictionary* txtDic = [NSNetService dictionaryFromTXTRecordData:data];
-    
     sessionSetupData = [NSMutableDictionary dictionaryWithDictionary:txtDic];
-    
-    
-    
-    //NSLog(@"netServiceDidResolveAddress TXT dictionary: %@", txtDic);
     
     for (id key in txtDic.allKeys) {
         NSLog(@"KEY: %@", key);
@@ -1008,6 +1003,8 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
         NSLog(@"VALUE: %@", [NSString stringWithUTF8String:[value bytes]]);
     }
     
+    
+    NSString *portStringValue = [NSString stringWithUTF8String:[[sessionSetupData objectForKey:@"udpPortAudio"] bytes]];
     
     
     
