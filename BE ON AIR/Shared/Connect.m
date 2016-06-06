@@ -61,35 +61,35 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 
 
 /*
-// Production
-
-static NSString* KEY =
-@"MIOEowIKLAKCNQEAu8nYSXWp8X225IAf9dXhN3JBKwePBSGcZ1HnPt7oPMtjfKJ3\
-N5NlljiBqJGOSyRAq/+2TT+sdFgxjo8ZhCr5DRvqg9tpKHCMnjjJ2WmNvo+FjWSC\
-A1OaUYQ7SmZJ/xAnUx++2UP34wRG9KMPxt5chJYxiYIslzg0G72GlYGRSC1g+bz/\
-lHacroN5x3NNo9lPJvGonckNGBiwLXxOBa0+z7RlRgoM3CmNal0cv9elxWGKS6dV\
-CNRZPlP9IjR4EZ+Xlv5oCi9lmgU/rEiR2amzuS+5pbOpAikc9dj7ulE3TXVCUceN\
-NB2+ZiqGcislJp6rKV6m4j2SmgG9DuNqrULFNwIBAQABAoIBAEAD9eRM5Sr6pxmM\
-89gvpa/2cuq+W4YvSAb8p60KBfc7imWhaKycZaQJDUIupGg/KoC3wiihTSO4MOSd\
-KaChmZb7bj2W3Uk43ObPCxg/YF+Ww2tIyP1jUZb6USFor07w7cbran7cKbPM8HdS\
-4vzzLmzQWoC6zIKcWT8fo7JxodoNb+3jyKiQjLedNYSkJkKxp0BTrUlg9EsOoCk/\
-9BE3JKmBDpdrZs4sdI6Q+I35o/suCeE8tOCWRvXeUWfsmmBdClc9EKIdvOVIQigM\
-Cvb2rsuvbWa66vvQ0/Na56kRZBJmxZzevWniN6jC7mF762uvwxGq9Uvk9eDcAbuJ\
-HitUNcECgYEA8c1UG7+V7VTRyiQlEgC8JsDqmbOPFklnOLHQb55JAwO18aCAo9HJ\
-ympKB/svoShIo4QqZt3WU66LLKh2G8IcG9vhv/RmciVCe3ypfSY2eyfbhNKg/eiW\
-szKhgEr5WyPDWDjrYDcEU2EZ7sKioD2hAoPVFOqAYFXBnyXHLr6MWCECgYEAxtCb\
-AFwfecdgzBd6bjTY6Pxsrc0nHkJ/DqMNxMqoA3VM3Oa5xm8pir/AIT6ZIXgHKaNO\
-VnZPEx2eIJqVk1Agqpr/9yAgwmDGZMzDs/J1GluzDKjmq4bj/ZzdrgOhXcZz15tW\
-Oyreqa0uTa4noAO7xhRJMgCa7QMQG/2idx+OklcCgYBIjSM/cCy8GUcZL98vl6jc\
-t+WsWIQGW9/s0u2HkCa4ENT2uwHeJYQ2h83Otz+DS2MALRfL5aP5V9XKgIFvsr5c\
-XY1O2zYh6awZAT6ZniDKsxrar5g+lxsgiYCLzfMjtYdXYTy+kcNqgSgWy6+gBN3a\
-s1OsAvCh9xkxd1RcYjAaAQKBgQC9J+IhQITN52zoIPph+jPZz7hSz9qFBr0+HtJN\
-xoZ96896aKad7kt28CMLPjSRTFJ8QhyZVKy9QjOdT5Y590VtLFWWOOISLeL0KoGU\
-Jn1V26MJy3TUA13NgL7E/j08LEExBGDRoGMCyntAew7GRmcT+V7+jObZ000zZGh7\
-r/GEtwKBgFYV90keMZSRrLGwZxkg+JgHTdOGStZvg2thXa/3p3Xive+fawtPe6tE\
-S+SebpJJqeW3XRaAKfp5ShDEW4K7tSoLr+n5dbayUf+UGFJiExpxFkhQEniNvnYq\
-NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
-*/
+ // Production
+ 
+ static NSString* KEY =
+ @"MIOEowIKLAKCNQEAu8nYSXWp8X225IAf9dXhN3JBKwePBSGcZ1HnPt7oPMtjfKJ3\
+ N5NlljiBqJGOSyRAq/+2TT+sdFgxjo8ZhCr5DRvqg9tpKHCMnjjJ2WmNvo+FjWSC\
+ A1OaUYQ7SmZJ/xAnUx++2UP34wRG9KMPxt5chJYxiYIslzg0G72GlYGRSC1g+bz/\
+ lHacroN5x3NNo9lPJvGonckNGBiwLXxOBa0+z7RlRgoM3CmNal0cv9elxWGKS6dV\
+ CNRZPlP9IjR4EZ+Xlv5oCi9lmgU/rEiR2amzuS+5pbOpAikc9dj7ulE3TXVCUceN\
+ NB2+ZiqGcislJp6rKV6m4j2SmgG9DuNqrULFNwIBAQABAoIBAEAD9eRM5Sr6pxmM\
+ 89gvpa/2cuq+W4YvSAb8p60KBfc7imWhaKycZaQJDUIupGg/KoC3wiihTSO4MOSd\
+ KaChmZb7bj2W3Uk43ObPCxg/YF+Ww2tIyP1jUZb6USFor07w7cbran7cKbPM8HdS\
+ 4vzzLmzQWoC6zIKcWT8fo7JxodoNb+3jyKiQjLedNYSkJkKxp0BTrUlg9EsOoCk/\
+ 9BE3JKmBDpdrZs4sdI6Q+I35o/suCeE8tOCWRvXeUWfsmmBdClc9EKIdvOVIQigM\
+ Cvb2rsuvbWa66vvQ0/Na56kRZBJmxZzevWniN6jC7mF762uvwxGq9Uvk9eDcAbuJ\
+ HitUNcECgYEA8c1UG7+V7VTRyiQlEgC8JsDqmbOPFklnOLHQb55JAwO18aCAo9HJ\
+ ympKB/svoShIo4QqZt3WU66LLKh2G8IcG9vhv/RmciVCe3ypfSY2eyfbhNKg/eiW\
+ szKhgEr5WyPDWDjrYDcEU2EZ7sKioD2hAoPVFOqAYFXBnyXHLr6MWCECgYEAxtCb\
+ AFwfecdgzBd6bjTY6Pxsrc0nHkJ/DqMNxMqoA3VM3Oa5xm8pir/AIT6ZIXgHKaNO\
+ VnZPEx2eIJqVk1Agqpr/9yAgwmDGZMzDs/J1GluzDKjmq4bj/ZzdrgOhXcZz15tW\
+ Oyreqa0uTa4noAO7xhRJMgCa7QMQG/2idx+OklcCgYBIjSM/cCy8GUcZL98vl6jc\
+ t+WsWIQGW9/s0u2HkCa4ENT2uwHeJYQ2h83Otz+DS2MALRfL5aP5V9XKgIFvsr5c\
+ XY1O2zYh6awZAT6ZniDKsxrar5g+lxsgiYCLzfMjtYdXYTy+kcNqgSgWy6+gBN3a\
+ s1OsAvCh9xkxd1RcYjAaAQKBgQC9J+IhQITN52zoIPph+jPZz7hSz9qFBr0+HtJN\
+ xoZ96896aKad7kt28CMLPjSRTFJ8QhyZVKy9QjOdT5Y590VtLFWWOOISLeL0KoGU\
+ Jn1V26MJy3TUA13NgL7E/j08LEExBGDRoGMCyntAew7GRmcT+V7+jObZ000zZGh7\
+ r/GEtwKBgFYV90keMZSRrLGwZxkg+JgHTdOGStZvg2thXa/3p3Xive+fawtPe6tE\
+ S+SebpJJqeW3XRaAKfp5ShDEW4K7tSoLr+n5dbayUf+UGFJiExpxFkhQEniNvnYq\
+ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
+ */
 
 @implementation Connect
 @synthesize _mode, selectedStream, connectionDelegate, serverList, connectedSockets, connectStatus, receivedMessage, streamName, sessionSetupData, countPackets, restoreConnection, reconnectTimer, personalHotspotMode, receivedVotingData, onAir;
@@ -128,33 +128,33 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
 - (void)updateInterfaceWithReachability:(Reachability *)reach
 {
     NetworkStatus netStatus = [reach currentReachabilityStatus];
-        switch (netStatus)
-        {
-            case NotReachable:        {
-                NSLog(@"Access Not Available");
-                if ([self activePersonalHotspot]) {
-                    NSLog(@"HOTSPOT MODE");
-                    [self.connectionDelegate updateWiFiStatus:YES withName:nil];
-                }
-                else {
-                    [self.connectionDelegate updateWiFiStatus:NO withName:nil];
-                }
-                
-                
-                break;
+    switch (netStatus)
+    {
+        case NotReachable:        {
+            NSLog(@"Access Not Available");
+            if ([self activePersonalHotspot]) {
+                NSLog(@"HOTSPOT MODE");
+                [self.connectionDelegate updateWiFiStatus:YES withName:nil];
             }
-            case ReachableViaWWAN:        {
-                //NSLog(@"Reachable WWAN");
-                break;
+            else {
+                [self.connectionDelegate updateWiFiStatus:NO withName:nil];
             }
-            case ReachableViaWiFi:        {
-                //NSLog(@"Reachable WiFi: %@", self.currentWifiName);
-                [self.connectionDelegate updateWiFiStatus:YES withName:self.currentWifiName];
-                
-                
-                break;
-            }
+            
+            
+            break;
         }
+        case ReachableViaWWAN:        {
+            //NSLog(@"Reachable WWAN");
+            break;
+        }
+        case ReachableViaWiFi:        {
+            //NSLog(@"Reachable WiFi: %@", self.currentWifiName);
+            [self.connectionDelegate updateWiFiStatus:YES withName:self.currentWifiName];
+            
+            
+            break;
+        }
+    }
     
 }
 
@@ -240,21 +240,21 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
 -(void) printSetupInfo
 {
     /*
-    NSLog (@"Session setup:");
-    NSLog (@"Stream name: %@",[sessionSetupData objectForKey:@"streamName"]);
-    NSLog (@"LocalRecording: %@",[NSString stringWithFormat:@"%@",[NSNumber numberWithBool:[[sessionSetupData objectForKey:@"localRecording"] boolValue]]]);
-    NSLog (@"AllowRecording: %@",[NSString stringWithFormat:@"%@",[NSNumber numberWithBool:[[sessionSetupData objectForKey:@"allowRecording"] boolValue]]]);
-    NSLog (@"AccessByPasscode: %@",[NSString stringWithFormat:@"%@",[NSNumber numberWithBool:[[sessionSetupData objectForKey:@"accessByPasscode"] boolValue]]]);
-    NSLog (@"Passcode: %@",[sessionSetupData objectForKey:@"passcode"]);
-    NSLog (@"Multicast: %@",[NSString stringWithFormat:@"%@",[NSNumber numberWithBool:[[sessionSetupData objectForKey:@"multicast"] boolValue]]]);
-    NSLog (@"UDP port: %@",[NSString stringWithFormat:@"%@",[NSNumber numberWithInt:[[sessionSetupData objectForKey:@"udpPort"] integerValue]]]);
-    
-    NSLog (@"Substream: %@",[NSString stringWithFormat:@"%@",[NSNumber numberWithBool:[[sessionSetupData objectForKey:@"subStream"] boolValue]]]);
-    NSLog (@"Speaker host: %@",[sessionSetupData objectForKey:@"speakerHost"]);
-    NSLog (@"Speaker port: %@",[NSString stringWithFormat:@"%@",[NSNumber numberWithInt:[[sessionSetupData objectForKey:@"speakerPort"] integerValue]]]);
-    
-    NSLog (@"printSetupInfo UDP port: %@",[NSString stringWithFormat:@"%@",[NSNumber numberWithInt:[[sessionSetupData objectForKey:@"udpPort"] integerValue]]]);
-    */
+     NSLog (@"Session setup:");
+     NSLog (@"Stream name: %@",[sessionSetupData objectForKey:@"streamName"]);
+     NSLog (@"LocalRecording: %@",[NSString stringWithFormat:@"%@",[NSNumber numberWithBool:[[sessionSetupData objectForKey:@"localRecording"] boolValue]]]);
+     NSLog (@"AllowRecording: %@",[NSString stringWithFormat:@"%@",[NSNumber numberWithBool:[[sessionSetupData objectForKey:@"allowRecording"] boolValue]]]);
+     NSLog (@"AccessByPasscode: %@",[NSString stringWithFormat:@"%@",[NSNumber numberWithBool:[[sessionSetupData objectForKey:@"accessByPasscode"] boolValue]]]);
+     NSLog (@"Passcode: %@",[sessionSetupData objectForKey:@"passcode"]);
+     NSLog (@"Multicast: %@",[NSString stringWithFormat:@"%@",[NSNumber numberWithBool:[[sessionSetupData objectForKey:@"multicast"] boolValue]]]);
+     NSLog (@"UDP port: %@",[NSString stringWithFormat:@"%@",[NSNumber numberWithInt:[[sessionSetupData objectForKey:@"udpPort"] integerValue]]]);
+     
+     NSLog (@"Substream: %@",[NSString stringWithFormat:@"%@",[NSNumber numberWithBool:[[sessionSetupData objectForKey:@"subStream"] boolValue]]]);
+     NSLog (@"Speaker host: %@",[sessionSetupData objectForKey:@"speakerHost"]);
+     NSLog (@"Speaker port: %@",[NSString stringWithFormat:@"%@",[NSNumber numberWithInt:[[sessionSetupData objectForKey:@"speakerPort"] integerValue]]]);
+     
+     NSLog (@"printSetupInfo UDP port: %@",[NSString stringWithFormat:@"%@",[NSNumber numberWithInt:[[sessionSetupData objectForKey:@"udpPort"] integerValue]]]);
+     */
 }
 
 
@@ -266,42 +266,42 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
     NSError *err = nil;
     
     /*
-    tcpSocket_server = [[GCDAsyncSocket alloc] initWithDelegate:self delegateQueue:dispatch_get_main_queue()];
-    tcpSocket_server.delegate = self;
-    if (connectedSockets == nil) {
-        connectedSockets = [[NSMutableArray alloc] init];
-    }
-
+     tcpSocket_server = [[GCDAsyncSocket alloc] initWithDelegate:self delegateQueue:dispatch_get_main_queue()];
+     tcpSocket_server.delegate = self;
+     if (connectedSockets == nil) {
+     connectedSockets = [[NSMutableArray alloc] init];
+     }
+     
+     
+     
+     NSString *strName = [[NSUserDefaults standardUserDefaults] objectForKey:@"lastStreamName"];
+     if ([streamName isEqualToString:strName]) {
+     self.tcpPort = [[[NSUserDefaults standardUserDefaults] objectForKey:@"tcpPort"] integerValue];
+     }
+     
+     
+     //NSLog(@"AcceptOnPort: -> %hu", self.tcpPort);
+     if (![tcpSocket_server acceptOnPort:self.tcpPort error:&err])
+     {
+     [tcpSocket_server acceptOnPort:0 error:&err];
+     }
+     
+     self.tcpPort = [tcpSocket_server localPort];
+     //NSLog(@"Final port: -> %hu", self.tcpPort);
+     
+     if (self.tcpPort !=0) {
+     [[NSUserDefaults standardUserDefaults] setObject:[NSNumber numberWithInteger:self.tcpPort ]forKey:@"tcpPort"];
+     [[NSUserDefaults standardUserDefaults] synchronize];
+     }
+     
+     [tcpSocket_server performBlock:^{
+     [tcpSocket_server enableBackgroundingOnSocket];
+     }];
+     
+     [tcpSocket_server setAutoDisconnectOnClosedReadStream:YES];
+     */
     
     
-    NSString *strName = [[NSUserDefaults standardUserDefaults] objectForKey:@"lastStreamName"];
-    if ([streamName isEqualToString:strName]) {
-        self.tcpPort = [[[NSUserDefaults standardUserDefaults] objectForKey:@"tcpPort"] integerValue];
-    }
-    
-    
-    //NSLog(@"AcceptOnPort: -> %hu", self.tcpPort);
-    if (![tcpSocket_server acceptOnPort:self.tcpPort error:&err])
-    {
-        [tcpSocket_server acceptOnPort:0 error:&err];
-    }
-    
-    self.tcpPort = [tcpSocket_server localPort];
-    //NSLog(@"Final port: -> %hu", self.tcpPort);
-    
-    if (self.tcpPort !=0) {
-        [[NSUserDefaults standardUserDefaults] setObject:[NSNumber numberWithInteger:self.tcpPort ]forKey:@"tcpPort"];
-        [[NSUserDefaults standardUserDefaults] synchronize];
-    }
-    
-    [tcpSocket_server performBlock:^{
-        [tcpSocket_server enableBackgroundingOnSocket];
-    }];
-    
-    [tcpSocket_server setAutoDisconnectOnClosedReadStream:YES];
-    */
-    
-
     //NSLog(@"Server started on host %@ port: %hu", [self localWiFiIPAddress],[tcpSocket_server localPort]);
     
     //==========  OPEN UDP SOCKET ============
@@ -310,6 +310,12 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
     [udpSocket_server bindToPort:0 error:&err];
     if (!personalHotspotMode) {
         [udpSocket_server enableBroadcast:YES error:&err];
+    }
+    
+    [sessionSetupData setObject:[NSNumber numberWithInt:[udpSocket_server localPort]] forKey:@"udpPort"];
+    
+    if ([_mode isEqualToString:@"TRANSLATE"]) {
+        [sessionSetupData setObject:[NSNumber numberWithBool:YES] forKey:@"subStream"];
     }
     
     
@@ -321,29 +327,40 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
                                                  name:composedName
                                                  port:0];
     [netService scheduleInRunLoop:[NSRunLoop currentRunLoop] forMode:NSRunLoopCommonModes];
-    [netService publishWithOptions:NSNetServiceListenForConnections];
+    
+    
+    
     [netService setDelegate:self];
+    
+    
+    NSLog(@"sessionSetupData in start: %@", sessionSetupData);
+    
+    NSDictionary *testTXT = [NSDictionary dictionaryWithDictionary:sessionSetupData];
+    
+    [netService setTXTRecordData:[NSNetService dataFromTXTRecordDictionary:testTXT]];
+    NSLog(@"Service TXT: %@", [netService TXTRecordData]);
+    
+    [netService publishWithOptions:NSNetServiceListenForConnections];
+    
+    
+    
     //-------------
     
     
     /*
-    [sessionSetupData setObject:[NSNumber numberWithInt:[udpSocket_server localPort]] forKey:@"udpPort"];
-    
-    if ([_mode isEqualToString:@"TRANSLATE"]) {
-        [sessionSetupData setObject:[NSNumber numberWithBool:YES] forKey:@"subStream"];
-    }
-    if ([_mode isEqualToString:@"SPEAK"]) {
-        NSString *speakerHost = [self localWiFiIPAddress];
-        int speakerPort = [tcpSocket_server localPort];
-        if (speakerHost != nil) {
-            [sessionSetupData setObject:speakerHost forKey:@"speakerHost"];
-        }
-        else {
-            [sessionSetupData setObject:@"172.20.10.1" forKey:@"speakerHost"];
-        }
-        [sessionSetupData setObject:[NSNumber numberWithInt:speakerPort] forKey:@"speakerPort"];
-    }
-    */
+     
+     if ([_mode isEqualToString:@"SPEAK"]) {
+     NSString *speakerHost = [self localWiFiIPAddress];
+     int speakerPort = [tcpSocket_server localPort];
+     if (speakerHost != nil) {
+     [sessionSetupData setObject:speakerHost forKey:@"speakerHost"];
+     }
+     else {
+     [sessionSetupData setObject:@"172.20.10.1" forKey:@"speakerHost"];
+     }
+     [sessionSetupData setObject:[NSNumber numberWithInt:speakerPort] forKey:@"speakerPort"];
+     }
+     */
     
     
     
@@ -354,7 +371,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
     
     [self monitorOnAirStatus];
     [self registerForAudioObjectNotifications];
-
+    
 }
 
 - (void) stopServer
@@ -362,22 +379,22 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
     [udpSocket_server closeAfterSending];
     [serverService stop];
     /*
-    [tcpSocket_server disconnect];
-    
-    NSUInteger i;
-    for (i = 0; i < [connectedSockets count]; i++)
-    {
-        [[connectedSockets objectAtIndex:i] disconnect];
-    }
-    [connectedSockets removeAllObjects];
-    connectedSockets = nil;
+     [tcpSocket_server disconnect];
+     
+     NSUInteger i;
+     for (i = 0; i < [connectedSockets count]; i++)
+     {
+     [[connectedSockets objectAtIndex:i] disconnect];
+     }
+     [connectedSockets removeAllObjects];
+     connectedSockets = nil;
      */
     if (netService) {
-		//NSLog(@"NetService: stop");
-		[netService stop];
-		[netService removeFromRunLoop:[NSRunLoop currentRunLoop] forMode:NSRunLoopCommonModes];
-		netService = nil;
-	}
+        //NSLog(@"NetService: stop");
+        [netService stop];
+        [netService removeFromRunLoop:[NSRunLoop currentRunLoop] forMode:NSRunLoopCommonModes];
+        netService = nil;
+    }
 }
 
 -(void) restartNetService
@@ -442,15 +459,17 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
 // for server
 - (void)netServiceDidPublish:(NSNetService *)ns
 {
-	NSLog(@"Service published: domain(%@) type(%@) name(%@) port(%i)", [ns domain], [ns type], [ns name], (int)[ns port]);
+    NSLog(@"Service published: domain(%@) type(%@) name(%@) port(%i)", [ns domain], [ns type], [ns name], (int)[ns port]);
     
-   // [self printSetupInfo];
+    //NSLog(@"Service TXT: %@", [netService TXTRecordData]);
+    
+    // [self printSetupInfo];
 }
 
 - (void)netServiceDidStop:(NSNetService *)ns
 {
     NSLog(@"Service stoped: domain(%@) type(%@) name(%@) port(%i)", [ns domain], [ns type], [ns name], (int)[ns port]);
-
+    
 }
 
 
@@ -470,7 +489,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
     NSLog(@"Diconnect from server: %@ with error: %@", sock, err.localizedDescription);
     
     if ([_mode isEqualToString:@"LISTEN"]) {
-       //
+        //
     }
     
     if ([_mode isEqualToString:@"SPEAK"] || [_mode isEqualToString:@"TRANSLATE"]) {
@@ -497,11 +516,11 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
     }
     
     // Send session setup to client
-
+    
     NSMutableDictionary *dictionaryToSend = sessionSetupData;
     NSString *terminatorString = @"\r\n";
     
-//#warning HERE JSON LOGIC
+    //#warning HERE JSON LOGIC
     NSError *error;
     NSData *jsonData = [NSJSONSerialization dataWithJSONObject:dictionaryToSend
                                                        options:NSJSONWritingPrettyPrinted // Pass 0 if you don't care about the readability of the generated string
@@ -511,25 +530,25 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
         NSLog(@"Got an error: %@", error);
     } else {
         NSString *jsonString = [[NSString alloc] initWithData:jsonData encoding:NSUTF8StringEncoding];
-    
-
-    NSString* encryptedString = [jsonString encryptWithKey:KEY];
-    NSString* stringToSend = [NSString stringWithFormat:@"%@%@",encryptedString, terminatorString];
-    NSData* messageData = [stringToSend dataUsingEncoding:NSUTF8StringEncoding];
-    
-    [newSocket writeData:messageData withTimeout:-1 tag:0];
-    [newSocket readDataToData:[GCDAsyncSocket CRLFData] withTimeout:-1.0 tag:0];
-    
+        
+        
+        NSString* encryptedString = [jsonString encryptWithKey:KEY];
+        NSString* stringToSend = [NSString stringWithFormat:@"%@%@",encryptedString, terminatorString];
+        NSData* messageData = [stringToSend dataUsingEncoding:NSUTF8StringEncoding];
+        
+        [newSocket writeData:messageData withTimeout:-1 tag:0];
+        [newSocket readDataToData:[GCDAsyncSocket CRLFData] withTimeout:-1.0 tag:0];
+        
     }
 }
 
 #pragma mark UDP Socket delegate for server
 
- - (void)udpSocket:(GCDAsyncUdpSocket *)sock didSendDataWithTag:(long)tag
- {
-     
+- (void)udpSocket:(GCDAsyncUdpSocket *)sock didSendDataWithTag:(long)tag
+{
+    
 }
- 
+
 
 
 #pragma mark -
@@ -537,7 +556,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
 
 - (void) startBrowser;
 {
-
+    
     personalHotspotMode = [self activePersonalHotspot];
     
     serverList = [[NSMutableArray alloc] init];
@@ -571,12 +590,12 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
                 serverService = [serverList objectAtIndex:i];
                 //NSLog(@"Check Service: %@", [serverService name]);
                 if ([[serverService name] isEqualToString:[currentServerService name]])
-                    {
-                        currentServerService = serverService;
-                        [currentServerService setDelegate:self];
-                        [currentServerService resolveWithTimeout:5.0];
-                        
-                    }
+                {
+                    currentServerService = serverService;
+                    [currentServerService setDelegate:self];
+                    [currentServerService resolveWithTimeout:5.0];
+                    
+                }
             }
             
         }
@@ -592,11 +611,11 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
     
     uint16_t udpPort = [[sessionSetupData objectForKey:@"udpPort"] integerValue];
     if (![udpSocket_client bindToPort:udpPort error:&error])
-        {
-            NSLog(@"Error binding to port: %@", error);
-            return;
-        }
-
+    {
+        NSLog(@"Error binding to port: %@", error);
+        return;
+    }
+    
     // MULTICAST MODE
     if (!personalHotspotMode) {
         if(![udpSocket_client joinMulticastGroup:kBroadcastHost error:&error]){
@@ -604,12 +623,12 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
             return;
         }
     }
-      
+    
     if (![udpSocket_client beginReceiving:&error])
-        {
-            //NSLog(@"Error receiving: %@", error);
-            return;
-        }
+    {
+        //NSLog(@"Error receiving: %@", error);
+        return;
+    }
     
     if ([_mode isEqualToString:@"TRANSLATE"]) {
         [self startServer];
@@ -716,23 +735,23 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
     } else {
         NSString *jsonString = [[NSString alloc] initWithData:jsonData encoding:NSUTF8StringEncoding];
         
- 
-    
-    //json encryption
-    NSString* encryptedString = [jsonString encryptWithKey:KEY];
-    NSString* stringToSend = [NSString stringWithFormat:@"%@%@",encryptedString, terminatorString];
-    
-    //NSLog(@"Message sended:%@",stringToSend);
-    //NSLog(@"Lenght:%i",stringToSend.length);
-    
-    NSData* messageData = [stringToSend dataUsingEncoding:NSUTF8StringEncoding];
-    
-    if (tcpSocket_client_second != nil){
-        [tcpSocket_client_second writeData:messageData withTimeout:-1 tag:0];
-    }
-    else {
-        [tcpSocket_client writeData:messageData withTimeout:-1 tag:0];
-    }
+        
+        
+        //json encryption
+        NSString* encryptedString = [jsonString encryptWithKey:KEY];
+        NSString* stringToSend = [NSString stringWithFormat:@"%@%@",encryptedString, terminatorString];
+        
+        //NSLog(@"Message sended:%@",stringToSend);
+        //NSLog(@"Lenght:%i",stringToSend.length);
+        
+        NSData* messageData = [stringToSend dataUsingEncoding:NSUTF8StringEncoding];
+        
+        if (tcpSocket_client_second != nil){
+            [tcpSocket_client_second writeData:messageData withTimeout:-1 tag:0];
+        }
+        else {
+            [tcpSocket_client writeData:messageData withTimeout:-1 tag:0];
+        }
     }
 }
 
@@ -808,10 +827,10 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
 -(void) openSecondtcpPort
 {
     if (tcpSocket_client_second == nil)
-	{
+    {
         tcpSocket_client_second = [[GCDAsyncSocket alloc] initWithDelegate:self delegateQueue:dispatch_get_main_queue()];
         tcpSocket_client_second.delegate = self;
-		BOOL done = NO;
+        BOOL done = NO;
         
         CustomAlertView* alert = [[CustomAlertView alloc] initWithTitle:SMLocalizedString(@"No connection",nil)
                                                                 message:SMLocalizedString(@"Unable connect to the stream", nil)
@@ -838,7 +857,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
         {
             [alert show];
         }
-	}
+    }
 }
 
 #pragma mark For voting
@@ -847,7 +866,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
 {
     NSDictionary *dictionaryToSend = newVotingData;
     NSString *terminatorString = @"\r\n";
-
+    
     NSError *error;
     NSData *jsonData = [NSJSONSerialization dataWithJSONObject:dictionaryToSend
                                                        options:NSJSONWritingPrettyPrinted // Pass 0 if you don't care about the readability of the generated string
@@ -858,18 +877,18 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
     } else {
         NSString *jsonString = [[NSString alloc] initWithData:jsonData encoding:NSUTF8StringEncoding];
         
-
-    
-    NSString* encryptedString = [jsonString encryptWithKey:KEY];
-    NSString* stringToSend = [NSString stringWithFormat:@"%@%@",encryptedString, terminatorString];
-    ////NSLog(@"Voting data sended: %@",stringToSend);
-    NSData* votingData = [stringToSend dataUsingEncoding:NSUTF8StringEncoding];
-    ////NSLog(@"Voting data JSON string: %@", stringToSend);
-    for (int i = 0; i < [connectedSockets count]; i++)
-    {
-        [[connectedSockets objectAtIndex:i] writeData:votingData withTimeout:-1 tag:0];
-
-    }
+        
+        
+        NSString* encryptedString = [jsonString encryptWithKey:KEY];
+        NSString* stringToSend = [NSString stringWithFormat:@"%@%@",encryptedString, terminatorString];
+        ////NSLog(@"Voting data sended: %@",stringToSend);
+        NSData* votingData = [stringToSend dataUsingEncoding:NSUTF8StringEncoding];
+        ////NSLog(@"Voting data JSON string: %@", stringToSend);
+        for (int i = 0; i < [connectedSockets count]; i++)
+        {
+            [[connectedSockets objectAtIndex:i] writeData:votingData withTimeout:-1 tag:0];
+            
+        }
     }
 }
 
@@ -888,19 +907,19 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
     } else {
         NSString *jsonString = [[NSString alloc] initWithData:jsonData encoding:NSUTF8StringEncoding];
         
-
-    
-    NSString* encryptedString = [jsonString encryptWithKey:KEY];
-    NSString* stringToSend = [NSString stringWithFormat:@"%@%@",encryptedString, terminatorString];
-   // //NSLog(@"Answer sended: %@",stringToSend);
-    NSData* answerData = [stringToSend dataUsingEncoding:NSUTF8StringEncoding];
-    ////NSLog(@"Voting answer JSON string: %@", stringToSend);
-    if ([_mode isEqualToString:@"LISTEN"] && [[sessionSetupData objectForKey:@"subStream"] boolValue] == YES) {
-        [tcpSocket_client_second writeData:answerData withTimeout:-1 tag:0];
-    }
-    else {
-        [tcpSocket_client writeData:answerData withTimeout:-1 tag:0];
-    }
+        
+        
+        NSString* encryptedString = [jsonString encryptWithKey:KEY];
+        NSString* stringToSend = [NSString stringWithFormat:@"%@%@",encryptedString, terminatorString];
+        // //NSLog(@"Answer sended: %@",stringToSend);
+        NSData* answerData = [stringToSend dataUsingEncoding:NSUTF8StringEncoding];
+        ////NSLog(@"Voting answer JSON string: %@", stringToSend);
+        if ([_mode isEqualToString:@"LISTEN"] && [[sessionSetupData objectForKey:@"subStream"] boolValue] == YES) {
+            [tcpSocket_client_second writeData:answerData withTimeout:-1 tag:0];
+        }
+        else {
+            [tcpSocket_client writeData:answerData withTimeout:-1 tag:0];
+        }
     }
 }
 
@@ -909,9 +928,9 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
 // for client
 - (void) recieveUdpData:(NSData *) audioData
 {
-
+    
     if ([_mode isEqualToString:@"SPEAK"]) {
-       // //NSLog(@"Audio recieved!");
+        // //NSLog(@"Audio recieved!");
     }
     else {
         [connectionDelegate recieveUdpData:audioData];
@@ -942,7 +961,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
          didRemoveService:(NSNetService *)net_Service
                moreComing:(BOOL)moreServicesComing
 {
-	//NSLog(@"Did Remove Service: %@", [net_Service name]);
+    //NSLog(@"Did Remove Service: %@", [net_Service name]);
     
     if (connected && [[net_Service name] isEqualToString:[currentServerService name]]) {
         connectStatus = NO;
@@ -961,22 +980,32 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
 - (void)netServiceDidResolveAddress:(NSNetService *)sender
 {
     serverAddresses = [[sender addresses] mutableCopy];
-
+    
     NSString *portStringValue = [[sender.name componentsSeparatedByString:@"=="] objectAtIndex:1];
     NSLog(@"Resolve Service: %@ with port: %@",sender.name, portStringValue);
+    
+    NSData* data = sender.TXTRecordData;
+    NSDictionary* txtDic = [NSNetService dictionaryFromTXTRecordData:data];
+    NSLog(@"netServiceDidResolveAddress TXT dictionary: %@", txtDic);
+    
+    for (id value in txtDic.allValues) {
+        NSLog(@"VALUE: %@", [NSString stringWithUTF8String:[value bytes]]);
+    }
+    
+    
     
     [self openUDPwithPort:portStringValue];
     
     [connectionDelegate setupSession];
     
     /*
-	if (tcpSocket_client == nil)
-	{
-        tcpSocket_client = [[GCDAsyncSocket alloc] initWithDelegate:self delegateQueue:dispatch_get_main_queue()];
-        tcpSocket_client.delegate = self;
-		
-		[self connectToAddress];
-	}
+     if (tcpSocket_client == nil)
+     {
+     tcpSocket_client = [[GCDAsyncSocket alloc] initWithDelegate:self delegateQueue:dispatch_get_main_queue()];
+     tcpSocket_client.delegate = self;
+     
+     [self connectToAddress];
+     }
      */
 }
 
@@ -987,6 +1016,16 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
     [self connect];
 }
 
+- (void) netService:(NSNetService *)sender didUpdateTXTRecordData:(NSData *)data
+{
+    NSLog(@"didUpdateTXTRecordData: %@", data);
+    
+    //NSData* data = peerService.TXTRecordData;
+    NSDictionary* txtDic = [NSNetService dictionaryFromTXTRecordData:data];
+    NSLog(@"didUpdateTXTRecordData dictionary: %@", txtDic);
+    //[[NSNotificationCenter defaultCenter] postNotificationName:BonjourBuddyPeersChangedNotification object:nil];
+}
+
 
 // for client
 - (void)connectToAddress
@@ -995,8 +1034,8 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
         return;
     }
     
-	BOOL done = NO;
-	
+    BOOL done = NO;
+    
     NSData *addr;
     addr = [serverAddresses objectAtIndex:0];
     //NSLog(@"server Address: %@", addr);
@@ -1021,12 +1060,12 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
 // for client
 - (void)socket:(GCDAsyncSocket *)sock didConnectToHost:(NSString *)host port:(UInt16)port
 {
-	//NSLog(@"Socket:DidConnectToHost: %@ Port: %hu", host, port);
+    //NSLog(@"Socket:DidConnectToHost: %@ Port: %hu", host, port);
     
     [tcpSocket_client performBlock:^{
         [tcpSocket_client enableBackgroundingOnSocket];
     }];
-	connected = YES;
+    connected = YES;
     
     if (subStream == YES) {
         [tcpSocket_client_second performBlock:^{
@@ -1040,7 +1079,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
 // for client and server
 - (void)socket:(GCDAsyncSocket *)sock didReadData:(NSData *)data withTag:(long)tag
 {
-
+    
     NSString *recievedDataString = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
     NSString* decryptedString = [recievedDataString decryptWithKey:KEY];
     NSData* decryptedStringData = [decryptedString dataUsingEncoding:NSUTF8StringEncoding];

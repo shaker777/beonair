@@ -423,6 +423,7 @@ static OSStatus playbackCallback_Translate(void *inRefCon,
     outputFilePos = 0;
     cancel = NO;
 
+    /*
     // ALaw
     myAudioFormat.mSampleRate         = 10000;
     myAudioFormat.mFormatID           = kAudioFormatALaw;
@@ -432,6 +433,18 @@ static OSStatus playbackCallback_Translate(void *inRefCon,
     myAudioFormat.mBitsPerChannel     = 8;
     myAudioFormat.mBytesPerPacket     = 1;
     myAudioFormat.mBytesPerFrame      = 1;
+    */
+    
+    // wav
+    myAudioFormat.mSampleRate = 16000;
+    myAudioFormat.mFormatID = kAudioFormatLinearPCM;
+    myAudioFormat.mFramesPerPacket = 1;
+    myAudioFormat.mChannelsPerFrame = 1;
+    myAudioFormat.mBytesPerFrame = myAudioFormat.mChannelsPerFrame * sizeof(short);
+    myAudioFormat.mBytesPerPacket = myAudioFormat.mChannelsPerFrame * sizeof(short);
+    myAudioFormat.mBitsPerChannel = 16;
+    myAudioFormat.mReserved = 0;
+    myAudioFormat.mFormatFlags = kAudioFormatFlagIsPacked | kAudioFormatFlagIsSignedInteger;
     
     ////NSLog(@"My audio format:");
     //[self printASBD:myAudioFormat];
