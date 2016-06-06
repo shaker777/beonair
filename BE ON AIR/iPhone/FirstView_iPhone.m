@@ -171,24 +171,26 @@
     setupData = [[NSMutableDictionary alloc] init];
     sessionSetupData = [[NSMutableDictionary alloc] init];
     
-    [setupData setObject:@"setup" forKey:@"id"];
-    [setupData setObject:[UIDevice currentDevice].name forKey:@"streamName"];
-    [setupData setObject:[NSNumber numberWithBool:NO] forKey:@"localRecording"];
-    [setupData setObject:[NSNumber numberWithBool:YES] forKey:@"allowRecording"];
-    [setupData setObject:[NSNumber numberWithBool:NO] forKey:@"accessByPasscode"];
-    [setupData setObject:[NSNumber numberWithBool:![connection activePersonalHotspot]] forKey:@"multicast"];
-    [setupData setObject:[NSNumber numberWithInt:12345] forKey:@"udpPort"];
     
-    [setupData setObject:[NSNumber numberWithBool:NO] forKey:@"subStream"];
-    [setupData setObject:@"" forKey:@"speakerHost"];
-    [setupData setObject:[NSNumber numberWithInt:0] forKey:@"speakerPort"];
     
-    votingID = 0;
-    
-    [setupData setObject:[NSNumber numberWithBool:NO] forKey:@"corporate"];
+    [setupData setObject:[@"setup" dataUsingEncoding:NSUTF8StringEncoding] forKey:@"id"];
+    [setupData setObject:[[UIDevice currentDevice].name dataUsingEncoding:NSUTF8StringEncoding] forKey:@"streamName"];
+    [setupData setObject:[[NSString stringWithFormat:@"%@", @0] dataUsingEncoding:NSUTF8StringEncoding] forKey:@"localRecording"];
+    [setupData setObject:[[NSString stringWithFormat:@"%@", @1] dataUsingEncoding:NSUTF8StringEncoding] forKey:@"allowRecording"];
+    [setupData setObject:[[NSString stringWithFormat:@"%@", @0] dataUsingEncoding:NSUTF8StringEncoding] forKey:@"accessByPasscode"];
+    [setupData setObject:[[NSString stringWithFormat:@"%@", @1] dataUsingEncoding:NSUTF8StringEncoding] forKey:@"multicast"];
+    if ([connection activePersonalHotspot] == YES) {
+        [setupData setObject:[[NSString stringWithFormat:@"%@", @0] dataUsingEncoding:NSUTF8StringEncoding] forKey:@"multicast"];}
+    [setupData setObject:[[NSString stringWithFormat:@"%@", @0] dataUsingEncoding:NSUTF8StringEncoding] forKey:@"subStream"];
+    [setupData setObject:[[NSString stringWithFormat:@"%@", @0] dataUsingEncoding:NSUTF8StringEncoding] forKey:@"corporate"];
 #ifdef CORPORATE
-    [setupData setObject:[NSNumber numberWithBool:YES] forKey:@"corporate"];
+    [setupData setObject:[[NSString stringWithFormat:@"%@", @1] dataUsingEncoding:NSUTF8StringEncoding] forKey:@"corporate"];
 #endif
+    
+    NSLog(@"setupData in LOAD: %@", setupData);
+    
+
+    votingID = 0;
     
     wifiname =[connection currentWifiName];
     
@@ -311,7 +313,7 @@
         case 1:
         {
             self.fromFile = YES;
-            [setupData setObject:[NSNumber numberWithBool:NO]  forKey:@"localRecording"];
+            [setupData setObject:[[NSString stringWithFormat:@"%i", 0] dataUsingEncoding:NSUTF8StringEncoding] forKey:@"localRecording"];
             break;
         }
     }
@@ -406,7 +408,7 @@
 
 -(void) checkPassword
 {
-    if ([passwordField.text isEqualToString:[sessionSetupData objectForKey:@"passcode"]]) {
+    if ([passwordField.text isEqualToString:[NSString stringWithUTF8String:[[setupData objectForKey:@"passcode"] bytes]]]) {
         passwordField.text = nil;
         warningLabel.hidden = YES;
         connection.activeSession = YES;
@@ -429,7 +431,7 @@
 - (void) setupSession
 {
     [self.hud hide:YES afterDelay:0];
-    
+ /*
     if (!connection.activeSession) {
         connection.activeSession = YES;
         UINavigationController *navigationController = [[UINavigationController alloc] initWithRootViewController:secondViewController];
@@ -439,11 +441,13 @@
         
         [self presentViewController:navigationController animated:YES completion:nil];
     }
-
+*/
     
-    /*
+    
+    
+    
 #ifdef CLIENT
-     BOOL corporate = [[connection.sessionSetupData objectForKey:@"corporate"] boolValue] ;
+    BOOL corporate = [[NSString stringWithUTF8String:[[connection.sessionSetupData objectForKey:@"corporate"] bytes]] boolValue]
      if (!corporate) {
          NSLog (@"IT'S NOT CORPORATE VERSION");
          [self updateServerList];
@@ -462,13 +466,13 @@
      
 #endif
      
-     
     
     sessionSetupData = [NSMutableDictionary dictionaryWithDictionary:connection.sessionSetupData];
-    [sessionSetupData setObject:[NSNumber numberWithBool:listenLiveLocalRecording] forKey:@"localRecording"];
+    [sessionSetupData setObject:[[NSString stringWithFormat:@"%i", listenLiveLocalRecording] dataUsingEncoding:NSUTF8StringEncoding] forKey:@"localRecording"];
     secondViewController.sessionSetupData = sessionSetupData;
     
-    if ([[sessionSetupData objectForKey:@"accessByPasscode"] boolValue]) {
+    
+    if ([[NSString stringWithUTF8String:[[sessionSetupData objectForKey:@"accessByPasscode"] bytes]] boolValue]) {
         [self showPasswordView];
     }
     else {
@@ -483,7 +487,7 @@
         [self presentViewController:navigationController animated:YES completion:nil];
         }
     }
-    */
+    
 }
 
 - (IBAction) switchAction:(id)sender
@@ -502,13 +506,14 @@
             else {
             if ([[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.speakerpack"] == YES ||
                 [[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.fullversion"] == YES) {
-                    myBool = [[setupData objectForKey:@"localRecording"] boolValue];
-                    [setupData setObject:[NSNumber numberWithBool:!myBool] forKey:@"localRecording"];
+                    myBool = [[NSString stringWithUTF8String:[[setupData objectForKey:@"localRecording"] bytes]] boolValue];
+                
+                [setupData setObject:[[NSString stringWithFormat:@"%i", !myBool] dataUsingEncoding:NSUTF8StringEncoding] forKey:@"localRecording"];
                     //NSLog (@"LocalRecording: %@",[NSString stringWithFormat:@"%@",[NSNumber numberWithBool:[[setupData objectForKey:@"localRecording"] boolValue]]]);
             }
             else {
                 [self showStoreAlert:SMLocalizedString(@"Recording", nil)];
-                [setupData setObject:[NSNumber numberWithBool:NO]  forKey:@"localRecording"];
+                [setupData setObject:[[NSString stringWithFormat:@"%i", 0] dataUsingEncoding:NSUTF8StringEncoding] forKey:@"localRecording"];
                 [speakSetupTable reloadData];
             }
             }
@@ -519,13 +524,13 @@
         {
             if ([[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.speakerpack"] == YES ||
                 [[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.fullversion"] == YES) {
-                    myBool = [[setupData objectForKey:@"allowRecording"] boolValue];
-                    [setupData setObject:[NSNumber numberWithBool:!myBool] forKey:@"allowRecording"];
+                    myBool = [[NSString stringWithUTF8String:[[setupData objectForKey:@"allowRecording"] bytes]] boolValue];
+                    [setupData setObject:[[NSString stringWithFormat:@"%i", !myBool] dataUsingEncoding:NSUTF8StringEncoding] forKey:@"allowRecording"];
                     //NSLog (@"AllowRecording: %@",[NSString stringWithFormat:@"%@",[NSNumber numberWithBool:[[setupData objectForKey:@"allowRecording"] boolValue]]]);
             }
             else {
                 [self showStoreAlert:SMLocalizedString(@"Forbid recording", nil)];
-                [setupData setObject:[NSNumber numberWithBool:YES] forKey:@"allowRecording"];
+                [setupData setObject:[[NSString stringWithFormat:@"%i", 1] dataUsingEncoding:NSUTF8StringEncoding] forKey:@"allowRecording"];
                 [speakSetupTable reloadData];
             }
             break;
@@ -536,8 +541,10 @@
         {
             if ([[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.speakerpack"] == YES ||
                 [[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.fullversion"] == YES) {
-            myBool = [[setupData objectForKey:@"accessByPasscode"] boolValue];
-            [setupData setObject:[NSNumber numberWithBool:!myBool] forKey:@"accessByPasscode"];
+                
+            myBool = [[NSString stringWithUTF8String:[[setupData objectForKey:@"accessByPasscode"] bytes]] boolValue];
+                
+            [setupData setObject:[[NSString stringWithFormat:@"%i", !myBool] dataUsingEncoding:NSUTF8StringEncoding] forKey:@"accessByPasscode"];
             //NSLog (@"AccessByPasscode: %@",[NSString stringWithFormat:@"%@",[NSNumber numberWithBool:[[setupData objectForKey:@"accessByPasscode"] boolValue]]]);
 
             NSMutableArray *insertIndexPaths = [[NSMutableArray alloc] init];
@@ -547,7 +554,7 @@
                     [insertIndexPaths addObject:newPath];
                 }
             
-            if ([[setupData objectForKey:@"accessByPasscode"] boolValue])
+            if (myBool)
             {
                 [speakSetupTable insertRowsAtIndexPaths:insertIndexPaths withRowAnimation:UITableViewRowAnimationBottom];
             }
@@ -561,7 +568,7 @@
             }
             else {
                 [self showStoreAlert:SMLocalizedString(@"Access by passcode", nil)];
-                [setupData setObject:[NSNumber numberWithBool:NO] forKey:@"accessByPasscode"];
+                [setupData setObject:[[NSString stringWithFormat:@"%i", 0] dataUsingEncoding:NSUTF8StringEncoding] forKey:@"accessByPasscode"];
                 [speakSetupTable reloadData];
             }
             break;
@@ -816,13 +823,13 @@
         }
     
         
+        if ([setupData objectForKey:@"passcode"]) {
 
-        NSString * passCheck = [setupData objectForKey:@"passcode"];
+        NSString * passCheck = [NSString stringWithUTF8String:[[setupData objectForKey:@"passcode"] bytes]];
         if (![setupData objectForKey:@"passcode"] || passCheck.length == 0) {
-            BOOL myBool = NO;
-            [setupData setObject:[NSNumber numberWithBool:myBool] forKey:@"accessByPasscode"];
+            [setupData setObject:[[NSString stringWithFormat:@"%@", @0] dataUsingEncoding:NSUTF8StringEncoding] forKey:@"accessByPasscode"];
         }
-        
+        }
         
         connection._mode = mode;
         connection.streamName = [self checkStreamName:streamNameString];
@@ -1067,7 +1074,7 @@
     
     // Set password
     else if (currentTextField.tag == 2) {
-        [setupData setValue:currentTextField.text forKey:@"passcode"];
+        [setupData setValue:[currentTextField.text dataUsingEncoding:NSUTF8StringEncoding] forKey:@"passcode"];
 
         [UIView animateWithDuration:0.5 animations:^{
             [speakSetupTable setContentInset:UIEdgeInsetsMake(0, 0, 0, 0)];
@@ -1128,10 +1135,12 @@
             return 2;
         }
         
-        if ([[setupData objectForKey:@"accessByPasscode"] boolValue] == YES) {
+        if ([setupData objectForKey:@"accessByPasscode"]) {
+        if ([[NSString stringWithUTF8String:[[setupData objectForKey:@"accessByPasscode"] bytes]] boolValue] == YES) {
             return 3;
         }
-         
+        }
+        
         return 2;
     }
     if (section == 0) {
@@ -1349,7 +1358,7 @@
                 cell.selectionStyle = UITableViewCellSelectionStyleNone;
                 [cell hideSwitch:NO];
                 [cell setSwitchTag:(int)(indexPath.row)];
-                [cell setSwitchState:[[setupData objectForKey:@"localRecording"] boolValue]];
+                [cell setSwitchState:[[NSString stringWithUTF8String:[[setupData objectForKey:@"localRecording"] bytes]] boolValue]];
             }
         }
         if (indexPath.section == 1) {
@@ -1357,11 +1366,13 @@
             [cell hideSwitch:NO];
             [cell setSwitchTag:(int)(indexPath.row+2)];
             if (indexPath.row == 0) {
-                [cell setSwitchState:![[setupData objectForKey:@"allowRecording"] boolValue]];
+                [cell setSwitchState:![[NSString stringWithUTF8String:[[setupData objectForKey:@"allowRecording"] bytes]] boolValue]];
+                
             }
            
             if (indexPath.row == 1) {
-                [cell setSwitchState:[[setupData objectForKey:@"accessByPasscode"] boolValue]];
+                [cell setSwitchState:[[NSString stringWithUTF8String:[[setupData objectForKey:@"accessByPasscode"] bytes]] boolValue]];
+                
             }
             if (indexPath.row == 2) {
                 [cell hideTitle:YES];

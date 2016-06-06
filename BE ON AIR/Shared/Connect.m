@@ -312,10 +312,10 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
         [udpSocket_server enableBroadcast:YES error:&err];
     }
     
-    [sessionSetupData setObject:[NSNumber numberWithInt:[udpSocket_server localPort]] forKey:@"udpPort"];
+    [sessionSetupData setObject:[[NSString stringWithFormat:@"%i",[udpSocket_server localPort]] dataUsingEncoding:NSUTF8StringEncoding] forKey:@"udpPortAudio"];
     
     if ([_mode isEqualToString:@"TRANSLATE"]) {
-        [sessionSetupData setObject:[NSNumber numberWithBool:YES] forKey:@"subStream"];
+        [sessionSetupData setObject:[[NSString stringWithFormat:@"%i", 1] dataUsingEncoding:NSUTF8StringEncoding] forKey:@"subStream"];
     }
     
     
@@ -461,7 +461,15 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 {
     NSLog(@"Service published: domain(%@) type(%@) name(%@) port(%i)", [ns domain], [ns type], [ns name], (int)[ns port]);
     
-    //NSLog(@"Service TXT: %@", [netService TXTRecordData]);
+    NSDictionary* txtDic = [NSNetService dictionaryFromTXTRecordData:[ns TXTRecordData]];
+    NSLog(@"netServiceDidPublish TXT dictionary: %@", txtDic);
+    
+    for (id key in txtDic.allKeys) {
+        NSLog(@"KEY: %@", key);
+    }
+    for (id value in txtDic.allValues) {
+        NSLog(@"VALUE: %@", [NSString stringWithUTF8String:[value bytes]]);
+    }
     
     // [self printSetupInfo];
 }
@@ -795,7 +803,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
             subStream= [[sessionSetupData objectForKey:@"subStream"] boolValue];
         }
         else {
-            //NSLog(@"messageReceived - RECIEVED SETUP: %@", newMessage);
+            NSLog(@"messageReceived - RECIEVED SETUP: %@", newMessage);
             sessionSetupData = [NSMutableDictionary dictionaryWithDictionary:newMessage];
             subStream= [[newMessage objectForKey:@"subStream"] boolValue];
         }
@@ -986,11 +994,20 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     
     NSData* data = sender.TXTRecordData;
     NSDictionary* txtDic = [NSNetService dictionaryFromTXTRecordData:data];
+    
+    sessionSetupData = [NSMutableDictionary dictionaryWithDictionary:txtDic];
+    
+    
+    
     NSLog(@"netServiceDidResolveAddress TXT dictionary: %@", txtDic);
     
+    for (id key in txtDic.allKeys) {
+        NSLog(@"KEY: %@", key);
+    }
     for (id value in txtDic.allValues) {
         NSLog(@"VALUE: %@", [NSString stringWithUTF8String:[value bytes]]);
     }
+    
     
     
     
