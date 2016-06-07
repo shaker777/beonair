@@ -173,6 +173,8 @@ static OSStatus recordingCallback(void *inRefCon,
 	bufferList.mBuffers[0] = buffer;
     
     status = AudioUnitRender([audioController audioUnit], ioActionFlags, inTimeStamp, inBusNumber, inNumberFrames, &bufferList);
+    
+    //printf("buffer: %u\n", (unsigned int)buffer.mDataByteSize);
         
     [audioController->outCircularBuffer produceToBuffer:buffer.mData ofLength: buffer.mDataByteSize];
     
@@ -448,14 +450,21 @@ static OSStatus playbackCallback_Translate(void *inRefCon,
     myAudioFormat.mFormatFlags = kAudioFormatFlagIsPacked | kAudioFormatFlagIsSignedInteger;
     */
     
-    myAudioFormat.mSampleRate			= 16000.00;
-    myAudioFormat.mFormatID			= kAudioFormatLinearPCM;
-    myAudioFormat.mFormatFlags		= kAudioFormatFlagIsSignedInteger | kAudioFormatFlagIsPacked;
-    myAudioFormat.mFramesPerPacket	= 1;
-    myAudioFormat.mChannelsPerFrame	= 1;
-    myAudioFormat.mBitsPerChannel		= 8;
-    myAudioFormat.mBytesPerPacket		= 1;
-    myAudioFormat.mBytesPerFrame		= 1;
+
+   
+    
+    myAudioFormat.mSampleRate = 16000.0;
+    myAudioFormat.mFormatID = kAudioFormatLinearPCM;
+    myAudioFormat.mFramesPerPacket = 1;
+    myAudioFormat.mChannelsPerFrame = 1;
+    myAudioFormat.mBytesPerFrame = myAudioFormat.mChannelsPerFrame * sizeof(Float32);
+    myAudioFormat.mBytesPerPacket = myAudioFormat.mFramesPerPacket * myAudioFormat.mBytesPerFrame;
+    myAudioFormat.mBitsPerChannel = sizeof(Float32) * 8;
+    myAudioFormat.mReserved = 0;
+    myAudioFormat.mFormatFlags =  kAudioFormatFlagIsSignedInteger |
+    kAudioFormatFlagsNativeEndian |
+    kAudioFormatFlagIsPacked;
+    
     
     
     ////NSLog(@"My audio format:");
