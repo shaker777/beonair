@@ -174,7 +174,7 @@ static OSStatus recordingCallback(void *inRefCon,
     
     status = AudioUnitRender([audioController audioUnit], ioActionFlags, inTimeStamp, inBusNumber, inNumberFrames, &bufferList);
     
-    //printf("buffer: %u\n", (unsigned int)buffer.mDataByteSize);
+    //printf("recordingCallback: %u - size %u\n", (unsigned int)buffer.mData, (unsigned int)buffer.mDataByteSize);
         
     [audioController->outCircularBuffer produceToBuffer:buffer.mData ofLength: buffer.mDataByteSize];
     
@@ -293,6 +293,8 @@ static OSStatus playbackCallback_Speak (void *inRefCon,
     memset(buffer.mData, 0,  size);
     [audioController->outCircularBuffer consumeBytesTo:buffer.mData OfLength:size];
     
+    printf("playbackCallback_Speak: %u - size %u\n", (unsigned int)buffer.mData, (unsigned int)buffer.mDataByteSize);
+    
     if (audioController.mute == YES) {
         memset(buffer.mData, 0xd5,  size);
     }
@@ -312,7 +314,10 @@ static OSStatus playbackCallback_ListenLive(void *inRefCon,
     UInt32 size = buffer.mDataByteSize;
     memset(buffer.mData, 0,  size);
     
+    
     [audioController->inCircularBuffer consumeBytesTo:buffer.mData OfLength:inNumberFrames];
+    
+    printf("playbackCallback_ListenLive: %u - size %u\n", (unsigned int)buffer.mData, (unsigned int)buffer.mDataByteSize);
         
     // For level meter
     SInt16 *sampleBuffer16 = audioController.inConversionBuffer16;
@@ -427,7 +432,7 @@ static OSStatus playbackCallback_Translate(void *inRefCon,
 
     /*
     // ALaw
-    myAudioFormat.mSampleRate         = 10000;
+    myAudioFormat.mSampleRate         = 16000;
     myAudioFormat.mFormatID           = kAudioFormatALaw;
     myAudioFormat.mFormatFlags        = kAudioFormatFlagIsPacked | kAudioFormatFlagIsSignedInteger;
     myAudioFormat.mFramesPerPacket    = 1;
@@ -461,9 +466,7 @@ static OSStatus playbackCallback_Translate(void *inRefCon,
     myAudioFormat.mBytesPerPacket = myAudioFormat.mFramesPerPacket * myAudioFormat.mBytesPerFrame;
     myAudioFormat.mBitsPerChannel = sizeof(Float32) * 8;
     myAudioFormat.mReserved = 0;
-    myAudioFormat.mFormatFlags =  kAudioFormatFlagIsSignedInteger |
-    kAudioFormatFlagsNativeEndian |
-    kAudioFormatFlagIsPacked;
+    myAudioFormat.mFormatFlags =  kAudioFormatFlagIsSignedInteger | kAudioFormatFlagsNativeEndian | kAudioFormatFlagIsPacked | kAudioFormatFlagIsNonInterleaved;
     
     
     
@@ -475,18 +478,19 @@ static OSStatus playbackCallback_Translate(void *inRefCon,
     [self setupAudioSession];
     
     
-    int bufLenght = 16;
+    int bufLenght = 8;
     if ([[NSUserDefaults standardUserDefaults] objectForKey:@"buffer_size"]) {
         NSNumber *bufNum = [[NSUserDefaults standardUserDefaults] objectForKey:@"buffer_size"];
         bufLenght = [bufNum intValue];}
     
-    //NSLog(@"Buffer lenght: %i", bufLenght);
+    
     
     inCircularBuffer = [[CircularBuffer alloc] initWithLength:bufLenght*1024];
     outCircularBuffer = [[CircularBuffer alloc] initWithLength:bufLenght*1024];
     inConversionBuffer16 = (void *) malloc(512 * sizeof(SInt16));
     outConversionBuffer16 = (void *) malloc(512 * sizeof(SInt16));
     
+    NSLog(@"Buffer lenght: %i", inCircularBuffer.availableBytes);
     
     
     
@@ -939,6 +943,8 @@ static OSStatus playbackCallback_Translate(void *inRefCon,
 - (void) recieveAudioData:(NSData *)audioData
 {
     [inCircularBuffer produceToBuffer:[audioData bytes] ofLength:(int)[audioData length]];
+    
+    //NSLog(@"recieveAudioData: %i", (int)[audioData bytes]);
     
     //if we are recording write the data to a file
     if (allowRemoteRecording){
