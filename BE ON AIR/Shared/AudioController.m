@@ -293,7 +293,7 @@ static OSStatus playbackCallback_Speak (void *inRefCon,
     memset(buffer.mData, 0,  size);
     [audioController->outCircularBuffer consumeBytesTo:buffer.mData OfLength:size];
     
-    printf("playbackCallback_Speak: %u - size %u\n", (unsigned int)buffer.mData, (unsigned int)buffer.mDataByteSize);
+    //printf("playbackCallback_Speak: %u - size %u\n", (unsigned int)buffer.mData, (unsigned int)buffer.mDataByteSize);
     
     if (audioController.mute == YES) {
         memset(buffer.mData, 0xd5,  size);
@@ -317,7 +317,7 @@ static OSStatus playbackCallback_ListenLive(void *inRefCon,
     
     [audioController->inCircularBuffer consumeBytesTo:buffer.mData OfLength:inNumberFrames];
     
-    printf("playbackCallback_ListenLive: %u - size %u\n", (unsigned int)buffer.mData, (unsigned int)buffer.mDataByteSize);
+    //printf("playbackCallback_ListenLive: %u - size %u\n", (unsigned int)buffer.mData, (unsigned int)buffer.mDataByteSize);
         
     // For level meter
     SInt16 *sampleBuffer16 = audioController.inConversionBuffer16;
@@ -430,7 +430,7 @@ static OSStatus playbackCallback_Translate(void *inRefCon,
     outputFilePos = 0;
     cancel = NO;
 
-    /*
+    
     // ALaw
     myAudioFormat.mSampleRate         = 16000;
     myAudioFormat.mFormatID           = kAudioFormatALaw;
@@ -440,7 +440,7 @@ static OSStatus playbackCallback_Translate(void *inRefCon,
     myAudioFormat.mBitsPerChannel     = 8;
     myAudioFormat.mBytesPerPacket     = 1;
     myAudioFormat.mBytesPerFrame      = 1;
-    */
+    
     
     /*
     // wav
@@ -457,7 +457,7 @@ static OSStatus playbackCallback_Translate(void *inRefCon,
     
 
    
-    
+    /*
     myAudioFormat.mSampleRate = 16000.0;
     myAudioFormat.mFormatID = kAudioFormatLinearPCM;
     myAudioFormat.mFramesPerPacket = 1;
@@ -467,7 +467,7 @@ static OSStatus playbackCallback_Translate(void *inRefCon,
     myAudioFormat.mBitsPerChannel = sizeof(Float32) * 8;
     myAudioFormat.mReserved = 0;
     myAudioFormat.mFormatFlags =  kAudioFormatFlagIsSignedInteger | kAudioFormatFlagsNativeEndian | kAudioFormatFlagIsPacked | kAudioFormatFlagIsNonInterleaved;
-    
+    */
     
     
     ////NSLog(@"My audio format:");

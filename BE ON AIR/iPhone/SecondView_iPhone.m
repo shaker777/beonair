@@ -149,9 +149,9 @@
          audioController = [[AudioController alloc]
                             initWithMode:mode withFilePath:soundFilePath
                             withAllowLocalRecord:
-                            [[NSString stringWithUTF8String:[[sessionSetupData objectForKey:@"localRecording"] bytes]] boolValue]
+                            [[sessionSetupData objectForKey:@"localRecording"] boolValue]
                             withAllowRemoteRecord:
-                            [[NSString stringWithUTF8String:[[sessionSetupData objectForKey:@"allowRecording"] bytes]] boolValue]];
+                            [[sessionSetupData objectForKey:@"allowRecording"] boolValue]];
          audioController.audioControllerDelegate = self;
         
         
@@ -183,11 +183,11 @@
         actionTable.hidden = NO;
         
         screenIcon.image = [UIImage imageNamed:@"icon_online.png"];;
-        if ( [[NSString stringWithUTF8String:[[sessionSetupData objectForKey:@"localRecording"] bytes]] boolValue] && [[NSString stringWithUTF8String:[[sessionSetupData objectForKey:@"allowRecording"] bytes]] boolValue]) {
+        if ( [[sessionSetupData objectForKey:@"localRecording"] boolValue] && [[sessionSetupData objectForKey:@"allowRecording"] boolValue]) {
             [self record];
         }
         
-        if ( [[NSString stringWithUTF8String:[[sessionSetupData objectForKey:@"localRecording"] bytes]] boolValue] && [[NSString stringWithUTF8String:[[sessionSetupData objectForKey:@"allowRecording"] bytes]] boolValue] == NO) {
+        if ( [[sessionSetupData objectForKey:@"localRecording"] boolValue] && [[sessionSetupData objectForKey:@"allowRecording"] boolValue] == NO) {
             CustomAlertView *forbiddenAlert = [[CustomAlertView alloc] initWithTitle:SMLocalizedString(@"Recording is forbidden", nil)
                                                                              message:nil
                                                                             delegate:self
@@ -252,7 +252,7 @@
         infoLabel.text = infoLabelString;
         messagesArray = [[NSMutableArray alloc] init];
         
-        if ([[NSString stringWithUTF8String:[[sessionSetupData objectForKey:@"localRecording"] bytes]] boolValue]) {
+        if ([[sessionSetupData objectForKey:@"localRecording"] boolValue]) {
             [self record];
         }
 
@@ -655,8 +655,8 @@
         [checkOnAirTimer invalidate];
         timerForLevelMeter = nil;
         
-        if ([[NSString stringWithUTF8String:[[sessionSetupData objectForKey:@"localRecording"] bytes]] boolValue] ||
-            [[NSString stringWithUTF8String:[[sessionSetupData objectForKey:@"allowRecording"] bytes]] boolValue])
+        if ([[sessionSetupData objectForKey:@"localRecording"] boolValue] ||
+            [[sessionSetupData objectForKey:@"allowRecording"] boolValue])
         {
             // Append duration info to filename
             NSString *fullFilePath = soundFilePath;
