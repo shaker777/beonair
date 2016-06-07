@@ -320,17 +320,12 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     
     
     // NET SERVICE
-    
     netService = [[NSNetService alloc] initWithDomain:@""
                                                  type:@"_beonair._tcp."
                                                  name:streamName
                                                  port:0];
     [netService scheduleInRunLoop:[NSRunLoop currentRunLoop] forMode:NSRunLoopCommonModes];
     [netService setDelegate:self];
-    
-    //NSLog(@"setupData in Connect: %@", sessionSetupData);
-    
-    
     
     NSError *error;
     NSData *jsonData = [NSJSONSerialization dataWithJSONObject:sessionSetupData
@@ -1000,48 +995,22 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 - (void)netServiceDidResolveAddress:(NSNetService *)sender
 {
     serverAddresses = [[sender addresses] mutableCopy];
-    
-    //NSString *portStringValue = [[sender.name componentsSeparatedByString:@"=="] objectAtIndex:1];
     //NSLog(@"Resolve Service: %@ with port: %@",sender.name, portStringValue);
     
     NSData* data = sender.TXTRecordData;
     NSDictionary* txtDic = [NSNetService dictionaryFromTXTRecordData:data];
-    //sessionSetupData = [NSMutableDictionary dictionaryWithDictionary:txtDic];
     
     NSString *decoded = [[[txtDic objectForKey:@"setup"] base64EncodedStringWithOptions:0] decryptWithKey:KEY];
-    //NSLog(@"VALUE: %@", [base64Encoded decryptWithKey:KEY]);
     
     NSData* decryptedStringData = [decoded dataUsingEncoding:NSUTF8StringEncoding];
     NSMutableDictionary* receivedData = (NSMutableDictionary*)[NSJSONSerialization JSONObjectWithData:decryptedStringData options:0 error:nil];
     sessionSetupData = [NSMutableDictionary dictionaryWithDictionary:receivedData];
-    NSLog(@"RECIEVED sessionSetupData: %@", sessionSetupData);
-    
-    /*
-    for (id key in txtDic.allKeys) {
-        NSLog(@"KEY: %@", key);
-    }
-    for (id value in txtDic.allValues) {
-        NSLog(@"VALUE: %@", [NSString stringWithUTF8String:[value bytes]]);
-    }
-    */
-    
+    //NSLog(@"RECIEVED sessionSetupData: %@", sessionSetupData);
+
     NSString *portStringValue = [sessionSetupData objectForKey:@"udpPortAudio"];
-    
-    
-    
     [self openUDPwithPort:portStringValue];
     
     [connectionDelegate setupSession];
-    
-    /*
-     if (tcpSocket_client == nil)
-     {
-     tcpSocket_client = [[GCDAsyncSocket alloc] initWithDelegate:self delegateQueue:dispatch_get_main_queue()];
-     tcpSocket_client.delegate = self;
-     
-     [self connectToAddress];
-     }
-     */
 }
 
 // for client
@@ -1054,10 +1023,6 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 - (void) netService:(NSNetService *)sender didUpdateTXTRecordData:(NSData *)data
 {
     NSLog(@"didUpdateTXTRecordData: %@", data);
-    
-    //NSData* data = peerService.TXTRecordData;
-    NSDictionary* txtDic = [NSNetService dictionaryFromTXTRecordData:data];
-    NSLog(@"didUpdateTXTRecordData dictionary: %@", txtDic);
     //[[NSNotificationCenter defaultCenter] postNotificationName:BonjourBuddyPeersChangedNotification object:nil];
 }
 

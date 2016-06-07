@@ -199,7 +199,6 @@
 #ifdef CORPORATE
     [setupData setObject:[NSString stringWithFormat:@"%@", @1] forKey:@"corporate"];
 #endif
-    //NSLog(@"setupData in LOAD: %@", setupData);
     
 
     votingID = 0;
