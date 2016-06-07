@@ -270,6 +270,8 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     [netService scheduleInRunLoop:[NSRunLoop currentRunLoop] forMode:NSRunLoopCommonModes];
     [netService setDelegate:self];
     
+    NSLog(@"sessionSetupData: %@", sessionSetupData);
+    
     NSError *error;
     NSData *jsonData = [NSJSONSerialization dataWithJSONObject:sessionSetupData
                                                        options:NSJSONWritingPrettyPrinted
@@ -380,6 +382,9 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 - (void)netServiceDidPublish:(NSNetService *)ns
 {
     NSLog(@"Service published: domain(%@) type(%@) name(%@) port(%i)", [ns domain], [ns type], [ns name], (int)[ns port]);
+    
+    //NSData *dat = [ns TXTRecordData];
+    //NSLog(@"TXTRecordData data: %i", dat.length);
     /*
     NSDictionary* txtDic = [NSNetService dictionaryFromTXTRecordData:[ns TXTRecordData]];
     NSLog(@"netServiceDidPublish TXT dictionary: %@", txtDic);
@@ -889,14 +894,19 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     //NSLog(@"Resolve Service: %@ with port: %@",sender.name, portStringValue);
     
     NSData* data = sender.TXTRecordData;
+    //NSLog(@"RECIEVED data size: %lu", (unsigned long)data.length);
     NSDictionary* txtDic = [NSNetService dictionaryFromTXTRecordData:data];
+    //NSLog(@"RECIEVED txtDic: %@", txtDic);
     
     NSString *decoded = [[[txtDic objectForKey:@"setup"] base64EncodedStringWithOptions:0] decryptWithKey:KEY];
+    
+    //NSLog(@"Input for decryptWithKey: %@", [[txtDic objectForKey:@"setup"] base64EncodedStringWithOptions:0]);
+    //NSLog(@"RECIEVED decoded: %@", decoded);
     
     NSData* decryptedStringData = [decoded dataUsingEncoding:NSUTF8StringEncoding];
     NSMutableDictionary* receivedData = (NSMutableDictionary*)[NSJSONSerialization JSONObjectWithData:decryptedStringData options:0 error:nil];
     sessionSetupData = [NSMutableDictionary dictionaryWithDictionary:receivedData];
-    //NSLog(@"RECIEVED sessionSetupData: %@", sessionSetupData);
+    NSLog(@"RECIEVED sessionSetupData: %@", sessionSetupData);
 
     NSString *portStringValue = [sessionSetupData objectForKey:@"udpPortAudio"];
     [self openUDPwithPort:portStringValue];
@@ -990,11 +1000,18 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 - (void)udpSocket:(GCDAsyncUdpSocket *)sock didReceiveData:(NSData *)data fromAddress:(NSData *)address
 withFilterContext:(id)filterContext
 {
-    NSLog(@"udpSocket didReceiveData: %@\nFrom address: %@", data, address);
-
-    //countPackets= countPackets+1;
+    NSLog(@"udpSocket didReceiveData from HOST: %@, PORT: %i", [GCDAsyncUdpSocket hostFromAddress:address], [GCDAsyncUdpSocket portFromAddress:address]);
     
-    [self recieveUdpAudioData:data];
+    if ([GCDAsyncUdpSocket portFromAddress:address] ==[[sessionSetupData objectForKey:@"udpPortAudio"] integerValue]) {
+        NSLog(@"IT'S AUDIO DATA");
+        [self recieveUdpAudioData:data];
+    }
+    else if ([GCDAsyncUdpSocket portFromAddress:address] ==[[sessionSetupData objectForKey:@"udpPortControl"] integerValue]) {
+        NSLog(@"IT'S CONTROL DATA");
+    }
+
+    
+    
 }
 
 
