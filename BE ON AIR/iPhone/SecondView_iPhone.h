@@ -92,7 +92,7 @@
 - (void) updateButton;
 - (void) updateCurrentTime:                 (NSTimeInterval)currTime;
 - (void) updateCurrentLevelforPlayer:       (float)currLevel;
-- (void) recieveUdpData:                    (NSData *) audioData;
+- (void) recieveUdpAudioData:                    (NSData *) audioData;
 - (void) handlePlaybackStateChanged:        (id) notification;
 - (void) registerForAudioObjectNotifications;
 - (void) setOnAirStatus:                    (BOOL) status withName:(NSString*) name;
@@ -131,7 +131,7 @@
 
 - (void)secondViewController:(SecondView_iPhone *)secondViewController didSecond:(BOOL) second;
 @optional
-- (void)sendUdpData:(NSData *) audioData;
+- (void)sendUdpAudioData:(NSData *) audioData;
 - (void) getOnAirStatus;
 - (void) beginAudioTransfer;
 

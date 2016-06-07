@@ -22,13 +22,14 @@
 @interface Connect : NSObject <NSNetServiceDelegate,NSNetServiceBrowserDelegate>
 {
     
-    GCDAsyncUdpSocket *udpSocket_server;
-    GCDAsyncUdpSocket *udpSocket_client;
+    GCDAsyncUdpSocket *udpSocket_server_audio;
+    GCDAsyncUdpSocket *udpSocket_server_control;
+    GCDAsyncUdpSocket *udpSocket_client_audio;
+    GCDAsyncUdpSocket *udpSocket_client_control;
     
-    GCDAsyncSocket *tcpSocket_server;
-    GCDAsyncSocket *tcpSocket_client;
-    
-    GCDAsyncSocket *tcpSocket_client_second;
+    //GCDAsyncSocket *tcpSocket_server;
+    //GCDAsyncSocket *tcpSocket_client;
+    //GCDAsyncSocket *tcpSocket_client_second;
     
     id<ConnectionDelegate> connectionDelegate;
 
@@ -98,11 +99,13 @@
 - (void) messageReceived:(NSMutableDictionary *) newMessage;
 - (void) sendMessage:(NSDictionary *) newMessage;
 
-- (void)sendVotingData:(NSDictionary *) votingData;
+- (void) sendVotingData:(NSDictionary *) votingData;
 - (void) sendVotingAnswer:(NSDictionary *) newAnswer;
 
-- (void) sendUdpData:(NSData *) audioData;
-- (void) recieveUdpData:(NSData *) audioData;
+- (void) sendUdpAudioData:(NSData *) audioData;
+- (void) recieveUdpAudioData:(NSData *) audioData;
+
+- (void) sendUdpControlData;
 
 
 @property (nonatomic) Reachability *wifiReachability;
@@ -121,7 +124,7 @@
 - (void) connectionStatus;
 - (void) updateMessagesList;
 - (void) setupSession;
-- (void) recieveUdpData:(NSData *) audioData;
+- (void) recieveUdpAudioData:(NSData *) audioData;
 
 - (void) recieveVotingData;
 - (void) recieveVotingResult;

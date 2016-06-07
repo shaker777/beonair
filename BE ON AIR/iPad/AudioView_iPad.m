@@ -1085,10 +1085,10 @@ didFailToReceiveAdWithError:(GADRequestError *)error {
 
 - (void) sendUDP:(NSData *)aData
 {
-    [self.delegate sendUdpData:aData];
+    [self.delegate sendUdpAudioData:aData];
 }
 
-- (void)recieveUdpData:(NSData *) audioData
+- (void)recieveUdpAudioData:(NSData *) audioData
 {
     [self.audioController recieveAudioData:audioData];
 }

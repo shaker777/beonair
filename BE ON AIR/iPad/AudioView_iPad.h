@@ -103,7 +103,7 @@
 - (void) updateButton;
 - (void) updateCurrentTime:(NSTimeInterval)currTime;
 - (void) updateCurrentLevelforPlayer:(float)currLevel;
-- (void) recieveUdpData:(NSData *) audioData;
+- (void) recieveUdpAudioData:(NSData *) audioData;
 - (void) handlePlaybackStateChanged: (id) notification;
 - (void) registerForAudioObjectNotifications;
 - (void) setOnAirStatus:                    (BOOL) status withName:(NSString*) name;
@@ -150,7 +150,7 @@
 
 - (void)audioViewController:(AudioView_iPad *)audioViewController didAudio:(BOOL) audio;
 @optional
-- (void)sendUdpData:(NSData *) audioData;
+- (void)sendUdpAudioData:(NSData *) audioData;
 - (void) getOnAirStatus;
 - (void) beginAudioTransfer;
 

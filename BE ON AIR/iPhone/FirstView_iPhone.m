@@ -942,15 +942,15 @@
 	[self.delegate firstViewController:self didFirst:YES];
 }
 
-- (void)sendUdpData:(NSData *) audioData
+- (void)sendUdpAudioData:(NSData *) audioData
 {
-    [connection sendUdpData:audioData];
+    [connection sendUdpAudioData:audioData];
 }
 
-- (void)recieveUdpData:(NSData *) audioData
+- (void)recieveUdpAudioData:(NSData *) audioData
 {
     if (_beginAudioTransfer == YES) {
-        [secondViewController recieveUdpData:audioData];
+        [secondViewController recieveUdpAudioData:audioData];
     }
     else {
         audioData= nil;
