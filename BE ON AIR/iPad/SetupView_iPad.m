@@ -297,10 +297,8 @@
     else if ([mode isEqualToString:@"VOICE_RECORDER"]) {
         header = SMLocalizedString(@"Voice recorder",nil);
         self.navigationItem.title = header;
-        if (streamNameString == nil) {
-            [setupData setObject:SMLocalizedString(@"Recording", nil) forKey:@"streamName"];
-            streamNameString = SMLocalizedString(@"Recording", nil);
-        }
+        [setupData setObject:SMLocalizedString(@"Recording", nil) forKey:@"streamName"];
+        streamNameString = SMLocalizedString(@"Recording", nil);
     }
     
     else if ([mode isEqualToString:@"CONFERENCE"]) {
@@ -317,7 +315,7 @@
 
 -(void) initSetup
 {
-    [setupData setObject:streamNameString forKey:@"streamName"];
+    [setupData setObject:[UIDevice currentDevice].name forKey:@"streamName"];
     [setupData setObject:[NSString stringWithFormat:@"%@", @0] forKey:@"localRecording"];
     [setupData setObject:[NSString stringWithFormat:@"%@", @1] forKey:@"allowRecording"];
     [setupData setObject:[NSString stringWithFormat:@"%@", @0] forKey:@"accessByPasscode"];

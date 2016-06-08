@@ -154,10 +154,8 @@
         recorderModeView.hidden = NO;
         recorderSetupTable.tableFooterView = footerView;
         
-        if (streamNameString == nil) {
-            [setupData setObject:SMLocalizedString(@"Recording", nil) forKey:@"streamName"];
-            streamNameString = SMLocalizedString(@"Recording", nil);
-        }
+        [setupData setObject:SMLocalizedString(@"Recording", nil) forKey:@"streamName"];
+        streamNameString = SMLocalizedString(@"Recording", nil);
 
     }
 
@@ -195,7 +193,7 @@
 #endif
 */
     
-    [setupData setObject:streamNameString forKey:@"streamName"];
+    [setupData setObject:[UIDevice currentDevice].name forKey:@"streamName"];
     [setupData setObject:[NSString stringWithFormat:@"%@", @0] forKey:@"localRecording"];
     [setupData setObject:[NSString stringWithFormat:@"%@", @1] forKey:@"allowRecording"];
     [setupData setObject:[NSString stringWithFormat:@"%@", @0] forKey:@"accessByPasscode"];
