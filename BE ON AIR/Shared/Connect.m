@@ -262,8 +262,6 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     if (![udpSocket_server_control beginReceiving:&err]){return;}
     [sessionSetupData setObject:[NSString stringWithFormat:@"%i",[udpSocket_server_control localPort]] forKey:@"udpPortControl"];
     
-    
-    
     // START NET SERVICE
     netService = [[NSNetService alloc] initWithDomain:@""
                                                  type:@"_beonair._tcp."
@@ -297,7 +295,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     
     NSDictionary *info = [NSDictionary dictionaryWithObject:[base64Decoded dataUsingEncoding:NSUTF8StringEncoding] forKey:@"setup"];
     
-    NSLog(@"info dict: %@", info);
+    //NSLog(@"info dict: %@", info);
     
     [netService setTXTRecordData:[NSNetService dataFromTXTRecordDictionary:info]];
     [netService publishWithOptions:NSNetServiceListenForConnections];
@@ -692,47 +690,6 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
         receivedVotingData = newMessage;
         [connectionDelegate recieveVotingResult];
     }
-    /*
-    else if ([idString isEqualToString:@"setup"]) {
-        
-        
-        BOOL alreadyRecieved = NO;
-        if (sessionSetupData && [[sessionSetupData objectForKey:@"subStream"] boolValue] != [[newMessage objectForKey:@"subStream"] boolValue] && [_mode isEqualToString:@"LISTEN"]) {
-            //NSLog(@"Seesion already recieved, skip this");
-            alreadyRecieved = YES;
-            subStream= [[sessionSetupData objectForKey:@"subStream"] boolValue];
-        }
-        else {
-            NSLog(@"messageReceived - RECIEVED SETUP: %@", newMessage);
-            sessionSetupData = [NSMutableDictionary dictionaryWithDictionary:newMessage];
-            subStream= [[newMessage objectForKey:@"subStream"] boolValue];
-        }
-        
-        
-        if (subStream == NO) {
-            
-            // Process session setup
-            if (restoreConnection == NO ){
-                [connectionDelegate setupSession];
-            }
-            if (subStream == YES && alreadyRecieved == NO) {
-                //[self openSecondtcpPort];
-            }
-        }
-        else {
-            if ([_mode isEqualToString:@"LISTEN"] && alreadyRecieved == NO) {
-                //[self openSecondtcpPort];
-            }
-        }
-        
-        if (alreadyRecieved == NO) {
-            //[self openUDP];
-        }
-    }
-     */
-    
-    
-    
 }
  
 
@@ -928,7 +885,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     NSData* decryptedStringData = [decoded dataUsingEncoding:NSUTF8StringEncoding];
     NSMutableDictionary* receivedData = (NSMutableDictionary*)[NSJSONSerialization JSONObjectWithData:decryptedStringData options:0 error:nil];
     sessionSetupData = [NSMutableDictionary dictionaryWithDictionary:receivedData];
-    NSLog(@"RECIEVED sessionSetupData: %@", sessionSetupData);
+    //NSLog(@"RECIEVED sessionSetupData: %@", sessionSetupData);
 
     NSString *audioPortStringValue = [sessionSetupData objectForKey:@"udpPortAudio"];
     NSString *controlPortStringValue = [sessionSetupData objectForKey:@"udpPortControl"];
@@ -1023,7 +980,18 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 - (void)udpSocket:(GCDAsyncUdpSocket *)sock didReceiveData:(NSData *)data fromAddress:(NSData *)address
 withFilterContext:(id)filterContext
 {
-    //NSLog(@"udpSocket didReceiveData from HOST: %@, PORT: %i", [GCDAsyncUdpSocket hostFromAddress:address], [GCDAsyncUdpSocket portFromAddress:address]);
+    NSString *myHost = [self localWiFiIPAddress];
+    NSLog(@"MY HOST: %@", myHost);
+    
+    NSLog(@"udpSocket didReceiveData from HOST: %@, PORT: %i", [GCDAsyncUdpSocket hostFromAddress:address], [GCDAsyncUdpSocket portFromAddress:address]);
+    
+    //Check self data
+    if ([[GCDAsyncUdpSocket hostFromAddress:address] isEqualToString:myHost]) {
+        NSLog(@"IT'S SELF DATA");
+        return;
+    }
+    
+    
     
     if ([GCDAsyncUdpSocket portFromAddress:address] ==[[sessionSetupData objectForKey:@"udpPortAudio"] integerValue]) {
         //NSLog(@"IT'S AUDIO DATA");
