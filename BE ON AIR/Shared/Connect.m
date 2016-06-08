@@ -270,7 +270,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     [netService scheduleInRunLoop:[NSRunLoop currentRunLoop] forMode:NSRunLoopCommonModes];
     [netService setDelegate:self];
     
-    NSLog(@"sessionSetupData: %@", sessionSetupData);
+    //NSLog(@"sessionSetupData: %@", sessionSetupData);
     
     NSError *error;
     NSData *jsonData = [NSJSONSerialization dataWithJSONObject:sessionSetupData
@@ -281,16 +281,25 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
         return;}
     
     NSString *jsonString = [[NSString alloc] initWithData:jsonData encoding:NSUTF8StringEncoding];
+    //NSLog(@"jsonString: %@", jsonString);
+
     NSString* encryptedString = [jsonString encryptWithKey:KEY];
+    
+    
     
     NSData *nsdataFromBase64String = [[NSData alloc]
                                           initWithBase64EncodedString:encryptedString options:0];
     NSString *base64Decoded = [[NSString alloc]
                                    initWithData:nsdataFromBase64String encoding:NSUTF8StringEncoding];
+    //NSLog(@"base64Decoded: %@", encryptedString);
+    
     
     NSDictionary *info = [NSDictionary dictionaryWithObject:[base64Decoded dataUsingEncoding:NSUTF8StringEncoding] forKey:@"setup"];
-    [netService setTXTRecordData:[NSNetService dataFromTXTRecordDictionary:info]];
-    [netService publishWithOptions:NSNetServiceListenForConnections];
+    
+    NSLog(@"info dict: %@", info);
+    
+    //[netService setTXTRecordData:[NSNetService dataFromTXTRecordDictionary:info]];
+    //[netService publishWithOptions:NSNetServiceListenForConnections];
     
     [self monitorOnAirStatus];
     [self registerForAudioObjectNotifications];

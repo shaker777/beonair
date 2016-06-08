@@ -121,6 +121,7 @@
         
     }
     if ([mode isEqualToString:@"SPEAK"]) {
+        streamNameString = [UIDevice currentDevice].name;
         if ([self savedStreamName]) {
             streamNameString = [self savedStreamName];}
         speakModeView.hidden = NO;
@@ -150,6 +151,11 @@
     if ([mode isEqualToString:@"VOICE_RECORDER"]) {
         recorderModeView.hidden = NO;
         recorderSetupTable.tableFooterView = footerView;
+        
+        if (streamNameString == nil) {
+            [setupData setObject:SMLocalizedString(@"Recording", nil) forKey:@"streamName"];
+            streamNameString = SMLocalizedString(@"Recording", nil);
+        }
 
     }
 
@@ -187,7 +193,7 @@
 #endif
 */
     
-    [setupData setObject:[UIDevice currentDevice].name forKey:@"streamName"];
+    [setupData setObject:streamNameString forKey:@"streamName"];
     [setupData setObject:[NSString stringWithFormat:@"%@", @0] forKey:@"localRecording"];
     [setupData setObject:[NSString stringWithFormat:@"%@", @1] forKey:@"allowRecording"];
     [setupData setObject:[NSString stringWithFormat:@"%@", @0] forKey:@"accessByPasscode"];
@@ -820,7 +826,7 @@
     // ============ FOR SPEAK MODE ======================
     
     if ([mode isEqualToString:@"SPEAK"]) {
-        
+     /*
         if (streamNameString == nil) {
             streamNameString = [UIDevice currentDevice].name;
         }
@@ -832,7 +838,7 @@
                 return;
             }
         }
-    
+    */
         
         if ([setupData objectForKey:@"passcode"]) {
 
@@ -881,14 +887,14 @@
     }
     
     // =====================================================
-    
+    /*
     if ([mode isEqualToString:@"VOICE_RECORDER"]) {
         if (streamNameString == nil) {
             [setupData setObject:SMLocalizedString(@"Recording", nil) forKey:@"streamName"];
             streamNameString = SMLocalizedString(@"Recording", nil);
         }
     }
-    
+    */
 
     messageViewController = [[MessageView_iPhone alloc] initWithNibName:@"MessageView_iPhone" bundle:[NSBundle mainBundle]];
     messageViewController.delegate = self;
