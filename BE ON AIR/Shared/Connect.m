@@ -256,8 +256,10 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     
     udpSocket_server_control = [[GCDAsyncUdpSocket alloc] initWithDelegate:self delegateQueue:dispatch_get_main_queue()];
     [udpSocket_server_control bindToPort:0 error:&err];
-    if (!personalHotspotMode) {
-        [udpSocket_server_control enableBroadcast:YES error:&err];}
+    [udpSocket_server_control enableBroadcast:YES error:&err];
+    if(![udpSocket_server_control joinMulticastGroup:kBroadcastHost error:&err]){
+        NSLog(@"Error connecting to multicast group: %@", err);return;}
+    if (![udpSocket_server_control beginReceiving:&err]){return;}
     [sessionSetupData setObject:[NSString stringWithFormat:@"%i",[udpSocket_server_control localPort]] forKey:@"udpPortControl"];
     
     
@@ -283,8 +285,8 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     NSString *jsonString = [[NSString alloc] initWithData:jsonData encoding:NSUTF8StringEncoding];
     //NSLog(@"jsonString: %@", jsonString);
 
-    //NSString* encryptedString = [jsonString encryptWithKey:KEY];
-    NSString* encryptedString =[jsonString base64EncodedString];
+    NSString* encryptedString = [jsonString encryptWithKey:KEY];
+    //NSString* encryptedString =[jsonString base64EncodedString];
     
     NSData *nsdataFromBase64String = [[NSData alloc]
                                           initWithBase64EncodedString:encryptedString options:0];
@@ -546,33 +548,32 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 }
 
 
-
--(void) openUDPwithPort:(NSString *) udpPortString
+-(void) openUDPwithAudioPort:(NSString *) audioPort withControlPort:(NSString *) controlPort
 {
-    //==========  OPEN UDP SOCKET ============
-    udpSocket_client_audio = [[GCDAsyncUdpSocket alloc] initWithDelegate:self delegateQueue:dispatch_get_main_queue()];
     NSError *error = nil;
     
-    uint16_t udpPort = [udpPortString integerValue];
-    if (![udpSocket_client_audio bindToPort:udpPort error:&error])
-    {
-        NSLog(@"Error binding to port: %@", error);
-        return;
-    }
+    // Audio port
+    udpSocket_client_audio = [[GCDAsyncUdpSocket alloc] initWithDelegate:self delegateQueue:dispatch_get_main_queue()];
     
-    // MULTICAST MODE
-    if (!personalHotspotMode) {
-        if(![udpSocket_client_audio joinMulticastGroup:kBroadcastHost error:&error]){
-            NSLog(@"Error connecting to multicast group: %@", error);
-            return;
-        }
-    }
+    if (![udpSocket_client_audio bindToPort:[audioPort integerValue] error:&error])
+    {NSLog(@"Error binding to port: %@", error);return;}
+    if(![udpSocket_client_audio joinMulticastGroup:kBroadcastHost error:&error]){
+        NSLog(@"Error connecting to multicast group: %@", error);return;}
+    if (![udpSocket_client_audio beginReceiving:&error]){return;}
     
-    if (![udpSocket_client_audio beginReceiving:&error])
-    {
-        //NSLog(@"Error receiving: %@", error);
-        return;
-    }
+    // Control port
+    udpSocket_client_control = [[GCDAsyncUdpSocket alloc] initWithDelegate:self delegateQueue:dispatch_get_main_queue()];
+    if (![udpSocket_client_control bindToPort:[controlPort integerValue] error:&error])
+    {NSLog(@"Error binding to port: %@", error);return;}
+    if(![udpSocket_client_control enableBroadcast:YES error:&error]){
+        NSLog(@"Error enableBroadcast: %@", error);return;}
+    if(![udpSocket_client_control joinMulticastGroup:kBroadcastHost error:&error]){
+        NSLog(@"Error connecting to multicast group: %@", error);return;}
+    if (![udpSocket_client_control beginReceiving:&error]){return;}
+    
+    
+    
+    
     
     if ([_mode isEqualToString:@"TRANSLATE"]) {
         [self startServer];
@@ -651,18 +652,12 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
         NSString* encryptedString = [jsonString encryptWithKey:KEY];
         NSString* stringToSend = [NSString stringWithFormat:@"%@%@",encryptedString, terminatorString];
         
-        //NSLog(@"Message sended:%@",stringToSend);
+        
         //NSLog(@"Lenght:%i",stringToSend.length);
         
         NSData* messageData = [stringToSend dataUsingEncoding:NSUTF8StringEncoding];
-        /*
-        if (tcpSocket_client_second != nil){
-            [tcpSocket_client_second writeData:messageData withTimeout:-1 tag:0];
-        }
-        else {
-            [tcpSocket_client writeData:messageData withTimeout:-1 tag:0];
-        }
-         */
+        //NSLog(@"Message to send: %@ with size: %lu",messageData,(unsigned long)messageData.length);
+        [udpSocket_client_control sendData:messageData toHost:kBroadcastHost port:[udpSocket_client_control localPort] withTimeout:-1 tag:1];
     }
 }
 
@@ -697,6 +692,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
         receivedVotingData = newMessage;
         [connectionDelegate recieveVotingResult];
     }
+    /*
     else if ([idString isEqualToString:@"setup"]) {
         
         
@@ -733,6 +729,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
             //[self openUDP];
         }
     }
+     */
     
     
     
@@ -802,12 +799,18 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
         NSString* stringToSend = [NSString stringWithFormat:@"%@%@",encryptedString, terminatorString];
         ////NSLog(@"Voting data sended: %@",stringToSend);
         NSData* votingData = [stringToSend dataUsingEncoding:NSUTF8StringEncoding];
+        
+        
+        [udpSocket_server_control sendData:votingData toHost:kBroadcastHost port:[udpSocket_server_control localPort] withTimeout:-1 tag:1];
+        
+        /*
         ////NSLog(@"Voting data JSON string: %@", stringToSend);
         for (int i = 0; i < [connectedSockets count]; i++)
         {
             [[connectedSockets objectAtIndex:i] writeData:votingData withTimeout:-1 tag:0];
             
         }
+         */
     }
 }
 
@@ -832,6 +835,9 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
         NSString* stringToSend = [NSString stringWithFormat:@"%@%@",encryptedString, terminatorString];
         // //NSLog(@"Answer sended: %@",stringToSend);
         NSData* answerData = [stringToSend dataUsingEncoding:NSUTF8StringEncoding];
+        
+        [udpSocket_client_control sendData:answerData toHost:kBroadcastHost port:[udpSocket_client_control localPort] withTimeout:-1 tag:1];
+        
         ////NSLog(@"Voting answer JSON string: %@", stringToSend);
         if ([_mode isEqualToString:@"LISTEN"] && [[sessionSetupData objectForKey:@"subStream"] boolValue] == YES) {
            // [tcpSocket_client_second writeData:answerData withTimeout:-1 tag:0];
@@ -906,26 +912,27 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     NSDictionary* txtDic = [NSNetService dictionaryFromTXTRecordData:data];
     //NSLog(@"RECIEVED txtDic: %@", txtDic);
     
-    //NSString *decoded = [[[txtDic objectForKey:@"setup"] base64EncodedStringWithOptions:0] decryptWithKey:KEY];
-    NSString *decoded = [[txtDic objectForKey:@"setup"] base64EncodedStringWithOptions:0];
+    NSString *decoded = [[[txtDic objectForKey:@"setup"] base64EncodedStringWithOptions:0] decryptWithKey:KEY];
+    //NSString *decoded = [[txtDic objectForKey:@"setup"] base64EncodedStringWithOptions:0];
     
     //======
-    NSData *nsdataFromBase64String = [[NSData alloc]
-                                      initWithBase64EncodedString:decoded options:0];
-    NSString *base64Decoded = [[NSString alloc]
-                               initWithData:nsdataFromBase64String encoding:NSUTF8StringEncoding];
-    decoded = base64Decoded;
+//    NSData *nsdataFromBase64String = [[NSData alloc]
+//                                      initWithBase64EncodedString:decoded options:0];
+//    NSString *base64Decoded = [[NSString alloc]
+//                               initWithData:nsdataFromBase64String encoding:NSUTF8StringEncoding];
+//    decoded = base64Decoded;
     //======
     
-    NSLog(@"RECIEVED decoded: %@", decoded);
+    //NSLog(@"RECIEVED decoded: %@", decoded);
     
     NSData* decryptedStringData = [decoded dataUsingEncoding:NSUTF8StringEncoding];
     NSMutableDictionary* receivedData = (NSMutableDictionary*)[NSJSONSerialization JSONObjectWithData:decryptedStringData options:0 error:nil];
     sessionSetupData = [NSMutableDictionary dictionaryWithDictionary:receivedData];
     NSLog(@"RECIEVED sessionSetupData: %@", sessionSetupData);
 
-    NSString *portStringValue = [sessionSetupData objectForKey:@"udpPortAudio"];
-    [self openUDPwithPort:portStringValue];
+    NSString *audioPortStringValue = [sessionSetupData objectForKey:@"udpPortAudio"];
+    NSString *controlPortStringValue = [sessionSetupData objectForKey:@"udpPortControl"];
+    [self openUDPwithAudioPort:audioPortStringValue withControlPort:controlPortStringValue];
     
     [connectionDelegate setupSession];
 }
@@ -1016,7 +1023,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 - (void)udpSocket:(GCDAsyncUdpSocket *)sock didReceiveData:(NSData *)data fromAddress:(NSData *)address
 withFilterContext:(id)filterContext
 {
-    NSLog(@"udpSocket didReceiveData from HOST: %@, PORT: %i", [GCDAsyncUdpSocket hostFromAddress:address], [GCDAsyncUdpSocket portFromAddress:address]);
+    //NSLog(@"udpSocket didReceiveData from HOST: %@, PORT: %i", [GCDAsyncUdpSocket hostFromAddress:address], [GCDAsyncUdpSocket portFromAddress:address]);
     
     if ([GCDAsyncUdpSocket portFromAddress:address] ==[[sessionSetupData objectForKey:@"udpPortAudio"] integerValue]) {
         //NSLog(@"IT'S AUDIO DATA");
@@ -1024,6 +1031,13 @@ withFilterContext:(id)filterContext
     }
     else if ([GCDAsyncUdpSocket portFromAddress:address] ==[[sessionSetupData objectForKey:@"udpPortControl"] integerValue]) {
         NSLog(@"IT'S CONTROL DATA");
+        
+        NSString *recievedDataString = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
+        NSString* decryptedString = [recievedDataString decryptWithKey:KEY];
+        NSData* decryptedStringData = [decryptedString dataUsingEncoding:NSUTF8StringEncoding];
+        NSMutableDictionary* receivedData = (NSMutableDictionary*)[NSJSONSerialization JSONObjectWithData:decryptedStringData options:0 error:nil];
+        
+        [self messageReceived:receivedData];
     }
 
     
