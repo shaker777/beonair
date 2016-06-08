@@ -283,9 +283,8 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     NSString *jsonString = [[NSString alloc] initWithData:jsonData encoding:NSUTF8StringEncoding];
     //NSLog(@"jsonString: %@", jsonString);
 
-    NSString* encryptedString = [jsonString encryptWithKey:KEY];
-    
-    
+    //NSString* encryptedString = [jsonString encryptWithKey:KEY];
+    NSString* encryptedString =[jsonString base64EncodedString];
     
     NSData *nsdataFromBase64String = [[NSData alloc]
                                           initWithBase64EncodedString:encryptedString options:0];
@@ -298,8 +297,8 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     
     NSLog(@"info dict: %@", info);
     
-    //[netService setTXTRecordData:[NSNetService dataFromTXTRecordDictionary:info]];
-    //[netService publishWithOptions:NSNetServiceListenForConnections];
+    [netService setTXTRecordData:[NSNetService dataFromTXTRecordDictionary:info]];
+    [netService publishWithOptions:NSNetServiceListenForConnections];
     
     [self monitorOnAirStatus];
     [self registerForAudioObjectNotifications];
@@ -907,10 +906,18 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     NSDictionary* txtDic = [NSNetService dictionaryFromTXTRecordData:data];
     //NSLog(@"RECIEVED txtDic: %@", txtDic);
     
-    NSString *decoded = [[[txtDic objectForKey:@"setup"] base64EncodedStringWithOptions:0] decryptWithKey:KEY];
+    //NSString *decoded = [[[txtDic objectForKey:@"setup"] base64EncodedStringWithOptions:0] decryptWithKey:KEY];
+    NSString *decoded = [[txtDic objectForKey:@"setup"] base64EncodedStringWithOptions:0];
     
-    //NSLog(@"Input for decryptWithKey: %@", [[txtDic objectForKey:@"setup"] base64EncodedStringWithOptions:0]);
-    //NSLog(@"RECIEVED decoded: %@", decoded);
+    //======
+    NSData *nsdataFromBase64String = [[NSData alloc]
+                                      initWithBase64EncodedString:decoded options:0];
+    NSString *base64Decoded = [[NSString alloc]
+                               initWithData:nsdataFromBase64String encoding:NSUTF8StringEncoding];
+    decoded = base64Decoded;
+    //======
+    
+    NSLog(@"RECIEVED decoded: %@", decoded);
     
     NSData* decryptedStringData = [decoded dataUsingEncoding:NSUTF8StringEncoding];
     NSMutableDictionary* receivedData = (NSMutableDictionary*)[NSJSONSerialization JSONObjectWithData:decryptedStringData options:0 error:nil];
@@ -1012,7 +1019,7 @@ withFilterContext:(id)filterContext
     NSLog(@"udpSocket didReceiveData from HOST: %@, PORT: %i", [GCDAsyncUdpSocket hostFromAddress:address], [GCDAsyncUdpSocket portFromAddress:address]);
     
     if ([GCDAsyncUdpSocket portFromAddress:address] ==[[sessionSetupData objectForKey:@"udpPortAudio"] integerValue]) {
-        NSLog(@"IT'S AUDIO DATA");
+        //NSLog(@"IT'S AUDIO DATA");
         [self recieveUdpAudioData:data];
     }
     else if ([GCDAsyncUdpSocket portFromAddress:address] ==[[sessionSetupData objectForKey:@"udpPortControl"] integerValue]) {

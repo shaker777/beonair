@@ -29,6 +29,8 @@
     
     setupTable.tintColor = BLUE_COLOR;
     
+    streamNameString = [UIDevice currentDevice].name;
+    
     if (IS_IOS7_AND_UP) {
         self.navigationController.navigationBar.barStyle = UIStatusBarStyleDefault;
         

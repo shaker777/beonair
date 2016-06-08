@@ -36,6 +36,8 @@
     connection = [[Connect alloc] init];
     connection.connectionDelegate = self;
     
+    streamNameString = [UIDevice currentDevice].name;
+    
     self.navigationItem.title = header;
     
     listenSetupTable.tintColor = BLUE_COLOR;

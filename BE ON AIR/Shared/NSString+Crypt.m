@@ -1,6 +1,6 @@
 
 #import "NSString+Crypt.h"
-#import "Base64.h"
+
 
 
 @implementation NSString (Crypt)
