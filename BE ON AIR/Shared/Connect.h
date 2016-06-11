@@ -86,6 +86,7 @@
 @property (nonatomic) BOOL onAir;
 @property (nonatomic) UInt16 tcpPort;
 @property (nonatomic) BOOL activeSession;
+@property (nonatomic, strong) NSString *localIP;
 
 - (void) startServer;
 - (void) stopServer;
