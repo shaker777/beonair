@@ -208,8 +208,11 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
         freeifaddrs(addrs);
     }
     
+    
+    
+    //self.localIP = [address componentsSeparatedByString:@"."].lastObject;
     self.localIP = address;
-    return address;
+    return self.localIP;
 }
 
 - (BOOL) activeWLAN
@@ -252,10 +255,6 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 {
     NSError *err = nil;
     
-    NSString *myHost = [self localWiFiIPAddress];
-    if (myHost) {
-        //[sessionSetupData setObject:myHost forKey:@"speakerHost"];
-        NSLog(@"MY HOST: %@", myHost);}
     
     if ([_mode isEqualToString:@"TRANSLATE"]) {
         [sessionSetupData setObject:[NSString stringWithFormat:@"%@", @1] forKey:@"subStream"];}
@@ -265,7 +264,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     [udpSocket_server_audio bindToPort:0 error:&err];
     if (!personalHotspotMode) {
         [udpSocket_server_audio enableBroadcast:YES error:&err];}
-    [sessionSetupData setObject:[NSString stringWithFormat:@"%i",[udpSocket_server_audio localPort]] forKey:@"udpPortAudio"];
+    [sessionSetupData setObject:[NSString stringWithFormat:@"%i",[udpSocket_server_audio localPort]] forKey:@"audio"];
     
     udpSocket_server_control = [[GCDAsyncUdpSocket alloc] initWithDelegate:self delegateQueue:dispatch_get_main_queue()];
     [udpSocket_server_control bindToPort:0 error:&err];
@@ -273,7 +272,21 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     if(![udpSocket_server_control joinMulticastGroup:kBroadcastHost error:&err]){
         NSLog(@"Error connecting to multicast group: %@", err);return;}
     if (![udpSocket_server_control beginReceiving:&err]){return;}
-    [sessionSetupData setObject:[NSString stringWithFormat:@"%i",[udpSocket_server_control localPort]] forKey:@"udpPortControl"];
+    [sessionSetupData setObject:[NSString stringWithFormat:@"%i",[udpSocket_server_control localPort]] forKey:@"control"];
+    
+    [sessionSetupData removeObjectForKey:@"localRecording"];
+    
+//    if ([_mode isEqualToString:@"SPEAK"]) {
+//        NSString *myHost = [self localWiFiIPAddress];
+//        if (myHost) {
+//          //  [sessionSetupData setObject:@"boo" forKey:@"test"];
+//        //[sessionSetupData setObject:[NSString stringWithFormat:@"%@",myHost] forKey:@"speakerHost"];
+//        //NSLog(@"MY HOST: %@", myHost);
+//        }
+//    }
+
+    
+    
     
     // START NET SERVICE
     netService = [[NSNetService alloc] initWithDomain:@""
@@ -880,9 +893,11 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     sessionSetupData = [NSMutableDictionary dictionaryWithDictionary:receivedData];
     //NSLog(@"RECIEVED sessionSetupData: %@", sessionSetupData);
 
-    NSString *audioPortStringValue = [sessionSetupData objectForKey:@"udpPortAudio"];
-    NSString *controlPortStringValue = [sessionSetupData objectForKey:@"udpPortControl"];
+    NSString *audioPortStringValue = [sessionSetupData objectForKey:@"audio"];
+    NSString *controlPortStringValue = [sessionSetupData objectForKey:@"control"];
     [self openUDPwithAudioPort:audioPortStringValue withControlPort:controlPortStringValue];
+    
+    self.streamName = [sender name];
     
     [connectionDelegate setupSession];
     
@@ -977,7 +992,7 @@ withFilterContext:(id)filterContext
     NSString *myHost = [self localWiFiIPAddress];
     //NSLog(@"MY HOST: %@", myHost);
     
-    NSLog(@"udpSocket didReceiveData from HOST: %@, PORT: %i", [GCDAsyncUdpSocket hostFromAddress:address], [GCDAsyncUdpSocket portFromAddress:address]);
+    //NSLog(@"udpSocket didReceiveData from HOST: %@, PORT: %i", [GCDAsyncUdpSocket hostFromAddress:address], [GCDAsyncUdpSocket portFromAddress:address]);
     
     //Check self data
     if ([[GCDAsyncUdpSocket hostFromAddress:address] isEqualToString:myHost]) {
@@ -986,12 +1001,11 @@ withFilterContext:(id)filterContext
     }
     
     
-    
-    if ([GCDAsyncUdpSocket portFromAddress:address] ==[[sessionSetupData objectForKey:@"udpPortAudio"] integerValue]) {
+    if ([GCDAsyncUdpSocket portFromAddress:address] ==[[sessionSetupData objectForKey:@"audio"] integerValue]) {
         //NSLog(@"IT'S AUDIO DATA");
         [self recieveUdpAudioData:data];
     }
-    else if ([GCDAsyncUdpSocket portFromAddress:address] ==[[sessionSetupData objectForKey:@"udpPortControl"] integerValue]) {
+    else if ([GCDAsyncUdpSocket portFromAddress:address] ==[[sessionSetupData objectForKey:@"control"] integerValue]) {
         NSLog(@"IT'S CONTROL DATA");
         
         NSString *recievedDataString = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];

@@ -315,17 +315,14 @@
 
 -(void) initSetup
 {
-    [setupData setObject:[UIDevice currentDevice].name forKey:@"streamName"];
+    //[setupData setObject:[UIDevice currentDevice].name forKey:@"streamName"];
     [setupData setObject:[NSString stringWithFormat:@"%@", @0] forKey:@"localRecording"];
-    [setupData setObject:[NSString stringWithFormat:@"%@", @1] forKey:@"allowRecording"];
-    [setupData setObject:[NSString stringWithFormat:@"%@", @0] forKey:@"accessByPasscode"];
-    [setupData setObject:[NSString stringWithFormat:@"%@", @1] forKey:@"multicast"];
-    if ([connection activePersonalHotspot] == YES) {
-        [setupData setObject:[NSString stringWithFormat:@"%@", @0] forKey:@"multicast"];}
+    [setupData setObject:[NSString stringWithFormat:@"%@", @1] forKey:@"allowRec"];
+    [setupData setObject:[NSString stringWithFormat:@"%@", @0] forKey:@"protected"];
     [setupData setObject:[NSString stringWithFormat:@"%@", @0] forKey:@"subStream"];
-    [setupData setObject:[NSString stringWithFormat:@"%@", @0] forKey:@"corporate"];
+    [setupData setObject:[NSString stringWithFormat:@"%@", @0] forKey:@"corp"];
 #ifdef CORPORATE
-    [setupData setObject:[NSString stringWithFormat:@"%@", @1] forKey:@"corporate"];
+    [setupData setObject:[NSString stringWithFormat:@"%@", @1] forKey:@"corp"];
 #endif
     
     if ([self savedStreamName]) {
@@ -379,7 +376,7 @@
     [self.hud hide:YES afterDelay:0];
     
 #ifdef CLIENT
-    BOOL corporate = [[connection.sessionSetupData objectForKey:@"corporate"] boolValue];
+    BOOL corporate = [[connection.sessionSetupData objectForKey:@"corp"] boolValue];
     if (!corporate) {
         [self updateServerList];
         needsActivityIndicator = NO;
@@ -400,8 +397,9 @@
     sessionSetupData = connection.sessionSetupData;
     [sessionSetupData setObject:[NSString stringWithFormat:@"%i", listenLiveLocalRecording] forKey:@"localRecording"];
     audioView.sessionSetupData = sessionSetupData;
+    streamNameString = connection.streamName;
     
-    if ([[sessionSetupData objectForKey:@"accessByPasscode"] boolValue]) {
+    if ([[sessionSetupData objectForKey:@"protected"] boolValue]) {
         
         passwordViewContriller = [[PasswordView_iPad alloc] initWithNibName:@"PasswordView_iPad" bundle:[NSBundle mainBundle]];
         passwordViewContriller.delegate = self;
@@ -742,7 +740,7 @@
         if ([setupData objectForKey:@"passcode"]) {
         NSString * passCheck = [setupData objectForKey:@"passcode"];
         if (![setupData objectForKey:@"passcode"] || passCheck.length == 0) {
-            [setupData setObject:[NSString stringWithFormat:@"%@", @0] forKey:@"accessByPasscode"];
+            [setupData setObject:[NSString stringWithFormat:@"%@", @0] forKey:@"protected"];
         }
         }
     
@@ -889,13 +887,13 @@
         {
             if ([[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.speakerpack"] == YES ||
                 [[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.fullversion"] == YES) {
-                myBool = [[setupData objectForKey:@"allowRecording"] boolValue];
-                [setupData setObject:[NSString stringWithFormat:@"%i", !myBool] forKey:@"allowRecording"];
+                myBool = [[setupData objectForKey:@"allowRec"] boolValue];
+                [setupData setObject:[NSString stringWithFormat:@"%i", !myBool] forKey:@"allowRec"];
 
             }
             else {
                 [self showStoreAlert:SMLocalizedString(@"Forbid recording", nil)];
-                [setupData setObject:[NSString stringWithFormat:@"%i", 1] forKey:@"allowRecording"];
+                [setupData setObject:[NSString stringWithFormat:@"%i", 1] forKey:@"allowRec"];
                 [setupTable reloadData];
             }
             break;
@@ -906,8 +904,10 @@
         {
             if ([[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.speakerpack"] == YES ||
                 [[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.fullversion"] == YES) {
-                myBool = [[setupData objectForKey:@"accessByPasscode"] boolValue];
-                [setupData setObject:[NSString stringWithFormat:@"%i", !myBool] forKey:@"accessByPasscode"];
+                myBool = [[setupData objectForKey:@"protected"] boolValue];
+                [setupData setObject:[NSString stringWithFormat:@"%i", !myBool] forKey:@"protected"];
+                
+                NSLog(@"SET NEW VALUE FOR PROTECT: %@", [setupData objectForKey:@"protected"] );
             
                 NSMutableArray *insertIndexPaths = [[NSMutableArray alloc] init];
             
@@ -916,7 +916,7 @@
                     [insertIndexPaths addObject:newPath];
                 }
             
-                if ([[setupData objectForKey:@"accessByPasscode"] boolValue])
+                if ([[setupData objectForKey:@"protected"] boolValue])
                 {
                     [setupTable insertRowsAtIndexPaths:insertIndexPaths withRowAnimation:UITableViewRowAnimationBottom];
                 }
@@ -930,7 +930,7 @@
             }
             else {
                 [self showStoreAlert:SMLocalizedString(@"Access by passcode", nil)];
-                [setupData setObject:[NSString stringWithFormat:@"%@", @0] forKey:@"accessByPasscode"];
+                [setupData setObject:[NSString stringWithFormat:@"%@", @0] forKey:@"protected"];
                 [setupTable reloadData];
             }
             
@@ -1005,7 +1005,7 @@
 
 -(IBAction) updateInputText :(UITextField *) currentTextField
 {
-    if (currentTextField.tag == 1 || currentTextField.tag == 4) {
+    if (currentTextField.tag == 1 || currentTextField.tag == 2 || currentTextField.tag == 4) {
     [self processTextInput:currentTextField];
     }
 }
@@ -1154,7 +1154,7 @@
             return 2;
         }
         
-        if ([[setupData objectForKey:@"accessByPasscode"] boolValue] == YES) {
+        if ([[setupData objectForKey:@"protected"] boolValue] == YES) {
             return 3;
         }
         
@@ -1385,11 +1385,11 @@
             [cell hideSwitch:NO];
             [cell setSwitchTag:(int)(indexPath.row+2)];
             if (indexPath.row == 0) {
-                [cell setSwitchState:![[setupData objectForKey:@"allowRecording"] boolValue]];
+                [cell setSwitchState:![[setupData objectForKey:@"allowRec"] boolValue]];
             }
            
             if (indexPath.row == 1) {
-                [cell setSwitchState:[[setupData objectForKey:@"accessByPasscode"] boolValue]];
+                [cell setSwitchState:[[setupData objectForKey:@"protected"] boolValue]];
             }
             if (indexPath.row == 2) {
                 [cell hideTitle:YES];

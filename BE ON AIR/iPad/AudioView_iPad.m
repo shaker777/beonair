@@ -208,7 +208,7 @@
                            withAllowLocalRecord:
                            [[sessionSetupData objectForKey:@"localRecording"] boolValue]
                            withAllowRemoteRecord:
-                           [[sessionSetupData objectForKey:@"allowRecording"] boolValue]];
+                           [[sessionSetupData objectForKey:@"allowRec"] boolValue]];
         audioController.audioControllerDelegate = self;
         
         [self registerForAudioObjectNotifications];
@@ -266,11 +266,11 @@
         actionTable.hidden = NO;
         
         screenIcon.image = [UIImage imageNamed:@"icon_online.png"];;
-        if ( [[sessionSetupData objectForKey:@"localRecording"] boolValue] && [[sessionSetupData objectForKey:@"allowRecording"] boolValue]) {
+        if ( [[sessionSetupData objectForKey:@"localRecording"] boolValue] && [[sessionSetupData objectForKey:@"allowRec"] boolValue]) {
             [self record];
         }
         
-        if ( [[sessionSetupData objectForKey:@"localRecording"] boolValue] && [[sessionSetupData objectForKey:@"allowRecording"] boolValue] == NO) {
+        if ( [[sessionSetupData objectForKey:@"localRecording"] boolValue] && [[sessionSetupData objectForKey:@"allowRec"] boolValue] == NO) {
             CustomAlertView *forbiddenAlert = [[CustomAlertView alloc] initWithTitle:SMLocalizedString(@"Recording is forbidden", nil)
                                                                              message:nil
                                                                             delegate:self
@@ -726,7 +726,7 @@ didFailToReceiveAdWithError:(GADRequestError *)error {
         [checkOnAirTimer invalidate];
         
         if ([[sessionSetupData objectForKey:@"localRecording"] boolValue] ||
-            [[sessionSetupData objectForKey:@"allowRecording"] boolValue])
+            [[sessionSetupData objectForKey:@"allowRec"] boolValue])
         {
             // Append duration info to filename
             NSString *fullFilePath = soundFilePath;
