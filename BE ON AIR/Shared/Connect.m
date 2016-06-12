@@ -255,16 +255,18 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 {
     NSError *err = nil;
     
+    NSMutableDictionary *sessionSetupDataToSend = [NSMutableDictionary dictionaryWithDictionary:sessionSetupData];
+    
     
     if ([_mode isEqualToString:@"TRANSLATE"]) {
-        [sessionSetupData setObject:[NSString stringWithFormat:@"%@", @1] forKey:@"subStream"];}
+        [sessionSetupDataToSend setObject:[NSString stringWithFormat:@"%@", @1] forKey:@"subStream"];}
     
     //OPEN UDP SOCKETS ============
     udpSocket_server_audio = [[GCDAsyncUdpSocket alloc] initWithDelegate:self delegateQueue:dispatch_get_main_queue()];
     [udpSocket_server_audio bindToPort:0 error:&err];
     if (!personalHotspotMode) {
         [udpSocket_server_audio enableBroadcast:YES error:&err];}
-    [sessionSetupData setObject:[NSString stringWithFormat:@"%i",[udpSocket_server_audio localPort]] forKey:@"audio"];
+    [sessionSetupDataToSend setObject:[NSString stringWithFormat:@"%i",[udpSocket_server_audio localPort]] forKey:@"audio"];
     
     udpSocket_server_control = [[GCDAsyncUdpSocket alloc] initWithDelegate:self delegateQueue:dispatch_get_main_queue()];
     [udpSocket_server_control bindToPort:0 error:&err];
@@ -272,22 +274,15 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     if(![udpSocket_server_control joinMulticastGroup:kBroadcastHost error:&err]){
         NSLog(@"Error connecting to multicast group: %@", err);return;}
     if (![udpSocket_server_control beginReceiving:&err]){return;}
-    [sessionSetupData setObject:[NSString stringWithFormat:@"%i",[udpSocket_server_control localPort]] forKey:@"control"];
+    [sessionSetupDataToSend setObject:[NSString stringWithFormat:@"%i",[udpSocket_server_control localPort]] forKey:@"control"];
     
-    [sessionSetupData removeObjectForKey:@"localRecording"];
+    [sessionSetupDataToSend removeObjectForKey:@"localRecording"];
     
-//    if ([_mode isEqualToString:@"SPEAK"]) {
-//        NSString *myHost = [self localWiFiIPAddress];
-//        if (myHost) {
-//          //  [sessionSetupData setObject:@"boo" forKey:@"test"];
-//        //[sessionSetupData setObject:[NSString stringWithFormat:@"%@",myHost] forKey:@"speakerHost"];
-//        //NSLog(@"MY HOST: %@", myHost);
-//        }
-//    }
+    if ([_mode isEqualToString:@"SPEAK"]) {
+        [sessionSetupData setObject:[NSString stringWithFormat:@"%i",[udpSocket_server_control localPort]] forKey:@"control"];
+        
+    }
 
-    
-    
-    
     // START NET SERVICE
     netService = [[NSNetService alloc] initWithDomain:@""
                                                  type:@"_beonair._tcp."
@@ -296,10 +291,10 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     [netService scheduleInRunLoop:[NSRunLoop currentRunLoop] forMode:NSRunLoopCommonModes];
     [netService setDelegate:self];
     
-    NSLog(@"sessionSetupData: %@", sessionSetupData);
+    NSLog(@"sessionSetupData: %@", sessionSetupDataToSend);
     
     NSError *error;
-    NSData *jsonData = [NSJSONSerialization dataWithJSONObject:sessionSetupData
+    NSData *jsonData = [NSJSONSerialization dataWithJSONObject:sessionSetupDataToSend
                                                        options:NSJSONWritingPrettyPrinted
                                                          error:&error];
     if (! jsonData) {
@@ -686,7 +681,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
         //NSLog(@"Lenght:%i",stringToSend.length);
         
         NSData* messageData = [stringToSend dataUsingEncoding:NSUTF8StringEncoding];
-        //NSLog(@"Message to send: %@ with size: %lu",messageData,(unsigned long)messageData.length);
+        NSLog(@"Message to send: %@ with size: %lu to port: %lu",messageData,(unsigned long)messageData.length, (unsigned long)[udpSocket_client_control localPort]);
         [udpSocket_client_control sendData:messageData toHost:kBroadcastHost port:[udpSocket_client_control localPort] withTimeout:-1 tag:1];
     }
 }
