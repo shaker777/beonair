@@ -257,6 +257,9 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     
     NSMutableDictionary *sessionSetupDataToSend = [NSMutableDictionary dictionaryWithDictionary:sessionSetupData];
     
+    //if ([_mode isEqualToString:@"SPEAK"]) {
+    //    [sessionSetupDataToSend setObject:[NSString stringWithFormat:@"%@",[self localWiFiIPAddress]] forKey:@"speaker"];}
+    
     
     if ([_mode isEqualToString:@"TRANSLATE"]) {
         [sessionSetupDataToSend setObject:[NSString stringWithFormat:@"%@", @1] forKey:@"subStream"];}
@@ -274,7 +277,8 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     if(![udpSocket_server_control joinMulticastGroup:kBroadcastHost error:&err]){
         NSLog(@"Error connecting to multicast group: %@", err);return;}
     if (![udpSocket_server_control beginReceiving:&err]){return;}
-    [sessionSetupDataToSend setObject:[NSString stringWithFormat:@"%i",[udpSocket_server_control localPort]] forKey:@"control"];
+    if ([_mode isEqualToString:@"SPEAK"]) {
+        [sessionSetupDataToSend setObject:[NSString stringWithFormat:@"%i",[udpSocket_server_control localPort]] forKey:@"control"];}
     
     [sessionSetupDataToSend removeObjectForKey:@"localRecording"];
     
@@ -291,7 +295,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     [netService scheduleInRunLoop:[NSRunLoop currentRunLoop] forMode:NSRunLoopCommonModes];
     [netService setDelegate:self];
     
-    NSLog(@"sessionSetupData: %@", sessionSetupDataToSend);
+    //NSLog(@"sessionSetupData: %@", sessionSetupDataToSend);
     
     NSError *error;
     NSData *jsonData = [NSJSONSerialization dataWithJSONObject:sessionSetupDataToSend
@@ -302,10 +306,10 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
         return;}
     
     NSString *jsonString = [[NSString alloc] initWithData:jsonData encoding:NSUTF8StringEncoding];
-    NSLog(@"jsonString: %@", jsonString);
+    NSLog(@"Setup jsonString: %@", jsonString);
 
-    //NSString* encryptedString = [jsonString encryptWithKey:KEY];
-    NSString* encryptedString =[jsonString base64EncodedString];
+    NSString* encryptedString = [jsonString encryptWithKey:KEY];
+   // NSString* encryptedString =[jsonString base64EncodedString];
     
     NSData *nsdataFromBase64String = [[NSData alloc] initWithBase64EncodedString:encryptedString options:0];
     NSString *base64Decoded = [[NSString alloc] initWithData:nsdataFromBase64String encoding:NSUTF8StringEncoding];
@@ -314,7 +318,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     
     NSDictionary *info = [NSDictionary dictionaryWithObject:[base64Decoded dataUsingEncoding:NSUTF8StringEncoding] forKey:@"setup"];
     
-    NSLog(@"info dict: %@", info);
+    //NSLog(@"info dict: %@", info);
     
     NSData *txtRecordData = [NSNetService dataFromTXTRecordDictionary:info];
     if (!txtRecordData) {
@@ -420,7 +424,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     
     NSData *dat = [ns TXTRecordData];
     NSLog(@"TXTRecordData data: %lu", (unsigned long)dat.length);
-    
+    /*
     NSDictionary* txtDic = [NSNetService dictionaryFromTXTRecordData:[ns TXTRecordData]];
     NSLog(@"netServiceDidPublish TXT dictionary: %@", txtDic);
     
@@ -431,7 +435,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
         NSString *base64Encoded = [value base64EncodedStringWithOptions:0];
         NSLog(@"VALUE: %@", [base64Encoded decryptWithKey:KEY]);
     }
-    
+    */
 }
 
 - (void)netServiceDidStop:(NSNetService *)ns
@@ -632,6 +636,8 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
             [currentServerService stop];
             [udpSocket_server_audio close];
             udpSocket_server_audio = nil;
+            [udpSocket_server_control close];
+            udpSocket_server_control = nil;
         }
         
     }
@@ -645,6 +651,18 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     [serverService stop];
     serverService = nil;
     netService = nil;
+    
+    [udpSocket_server_audio close];
+    udpSocket_server_audio = nil;
+    [udpSocket_server_control close];
+    udpSocket_server_control = nil;
+    
+    [udpSocket_client_audio close];
+    udpSocket_client_audio = nil;
+    [udpSocket_client_control close];
+    udpSocket_client_control = nil;
+    
+    
 }
 
 - (void) reconnect
@@ -864,15 +882,15 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     NSDictionary* txtDic = [NSNetService dictionaryFromTXTRecordData:data];
     NSLog(@"RECIEVED txtDic: %@", txtDic);
     
-    //NSString *decoded = [[[txtDic objectForKey:@"setup"] base64EncodedStringWithOptions:0] decryptWithKey:KEY];
-    NSString *decoded = [[txtDic objectForKey:@"setup"] base64EncodedStringWithOptions:0];
+    NSString *decoded = [[[txtDic objectForKey:@"setup"] base64EncodedStringWithOptions:0] decryptWithKey:KEY];
+    //NSString *decoded = [[txtDic objectForKey:@"setup"] base64EncodedStringWithOptions:0];
     
     //======
-    NSData *nsdataFromBase64String = [[NSData alloc]
-                                      initWithBase64EncodedString:decoded options:0];
-    NSString *base64Decoded = [[NSString alloc]
-                               initWithData:nsdataFromBase64String encoding:NSUTF8StringEncoding];
-    decoded = base64Decoded;
+//    NSData *nsdataFromBase64String = [[NSData alloc]
+//                                      initWithBase64EncodedString:decoded options:0];
+//    NSString *base64Decoded = [[NSString alloc]
+//                               initWithData:nsdataFromBase64String encoding:NSUTF8StringEncoding];
+//    decoded = base64Decoded;
     //======
     
     
@@ -887,12 +905,16 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     NSMutableDictionary* receivedData = (NSMutableDictionary*)[NSJSONSerialization JSONObjectWithData:decryptedStringData options:0 error:nil];
     sessionSetupData = [NSMutableDictionary dictionaryWithDictionary:receivedData];
     //NSLog(@"RECIEVED sessionSetupData: %@", sessionSetupData);
+    
+    // SEt speaker host
+    //[sessionSetupData setObject:[NSString stringWithFormat:@"%@",sender.hostName] forKey:@"speaker"];
 
     NSString *audioPortStringValue = [sessionSetupData objectForKey:@"audio"];
     NSString *controlPortStringValue = [sessionSetupData objectForKey:@"control"];
     [self openUDPwithAudioPort:audioPortStringValue withControlPort:controlPortStringValue];
     
     self.streamName = [sender name];
+    
     
     [connectionDelegate setupSession];
     
