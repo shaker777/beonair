@@ -1131,6 +1131,9 @@ didFailToReceiveAdWithError:(GADRequestError *)error {
         firstLevelMeterView.hidden = YES;
         secondLevelMeterView.hidden = YES;
         
+        if (!blackBgLabel) {
+            return;}
+
         hud = [MBProgressHUD showHUDAddedTo:blackBgLabel animated:YES];
         hud.mode = MBProgressHUDModeIndeterminate;
         hud.opacity = 0.0;

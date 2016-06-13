@@ -35,7 +35,7 @@
 
     // for server
     NSNetService *netService;
-    NSMutableArray *connectedSockets;
+    NSMutableSet *connectedSockets;
     
     // for client
     NSNetServiceBrowser *netServiceBrowser;
@@ -70,7 +70,7 @@
 
 @property(nonatomic,retain) id<ConnectionDelegate> connectionDelegate;
 @property(nonatomic,readonly) NSMutableArray *serverList;
-@property(nonatomic,readonly) NSMutableArray *connectedSockets;
+@property(nonatomic,readonly) NSMutableSet *connectedSockets;
 
 @property (nonatomic, strong) NSString *_mode;
 @property (nonatomic, assign) NSInteger selectedStream;

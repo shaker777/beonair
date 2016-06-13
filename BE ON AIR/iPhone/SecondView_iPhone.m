@@ -1061,6 +1061,9 @@
         firstLevelMeterView.hidden = YES;
         secondLevelMeterView.hidden = YES;
         
+        if (!blackBgLabel) {
+            return;}
+        
         self.hud = [MBProgressHUD showHUDAddedTo:blackBgLabel animated:YES];
         self.hud.mode = MBProgressHUDModeIndeterminate;
         self.hud.opacity = 0.0;
