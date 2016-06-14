@@ -197,7 +197,10 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
             if (cursor->ifa_addr->sa_family == AF_INET && (cursor->ifa_flags & IFF_LOOPBACK) == 0)
             {
                 NSString *name = [NSString stringWithUTF8String:cursor->ifa_name];
-                if ([name isEqualToString:@"en0"]) // Wi-Fi adapter
+                
+                 //NSLog(@"Network name: %@",name);
+                
+                if ([name isEqualToString:@"en0"] || [name isEqualToString:@"en1"]) // Wi-Fi adapter
                 {
                     address = [NSString stringWithUTF8String:inet_ntoa(((struct sockaddr_in *)cursor->ifa_addr)->sin_addr)];
                     break;
@@ -208,7 +211,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
         freeifaddrs(addrs);
     }
     
-    
+    //NSLog(@"localIP: %@",address);
     
     //self.localIP = [address componentsSeparatedByString:@"."].lastObject;
     self.localIP = address;
@@ -308,8 +311,8 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     NSString *jsonString = [[NSString alloc] initWithData:jsonData encoding:NSUTF8StringEncoding];
     //NSLog(@"Setup jsonString: %@", jsonString);
 
-    NSString* encryptedString = [jsonString encryptWithKey:KEY];
-   // NSString* encryptedString =[jsonString base64EncodedString];
+    //NSString* encryptedString = [jsonString encryptWithKey:KEY];
+    NSString* encryptedString =[jsonString base64EncodedString];
     
     NSData *nsdataFromBase64String = [[NSData alloc] initWithBase64EncodedString:encryptedString options:0];
     NSString *base64Decoded = [[NSString alloc] initWithData:nsdataFromBase64String encoding:NSUTF8StringEncoding];
@@ -338,9 +341,9 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 
 - (void) stopServer
 {
-    [self sendMessage:[self pingMessage]];
-    [udpSocket_server_audio closeAfterSending];
-    [udpSocket_server_control closeAfterSending];
+    //[self sendMessage:[self pingMessage]];
+    //[udpSocket_server_audio closeAfterSending];
+    //[udpSocket_server_control closeAfterSending];
     [serverService stop];
     
     if (netService) {
@@ -445,7 +448,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 
 - (void)udpSocket:(GCDAsyncUdpSocket *)sock didSendDataWithTag:(long)tag
 {
-    
+    //NSLog(@"udpSocket didSendDataWithTag: %li", tag);
 }
 
 
@@ -539,8 +542,8 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 
 - (void) disconnect
 {
-    if ([_mode isEqualToString:@"LISTEN"]) {
-        [self sendMessage:[self pingMessage]];}
+//    if ([_mode isEqualToString:@"LISTEN"]) {
+//        [self sendMessage:[self pingMessage]];}
     
     if ( netServiceBrowser == nil ) {
         return;
@@ -548,8 +551,6 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     else {
         NSLog(@"disconnect");
         [connectionDelegate updateServerList];
-        [udpSocket_client_audio close];
-        udpSocket_client_audio = nil;
         connectedSockets = nil;
         
         if ([_mode isEqualToString:@"TRANSLATE"]) {
@@ -571,6 +572,9 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     if ([_mode isEqualToString:@"LISTEN"]) {
         [self sendMessage:[self pingMessage]];}
     
+    if ([_mode isEqualToString:@"SPEAK"]) {
+        [self sendMessage:[self pingMessage]];}
+    
     sessionSetupData = nil;
     self.activeSession = NO;
     currentServerService = nil;
@@ -580,12 +584,12 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     
     [udpSocket_server_audio close];
     udpSocket_server_audio = nil;
-    [udpSocket_server_control close];
+    [udpSocket_server_control closeAfterSending];
     udpSocket_server_control = nil;
     
     [udpSocket_client_audio close];
     udpSocket_client_audio = nil;
-    [udpSocket_client_control close];
+    [udpSocket_client_control closeAfterSending];
     udpSocket_client_control = nil;
     
     
@@ -835,15 +839,15 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     NSDictionary* txtDic = [NSNetService dictionaryFromTXTRecordData:data];
     //NSLog(@"RECIEVED txtDic: %@", txtDic);
     
-    NSString *decoded = [[[txtDic objectForKey:@"setup"] base64EncodedStringWithOptions:0] decryptWithKey:KEY];
-    //NSString *decoded = [[txtDic objectForKey:@"setup"] base64EncodedStringWithOptions:0];
+    //NSString *decoded = [[[txtDic objectForKey:@"setup"] base64EncodedStringWithOptions:0] decryptWithKey:KEY];
+    NSString *decoded = [[txtDic objectForKey:@"setup"] base64EncodedStringWithOptions:0];
     
     //======
-//    NSData *nsdataFromBase64String = [[NSData alloc]
-//                                      initWithBase64EncodedString:decoded options:0];
-//    NSString *base64Decoded = [[NSString alloc]
-//                               initWithData:nsdataFromBase64String encoding:NSUTF8StringEncoding];
-//    decoded = base64Decoded;
+    NSData *nsdataFromBase64String = [[NSData alloc]
+                                      initWithBase64EncodedString:decoded options:0];
+    NSString *base64Decoded = [[NSString alloc]
+                               initWithData:nsdataFromBase64String encoding:NSUTF8StringEncoding];
+    decoded = base64Decoded;
     //======
     
     
@@ -868,7 +872,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     
     self.streamName = [sender name];
     
-    //connectStatus = YES;
+    connectStatus = YES;
     //[connectionDelegate connectionStatus];
     
     [connectionDelegate setupSession];
@@ -901,7 +905,7 @@ withFilterContext:(id)filterContext
     NSString *myHost = [self localWiFiIPAddress];
     //NSLog(@"MY HOST: %@", myHost);
     
-    NSLog(@"udpSocket didReceiveData from HOST: %@, PORT: %i", [GCDAsyncUdpSocket hostFromAddress:address], [GCDAsyncUdpSocket portFromAddress:address]);
+    //NSLog(@"udpSocket didReceiveData from HOST: %@, PORT: %i", [GCDAsyncUdpSocket hostFromAddress:address], [GCDAsyncUdpSocket portFromAddress:address]);
     
     //Check self data
     if ([[GCDAsyncUdpSocket hostFromAddress:address] isEqualToString:myHost]) {
