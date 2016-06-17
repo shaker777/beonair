@@ -622,7 +622,8 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
         
         
         //json encryption
-        NSString* encryptedString = [jsonString encryptWithKey:KEY];
+        //NSString* encryptedString = [jsonString encryptWithKey:KEY];
+        NSString* encryptedString = jsonString;
         NSString* stringToSend = [NSString stringWithFormat:@"%@%@",encryptedString, terminatorString];
         
         
@@ -722,7 +723,8 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
         
         
         
-        NSString* encryptedString = [jsonString encryptWithKey:KEY];
+        //NSString* encryptedString = [jsonString encryptWithKey:KEY];
+        NSString* encryptedString = jsonString;
         NSString* stringToSend = [NSString stringWithFormat:@"%@%@",encryptedString, terminatorString];
         ////NSLog(@"Voting data sended: %@",stringToSend);
         NSData* votingData = [stringToSend dataUsingEncoding:NSUTF8StringEncoding];
@@ -758,7 +760,8 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
         
         
         
-        NSString* encryptedString = [jsonString encryptWithKey:KEY];
+        //NSString* encryptedString = [jsonString encryptWithKey:KEY];
+        NSString* encryptedString = jsonString;
         NSString* stringToSend = [NSString stringWithFormat:@"%@%@",encryptedString, terminatorString];
         // //NSLog(@"Answer sended: %@",stringToSend);
         NSData* answerData = [stringToSend dataUsingEncoding:NSUTF8StringEncoding];
@@ -922,7 +925,8 @@ withFilterContext:(id)filterContext
         NSLog(@"IT'S CONTROL DATA");
         
         NSString *recievedDataString = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
-        NSString* decryptedString = [recievedDataString decryptWithKey:KEY];
+        //NSString* decryptedString = [recievedDataString decryptWithKey:KEY];
+        NSString* decryptedString = recievedDataString;
         NSData* decryptedStringData = [decryptedString dataUsingEncoding:NSUTF8StringEncoding];
         NSMutableDictionary* receivedData = (NSMutableDictionary*)[NSJSONSerialization JSONObjectWithData:decryptedStringData options:0 error:nil];
         
