@@ -569,7 +569,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 
 - (void) closeByUser
 {
-    if ([_mode isEqualToString:@"LISTEN"]) {
+    if ([_mode isEqualToString:@"LISTEN"] || [_mode isEqualToString:@"TRANSLATE"]) {
         [self sendMessage:[self pingMessage]];}
     
     if ([_mode isEqualToString:@"SPEAK"]) {
@@ -674,17 +674,17 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
         [connectionDelegate recieveVotingResult];
     }
     
-    else if ([idString isEqualToString:@"ping"]) {
+    else if ([idString isEqualToString:@"listener"] || [idString isEqualToString:@"interpreter"]) {
         NSLog(@"PING MESSAGE:%@", newMessage);
-        // Process ping message
         if ([_mode isEqualToString:@"SPEAK"]) {
             [self processPingMessage:newMessage];}
-        else {
-            connectStatus = !connectStatus;
-            [connectionDelegate connectionStatus];
-        }
-        
     }
+    
+    else if ([idString isEqualToString:@"end"]) {
+        connectStatus = !connectStatus;
+        [connectionDelegate connectionStatus];
+    }
+    
 }
 
 -(void) processPingMessage: (NSDictionary *) message {
@@ -922,26 +922,35 @@ withFilterContext:(id)filterContext
         [self recieveUdpAudioData:data];
     }
     else if ([GCDAsyncUdpSocket portFromAddress:address] ==[[sessionSetupData objectForKey:@"control"] integerValue]) {
-        NSLog(@"IT'S CONTROL DATA");
         
         NSString *recievedDataString = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
         //NSString* decryptedString = [recievedDataString decryptWithKey:KEY];
         NSString* decryptedString = recievedDataString;
         NSData* decryptedStringData = [decryptedString dataUsingEncoding:NSUTF8StringEncoding];
-        NSMutableDictionary* receivedData = (NSMutableDictionary*)[NSJSONSerialization JSONObjectWithData:decryptedStringData options:0 error:nil];
+        NSDictionary* receivedData = [NSJSONSerialization JSONObjectWithData:decryptedStringData options:0 error:nil];
+        NSMutableDictionary *info = [NSMutableDictionary dictionaryWithDictionary:receivedData];
         
-        [self messageReceived:receivedData];
+        if ([[info objectForKey:@"id"] isEqualToString:@"listener"] || [[info objectForKey:@"id"] isEqualToString:@"interpreter"]) {
+            [info setObject:[GCDAsyncUdpSocket hostFromAddress:address] forKey:@"ip"];
+        }
+        NSLog(@"IT'S CONTROL DATA: %@", info);
+        [self messageReceived:info];
     }
 }
 
 
 -(NSDictionary *) pingMessage {
-    NSString *myHost = [self localWiFiIPAddress];
+    //NSString *myHost = [self localWiFiIPAddress];
     
     NSMutableDictionary *newMessageObject = [[NSMutableDictionary alloc] init];
-    [newMessageObject setObject:@"ping" forKey:@"id"];
-    //[newMessageObject setObject:@"1" forKey:@"type"];
-    [newMessageObject setObject:myHost forKey:@"host"];
+    if ([_mode isEqualToString:@"LISTEN"]) {
+        [newMessageObject setObject:@"listener" forKey:@"id"];}
+    else if ([_mode isEqualToString:@"TRANSLATE"]) {
+        [newMessageObject setObject:@"interpreter" forKey:@"id"];
+    }
+    else if ([_mode isEqualToString:@"SPEAK"]) {
+        [newMessageObject setObject:@"end" forKey:@"id"];
+    }
     
     return (NSDictionary *) newMessageObject;
 
