@@ -298,7 +298,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     [netService scheduleInRunLoop:[NSRunLoop currentRunLoop] forMode:NSRunLoopCommonModes];
     [netService setDelegate:self];
     
-    //NSLog(@"sessionSetupData: %@", sessionSetupDataToSend);
+    NSLog(@"sessionSetupData: %@", sessionSetupDataToSend);
     
     NSError *error;
     NSData *jsonData = [NSJSONSerialization dataWithJSONObject:sessionSetupDataToSend
@@ -908,7 +908,7 @@ withFilterContext:(id)filterContext
     NSString *myHost = [self localWiFiIPAddress];
     //NSLog(@"MY HOST: %@", myHost);
     
-    //NSLog(@"udpSocket didReceiveData from HOST: %@, PORT: %i", [GCDAsyncUdpSocket hostFromAddress:address], [GCDAsyncUdpSocket portFromAddress:address]);
+    NSLog(@"udpSocket didReceiveData from HOST: %@, PORT: %i == %@", [GCDAsyncUdpSocket hostFromAddress:address], [GCDAsyncUdpSocket portFromAddress:address], data);
     
     //Check self data
     if ([[GCDAsyncUdpSocket hostFromAddress:address] isEqualToString:myHost]) {
@@ -917,17 +917,24 @@ withFilterContext:(id)filterContext
     }
     
     
-    if ([GCDAsyncUdpSocket portFromAddress:address] ==[[sessionSetupData objectForKey:@"audio"] integerValue]) {
+    
+    if (sock == udpSocket_server_audio || sock == udpSocket_client_audio) {
+    //if ([GCDAsyncUdpSocket portFromAddress:address] ==[[sessionSetupData objectForKey:@"audio"] integerValue]) {
         //NSLog(@"IT'S AUDIO DATA");
         [self recieveUdpAudioData:data];
     }
-    else if ([GCDAsyncUdpSocket portFromAddress:address] ==[[sessionSetupData objectForKey:@"control"] integerValue]) {
+    
+    else if (sock == udpSocket_server_control || sock == udpSocket_client_control) {
+
+    //else if ([GCDAsyncUdpSocket portFromAddress:address] ==[[sessionSetupData objectForKey:@"control"] integerValue]) {
         
         NSString *recievedDataString = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
+        NSLog(@"STring from data: %@", recievedDataString);
         //NSString* decryptedString = [recievedDataString decryptWithKey:KEY];
         NSString* decryptedString = recievedDataString;
         NSData* decryptedStringData = [decryptedString dataUsingEncoding:NSUTF8StringEncoding];
         NSDictionary* receivedData = [NSJSONSerialization JSONObjectWithData:decryptedStringData options:0 error:nil];
+        NSLog(@"Dict: %@", receivedData);
         NSMutableDictionary *info = [NSMutableDictionary dictionaryWithDictionary:receivedData];
         
         if ([[info objectForKey:@"id"] isEqualToString:@"listener"] || [[info objectForKey:@"id"] isEqualToString:@"interpreter"]) {
