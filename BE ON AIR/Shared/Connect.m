@@ -341,9 +341,6 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 
 - (void) stopServer
 {
-    //[self sendMessage:[self pingMessage]];
-    //[udpSocket_server_audio closeAfterSending];
-    //[udpSocket_server_control closeAfterSending];
     [serverService stop];
     
     if (netService) {
@@ -529,7 +526,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     if (![udpSocket_client_control beginReceiving:&error]){return;}
     
     if ([_mode isEqualToString:@"LISTEN"]) {
-        [self sendMessage:[self pingMessage]];}
+        [self sendMessage:[self pingMessage:@"listener"]];}
     
     
     if ([_mode isEqualToString:@"TRANSLATE"]) {
@@ -542,8 +539,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 
 - (void) disconnect
 {
-//    if ([_mode isEqualToString:@"LISTEN"]) {
-//        [self sendMessage:[self pingMessage]];}
+
     
     if ( netServiceBrowser == nil ) {
         return;
@@ -570,10 +566,10 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 - (void) closeByUser
 {
     if ([_mode isEqualToString:@"LISTEN"] || [_mode isEqualToString:@"TRANSLATE"]) {
-        [self sendMessage:[self pingMessage]];}
+        [self sendMessage:[self pingMessage:@"bye"]];}
     
     if ([_mode isEqualToString:@"SPEAK"]) {
-        [self sendMessage:[self pingMessage]];}
+        [self sendMessage:[self pingMessage:@"end"]];}
     
     sessionSetupData = nil;
     self.activeSession = NO;
@@ -674,7 +670,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
         [connectionDelegate recieveVotingResult];
     }
     
-    else if ([idString isEqualToString:@"listener"] || [idString isEqualToString:@"interpreter"]) {
+    else if ([idString isEqualToString:@"listener"] || [idString isEqualToString:@"interpreter"] || [idString isEqualToString:@"bye"]) {
         NSLog(@"PING MESSAGE:%@", newMessage);
         if ([_mode isEqualToString:@"SPEAK"]) {
             [self processPingMessage:newMessage];}
@@ -691,16 +687,24 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     if (!connectedSockets) {
         connectedSockets = [NSMutableSet new];}
     
-    if (![connectedSockets containsObject:message]) {
-        [connectedSockets addObject:message];
+    NSString *recievedIp = message[@"ip"];
+    if (connectedSockets.count == 0) {
+        [connectedSockets addObject:recievedIp];
+        [connectionDelegate numberOfListeners];
+        return;
     }
-    else {
-        [connectedSockets removeObject:message];
+    
+    for (NSString *info in connectedSockets) {
+        if ([recievedIp isEqualToString:info]) {
+            [connectedSockets removeObject:recievedIp];
+            [connectionDelegate numberOfListeners];
+            return;
+        }
     }
     
-    
-    
+    [connectedSockets addObject:recievedIp];
     [connectionDelegate numberOfListeners];
+    
 }
 
 
@@ -908,7 +912,7 @@ withFilterContext:(id)filterContext
     NSString *myHost = [self localWiFiIPAddress];
     //NSLog(@"MY HOST: %@", myHost);
     
-    NSLog(@"udpSocket didReceiveData from HOST: %@, PORT: %i == %@", [GCDAsyncUdpSocket hostFromAddress:address], [GCDAsyncUdpSocket portFromAddress:address], data);
+    //NSLog(@"udpSocket didReceiveData from HOST: %@, PORT: %i == %@", [GCDAsyncUdpSocket hostFromAddress:address], [GCDAsyncUdpSocket portFromAddress:address], data);
     
     //Check self data
     if ([[GCDAsyncUdpSocket hostFromAddress:address] isEqualToString:myHost]) {
@@ -919,15 +923,11 @@ withFilterContext:(id)filterContext
     
     
     if (sock == udpSocket_server_audio || sock == udpSocket_client_audio) {
-    //if ([GCDAsyncUdpSocket portFromAddress:address] ==[[sessionSetupData objectForKey:@"audio"] integerValue]) {
         //NSLog(@"IT'S AUDIO DATA");
         [self recieveUdpAudioData:data];
     }
     
     else if (sock == udpSocket_server_control || sock == udpSocket_client_control) {
-
-    //else if ([GCDAsyncUdpSocket portFromAddress:address] ==[[sessionSetupData objectForKey:@"control"] integerValue]) {
-        
         NSString *recievedDataString = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
         NSLog(@"STring from data: %@", recievedDataString);
         //NSString* decryptedString = [recievedDataString decryptWithKey:KEY];
@@ -937,7 +937,7 @@ withFilterContext:(id)filterContext
         NSLog(@"Dict: %@", receivedData);
         NSMutableDictionary *info = [NSMutableDictionary dictionaryWithDictionary:receivedData];
         
-        if ([[info objectForKey:@"id"] isEqualToString:@"listener"] || [[info objectForKey:@"id"] isEqualToString:@"interpreter"]) {
+        if ([[info objectForKey:@"id"] isEqualToString:@"listener"] || [[info objectForKey:@"id"] isEqualToString:@"interpreter"] || [[info objectForKey:@"id"] isEqualToString:@"bye"]) {
             [info setObject:[GCDAsyncUdpSocket hostFromAddress:address] forKey:@"ip"];
         }
         NSLog(@"IT'S CONTROL DATA: %@", info);
@@ -946,18 +946,21 @@ withFilterContext:(id)filterContext
 }
 
 
--(NSDictionary *) pingMessage {
+-(NSDictionary *) pingMessage: (NSString *)message {
     //NSString *myHost = [self localWiFiIPAddress];
     
     NSMutableDictionary *newMessageObject = [[NSMutableDictionary alloc] init];
-    if ([_mode isEqualToString:@"LISTEN"]) {
-        [newMessageObject setObject:@"listener" forKey:@"id"];}
-    else if ([_mode isEqualToString:@"TRANSLATE"]) {
-        [newMessageObject setObject:@"interpreter" forKey:@"id"];
-    }
-    else if ([_mode isEqualToString:@"SPEAK"]) {
-        [newMessageObject setObject:@"end" forKey:@"id"];
-    }
+    [newMessageObject setObject:message forKey:@"id"];
+    
+    
+//    if ([_mode isEqualToString:@"LISTEN"]) {
+//        [newMessageObject setObject:@"listener" forKey:@"id"];}
+//    else if ([_mode isEqualToString:@"TRANSLATE"]) {
+//        [newMessageObject setObject:@"interpreter" forKey:@"id"];
+//    }
+//    else if ([_mode isEqualToString:@"SPEAK"]) {
+//        [newMessageObject setObject:message forKey:@"id"];
+//    }
     
     return (NSDictionary *) newMessageObject;
 
