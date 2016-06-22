@@ -568,7 +568,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     if ([_mode isEqualToString:@"LISTEN"] || [_mode isEqualToString:@"TRANSLATE"]) {
         [self sendMessage:[self pingMessage:@"bye"]];}
     
-    if ([_mode isEqualToString:@"SPEAK"]) {
+    if ([_mode isEqualToString:@"SPEAK"] || [_mode isEqualToString:@"TRANSLATE"]) {
         [self sendMessage:[self pingMessage:@"end"]];}
     
     sessionSetupData = nil;
