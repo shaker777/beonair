@@ -311,8 +311,8 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     NSString *jsonString = [[NSString alloc] initWithData:jsonData encoding:NSUTF8StringEncoding];
     //NSLog(@"Setup jsonString: %@", jsonString);
 
-    //NSString* encryptedString = [jsonString encryptWithKey:KEY];
-    NSString* encryptedString =[jsonString base64EncodedString];
+    NSString* encryptedString = [jsonString encryptWithKey:KEY];
+    //NSString* encryptedString =[jsonString base64EncodedString];
     
     NSData *nsdataFromBase64String = [[NSData alloc] initWithBase64EncodedString:encryptedString options:0];
     NSString *base64Decoded = [[NSString alloc] initWithData:nsdataFromBase64String encoding:NSUTF8StringEncoding];
@@ -618,8 +618,8 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
         
         
         //json encryption
-        //NSString* encryptedString = [jsonString encryptWithKey:KEY];
-        NSString* encryptedString = jsonString;
+        NSString* encryptedString = [jsonString encryptWithKey:KEY];
+        //NSString* encryptedString = jsonString;
         NSString* stringToSend = [NSString stringWithFormat:@"%@%@",encryptedString, terminatorString];
         
         
@@ -727,8 +727,8 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
         
         
         
-        //NSString* encryptedString = [jsonString encryptWithKey:KEY];
-        NSString* encryptedString = jsonString;
+        NSString* encryptedString = [jsonString encryptWithKey:KEY];
+        //NSString* encryptedString = jsonString;
         NSString* stringToSend = [NSString stringWithFormat:@"%@%@",encryptedString, terminatorString];
         ////NSLog(@"Voting data sended: %@",stringToSend);
         NSData* votingData = [stringToSend dataUsingEncoding:NSUTF8StringEncoding];
@@ -764,8 +764,8 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
         
         
         
-        //NSString* encryptedString = [jsonString encryptWithKey:KEY];
-        NSString* encryptedString = jsonString;
+        NSString* encryptedString = [jsonString encryptWithKey:KEY];
+        //NSString* encryptedString = jsonString;
         NSString* stringToSend = [NSString stringWithFormat:@"%@%@",encryptedString, terminatorString];
         // //NSLog(@"Answer sended: %@",stringToSend);
         NSData* answerData = [stringToSend dataUsingEncoding:NSUTF8StringEncoding];
@@ -846,15 +846,15 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     NSDictionary* txtDic = [NSNetService dictionaryFromTXTRecordData:data];
     //NSLog(@"RECIEVED txtDic: %@", txtDic);
     
-    //NSString *decoded = [[[txtDic objectForKey:@"setup"] base64EncodedStringWithOptions:0] decryptWithKey:KEY];
-    NSString *decoded = [[txtDic objectForKey:@"setup"] base64EncodedStringWithOptions:0];
+    NSString *decoded = [[[txtDic objectForKey:@"setup"] base64EncodedStringWithOptions:0] decryptWithKey:KEY];
+    //NSString *decoded = [[txtDic objectForKey:@"setup"] base64EncodedStringWithOptions:0];
     
     //======
-    NSData *nsdataFromBase64String = [[NSData alloc]
-                                      initWithBase64EncodedString:decoded options:0];
-    NSString *base64Decoded = [[NSString alloc]
-                               initWithData:nsdataFromBase64String encoding:NSUTF8StringEncoding];
-    decoded = base64Decoded;
+//    NSData *nsdataFromBase64String = [[NSData alloc]
+//                                      initWithBase64EncodedString:decoded options:0];
+//    NSString *base64Decoded = [[NSString alloc]
+//                               initWithData:nsdataFromBase64String encoding:NSUTF8StringEncoding];
+//    decoded = base64Decoded;
     //======
     
     
@@ -868,7 +868,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     NSData* decryptedStringData = [decoded dataUsingEncoding:NSUTF8StringEncoding];
     NSMutableDictionary* receivedData = (NSMutableDictionary*)[NSJSONSerialization JSONObjectWithData:decryptedStringData options:0 error:nil];
     sessionSetupData = [NSMutableDictionary dictionaryWithDictionary:receivedData];
-    //NSLog(@"RECIEVED sessionSetupData: %@", sessionSetupData);
+    NSLog(@"RECIEVED sessionSetupData: %@", sessionSetupData);
     
     // SEt speaker host
     //[sessionSetupData setObject:[NSString stringWithFormat:@"%@",sender.hostName] forKey:@"speaker"];
@@ -930,8 +930,8 @@ withFilterContext:(id)filterContext
     else if (sock == udpSocket_server_control || sock == udpSocket_client_control) {
         NSString *recievedDataString = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
         NSLog(@"STring from data: %@", recievedDataString);
-        //NSString* decryptedString = [recievedDataString decryptWithKey:KEY];
-        NSString* decryptedString = recievedDataString;
+        NSString* decryptedString = [recievedDataString decryptWithKey:KEY];
+        //NSString* decryptedString = recievedDataString;
         NSData* decryptedStringData = [decryptedString dataUsingEncoding:NSUTF8StringEncoding];
         NSDictionary* receivedData = [NSJSONSerialization JSONObjectWithData:decryptedStringData options:0 error:nil];
         NSLog(@"Dict: %@", receivedData);
