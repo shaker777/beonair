@@ -284,6 +284,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
         [sessionSetupDataToSend setObject:[NSString stringWithFormat:@"%i",[udpSocket_server_control localPort]] forKey:@"control"];}
     
     [sessionSetupDataToSend removeObjectForKey:@"localRecording"];
+    [sessionSetupDataToSend removeObjectForKey:@"streamName"];
     
     if ([_mode isEqualToString:@"SPEAK"]) {
         [sessionSetupData setObject:[NSString stringWithFormat:@"%i",[udpSocket_server_control localPort]] forKey:@"control"];
