@@ -287,9 +287,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     [sessionSetupDataToSend removeObjectForKey:@"streamName"];
     
     if ([_mode isEqualToString:@"SPEAK"]) {
-        [sessionSetupData setObject:[NSString stringWithFormat:@"%i",[udpSocket_server_control localPort]] forKey:@"control"];
-        
-    }
+        [sessionSetupData setObject:[NSString stringWithFormat:@"%i",[udpSocket_server_control localPort]] forKey:@"control"];}
 
     // START NET SERVICE
     netService = [[NSNetService alloc] initWithDomain:@""
@@ -310,19 +308,22 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
         return;}
     
     NSString *jsonString = [[NSString alloc] initWithData:jsonData encoding:NSUTF8StringEncoding];
-    //NSLog(@"Setup jsonString: %@", jsonString);
+    NSLog(@"Setup jsonString: %@", jsonString);
 
     NSString* encryptedString = [jsonString encryptWithKey:KEY];
     //NSString* encryptedString =[jsonString base64EncodedString];
     
     NSData *nsdataFromBase64String = [[NSData alloc] initWithBase64EncodedString:encryptedString options:0];
-    NSString *base64Decoded = [[NSString alloc] initWithData:nsdataFromBase64String encoding:NSUTF8StringEncoding];
+    //NSString *base64Decoded = [[NSString alloc] initWithData:nsdataFromBase64String encoding:NSUTF8StringEncoding];
     //NSLog(@"base64Decoded: %@", base64Decoded);
     
+
+    //NSDictionary *info = [NSDictionary dictionaryWithObject:nsdataFromBase64String forKey:@"setup"];
     
-    NSDictionary *info = [NSDictionary dictionaryWithObject:[base64Decoded dataUsingEncoding:NSUTF8StringEncoding] forKey:@"setup"];
+#warning experiment
+    NSDictionary *info = [NSDictionary dictionaryWithObject:encryptedString forKey:@"setup"];
     
-    //NSLog(@"info dict: %@", info);
+    NSLog(@"info dict: %@", info);
     
     NSData *txtRecordData = [NSNetService dataFromTXTRecordDictionary:info];
     if (!txtRecordData) {
@@ -847,7 +848,14 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     NSDictionary* txtDic = [NSNetService dictionaryFromTXTRecordData:data];
     //NSLog(@"RECIEVED txtDic: %@", txtDic);
     
-    NSString *decoded = [[[txtDic objectForKey:@"setup"] base64EncodedStringWithOptions:0] decryptWithKey:KEY];
+    //NSString *decoded = [[[txtDic objectForKey:@"setup"] base64EncodedStringWithOptions:0] decryptWithKey:KEY];
+    
+#warning experiment
+    NSString *stringFromData = [[NSString alloc] initWithData:[txtDic objectForKey:@"setup"] encoding:NSUTF8StringEncoding];
+    NSString *decoded = [stringFromData decryptWithKey:KEY];
+    
+    
+    
     //NSString *decoded = [[txtDic objectForKey:@"setup"] base64EncodedStringWithOptions:0];
     
     //======
@@ -864,7 +872,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
         return;
     }
         
-   // NSLog(@"RECIEVED decoded: %@", decoded);
+    NSLog(@"RECIEVED decoded: %@", decoded);
     
     NSData* decryptedStringData = [decoded dataUsingEncoding:NSUTF8StringEncoding];
     NSMutableDictionary* receivedData = (NSMutableDictionary*)[NSJSONSerialization JSONObjectWithData:decryptedStringData options:0 error:nil];
