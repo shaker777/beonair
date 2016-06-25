@@ -489,7 +489,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
         else {
             for (int i=0; i<[serverList count]; i++) {
                 serverService = [serverList objectAtIndex:i];
-                //NSLog(@"Check Service: %@", [serverService name]);
+                NSLog(@"Check Service: %@", [serverService name]);
                 if ([[serverService name] isEqualToString:[currentServerService name]])
                 {
                     currentServerService = serverService;
@@ -595,6 +595,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 
 - (void) reconnect
 {
+    [self disconnect];
     restoreConnection = YES;
     reconnectTimer = [NSTimer scheduledTimerWithTimeInterval:2 target:self selector:@selector(connect)userInfo:nil repeats:YES];
 }
@@ -636,6 +637,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
             [udpSocket_server_control sendData:messageData toHost:kBroadcastHost port:[udpSocket_server_control localPort] withTimeout:-1 tag:1];
         }
         else if ([_mode isEqualToString:@"LISTEN"]) {
+            
             [udpSocket_client_control sendData:messageData toHost:kBroadcastHost port:[udpSocket_client_control localPort] withTimeout:-1 tag:1];}
     }
 }
@@ -681,6 +683,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     else if ([idString isEqualToString:@"end"]) {
         connectStatus = !connectStatus;
         [connectionDelegate connectionStatus];
+        [self reconnect];
     }
     
 }
@@ -840,6 +843,8 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 // for client
 - (void)netServiceDidResolveAddress:(NSNetService *)sender
 {
+    [reconnectTimer invalidate];
+    restoreConnection = NO;
     serverAddresses = [[sender addresses] mutableCopy];
     //NSLog(@"Resolve Service: %@ with port: %@",sender.name, portStringValue);
     
@@ -889,7 +894,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     self.streamName = [sender name];
     
     connectStatus = YES;
-    //[connectionDelegate connectionStatus];
+    [connectionDelegate connectionStatus];
     
     [connectionDelegate setupSession];
     
@@ -918,37 +923,28 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 - (void)udpSocket:(GCDAsyncUdpSocket *)sock didReceiveData:(NSData *)data fromAddress:(NSData *)address
 withFilterContext:(id)filterContext
 {
-    NSString *myHost = [self localWiFiIPAddress];
-    //NSLog(@"MY HOST: %@", myHost);
-    
     //NSLog(@"udpSocket didReceiveData from HOST: %@, PORT: %i == %@", [GCDAsyncUdpSocket hostFromAddress:address], [GCDAsyncUdpSocket portFromAddress:address], data);
     
-    //Check self data
-    if ([[GCDAsyncUdpSocket hostFromAddress:address] isEqualToString:myHost]) {
-        NSLog(@"IT'S SELF DATA");
-        return;
-    }
-    
-    
-    
+    //Self data
+    if ([[GCDAsyncUdpSocket hostFromAddress:address] isEqualToString:[self localWiFiIPAddress]]) {
+        return;}
+    // Audio data
     if (sock == udpSocket_server_audio || sock == udpSocket_client_audio) {
-        //NSLog(@"IT'S AUDIO DATA");
-        [self recieveUdpAudioData:data];
-    }
+        [self recieveUdpAudioData:data];}
     
     else if (sock == udpSocket_server_control || sock == udpSocket_client_control) {
         NSString *recievedDataString = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
-        NSLog(@"STring from data: %@", recievedDataString);
+        //NSLog(@"recievedDataString: %@", recievedDataString);
         NSString* decryptedString = [recievedDataString decryptWithKey:KEY];
-        //NSString* decryptedString = recievedDataString;
-        NSData* decryptedStringData = [decryptedString dataUsingEncoding:NSUTF8StringEncoding];
-        NSDictionary* receivedData = [NSJSONSerialization JSONObjectWithData:decryptedStringData options:0 error:nil];
-        NSLog(@"Dict: %@", receivedData);
-        NSMutableDictionary *info = [NSMutableDictionary dictionaryWithDictionary:receivedData];
+        if (!decryptedString) {
+            return;}
+        NSData* dataFromDecodedString = [decryptedString dataUsingEncoding:NSUTF8StringEncoding];
+        NSDictionary* setupDictionary = [NSJSONSerialization JSONObjectWithData:dataFromDecodedString options:0 error:nil];
+        NSMutableDictionary *info = [NSMutableDictionary dictionaryWithDictionary:setupDictionary];
         
-        if ([[info objectForKey:@"id"] isEqualToString:@"listener"] || [[info objectForKey:@"id"] isEqualToString:@"interpreter"] || [[info objectForKey:@"id"] isEqualToString:@"bye"]) {
-            [info setObject:[GCDAsyncUdpSocket hostFromAddress:address] forKey:@"ip"];
-        }
+//        if ([[info objectForKey:@"id"] isEqualToString:@"listener"] || [[info objectForKey:@"id"] isEqualToString:@"interpreter"] || [[info objectForKey:@"id"] isEqualToString:@"bye"]) {
+        [info setObject:[GCDAsyncUdpSocket hostFromAddress:address] forKey:@"ip"];
+        
         NSLog(@"IT'S CONTROL DATA: %@", info);
         [self messageReceived:info];
     }
@@ -957,25 +953,37 @@ withFilterContext:(id)filterContext
 
 -(NSDictionary *) pingMessage: (NSString *)message {
     //NSString *myHost = [self localWiFiIPAddress];
-    
     NSMutableDictionary *newMessageObject = [[NSMutableDictionary alloc] init];
     [newMessageObject setObject:message forKey:@"id"];
-    
-    
-//    if ([_mode isEqualToString:@"LISTEN"]) {
-//        [newMessageObject setObject:@"listener" forKey:@"id"];}
-//    else if ([_mode isEqualToString:@"TRANSLATE"]) {
-//        [newMessageObject setObject:@"interpreter" forKey:@"id"];
-//    }
-//    else if ([_mode isEqualToString:@"SPEAK"]) {
-//        [newMessageObject setObject:message forKey:@"id"];
-//    }
-    
     return (NSDictionary *) newMessageObject;
-
+}
+/*
+-(BOOL) tryDecodeRecievedData:(NSString *) data {
+    id targetData = nil;
+    BOOL result = NO;
+    NSData *decryptedData = [dataCoder decrypt:self.backupedData withKey:key];
+    @try {
+        targetData = [NSKeyedUnarchiver unarchiveObjectWithData:decryptedData];
+    } @catch ( NSException *ex ) {
+        //NSLog(@"Can't open data");
+    } @finally {
+        if ([targetData isKindOfClass:[NSMutableArray class]]) {
+            //NSLog(@"Susses!");
+            result = YES;
+            self.myDataArray = targetData;
+            self.backupedData = nil;
+            [self saveData];
+            [self configureData];
+            [[NSNotificationCenter defaultCenter] postNotificationName:@"restoreBackupNotification" object:self userInfo:nil];
+        }
+        else {
+            //NSLog(@"Can't open data");
+        }
+    }
+    
+    return result;
 }
 
-
-
+*/
 
 @end
