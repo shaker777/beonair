@@ -311,16 +311,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     NSLog(@"Setup jsonString: %@", jsonString);
 
     NSString* encryptedString = [jsonString encryptWithKey:KEY];
-    //NSString* encryptedString =[jsonString base64EncodedString];
     
-    //NSData *nsdataFromBase64String = [[NSData alloc] initWithBase64EncodedString:encryptedString options:0];
-    //NSString *base64Decoded = [[NSString alloc] initWithData:nsdataFromBase64String encoding:NSUTF8StringEncoding];
-    //NSLog(@"base64Decoded: %@", base64Decoded);
-    
-
-    //NSDictionary *info = [NSDictionary dictionaryWithObject:nsdataFromBase64String forKey:@"setup"];
-    
-#warning experiment
     NSDictionary *info = [NSDictionary dictionaryWithObject:encryptedString forKey:@"setup"];
     
     NSLog(@"info dict: %@", info);
@@ -849,28 +840,10 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     //NSLog(@"Resolve Service: %@ with port: %@",sender.name, portStringValue);
     
     NSData* data = sender.TXTRecordData;
-    //NSLog(@"RECIEVED data size: %lu", (unsigned long)data.length);
     NSDictionary* txtDic = [NSNetService dictionaryFromTXTRecordData:data];
-    //NSLog(@"RECIEVED txtDic: %@", txtDic);
-    
-    //NSString *decoded = [[[txtDic objectForKey:@"setup"] base64EncodedStringWithOptions:0] decryptWithKey:KEY];
-    
-#warning experiment
+
     NSString *stringFromData = [[NSString alloc] initWithData:[txtDic objectForKey:@"setup"] encoding:NSUTF8StringEncoding];
     NSString *decoded = [stringFromData decryptWithKey:KEY];
-    
-    
-    
-    //NSString *decoded = [[txtDic objectForKey:@"setup"] base64EncodedStringWithOptions:0];
-    
-    //======
-//    NSData *nsdataFromBase64String = [[NSData alloc]
-//                                      initWithBase64EncodedString:decoded options:0];
-//    NSString *base64Decoded = [[NSString alloc]
-//                               initWithData:nsdataFromBase64String encoding:NSUTF8StringEncoding];
-//    decoded = base64Decoded;
-    //======
-    
     
     if(!decoded){
         NSLog(@"ACHTUNG - FAILED RECIEVE SETUP");
@@ -892,14 +865,9 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     [self openUDPwithAudioPort:audioPortStringValue withControlPort:controlPortStringValue];
     
     self.streamName = [sender name];
-    
     connectStatus = YES;
     [connectionDelegate connectionStatus];
-    
     [connectionDelegate setupSession];
-    
-
-    
 }
 
 // for client
@@ -945,6 +913,7 @@ withFilterContext:(id)filterContext
 //        if ([[info objectForKey:@"id"] isEqualToString:@"listener"] || [[info objectForKey:@"id"] isEqualToString:@"interpreter"] || [[info objectForKey:@"id"] isEqualToString:@"bye"]) {
         [info setObject:[GCDAsyncUdpSocket hostFromAddress:address] forKey:@"ip"];
         
+        
         NSLog(@"IT'S CONTROL DATA: %@", info);
         
         NSString *output = [NSString stringWithFormat:@"%@ - %@", info[@"ip"], info[@"id"]];
@@ -955,9 +924,17 @@ withFilterContext:(id)filterContext
 
 
 -(NSDictionary *) pingMessage: (NSString *)message {
-    //NSString *myHost = [self localWiFiIPAddress];
     NSMutableDictionary *newMessageObject = [[NSMutableDictionary alloc] init];
     [newMessageObject setObject:message forKey:@"id"];
+    
+    NSString *host =nil;
+    if ([_mode isEqualToString:@"LISTEN"]) {
+        NSData *address = [currentServerService addresses].firstObject;
+        struct sockaddr_in *socketAddress = (struct sockaddr_in *) [address bytes];
+        host = [NSString stringWithFormat:@"%s",inet_ntoa(socketAddress->sin_addr)];
+        if (host) {[newMessageObject setObject:host forKey:@"host"];}
+    }
+    
     return (NSDictionary *) newMessageObject;
 }
 
