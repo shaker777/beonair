@@ -313,7 +313,30 @@
     
     [self checkInputDevice];
     
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(printToConsole:) name:@"consoleNotification" object:nil];
+    
 }
+
+-(void) printToConsole:(NSNotification *)note {
+    NSString *info = [note object];
+    if (!info) {
+        return;}
+    
+    NSMutableString *str = [[NSMutableString alloc] initWithString:@""];
+    if (self.debugInfoView.text) {
+        [str appendString:self.debugInfoView.text];}
+    [str appendString:@"\n"];
+    [str appendString:info];
+    
+    NSString *strOut = [NSString stringWithFormat:@"%@", str];
+    self.debugInfoView.text = strOut;
+    if(self.debugInfoView.text.length > 0 ) {
+        NSRange bottom = NSMakeRange(self.debugInfoView.text.length -1, 1);
+        [self.debugInfoView scrollRangeToVisible:bottom];
+    }
+}
+
+
 
 - (void) viewWillAppear:(BOOL)animated
 {

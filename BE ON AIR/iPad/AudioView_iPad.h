@@ -135,6 +135,9 @@
 @property (nonatomic, unsafe_unretained)    VoteView_iPad *voteViewController;
 @property (nonatomic)                       NSInteger testCounter;
 
+@property (nonatomic, strong) IBOutlet UITextView *debugInfoView;
+
+
 #ifdef CN
 @property (nonatomic, retain) GADBannerView *adBanner;
 - (GADRequest *)createRequest;

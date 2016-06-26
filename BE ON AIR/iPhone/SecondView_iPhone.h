@@ -124,7 +124,7 @@
 @property (nonatomic, unsafe_unretained)    VoteView_iPhone *voteViewController;
 @property (nonatomic,strong) MBProgressHUD *hud;
 
-
+@property (nonatomic, strong) IBOutlet UITextView *debugInfoView;
 @end
 
 @protocol SecondDelegate <NSObject>

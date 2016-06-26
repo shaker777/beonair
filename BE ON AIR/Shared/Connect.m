@@ -313,7 +313,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     NSString* encryptedString = [jsonString encryptWithKey:KEY];
     //NSString* encryptedString =[jsonString base64EncodedString];
     
-    NSData *nsdataFromBase64String = [[NSData alloc] initWithBase64EncodedString:encryptedString options:0];
+    //NSData *nsdataFromBase64String = [[NSData alloc] initWithBase64EncodedString:encryptedString options:0];
     //NSString *base64Decoded = [[NSString alloc] initWithData:nsdataFromBase64String encoding:NSUTF8StringEncoding];
     //NSLog(@"base64Decoded: %@", base64Decoded);
     
@@ -946,7 +946,10 @@ withFilterContext:(id)filterContext
         [info setObject:[GCDAsyncUdpSocket hostFromAddress:address] forKey:@"ip"];
         
         NSLog(@"IT'S CONTROL DATA: %@", info);
+        
+        NSString *output = [NSString stringWithFormat:@"%@ - %@", info[@"ip"], info[@"id"]];
         [self messageReceived:info];
+        [self printToConsole:output];
     }
 }
 
@@ -957,33 +960,9 @@ withFilterContext:(id)filterContext
     [newMessageObject setObject:message forKey:@"id"];
     return (NSDictionary *) newMessageObject;
 }
-/*
--(BOOL) tryDecodeRecievedData:(NSString *) data {
-    id targetData = nil;
-    BOOL result = NO;
-    NSData *decryptedData = [dataCoder decrypt:self.backupedData withKey:key];
-    @try {
-        targetData = [NSKeyedUnarchiver unarchiveObjectWithData:decryptedData];
-    } @catch ( NSException *ex ) {
-        //NSLog(@"Can't open data");
-    } @finally {
-        if ([targetData isKindOfClass:[NSMutableArray class]]) {
-            //NSLog(@"Susses!");
-            result = YES;
-            self.myDataArray = targetData;
-            self.backupedData = nil;
-            [self saveData];
-            [self configureData];
-            [[NSNotificationCenter defaultCenter] postNotificationName:@"restoreBackupNotification" object:self userInfo:nil];
-        }
-        else {
-            //NSLog(@"Can't open data");
-        }
-    }
-    
-    return result;
-}
 
-*/
+-(void) printToConsole:(NSString *) info {
+    [[NSNotificationCenter defaultCenter] postNotificationName: @"consoleNotification" object: info];
+}
 
 @end
