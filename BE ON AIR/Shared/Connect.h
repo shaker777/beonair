@@ -88,6 +88,8 @@
 @property (nonatomic) BOOL activeSession;
 @property (nonatomic, strong) NSString *localIP;
 
+@property (nonatomic, strong) NSString *key;
+
 - (void) startServer;
 - (void) stopServer;
 - (void) startBrowser;
