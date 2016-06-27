@@ -437,8 +437,8 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 {
     NSLog(@"Service published: domain(%@) type(%@) name(%@) port(%i)", [ns domain], [ns type], [ns name], (int)[ns port]);
     
-    [self sendMessage:[self pingMessage:@"begin"]];
-    [self performSelector:@selector(sendBeginMessage) withObject:nil afterDelay:2];
+    //[self sendMessage:[self pingMessage:@"begin"]];
+    //[self performSelector:@selector(sendBeginMessage) withObject:nil afterDelay:2];
     
     //NSData *dat = [ns TXTRecordData];
     //NSLog(@"TXTRecordData data: %lu", (unsigned long)dat.length);
@@ -455,11 +455,11 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     }
     */
 }
-
+/*
 -(void) sendBeginMessage {
     [self sendMessage:[self pingMessage:@"begin"]];
 }
-
+*/
 - (void)netServiceDidStop:(NSNetService *)ns
 {
     NSLog(@"Service stoped: domain(%@) type(%@) name(%@) port(%i)", [ns domain], [ns type], [ns name], (int)[ns port]);
@@ -731,14 +731,14 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
         [connectionDelegate connectionStatus];
         [self reconnect];
     }
-    
+    /*
     else if ([idString isEqualToString:@"begin"]) {
         connectStatus = YES;
         [connectionDelegate connectionStatus];
         if ([_mode isEqualToString:@"LISTEN"] || [_mode isEqualToString:@"TRANSLATE"]) {
             [self sendClientPingMessages];}
     }
-    
+    */
     else if ([idString isEqualToString:@"pause"]) {
         
     }
