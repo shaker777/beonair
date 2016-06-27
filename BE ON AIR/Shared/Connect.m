@@ -291,6 +291,9 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 
 - (void) startServer
 {
+    UIApplication* app = [UIApplication sharedApplication];
+    app.networkActivityIndicatorVisible = YES;
+    
     NSError *err = nil;
     
     NSMutableDictionary *sessionSetupDataToSend = [NSMutableDictionary dictionaryWithDictionary:sessionSetupData];
@@ -369,6 +372,9 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 
 - (void) stopServer
 {
+    UIApplication* app = [UIApplication sharedApplication];
+    app.networkActivityIndicatorVisible = NO;
+    
     [serverService stop];
     
     if (netService) {
@@ -510,6 +516,9 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 
 - (void) connect
 {
+    UIApplication* app = [UIApplication sharedApplication];
+    app.networkActivityIndicatorVisible = YES;
+    
     if ([serverList count]>0) {
         
         if (restoreConnection == NO) {
@@ -584,10 +593,10 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
         [self sendMessage:[self pingMessage:@"interpreter"]];}
 }
 
-
 - (void) disconnect
 {
-
+    UIApplication* app = [UIApplication sharedApplication];
+    app.networkActivityIndicatorVisible = NO;
     
     if ( netServiceBrowser == nil ) {
         return;
@@ -681,7 +690,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
         if ([_mode isEqualToString:@"SPEAK"]) {
             [udpSocket_server_control sendData:messageData toHost:kBroadcastHost port:[udpSocket_server_control localPort] withTimeout:-1 tag:1];
         }
-        else if ([_mode isEqualToString:@"LISTEN"]) {
+        else if ([_mode isEqualToString:@"LISTEN"] || [_mode isEqualToString:@"TRANSLATE"]) {
             
             [udpSocket_client_control sendData:messageData toHost:kBroadcastHost port:[udpSocket_client_control localPort] withTimeout:-1 tag:1];}
     }
@@ -727,9 +736,10 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     }
     
     else if ([idString isEqualToString:@"end"]) {
-        connectStatus = NO;
-        [connectionDelegate connectionStatus];
-        [self reconnect];
+        if ([_mode isEqualToString:@"LISTEN"] || [_mode isEqualToString:@"TRANSLATE"]) {
+            connectStatus = NO;
+            [connectionDelegate connectionStatus];
+            [self reconnect];}
     }
     /*
     else if ([idString isEqualToString:@"begin"]) {
@@ -1008,7 +1018,6 @@ withFilterContext:(id)filterContext
         
         //NSString *output = [NSString stringWithFormat:@"%@ - %@", info[@"ip"], info[@"id"]];
         [self messageReceived:info];
-        //[self printToConsole:output];
     }
 }
 

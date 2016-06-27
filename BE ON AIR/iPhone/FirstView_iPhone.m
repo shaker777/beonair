@@ -987,6 +987,7 @@
     
     if ([mode isEqualToString:@"TRANSLATE"]) {
         [translateSetupTable reloadData];
+        [connection stopServer];
         [connection disconnect];
         [connection closeByUser];
         connection.restoreConnection = NO;

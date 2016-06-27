@@ -1088,9 +1088,11 @@
     }
     
     if ([mode isEqualToString:@"TRANSLATE"]) {
-        [setupTable reloadData];
+        
+        [connection stopServer];
         [connection disconnect];
         [connection closeByUser];
+        [setupTable reloadData];
         [self dismissViewControllerAnimated:YES completion:nil];
         
     }
