@@ -1080,6 +1080,8 @@
     if ([mode isEqualToString:@"SPEAK"]) {
         [connection stopServer];
         [self initSetup];
+        [connection disconnect];
+        [connection closeByUser];
         [setupTable reloadData];
         [self dismissViewControllerAnimated:YES completion:nil];
         

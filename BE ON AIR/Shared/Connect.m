@@ -437,6 +437,9 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 {
     NSLog(@"Service published: domain(%@) type(%@) name(%@) port(%i)", [ns domain], [ns type], [ns name], (int)[ns port]);
     
+    [self sendMessage:[self pingMessage:@"begin"]];
+    [self performSelector:@selector(sendBeginMessage) withObject:nil afterDelay:2];
+    
     //NSData *dat = [ns TXTRecordData];
     //NSLog(@"TXTRecordData data: %lu", (unsigned long)dat.length);
     /*
@@ -451,6 +454,10 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
         NSLog(@"VALUE: %@", [base64Encoded decryptWithKey:KEY]);
     }
     */
+}
+
+-(void) sendBeginMessage {
+    [self sendMessage:[self pingMessage:@"begin"]];
 }
 
 - (void)netServiceDidStop:(NSNetService *)ns
@@ -553,6 +560,17 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
         NSLog(@"Error connecting to multicast group: %@", error);return;}
     if (![udpSocket_client_control beginReceiving:&error]){return;}
     
+    
+    
+    [self sendClientPingMessages];
+    if ([_mode isEqualToString:@"TRANSLATE"]) {
+        [self startServer];
+    }
+    
+    restoreConnection = NO;
+}
+
+-(void) sendClientPingMessages {
     if ([_mode isEqualToString:@"LISTEN"]) {
         [self sendMessage:[self pingMessage:@"listener"]];
         [self sendMessage:[self pingMessage:@"listener"]];
@@ -563,13 +581,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     if ([_mode isEqualToString:@"TRANSLATE"]) {
         [self sendMessage:[self pingMessage:@"interpreter"]];
         [self sendMessage:[self pingMessage:@"interpreter"]];
-        [self sendMessage:[self pingMessage:@"interpreter"]];
-        
-        
-        [self startServer];
-    }
-    
-    restoreConnection = NO;
+        [self sendMessage:[self pingMessage:@"interpreter"]];}
 }
 
 
@@ -610,8 +622,6 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     
     if ([_mode isEqualToString:@"SPEAK"] || [_mode isEqualToString:@"TRANSLATE"]) {
         [self sendMessage:[self pingMessage:@"end"]];
-        
-    
     }
     
     sessionSetupData = nil;
@@ -651,7 +661,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     NSString *terminatorString = @"\r\n";
     NSError *error;
     NSData *jsonData = [NSJSONSerialization dataWithJSONObject:dictionaryToSend
-                                                       options:NSJSONWritingPrettyPrinted // Pass 0 if you don't care about the readability of the generated string
+                                                       options:NSJSONWritingPrettyPrinted
                                                          error:&error];
     
     if (! jsonData) {
@@ -659,18 +669,12 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     } else {
         NSString *jsonString = [[NSString alloc] initWithData:jsonData encoding:NSUTF8StringEncoding];
         
-        
-        
         //json encryption
         NSString* encryptedString = [jsonString encryptWithKey:KEY];
         //NSString* encryptedString = jsonString;
         NSString* stringToSend = [NSString stringWithFormat:@"%@%@",encryptedString, terminatorString];
         
-        
-        //NSLog(@"Lenght:%i",stringToSend.length);
-        
         NSData* messageData = [stringToSend dataUsingEncoding:NSUTF8StringEncoding];
-        //NSLog(@"Message to send: %@ with size: %lu to port: %lu",messageData,(unsigned long)messageData.length, (unsigned long)[udpSocket_client_control localPort]);
         
         NSLog(@"Send message: %@", newMessage);
         
@@ -717,13 +721,22 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     
     else if ([idString isEqualToString:@"listener"] || [idString isEqualToString:@"interpreter"] || [idString isEqualToString:@"bye"]) {
         if ([_mode isEqualToString:@"SPEAK"] || [_mode isEqualToString:@"TRANSLATE"]) {
-            [self processPingMessage:newMessage];}
+            [self processPingMessage:newMessage];
+            
+            }
     }
     
     else if ([idString isEqualToString:@"end"]) {
-        connectStatus = !connectStatus;
+        connectStatus = NO;
         [connectionDelegate connectionStatus];
         [self reconnect];
+    }
+    
+    else if ([idString isEqualToString:@"begin"]) {
+        connectStatus = YES;
+        [connectionDelegate connectionStatus];
+        if ([_mode isEqualToString:@"LISTEN"] || [_mode isEqualToString:@"TRANSLATE"]) {
+            [self sendClientPingMessages];}
     }
     
     else if ([idString isEqualToString:@"pause"]) {
@@ -1007,6 +1020,9 @@ withFilterContext:(id)filterContext
     NSString *host =nil;
     if ([_mode isEqualToString:@"LISTEN"]) {
         NSData *address = [currentServerService addresses].firstObject;
+        if (!currentServerService || !address) {
+            return nil;
+        }
         struct sockaddr_in *socketAddress = (struct sockaddr_in *) [address bytes];
         host = [NSString stringWithFormat:@"%s",inet_ntoa(socketAddress->sin_addr)];
         if (host) {[newMessageObject setObject:host forKey:@"host"];}
