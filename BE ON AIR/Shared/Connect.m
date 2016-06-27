@@ -554,10 +554,18 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     if (![udpSocket_client_control beginReceiving:&error]){return;}
     
     if ([_mode isEqualToString:@"LISTEN"]) {
-        [self sendMessage:[self pingMessage:@"listener"]];}
+        [self sendMessage:[self pingMessage:@"listener"]];
+        [self sendMessage:[self pingMessage:@"listener"]];
+        [self sendMessage:[self pingMessage:@"listener"]];
+    }
     
     
     if ([_mode isEqualToString:@"TRANSLATE"]) {
+        [self sendMessage:[self pingMessage:@"interpreter"]];
+        [self sendMessage:[self pingMessage:@"interpreter"]];
+        [self sendMessage:[self pingMessage:@"interpreter"]];
+        
+        
         [self startServer];
     }
     
@@ -594,10 +602,17 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 - (void) closeByUser
 {
     if ([_mode isEqualToString:@"LISTEN"] || [_mode isEqualToString:@"TRANSLATE"]) {
-        [self sendMessage:[self pingMessage:@"bye"]];}
+        [self sendMessage:[self pingMessage:@"bye"]];
+        [self sendMessage:[self pingMessage:@"bye"]];
+        [self sendMessage:[self pingMessage:@"bye"]];
+    
+    }
     
     if ([_mode isEqualToString:@"SPEAK"] || [_mode isEqualToString:@"TRANSLATE"]) {
-        [self sendMessage:[self pingMessage:@"end"]];}
+        [self sendMessage:[self pingMessage:@"end"]];
+        
+    
+    }
     
     sessionSetupData = nil;
     self.activeSession = NO;
@@ -701,8 +716,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     }
     
     else if ([idString isEqualToString:@"listener"] || [idString isEqualToString:@"interpreter"] || [idString isEqualToString:@"bye"]) {
-        NSLog(@"PING MESSAGE:%@", newMessage);
-        if ([_mode isEqualToString:@"SPEAK"]) {
+        if ([_mode isEqualToString:@"SPEAK"] || [_mode isEqualToString:@"TRANSLATE"]) {
             [self processPingMessage:newMessage];}
     }
     
@@ -712,30 +726,58 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
         [self reconnect];
     }
     
+    else if ([idString isEqualToString:@"pause"]) {
+        
+    }
+    
+    else if ([idString isEqualToString:@"resume"]) {
+        
+    }
+    
 }
 
 -(void) processPingMessage: (NSDictionary *) message {
     if (!connectedSockets) {
         connectedSockets = [NSMutableSet new];}
     
-    NSString *recievedIp = message[@"ip"];
-    if (connectedSockets.count == 0) {
-        [connectedSockets addObject:recievedIp];
-        [connectionDelegate numberOfListeners];
-        return;
-    }
+    if ([_mode isEqualToString:@"SPEAK"]){
     
-    for (NSString *info in connectedSockets) {
-        if ([recievedIp isEqualToString:info]) {
-            [connectedSockets removeObject:recievedIp];
-            [connectionDelegate numberOfListeners];
-            return;
+        NSString *recievedIp = message[@"ip"];
+        NSString *type = message[@"id"];
+        
+        // count listeners
+        if ([type isEqualToString:@"listener"]) {
+            if (![connectedSockets containsObject:recievedIp]) {
+                [connectedSockets addObject:recievedIp];
+                NSString *toConsole = [NSString stringWithFormat:@"Подключился слушатель: %@", recievedIp];
+                [[NSNotificationCenter defaultCenter] postNotificationName: @"consoleNotification" object: toConsole];}
         }
+        
+        // count interpreters
+        else if ([type isEqualToString:@"interpreter"]) {
+            NSString *toConsole = [NSString stringWithFormat:@"Подключился переводчик: %@", recievedIp];
+            [[NSNotificationCenter defaultCenter] postNotificationName: @"consoleNotification" object: toConsole];
+        }
+        
+        // bye
+        else if ([type isEqualToString:@"bye"]) {
+            if ([connectedSockets containsObject:recievedIp]) {
+                [connectedSockets removeObject:recievedIp];
+                NSString *toConsole = [NSString stringWithFormat:@"Отключился слушатель: %@", recievedIp];
+                [[NSNotificationCenter defaultCenter] postNotificationName: @"consoleNotification" object: toConsole];}
+        }
+        
+        
+ 
+    
     }
     
-    [connectedSockets addObject:recievedIp];
-    [connectionDelegate numberOfListeners];
+    if ([_mode isEqualToString:@"TRANSLATE"]){
+        NSLog(@"Process listeners to interpreter");
+    }
     
+    
+    [connectionDelegate numberOfListeners];
 }
 
 
@@ -951,9 +993,9 @@ withFilterContext:(id)filterContext
         
         NSLog(@"IT'S CONTROL DATA: %@", info);
         
-        NSString *output = [NSString stringWithFormat:@"%@ - %@", info[@"ip"], info[@"id"]];
+        //NSString *output = [NSString stringWithFormat:@"%@ - %@", info[@"ip"], info[@"id"]];
         [self messageReceived:info];
-        [self printToConsole:output];
+        //[self printToConsole:output];
     }
 }
 

@@ -105,8 +105,8 @@ NSString *const FacebookSessionStateChangedNotification =
     
     [[UIBarButtonItem appearance] setTitleTextAttributes:
      [NSDictionary dictionaryWithObjectsAndKeys:
-      [UIColor whiteColor], UITextAttributeTextColor,
-      [UIFont boldSystemFontOfSize:10.0f], UITextAttributeFont, nil] forState:UIControlStateNormal];
+      [UIColor whiteColor], NSForegroundColorAttributeName,
+      [UIFont boldSystemFontOfSize:10.0f], NSFontAttributeName, nil] forState:UIControlStateNormal];
         
     [[UISlider appearance] setMaximumTrackImage:[[UIImage imageNamed:@"slider_maximum.png"] resizableImageWithCapInsets:UIEdgeInsetsMake(0, 12, 0, 12)] forState:UIControlStateNormal];
     [[UISlider appearance] setMinimumTrackImage:[[UIImage imageNamed:@"slider_minimum.png"] resizableImageWithCapInsets:UIEdgeInsetsMake(0, 12, 0, 12)] forState:UIControlStateNormal];
@@ -114,7 +114,7 @@ NSString *const FacebookSessionStateChangedNotification =
     
     
     
-    UIBarButtonItem *backButtonItem = [[UIBarButtonItem alloc]initWithImage:[UIImage imageNamed:@"bar-button-arrow.png"] style:UIBarButtonItemStyleBordered target:self action:nil];
+    UIBarButtonItem *backButtonItem = [[UIBarButtonItem alloc]initWithImage:[UIImage imageNamed:@"bar-button-arrow.png"] style:UIBarButtonItemStylePlain target:self action:nil];
     detailNav.navigationItem.backBarButtonItem = backButtonItem;
 }
     

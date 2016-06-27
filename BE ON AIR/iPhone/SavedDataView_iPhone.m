@@ -40,7 +40,7 @@
     self.navigationItem.title = header;
     
     
-    UIBarButtonItem *editButtonItem = [[UIBarButtonItem alloc]initWithImage:[UIImage imageNamed:@"bar-button-edit.png"] style:UIBarButtonItemStyleBordered target:self action:@selector(setEditing:)];
+    UIBarButtonItem *editButtonItem = [[UIBarButtonItem alloc]initWithImage:[UIImage imageNamed:@"bar-button-edit.png"] style:UIBarButtonItemStylePlain target:self action:@selector(setEditing:)];
     self.navigationItem.rightBarButtonItem = editButtonItem;
     
     recordsTable.backgroundColor = [UIColor clearColor];

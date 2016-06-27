@@ -27,7 +27,7 @@
     
     if (IS_NOT_IOS7)
     {
-        UIBarButtonItem *backButtonItem = [[UIBarButtonItem alloc]initWithImage:[UIImage imageNamed:@"bar-button-arrow.png"] style:UIBarButtonItemStyleBordered target:self action:nil];
+        UIBarButtonItem *backButtonItem = [[UIBarButtonItem alloc]initWithImage:[UIImage imageNamed:@"bar-button-arrow.png"] style:UIBarButtonItemStylePlain target:self action:nil];
         self.navigationItem.backBarButtonItem = backButtonItem;
     }
     voteArray = [NSArray arrayWithObjects:  SMLocalizedString(@"Voting results", nil),
