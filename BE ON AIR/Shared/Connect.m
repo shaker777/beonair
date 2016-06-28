@@ -582,15 +582,16 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 -(void) sendClientPingMessages {
     if ([_mode isEqualToString:@"LISTEN"]) {
         [self sendMessage:[self pingMessage:@"listener"]];
-        [self sendMessage:[self pingMessage:@"listener"]];
-        [self sendMessage:[self pingMessage:@"listener"]];
+        //[self sendMessage:[self pingMessage:@"listener"]];
+        //[self sendMessage:[self pingMessage:@"listener"]];
     }
     
     
     if ([_mode isEqualToString:@"TRANSLATE"]) {
         [self sendMessage:[self pingMessage:@"interpreter"]];
-        [self sendMessage:[self pingMessage:@"interpreter"]];
-        [self sendMessage:[self pingMessage:@"interpreter"]];}
+        //[self sendMessage:[self pingMessage:@"interpreter"]];
+        //[self sendMessage:[self pingMessage:@"interpreter"]];
+    }
 }
 
 - (void) disconnect
@@ -624,8 +625,8 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 {
     if ([_mode isEqualToString:@"LISTEN"] || [_mode isEqualToString:@"TRANSLATE"]) {
         [self sendMessage:[self pingMessage:@"bye"]];
-        [self sendMessage:[self pingMessage:@"bye"]];
-        [self sendMessage:[self pingMessage:@"bye"]];
+        //[self sendMessage:[self pingMessage:@"bye"]];
+        //[self sendMessage:[self pingMessage:@"bye"]];
     
     }
     
@@ -741,14 +742,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
             [connectionDelegate connectionStatus];
             [self reconnect];}
     }
-    /*
-    else if ([idString isEqualToString:@"begin"]) {
-        connectStatus = YES;
-        [connectionDelegate connectionStatus];
-        if ([_mode isEqualToString:@"LISTEN"] || [_mode isEqualToString:@"TRANSLATE"]) {
-            [self sendClientPingMessages];}
-    }
-    */
+    
     else if ([idString isEqualToString:@"pause"]) {
         
     }
@@ -787,7 +781,12 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
             if ([connectedSockets containsObject:recievedIp]) {
                 [connectedSockets removeObject:recievedIp];
                 NSString *toConsole = [NSString stringWithFormat:@"Отключился слушатель: %@", recievedIp];
-                [[NSNotificationCenter defaultCenter] postNotificationName: @"consoleNotification" object: toConsole];}
+                [[NSNotificationCenter defaultCenter] postNotificationName: @"consoleNotification" object: toConsole];
+            }
+            else {
+                NSString *toConsole = [NSString stringWithFormat:@"Отключился переводчик: %@", recievedIp];
+                [[NSNotificationCenter defaultCenter] postNotificationName: @"consoleNotification" object: toConsole];
+            }
         }
         
         
