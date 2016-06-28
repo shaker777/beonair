@@ -990,6 +990,7 @@
         [connection stopServer];
         [connection disconnect];
         [connection closeByUser];
+        streamNameString = [self savedStreamName];
         connection.restoreConnection = NO;
         [connection.reconnectTimer invalidate];
         [self.delegate firstViewController:self didFirst:YES];

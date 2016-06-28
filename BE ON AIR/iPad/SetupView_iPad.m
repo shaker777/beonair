@@ -465,7 +465,7 @@
     [self.hud hide:YES afterDelay:0];
     
     self.navigationItem.title = header;
-    streamNameString = nil;
+    //streamNameString = nil;
     [connection disconnect];
     
     setupTable.tableHeaderView = nil;
@@ -785,6 +785,7 @@
     
     if ([mode isEqualToString:@"SPEAK"] || [mode isEqualToString:@"TRANSLATE"]) {
         if (streamNameString != nil) {
+            NSLog(@"SAVE LAST NAME: %@", streamNameString);
             [[NSUserDefaults standardUserDefaults] setObject:streamNameString forKey:@"lastStreamName"];
             [[NSUserDefaults standardUserDefaults] synchronize];
         }
@@ -1092,6 +1093,7 @@
         [connection stopServer];
         [connection disconnect];
         [connection closeByUser];
+        streamNameString = [self savedStreamName];
         [setupTable reloadData];
         [self dismissViewControllerAnimated:YES completion:nil];
         
