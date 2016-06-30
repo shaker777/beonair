@@ -987,7 +987,7 @@ withFilterContext:(id)filterContext
     [newMessageObject setObject:message forKey:@"id"];
     
     NSString *host =nil;
-    if ([_mode isEqualToString:@"LISTEN"]) {
+    if ([_mode isEqualToString:@"LISTEN"] || [_mode isEqualToString:@"TRANSLATE"]) {
         NSData *address = [currentServerService addresses].firstObject;
         if (!currentServerService || !address) {
             return nil;
