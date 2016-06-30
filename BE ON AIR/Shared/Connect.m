@@ -303,7 +303,16 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     
     
     if ([_mode isEqualToString:@"TRANSLATE"]) {
-        [sessionSetupDataToSend setObject:[NSString stringWithFormat:@"%@", @1] forKey:@"subStream"];}
+        [sessionSetupDataToSend setObject:[NSString stringWithFormat:@"%@", @1] forKey:@"subStream"];
+        
+        // Get speaker host
+        NSData *address = [currentServerService addresses].firstObject;
+        if (address) {
+            struct sockaddr_in *socketAddress = (struct sockaddr_in *) [address bytes];
+            NSString *host = [NSString stringWithFormat:@"%s",inet_ntoa(socketAddress->sin_addr)];
+            if (host) {[sessionSetupDataToSend setObject:host forKey:@"speaker"];}
+        }
+    }
     
     //OPEN UDP SOCKETS ============
     udpSocket_server_audio = [[GCDAsyncUdpSocket alloc] initWithDelegate:self delegateQueue:dispatch_get_main_queue()];
