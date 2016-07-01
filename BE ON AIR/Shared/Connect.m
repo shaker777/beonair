@@ -747,6 +747,10 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     
     else if ([idString isEqualToString:@"end"]) {
         if ([_mode isEqualToString:@"LISTEN"] || [_mode isEqualToString:@"TRANSLATE"]) {
+            if ([_mode isEqualToString:@"TRANSLATE"]) {
+                [self stopServer];}
+            
+            
             connectStatus = NO;
             [connectionDelegate connectionStatus];
             [self reconnect];}
