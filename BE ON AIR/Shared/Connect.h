@@ -27,10 +27,6 @@
     GCDAsyncUdpSocket *udpSocket_client_audio;
     GCDAsyncUdpSocket *udpSocket_client_control;
     
-    //GCDAsyncSocket *tcpSocket_server;
-    //GCDAsyncSocket *tcpSocket_client;
-    //GCDAsyncSocket *tcpSocket_client_second;
-    
     id<ConnectionDelegate> connectionDelegate;
 
     // for server
