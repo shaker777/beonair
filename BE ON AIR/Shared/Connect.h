@@ -109,7 +109,6 @@
 
 @property (nonatomic) Reachability *wifiReachability;
 - (void)updateInterfaceWithReachability:(Reachability *)reach;
-- (BOOL) activePersonalHotspot;
 - (void) monitorOnAirStatus;
 - (NSString *)currentWifiName;
 

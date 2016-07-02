@@ -46,8 +46,6 @@
     recordsTable.backgroundColor = [UIColor clearColor];
     recordsTable.separatorStyle= UITableViewCellSeparatorStyleNone;
     
-    personalHotspotMode = [self activePersonalHotspot];
-    
     
     
     NSArray*  recordsArray_sorted;
@@ -102,17 +100,6 @@
     return ([self localWiFiIPAddress] != nil);
 }
 
-- (BOOL) activePersonalHotspot
-{
-    CGFloat statusBarHeight = [[UIApplication sharedApplication] statusBarFrame].size.height;
-    if (statusBarHeight == 40) {
-        return YES;
-    }
-    
-    // Personal hotspot is fixed to 172.20.10
-    NSString* localWifiAddress = [self localWiFiIPAddress];
-    return (localWifiAddress != nil && [localWifiAddress hasPrefix:@"172.20.10"]);
-}
 
 
 

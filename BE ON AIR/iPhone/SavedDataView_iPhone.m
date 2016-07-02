@@ -44,7 +44,6 @@
     self.navigationItem.rightBarButtonItem = editButtonItem;
     
     recordsTable.backgroundColor = [UIColor clearColor];
-    personalHotspotMode = [self activePersonalHotspot];
 
     NSArray*  recordsArray_sorted;
     recordsArray_sorted = [recordsArray sortedArrayUsingComparator:^NSComparisonResult(id obj1, id obj2) {
@@ -98,17 +97,7 @@
     return ([self localWiFiIPAddress] != nil);
 }
 
-- (BOOL) activePersonalHotspot
-{
-    CGFloat statusBarHeight = [[UIApplication sharedApplication] statusBarFrame].size.height;
-    if (statusBarHeight == 40) {
-        return YES;
-    }
-    
-    // Personal hotspot is fixed to 172.20.10
-    NSString* localWifiAddress = [self localWiFiIPAddress];
-    return (localWifiAddress != nil && [localWifiAddress hasPrefix:@"172.20.10"]);
-}
+
 
 
 

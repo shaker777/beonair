@@ -361,8 +361,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 - (void) monitorOnAirStatus
 {
     [self checkWifi];
-    personalHotspotMode = [self activePersonalHotspot];
-    if (wifiStatus || personalHotspotMode) {
+    if (wifiStatus) {
         onAir = YES;
         //NSLog(@"OnAir");
     }
@@ -417,8 +416,6 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 
 - (void) startBrowser;
 {
-    
-    personalHotspotMode = [self activePersonalHotspot];
     
     serverList = [[NSMutableArray alloc] init];
     serverAddresses = [[NSMutableArray alloc] init];
