@@ -1067,7 +1067,7 @@
 
 - (void)audioViewController:(AudioView_iPad *)audioViewController didAudio:(BOOL) audio
 {
-
+    connection.activeSession = NO;
     if ([mode isEqualToString:@"LISTEN"]) {
 
         [setupTable reloadData];

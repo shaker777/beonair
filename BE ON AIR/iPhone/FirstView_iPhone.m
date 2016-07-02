@@ -966,6 +966,7 @@
 
 - (void)secondViewController:(SecondView_iPhone *)secondViewController didSecond:(BOOL) second
 {
+    connection.activeSession = NO;
     if ([mode isEqualToString:@"LISTEN"]) {
         [connection disconnect];
         [connection closeByUser];

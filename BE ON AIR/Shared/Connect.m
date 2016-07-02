@@ -355,13 +355,13 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
         return;}
     
     NSString *jsonString = [[NSString alloc] initWithData:jsonData encoding:NSUTF8StringEncoding];
-    NSLog(@"Setup jsonString: %@", jsonString);
+    //NSLog(@"Setup jsonString: %@", jsonString);
 
     NSString* encryptedString = [jsonString encryptWithKey:KEY];
     
     NSDictionary *info = [NSDictionary dictionaryWithObject:encryptedString forKey:@"setup"];
     
-    NSLog(@"info dict: %@", info);
+    //NSLog(@"info dict: %@", info);
     
     NSData *txtRecordData = [NSNetService dataFromTXTRecordDictionary:info];
     if (!txtRecordData) {
@@ -525,6 +525,8 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 
 - (void) connect
 {
+    NSLog(@"connect: currentServerService - %@",[currentServerService name]);
+    
     UIApplication* app = [UIApplication sharedApplication];
     app.networkActivityIndicatorVisible = YES;
     
@@ -644,8 +646,8 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     }
     
     sessionSetupData = nil;
-    self.activeSession = NO;
-    currentServerService = nil;
+    //self.activeSession = NO;
+    //currentServerService = nil;
     [serverService stop];
     serverService = nil;
     netService = nil;
@@ -748,7 +750,14 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     else if ([idString isEqualToString:@"end"]) {
         if ([_mode isEqualToString:@"LISTEN"] || [_mode isEqualToString:@"TRANSLATE"]) {
             if ([_mode isEqualToString:@"TRANSLATE"]) {
-                [self stopServer];}
+                [self stopServer];
+                [self closeByUser];}
+            if ([_mode isEqualToString:@"LISTEN"]) {
+                [udpSocket_client_audio close];
+                udpSocket_client_audio = nil;
+                [udpSocket_client_control closeAfterSending];
+                udpSocket_client_control = nil;
+            }
             
             
             connectStatus = NO;
@@ -940,9 +949,11 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     NSString *controlPortStringValue = [sessionSetupData objectForKey:@"control"];
     [self openUDPwithAudioPort:audioPortStringValue withControlPort:controlPortStringValue];
     
-    self.streamName = [sender name];
+    if (!self.streamName) {
+        self.streamName = [sender name];}
     connectStatus = YES;
     [connectionDelegate connectionStatus];
+    
     [connectionDelegate setupSession];
 }
 
