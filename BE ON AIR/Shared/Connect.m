@@ -92,7 +92,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
  */
 
 @implementation Connect
-@synthesize _mode, selectedStream, connectionDelegate, serverList, connectedSockets, connectStatus, receivedMessage, streamName, sessionSetupData, countPackets, restoreConnection, reconnectTimer, personalHotspotMode, receivedVotingData, onAir, localIP;
+@synthesize _mode, selectedStream, connectionDelegate, serverList, connectedSockets, connectStatus, receivedMessage, streamName, sessionSetupData, packets, restoreConnection, reconnectTimer, personalHotspotMode, receivedVotingData, onAir, localIP;
 
 
 - (instancetype)init {
@@ -246,6 +246,10 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 
 - (void) startServer
 {
+    
+    self.packets = 0;
+
+    
     UIApplication* app = [UIApplication sharedApplication];
     app.networkActivityIndicatorVisible = YES;
     
@@ -376,8 +380,39 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 // for server
 - (void) sendUdpAudioData:(NSData *) audioData
 {
-    //printf("DATA SEND: %lu\n", (unsigned long)audioData.length);
-    [udpSocket_server_audio sendData:audioData toHost:kBroadcastHost port:[udpSocket_server_audio localPort] withTimeout:-1 tag:1];
+    printf("audioData size: %lu\n", (unsigned long)audioData.length);
+    
+    NSData *packetToSend = [self packetWithAudioData:audioData];
+    
+    printf("packetToSend size: %lu\n", (unsigned long)packetToSend.length);
+    
+    [udpSocket_server_audio sendData:packetToSend toHost:kBroadcastHost port:[udpSocket_server_audio localPort] withTimeout:-1 tag:1];
+}
+
+
+-(NSData *) packetWithAudioData:(NSData *) audio {
+
+    // packet count
+    self.packets = self.packets+1;
+    int counter = self.packets;
+    NSMutableData *packetsData = [NSMutableData dataWithBytes: &counter length: sizeof(counter)];
+    //printf("packetsData = %i size: %lu\n", counter, (unsigned long)packetsData.length);
+    
+    // timestamp
+    double timestamp = (long long)([[NSDate date] timeIntervalSince1970] * 1000.0);
+    NSMutableData *timestampData = [NSMutableData dataWithBytes: &timestamp length: sizeof(timestamp)];
+    //printf("timestampData = %f size: %lu\n", timestamp,(unsigned long)timestampData.length);
+/*
+    // Garbage
+    int numberOfBytes = 4;
+    void * bytes = malloc(numberOfBytes);
+    NSMutableData * garbageData = [NSMutableData dataWithBytes:bytes length:numberOfBytes];
+    free(bytes);
+*/
+    [packetsData appendData:timestampData];
+    [packetsData appendData:audio];
+
+    return packetsData;
 }
 
 #pragma mark Net Service delegate for server
@@ -765,12 +800,19 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 // for client
 - (void) recieveUdpAudioData:(NSData *) audioData
 {
+    //Removing from the beginning
+    NSMutableData *aData = [NSMutableData dataWithData:audioData];
+    [aData replaceBytesInRange:NSMakeRange(0, 12) withBytes:NULL length:0];
+    
+    
+    
+    
     //printf("DATA RECIEVED: %lu\n", (unsigned long)audioData.length);
     if ([_mode isEqualToString:@"SPEAK"]) {
         // //NSLog(@"Audio recieved!");
     }
     else {
-        [connectionDelegate recieveUdpAudioData:audioData];
+        [connectionDelegate recieveUdpAudioData:aData];
     }
 }
 

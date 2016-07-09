@@ -52,7 +52,8 @@
     
     NSDictionary *receivedVotingData;
 
-    int countPackets;
+    int packets;
+    
     
     NSTimer *reconnectTimer;
     BOOL restoreConnection;
@@ -75,7 +76,7 @@
 @property(nonatomic,readonly) NSMutableDictionary *receivedMessage;
 @property(nonatomic,strong) NSMutableDictionary *sessionSetupData;
 @property(nonatomic,readonly) NSDictionary *receivedVotingData;
-@property int countPackets;
+@property int packets;
 @property (nonatomic) BOOL restoreConnection;
 @property (nonatomic) NSTimer *reconnectTimer;
 @property (nonatomic) BOOL personalHotspotMode;
@@ -104,7 +105,7 @@
 - (void) sendUdpAudioData:(NSData *) audioData;
 - (void) recieveUdpAudioData:(NSData *) audioData;
 
-- (void) sendUdpControlData;
+//- (void) sendUdpControlData;
 
 
 @property (nonatomic) Reachability *wifiReachability;
