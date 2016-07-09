@@ -938,9 +938,36 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
     
 }
 
+//-(void) showNeedUpdateWarning {
+//    CustomAlertView *updAlert = [[CustomAlertView alloc] initWithTitle:SMLocalizedString(@"Please update application!",nil)
+//                                                                 message:nil
+//                                                                delegate:self
+//                                                       cancelButtonTitle:SMLocalizedString(@"Ok",nil)
+//                                                       otherButtonTitles:nil,
+//                                   nil];
+//    updAlert.tag = 3;
+//    [updAlert show];
+//}
+
 // for client
 - (void)netServiceDidResolveAddress:(NSNetService *)sender
 {
+    NSData* data = sender.TXTRecordData;
+     NSDictionary* txtDic = [NSNetService dictionaryFromTXTRecordData:data];
+    
+    NSLog(@"TXTRecordData: %@", txtDic);
+    
+    if (txtDic.allKeys.count>0) {
+        NSLog(@"It's v2 - show alert");
+        [self showVersionWarning];
+        return;
+    }
+    else {
+        NSLog(@"It's v1 - continue");
+    }
+
+    
+    
     serverAddresses = [[sender addresses] mutableCopy];
     
 	if (tcpSocket_client == nil)
