@@ -399,8 +399,16 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     //printf("packetsData = %i size: %lu\n", counter, (unsigned long)packetsData.length);
     
     // timestamp
-    double timestamp = (long long)([[NSDate date] timeIntervalSince1970] * 1000.0);
-    NSMutableData *timestampData = [NSMutableData dataWithBytes: &timestamp length: sizeof(timestamp)];
+    //double timestamp = (long long)([[NSDate date] timeIntervalSince1970] * 1000.0);
+    
+    struct timeval tv;
+    gettimeofday(&tv,NULL);
+    double perciseTimeStamp = tv.tv_sec + tv.tv_usec * 0.000001;
+    //printf("perciseTimeStamp: %f\n", perciseTimeStamp);
+    
+    
+    
+    NSMutableData *timestampData = [NSMutableData dataWithBytes: &perciseTimeStamp length: sizeof(perciseTimeStamp)];
     //printf("timestampData = %f size: %lu\n", timestamp,(unsigned long)timestampData.length);
 /*
     // Garbage
@@ -800,11 +808,13 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 // for client
 - (void) recieveUdpAudioData:(NSData *) audioData
 {
+    // process header
+    NSData *headerData = [audioData subdataWithRange:NSMakeRange(0, 12)];
+    [self processPacketHeader:headerData];
+    
     //Removing from the beginning
     NSMutableData *aData = [NSMutableData dataWithData:audioData];
     [aData replaceBytesInRange:NSMakeRange(0, 12) withBytes:NULL length:0];
-    
-    
     
     
     //printf("DATA RECIEVED: %lu\n", (unsigned long)audioData.length);
@@ -814,6 +824,36 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     else {
         [connectionDelegate recieveUdpAudioData:aData];
     }
+}
+
+-(void) processPacketHeader:(NSData *) headerData {
+    NSData *packetNumberData = [headerData subdataWithRange:NSMakeRange(0, 4)];
+    int packetNumber;
+    [packetNumberData getBytes:&packetNumber length:sizeof(packetNumber)];
+    
+    if (!(packetNumber == self.packets+1)) {
+        printf("LOST PACKET\n");
+    }
+    
+    self.packets = packetNumber;
+    
+
+    NSData *timestampData = [headerData subdataWithRange:NSMakeRange(4, 8)];
+    double packetTimestamp;
+    [timestampData getBytes:&packetTimestamp length:sizeof(packetTimestamp)];
+    
+    
+    //double timestamp = (long long)([[NSDate date] timeIntervalSince1970] * 1000.0);
+    //printf("timestamp: %f\n", timestamp);
+    
+    //struct timeval tv;
+    //gettimeofday(&tv,NULL);
+    //double perciseTimeStamp = tv.tv_sec + tv.tv_usec * 0.000001;
+    //printf("perciseTimeStamp: %f\n", perciseTimeStamp);
+    
+    
+    //double delay = perciseTimeStamp- packetTimestamp;
+    //NSLog(@"Packet %i, delay: %f", packetNumber, delay);
 }
 
 
