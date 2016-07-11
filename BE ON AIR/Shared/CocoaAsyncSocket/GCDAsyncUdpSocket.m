@@ -3835,7 +3835,7 @@ enum GCDAsyncUdpSocketConfig
 			dispatch_async(sendFilterQueue, ^{ @autoreleasepool {
 				
 				BOOL allowed = sendFilterBlock(sendPacket->buffer, sendPacket->address, sendPacket->tag);
-				
+                				
 				dispatch_async(socketQueue, ^{ @autoreleasepool {
 					
 					sendPacket->filterInProgress = NO;

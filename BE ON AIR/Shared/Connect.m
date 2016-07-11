@@ -380,11 +380,11 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 // for server
 - (void) sendUdpAudioData:(NSData *) audioData
 {
-    printf("audioData size: %lu\n", (unsigned long)audioData.length);
+    //printf("audioData size: %lu\n", (unsigned long)audioData.length);
     
     NSData *packetToSend = [self packetWithAudioData:audioData];
     
-    printf("packetToSend size: %lu\n", (unsigned long)packetToSend.length);
+    //printf("packetToSend size: %lu\n", (unsigned long)packetToSend.length);
     
     [udpSocket_server_audio sendData:packetToSend toHost:kBroadcastHost port:[udpSocket_server_audio localPort] withTimeout:-1 tag:1];
 }
@@ -409,14 +409,8 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     
     
     NSMutableData *timestampData = [NSMutableData dataWithBytes: &perciseTimeStamp length: sizeof(perciseTimeStamp)];
-    //printf("timestampData = %f size: %lu\n", timestamp,(unsigned long)timestampData.length);
-/*
-    // Garbage
-    int numberOfBytes = 4;
-    void * bytes = malloc(numberOfBytes);
-    NSMutableData * garbageData = [NSMutableData dataWithBytes:bytes length:numberOfBytes];
-    free(bytes);
-*/
+    //printf("packetsData = %i timestampData = %f\n", counter,perciseTimeStamp);
+
     [packetsData appendData:timestampData];
     [packetsData appendData:audio];
 
@@ -841,6 +835,10 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     NSData *timestampData = [headerData subdataWithRange:NSMakeRange(4, 8)];
     double packetTimestamp;
     [timestampData getBytes:&packetTimestamp length:sizeof(packetTimestamp)];
+    
+    
+    //printf("packetsData = %i timestampData = %f\n", packetNumber,packetTimestamp);
+
     
     
     //double timestamp = (long long)([[NSDate date] timeIntervalSince1970] * 1000.0);

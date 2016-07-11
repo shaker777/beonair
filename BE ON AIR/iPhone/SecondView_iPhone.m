@@ -313,11 +313,14 @@
     
     [self checkInputDevice];
     
-    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(printToConsole:) name:@"consoleNotification" object:nil];
+    //[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(printToConsole:) name:@"consoleNotification" object:nil];
+    
+    [self.debugInfoView removeFromSuperview];
     
 }
 
 -(void) printToConsole:(NSNotification *)note {
+    /*
     NSString *info = [note object];
     if (!info) {
         return;}
@@ -334,6 +337,7 @@
         NSRange bottom = NSMakeRange(self.debugInfoView.text.length -1, 1);
         [self.debugInfoView scrollRangeToVisible:bottom];
     }
+     */
 }
 
 
