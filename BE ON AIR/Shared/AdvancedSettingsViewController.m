@@ -53,7 +53,7 @@
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView
 {
-    return 2;
+    return 3;
 }
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
@@ -66,7 +66,11 @@
         return @"\nWhen working in WiFi infrastructure consisting of more than one router, like router->repeater or main switch with lot of access points it's recommended to try different setting from 1 to 2 or 3 to determine which settings allow maximum packets reach listener's device.";
     
     }
-    return @"Increase buffer size in case of weak wifi network to avoid audio glitches. Warning - increasing buffer will increase audio latency. For Listening only.";
+    
+    else if (section == 1) {
+        return @"Increase buffer size in case of weak wifi network to avoid audio glitches. Warning - increasing buffer will increase audio latency. For Listening only.";}
+    
+    return @"Audio quality";
 }
         
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
@@ -94,8 +98,9 @@
         cell.accessoryView = stepper;
         
         cell.textLabel.text = [NSString stringWithFormat:@"%@:  %i", @"UDP TTL", (int)stepper.value];
+        return cell;
     }
-    else {
+    else if (indexPath.section == 1) {
         UIStepper *stepper = [[UIStepper alloc]initWithFrame:CGRectMake(0, 0, 94, 30)];
         stepper.tag = 1;
         stepper.minimumValue = 4;
@@ -108,7 +113,14 @@
         cell.accessoryView = stepper;
         
         cell.textLabel.text = [NSString stringWithFormat:@"%@:  %i", @"Audio buffer size", (int)stepper.value];
+        return cell;
     }
+    
+    
+    
+    
+    cell.textLabel.text = @"Low";
+    
     
     return cell;
 }

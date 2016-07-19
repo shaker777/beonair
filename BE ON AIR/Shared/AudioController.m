@@ -430,9 +430,16 @@ static OSStatus playbackCallback_Translate(void *inRefCon,
     outputFilePos = 0;
     cancel = NO;
 
+    float sampleRate = 16000;
+    
+    if ([[NSUserDefaults standardUserDefaults] objectForKey:@"sampleRate"]) {
+        NSNumber *sampleRateNum = [[NSUserDefaults standardUserDefaults] objectForKey:@"sampleRate"];
+        sampleRate = [sampleRateNum floatValue];
+    }
+    
     
     // ALaw
-    myAudioFormat.mSampleRate         = 16000;
+    myAudioFormat.mSampleRate         = sampleRate;
     myAudioFormat.mFormatID           = kAudioFormatALaw;
     myAudioFormat.mFormatFlags        = kAudioFormatFlagIsPacked | kAudioFormatFlagIsSignedInteger;
     myAudioFormat.mFramesPerPacket    = 1;
