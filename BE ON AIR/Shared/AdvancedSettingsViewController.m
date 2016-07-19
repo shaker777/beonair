@@ -116,13 +116,39 @@
         return cell;
     }
     
+    UISwitch *mySwitch = [[UISwitch alloc] init];
+    mySwitch.on = YES;
     
+    [mySwitch addTarget:self action:@selector(setSampleRateValue:) forControlEvents:UIControlEventValueChanged];
     
+    NSNumber *sampleRate = [[NSUserDefaults standardUserDefaults] valueForKey:@"sampleRate"];
+    if (sampleRate) {
+        float value = [sampleRate floatValue];
+        cell.textLabel.text = @"High";
+        if (value == 8000) {
+            mySwitch.on = NO;
+            cell.textLabel.text = @"Low";
+        }
+    }
     
-    cell.textLabel.text = @"Low";
-    
+    cell.accessoryView = mySwitch;
     
     return cell;
+}
+
+-(void) setSampleRateValue:(UISwitch *) sender {
+    float val = 16000;
+    
+    if (!sender.isOn) {
+        NSLog(@"set 8000");
+        val = 8000;
+    }
+    
+    NSNumber *sampleRateNum = [NSNumber numberWithFloat:val];
+    [[NSUserDefaults standardUserDefaults] setObject:sampleRateNum forKey:@"sampleRate"];
+    [[NSUserDefaults standardUserDefaults] synchronize];
+    
+    [self.tableView reloadData];
 }
 
 
