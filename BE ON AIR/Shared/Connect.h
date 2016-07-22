@@ -52,8 +52,8 @@
     
     NSDictionary *receivedVotingData;
 
-    int packets;
-    
+    int sendedPackets;
+    int recievedPackets;
     
     NSTimer *reconnectTimer;
     BOOL restoreConnection;
@@ -76,7 +76,8 @@
 @property(nonatomic,readonly) NSMutableDictionary *receivedMessage;
 @property(nonatomic,strong) NSMutableDictionary *sessionSetupData;
 @property(nonatomic,readonly) NSDictionary *receivedVotingData;
-@property int packets;
+@property (nonatomic) int sendedPackets;
+@property (nonatomic) int recievedPackets;
 @property (nonatomic) BOOL restoreConnection;
 @property (nonatomic) NSTimer *reconnectTimer;
 @property (nonatomic) BOOL personalHotspotMode;

@@ -92,7 +92,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
  */
 
 @implementation Connect
-@synthesize _mode, selectedStream, connectionDelegate, serverList, connectedSockets, connectStatus, receivedMessage, streamName, sessionSetupData, packets, restoreConnection, reconnectTimer, personalHotspotMode, receivedVotingData, onAir, localIP;
+@synthesize _mode, selectedStream, connectionDelegate, serverList, connectedSockets, connectStatus, receivedMessage, streamName, sessionSetupData, sendedPackets, recievedPackets, restoreConnection, reconnectTimer, personalHotspotMode, receivedVotingData, onAir, localIP;
 
 
 - (instancetype)init {
@@ -247,7 +247,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 - (void) startServer
 {
     
-    self.packets = 0;
+    self.sendedPackets = 0;
 
     
     UIApplication* app = [UIApplication sharedApplication];
@@ -401,8 +401,8 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 -(NSData *) packetWithAudioData:(NSData *) audio {
 
     // packet count
-    self.packets = self.packets+1;
-    int counter = self.packets;
+    self.sendedPackets = self.sendedPackets+1;
+    int counter = self.sendedPackets;
     NSMutableData *packetsData = [NSMutableData dataWithBytes: &counter length: sizeof(counter)];
     //printf("packetsData = %i size: %lu\n", counter, (unsigned long)packetsData.length);
     
@@ -833,11 +833,11 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     int packetNumber;
     [packetNumberData getBytes:&packetNumber length:sizeof(packetNumber)];
     
-    if (!(packetNumber == self.packets+1)) {
+    if (!(packetNumber == self.recievedPackets+1)) {
         printf("LOST PACKET\n");
     }
     
-    self.packets = packetNumber;
+    self.recievedPackets = packetNumber;
     
 
     NSData *timestampData = [headerData subdataWithRange:NSMakeRange(4, 8)];
