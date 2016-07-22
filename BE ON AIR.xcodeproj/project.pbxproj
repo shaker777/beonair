@@ -1399,7 +1399,7 @@
 		952EB210178DF3E800FBA3D6 /* Accounts.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Accounts.framework; path = System/Library/Frameworks/Accounts.framework; sourceTree = SDKROOT; };
 		952EB216178DFF6300FBA3D6 /* AdSupport.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AdSupport.framework; path = System/Library/Frameworks/AdSupport.framework; sourceTree = SDKROOT; };
 		952EB218178DFFAD00FBA3D6 /* libsqlite3.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libsqlite3.dylib; path = usr/lib/libsqlite3.dylib; sourceTree = SDKROOT; };
-		9531FB3417DEF3CD00941A5B /* BE ON AIR CN.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "BE ON AIR CN.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		9531FB3417DEF3CD00941A5B /* BE ON AIR TESTER.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "BE ON AIR TESTER.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		9532BECD189014A400AC00F1 /* bar-button-star.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "bar-button-star.png"; sourceTree = "<group>"; };
 		9532BECE189014A400AC00F1 /* bar-button-star@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "bar-button-star@2x.png"; sourceTree = "<group>"; };
 		9534646D15E6E06A002112BA /* Accelerate.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Accelerate.framework; path = System/Library/Frameworks/Accelerate.framework; sourceTree = SDKROOT; };
@@ -1421,7 +1421,7 @@
 		956788671580D7E1003BF279 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
 		956788691580D7E1003BF279 /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreGraphics.framework; path = System/Library/Frameworks/CoreGraphics.framework; sourceTree = SDKROOT; };
 		9570D3781AAB63B2009CF10C /* BE ON AIR PRO.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.xml; name = "BE ON AIR PRO.entitlements"; path = "BE ON AIR/BE ON AIR PRO.entitlements"; sourceTree = SOURCE_ROOT; };
-		9570D37B1AAB654F009CF10C /* BE ON AIR CN.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.xml; name = "BE ON AIR CN.entitlements"; path = "BE ON AIR/BE ON AIR CN.entitlements"; sourceTree = SOURCE_ROOT; };
+		9570D37B1AAB654F009CF10C /* BE ON AIR TESTER.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.xml; name = "BE ON AIR TESTER.entitlements"; path = "BE ON AIR/BE ON AIR TESTER.entitlements"; sourceTree = SOURCE_ROOT; };
 		9570D37D1AAB6571009CF10C /* BE ON AIR.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.xml; name = "BE ON AIR.entitlements"; path = "BE ON AIR/BE ON AIR.entitlements"; sourceTree = SOURCE_ROOT; };
 		9571AB471B11A19C007DFA93 /* FilesView_iPad.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FilesView_iPad.h; sourceTree = "<group>"; };
 		9571AB481B11A19C007DFA93 /* FilesView_iPad.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FilesView_iPad.m; sourceTree = "<group>"; };
@@ -1939,7 +1939,7 @@
 			isa = PBXGroup;
 			children = (
 				956788611580D7E1003BF279 /* Be On Air - Conference System.app */,
-				9531FB3417DEF3CD00941A5B /* BE ON AIR CN.app */,
+				9531FB3417DEF3CD00941A5B /* BE ON AIR TESTER.app */,
 				950F3701180FF69E00F7BEE2 /* Be On Air Pro - Conference System.app */,
 				95F9DE821B5CF00F00DA6E35 /* BE ON AIR CORPORATE.app */,
 				95F9DFA31B5D0A4800DA6E35 /* BE ON AIR CLIENT.app */,
@@ -1990,7 +1990,7 @@
 				9528C1C91B5B74B90072C898 /* BeonairPro */,
 				9528C1C61B5B74AA0072C898 /* Beonair */,
 				955E59751B0A46F200D6726B /* Images.xcassets */,
-				9570D37B1AAB654F009CF10C /* BE ON AIR CN.entitlements */,
+				9570D37B1AAB654F009CF10C /* BE ON AIR TESTER.entitlements */,
 				9570D3781AAB63B2009CF10C /* BE ON AIR PRO.entitlements */,
 				9570D37D1AAB6571009CF10C /* BE ON AIR.entitlements */,
 				95F9DE841B5CF36700DA6E35 /* BE ON AIR CORPORATE.entitlements */,
@@ -2428,9 +2428,9 @@
 			productReference = 950F3701180FF69E00F7BEE2 /* Be On Air Pro - Conference System.app */;
 			productType = "com.apple.product-type.application";
 		};
-		9531FA1617DEF3CD00941A5B /* BE ON AIR CN */ = {
+		9531FA1617DEF3CD00941A5B /* BE ON AIR TESTER */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 9531FB3117DEF3CD00941A5B /* Build configuration list for PBXNativeTarget "BE ON AIR CN" */;
+			buildConfigurationList = 9531FB3117DEF3CD00941A5B /* Build configuration list for PBXNativeTarget "BE ON AIR TESTER" */;
 			buildPhases = (
 				9531FA1717DEF3CD00941A5B /* Sources */,
 				9531FA5117DEF3CD00941A5B /* Frameworks */,
@@ -2440,9 +2440,9 @@
 			);
 			dependencies = (
 			);
-			name = "BE ON AIR CN";
+			name = "BE ON AIR TESTER";
 			productName = Conference;
-			productReference = 9531FB3417DEF3CD00941A5B /* BE ON AIR CN.app */;
+			productReference = 9531FB3417DEF3CD00941A5B /* BE ON AIR TESTER.app */;
 			productType = "com.apple.product-type.application";
 		};
 		956788601580D7E1003BF279 /* BE ON AIR */ = {
@@ -2587,7 +2587,7 @@
 			projectRoot = "";
 			targets = (
 				956788601580D7E1003BF279 /* BE ON AIR */,
-				9531FA1617DEF3CD00941A5B /* BE ON AIR CN */,
+				9531FA1617DEF3CD00941A5B /* BE ON AIR TESTER */,
 				950F35D8180FF69E00F7BEE2 /* BE ON AIR PRO */,
 				95F9DD6A1B5CF00F00DA6E35 /* BE ON AIR CORPORATE */,
 				95F9DE891B5D0A4800DA6E35 /* BE ON AIR CLIENT */,
@@ -4021,7 +4021,7 @@
 				ALWAYS_SEARCH_USER_PATHS = YES;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = "LaunchImage-1";
-				CODE_SIGN_ENTITLEMENTS = "BE ON AIR/BE ON AIR CN.entitlements";
+				CODE_SIGN_ENTITLEMENTS = "BE ON AIR/BE ON AIR TESTER.entitlements";
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				FRAMEWORK_SEARCH_PATHS = (
@@ -4031,7 +4031,7 @@
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "BE ON AIR/BE ON AIR-Prefix.pch";
 				GCC_PREPROCESSOR_DEFINITIONS = "";
-				"GCC_PREPROCESSOR_DEFINITIONS[arch=*]" = CN;
+				"GCC_PREPROCESSOR_DEFINITIONS[arch=*]" = TESTER;
 				INFOPLIST_FILE = "$(SRCROOT)/BE ON AIR/BE ON AIR CN-Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 6.0;
 				LIBRARY_SEARCH_PATHS = "$(inherited)";
@@ -4040,7 +4040,7 @@
 					"-ObjC",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.speakermate.beonair.cn;
-				PRODUCT_NAME = "BE ON AIR CN";
+				PRODUCT_NAME = "BE ON AIR TESTER";
 				PROVISIONING_PROFILE = "";
 				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "";
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -4054,7 +4054,7 @@
 				ALWAYS_SEARCH_USER_PATHS = YES;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = "LaunchImage-1";
-				CODE_SIGN_ENTITLEMENTS = "BE ON AIR/BE ON AIR CN.entitlements";
+				CODE_SIGN_ENTITLEMENTS = "BE ON AIR/BE ON AIR TESTER.entitlements";
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				FRAMEWORK_SEARCH_PATHS = (
@@ -4063,7 +4063,7 @@
 				);
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "BE ON AIR/BE ON AIR-Prefix.pch";
-				"GCC_PREPROCESSOR_DEFINITIONS[arch=*]" = CN;
+				"GCC_PREPROCESSOR_DEFINITIONS[arch=*]" = TESTER;
 				INFOPLIST_FILE = "$(SRCROOT)/BE ON AIR/BE ON AIR CN-Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 6.0;
 				LIBRARY_SEARCH_PATHS = "$(inherited)";
@@ -4072,7 +4072,7 @@
 					"-ObjC",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.speakermate.beonair.cn;
-				PRODUCT_NAME = "BE ON AIR CN";
+				PRODUCT_NAME = "BE ON AIR TESTER";
 				PROVISIONING_PROFILE = "";
 				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "";
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -4373,7 +4373,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		9531FB3117DEF3CD00941A5B /* Build configuration list for PBXNativeTarget "BE ON AIR CN" */ = {
+		9531FB3117DEF3CD00941A5B /* Build configuration list for PBXNativeTarget "BE ON AIR TESTER" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				9531FB3217DEF3CD00941A5B /* Debug */,

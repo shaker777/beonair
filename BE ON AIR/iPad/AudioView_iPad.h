@@ -23,7 +23,7 @@
 #import "LocalizationSystem.h"
 #import "StoreView_iPhone.h"
 
-//#ifdef CN
+//#ifdef TESTER
 //#import "GADBannerView.h"
 //#import "GADRequest.h"
 //#endif
@@ -90,9 +90,8 @@
     int                         recievedAnswersCount;
     Sharing                     *sharing;
     
-#ifdef CN
-    GADBannerView *bannerView_;
-    CGPoint bannerOrigin;
+#ifdef TESTER
+    
 #endif
 }
 
@@ -138,10 +137,8 @@
 @property (nonatomic, strong) IBOutlet UITextView *debugInfoView;
 
 
-#ifdef CN
-@property (nonatomic, retain) GADBannerView *adBanner;
-- (GADRequest *)createRequest;
--(void) requestBanner;
+#ifdef TESTER
+
 
 #endif
 

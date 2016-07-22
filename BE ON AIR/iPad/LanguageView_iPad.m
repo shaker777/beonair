@@ -19,8 +19,8 @@
     self.navigationItem.title = SMLocalizedString(@"Language", nil);
     languagesArray = [[NSBundle mainBundle] localizations];
     
-#ifdef CN
-    languagesArray = [[NSArray alloc] initWithObjects:@"zh-Hans", @"zh-Hant", nil];
+#ifdef TESTER
+    
 #endif
     
     if (IS_NOT_IOS7) {

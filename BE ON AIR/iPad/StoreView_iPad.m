@@ -123,11 +123,11 @@
 
 - (void)close
 {
-#ifdef CN
-    BOOL fullStatus = [[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.cn.fullversion"];
-#else
-    BOOL fullStatus = [[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.fullversion"];
+#ifdef TESTER
+    
 #endif
+    BOOL fullStatus = [[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.fullversion"];
+
     if (fullStatus == YES) {
     
     

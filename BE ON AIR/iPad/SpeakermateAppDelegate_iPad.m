@@ -145,7 +145,7 @@ NSString *const FacebookSessionStateChangedNotification =
     
     [BeonairIAPHelper sharedInstance];
     
-#ifdef CN
+#ifdef TESTER
     //NSLog(@"It's Chinese version");
     [[NSUserDefaults standardUserDefaults] setBool:YES forKey:@"com.speakermate.beonair.fullversion"];
     [[NSUserDefaults standardUserDefaults] synchronize];

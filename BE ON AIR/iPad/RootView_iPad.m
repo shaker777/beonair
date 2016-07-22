@@ -20,9 +20,7 @@
 @implementation RootView_iPad
 @synthesize  appDelegate;
 
-#ifdef CN
-@synthesize adBanner = adBanner_;
-#endif
+
 
 - (void)viewDidLoad
 {
@@ -40,9 +38,6 @@
     
     LocalizationSetLanguage(LocalizationGetLanguage);
     
-#ifdef CN
-    LocalizationSetLanguage(@"zh-Hans");
-#endif
 
     [[NSNotificationCenter defaultCenter] addObserver:self
 											 selector:@selector(setupView)
@@ -73,29 +68,7 @@
     
 
     
-#ifdef CN
 
-    bannerOrigin = CGPointMake(0.0, self.splitViewController.view.bounds.size.height -
-                                       CGSizeFromGADAdSize(kGADAdSizeBanner).height);
-
-    self.adBanner = [[GADBannerView alloc] initWithAdSize:kGADAdSizeBanner origin:bannerOrigin];
-    
-    
-    // Note: Edit SampleConstants.h to provide a definition for kSampleAdUnitID
-    // before compiling.
-    self.adBanner.adUnitID = MY_BANNER_UNIT_ID;
-    self.adBanner.delegate = self;
-    [self.adBanner setRootViewController:self];
-    [self.splitViewController.view addSubview:self.adBanner];
-    [self.adBanner loadRequest:[self createRequest]];
-    
-    [[NSNotificationCenter defaultCenter] addObserver:self
-                                             selector:@selector(requestBanner)
-                                                 name:UIApplicationWillEnterForegroundNotification
-                                               object:nil];
-    
-    
-#endif
 }
 
 - (void)viewDidAppear:(BOOL)animated
@@ -106,61 +79,6 @@
 
 
 
-#ifdef CN
-#pragma mark GADRequest generation
-
-// Here we're creating a simple GADRequest and whitelisting the application
-// for test ads. You should request test ads during development to avoid
-// generating invalid impressions and clicks.
-- (GADRequest *)createRequest {
-    GADRequest *request = [GADRequest request];
-    // Make the request for a test ad. Put in an identifier for the simulator as
-    // well as any devices you want to receive test ads.
-    //request.testDevices = [NSArray arrayWithObjects:GAD_SIMULATOR_ID, nil];
-    return request;
-}
-
-#pragma mark GADBannerViewDelegate impl
-
-// We've received an ad successfully.
-- (void)adViewDidReceiveAd:(GADBannerView *)adView {
-   // NSLog(@"Received ad successfully");
-}
-
-- (void)adView:(GADBannerView *)view
-didFailToReceiveAdWithError:(GADRequestError *)error {
-   // NSLog(@"Failed to receive ad with error: %@", [error localizedFailureReason]);
-}
-
--(void)willAnimateRotationToInterfaceOrientation:(UIInterfaceOrientation)toInt
-                                        duration:(NSTimeInterval)duration {
-    // The updated y value for the origin.
-    CGFloat yLocation;
-    
-    // Set a new frame to update the origin on orientation change. Remember to set
-    // adSize first before you update the frame.
-    if (UIInterfaceOrientationIsLandscape(toInt)) {
-        yLocation = self.splitViewController.view.frame.size.width -
-        CGSizeFromGADAdSize(kGADAdSizeBanner).height;
-    } else {
-        yLocation = self.splitViewController.view.frame.size.height -
-        CGSizeFromGADAdSize(kGADAdSizeBanner).height;
-    }
-    
-    CGRect frame = self.adBanner.frame;
-    frame.origin = CGPointMake(0.0, yLocation);
-    self.adBanner.frame = frame;
-}
-
--(void) requestBanner
-{
-    [self.adBanner loadRequest:[self createRequest]];
-}
-
-
-
-
-#endif
 
 
 
@@ -243,7 +161,7 @@ didFailToReceiveAdWithError:(GADRequestError *)error {
     
     NSInteger count = 0;
     
-#ifdef CN
+#ifdef TESTER
     BOOL fullStatus = YES;
 #else
     BOOL fullStatus = [[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.fullversion"];

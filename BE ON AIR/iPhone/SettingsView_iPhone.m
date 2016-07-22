@@ -43,7 +43,7 @@
     
     removeStore = NO;
     
-#ifdef CN
+#ifdef TESTER
     removeStore = YES;
 #endif
     

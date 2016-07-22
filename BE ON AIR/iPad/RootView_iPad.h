@@ -14,12 +14,8 @@
 #import "SetupView_iPad.h"
 #import "SpeakermateAppDelegate_iPad.h"
 #import "LocalizationSystem.h"
-//#import <iAd/iAd.h>
 
-//#ifdef CN
-//#import "GADBannerView.h"
-//#import "GADRequest.h"
-//#endif
+
 
 
 @interface RootView_iPad : UIViewController <UITableViewDelegate,UINavigationBarDelegate, UISplitViewControllerDelegate, UIAlertViewDelegate>
@@ -45,13 +41,7 @@
     NSDateFormatter *dateFormatter;
     NSTimer *pollingTimer;
 
-#ifdef CN
- /*
-    ADBannerView *_bannerView;
-    BOOL iADStatus;
- */ 
-    GADBannerView *bannerView_;
-    CGPoint bannerOrigin;
+#ifdef TESTER
 
 #endif
   
@@ -60,10 +50,8 @@
 -(void) setupView;
 @property (nonatomic, assign) SpeakermateAppDelegate_iPad *appDelegate;
 
-#ifdef CN
-@property (nonatomic, retain) GADBannerView *adBanner;
-- (GADRequest *)createRequest;
--(void) requestBanner;
+#ifdef TESTER
+
 #endif
 
 

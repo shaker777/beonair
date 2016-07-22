@@ -13,13 +13,9 @@
     static dispatch_once_t once;
     static BeonairIAPHelper * sharedInstance;
     dispatch_once(&once, ^{
-#ifdef CN 
-        NSSet * productIdentifiers = [NSSet setWithObjects:
-                                      @"com.speakermate.beonair.cn.listenerpack",
-                                      @"com.speakermate.beonair.cn.speakerpack",
-                                      @"com.speakermate.beonair.cn.fullversion",
-                                      nil];
-        sharedInstance = [[self alloc] initWithProductIdentifiers:productIdentifiers];
+#ifdef TESTER 
+  
+        
 #else
         NSSet * productIdentifiers = [NSSet setWithObjects:
                                       @"com.speakermate.beonair.listenerpack",

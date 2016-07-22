@@ -15,12 +15,6 @@
 #import <AudioToolbox/AudioToolbox.h>
 #import "LocalizationSystem.h"
 
-//#ifdef CN
-//#import <GoogleMobileAds>
-//#import "GADBannerView.h"
-//#import "GADRequest.h"
-//#endif
-
 
 
 @interface RootView_iPhone : UIViewController <UITableViewDelegate,UINavigationBarDelegate, SettingsDelegate, FirstDelegate, UIAlertViewDelegate>
@@ -40,18 +34,11 @@
     NSDateFormatter *dateFormatter;
     NSTimer *pollingTimer;
 
-#ifdef CN
- GADBannerView *bannerView_;
-#endif
+
 
 }
 
 - (void)settings;
-#ifdef CN
-@property (nonatomic, retain) GADBannerView *adBanner;
-- (GADRequest *)createRequest;
--(void) requestBanner;
 
-#endif
 
 @end

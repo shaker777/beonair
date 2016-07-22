@@ -20,8 +20,8 @@
 
 @synthesize header, mode, streamNameString, subStreamNameString, delegate, messageViewController, messagesCounter, sessionSetupData, testCounter,soundFilePath, audioController, personalHotspotMode, voteViewController, votingActive, recievedAnswersCount;
 
-#ifdef CN
-@synthesize adBanner = adBanner_;
+#ifdef TESTER
+
 #endif
 
 #pragma mark -
@@ -223,27 +223,10 @@
                                                              repeats: YES];
         
         
-#ifdef CN
+#ifdef TESTER
         
-        bannerOrigin = CGPointMake(0.0, self.view.frame.size.height -
-                                   CGSizeFromGADAdSize(kGADAdSizeSmartBannerPortrait).height);
-        
-        self.adBanner = [[GADBannerView alloc] initWithAdSize:kGADAdSizeBanner origin:bannerOrigin];
-        self.adBanner.autoresizingMask = UIViewAutoresizingFlexibleBottomMargin;
-        
-        self.adBanner.adUnitID = MY_BANNER_UNIT_ID;
-        self.adBanner.delegate = self;
-        [self.adBanner setRootViewController:self];
-        [self.view addSubview:self.adBanner];
-        self.adBanner.center = CGPointMake(self.view.center.x, self.adBanner.center.y);
-        [self.adBanner loadRequest:[self createRequest]];
-        
-        [[NSNotificationCenter defaultCenter] addObserver:self
-                                                 selector:@selector(requestBanner)
-                                                     name:UIApplicationWillEnterForegroundNotification
-                                                   object:nil];
-        
-        
+     
+
 #endif
     }
         
@@ -455,35 +438,8 @@
     return YES;
 }
 
-#ifdef CN
-#pragma mark GADRequest generation
+#ifdef TESTER
 
-
-- (GADRequest *)createRequest {
-    GADRequest *request = [GADRequest request];
-    // Make the request for a test ad. Put in an identifier for the simulator as
-    // well as any devices you want to receive test ads.
-    //request.testDevices = [NSArray arrayWithObjects:GAD_SIMULATOR_ID, nil];
-    return request;
-}
-
-#pragma mark GADBannerViewDelegate impl
-
-// We've received an ad successfully.
-- (void)adViewDidReceiveAd:(GADBannerView *)adView {
-    //NSLog(@"Received ad successfully");
-}
-
-- (void)adView:(GADBannerView *)view
-didFailToReceiveAdWithError:(GADRequestError *)error {
-   // NSLog(@"Failed to receive ad with error: %@", [error localizedFailureReason]);
-}
-
--(void) requestBanner
-{
-   // NSLog(@"Request new banner content!");
-    [self.adBanner loadRequest:[self createRequest]];
-}
 
 #endif
 

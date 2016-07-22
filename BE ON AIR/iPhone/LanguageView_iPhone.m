@@ -23,8 +23,8 @@
     languagesArray = [[NSBundle mainBundle] localizations];
     languagesTable.tintColor = BLUE_COLOR;
     
-#ifdef CN
-    languagesArray = [[NSArray alloc] initWithObjects:@"zh-Hans", @"zh-Hant", nil];
+#ifdef TESTER
+    
 #endif
 
 }
