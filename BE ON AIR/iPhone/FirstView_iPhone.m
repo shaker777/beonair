@@ -177,23 +177,7 @@
     setupData = [[NSMutableDictionary alloc] init];
     sessionSetupData = [[NSMutableDictionary alloc] init];
     
-    
-/*
-    [setupData setObject:[[UIDevice currentDevice].name dataUsingEncoding:NSUTF8StringEncoding] forKey:@"streamName"];
-    [setupData setObject:[[NSString stringWithFormat:@"%@", @0] dataUsingEncoding:NSUTF8StringEncoding] forKey:@"localRecording"];
-    [setupData setObject:[[NSString stringWithFormat:@"%@", @1] dataUsingEncoding:NSUTF8StringEncoding] forKey:@"allowRec"];
-    [setupData setObject:[[NSString stringWithFormat:@"%@", @0] dataUsingEncoding:NSUTF8StringEncoding] forKey:@"protected"];
-    [setupData setObject:[[NSString stringWithFormat:@"%@", @1] dataUsingEncoding:NSUTF8StringEncoding] forKey:@"multicast"];
-    if ([connection activePersonalHotspot] == YES) {
-        [setupData setObject:[[NSString stringWithFormat:@"%@", @0] dataUsingEncoding:NSUTF8StringEncoding] forKey:@"multicast"];}
-    [setupData setObject:[[NSString stringWithFormat:@"%@", @0] dataUsingEncoding:NSUTF8StringEncoding] forKey:@"subStream"];
-    [setupData setObject:[[NSString stringWithFormat:@"%@", @0] dataUsingEncoding:NSUTF8StringEncoding] forKey:@"corp"];
-#ifdef CORPORATE
-    [setupData setObject:[[NSString stringWithFormat:@"%@", @1] dataUsingEncoding:NSUTF8StringEncoding] forKey:@"corp"];
-#endif
-*/
-    
-    //[setupData setObject:[UIDevice currentDevice].name forKey:@"streamName"];
+
     [setupData setObject:[NSString stringWithFormat:@"%@", @0] forKey:@"localRecording"];
     [setupData setObject:[NSString stringWithFormat:@"%@", @1] forKey:@"allowRec"];
     [setupData setObject:[NSString stringWithFormat:@"%@", @0] forKey:@"protected"];
@@ -202,15 +186,35 @@
 #ifdef CORPORATE
     [setupData setObject:[NSString stringWithFormat:@"%@", @1] forKey:@"corp"];
 #endif
-    
-    //[setupData setObject:@"boo1 very long text here" forKey:@"test1"];
-    //[setupData setObject:@"boo2" forKey:@"test2"];
-    //[setupData setObject:@"boo3" forKey:@"test3"];
-    
+     
 
     votingID = 0;
-    
     wifiname =[connection currentWifiName];
+    
+    
+#ifdef TESTER
+    if ([mode isEqualToString:@"SPEAK"] || [mode isEqualToString:@"TRANSLATE"]) {
+        startButton.enabled = YES;
+        [startButton setTitle:SMLocalizedString(@"START", nil) forState:UIControlStateNormal];
+        //NSDate *previusSessionStart = [[NSUserDefaults standardUserDefaults] objectForKey:@"sessionStart"];
+        NSDate *previousSessionStop = [[NSUserDefaults standardUserDefaults] objectForKey:@"sessionStop"];
+        if (previousSessionStop) {
+            float timeSincePreviousStop = -[previousSessionStop timeIntervalSinceNow];
+            NSLog(@"timeSincePreviousStop: %f", timeSincePreviousStop);
+            if (timeSincePreviousStop<300) {
+                startButton.enabled = NO;
+                int waitRemain= 300-timeSincePreviousStop;
+                
+                int minutes = waitRemain / 60;
+                int seconds = waitRemain % 60;
+                
+                //NSLog(@"wait %i:%02i ", minutes, seconds);
+                NSString *waitTitle = [NSString stringWithFormat:@"Wait %i:%02i ", minutes, seconds];
+                [startButton setTitle:waitTitle forState:UIControlStateNormal];
+            }
+        }
+    }
+#endif
     
 }
 
@@ -826,19 +830,7 @@
     // ============ FOR SPEAK MODE ======================
     
     if ([mode isEqualToString:@"SPEAK"]) {
-     /*
-        if (streamNameString == nil) {
-            streamNameString = [UIDevice currentDevice].name;
-        }
-        if (self.fromFile) {
-            if (self.selectedFileURL) {
-            streamNameString = [self getFileName:self.selectedFileURL];
-            }
-            else {
-                return;
-            }
-        }
-    */
+     
         
         if ([setupData objectForKey:@"passcode"]) {
 
@@ -934,7 +926,7 @@
         [self presentViewController:navigationController animated:YES completion:nil];
     }
     // Disable lock screen
-    //[[UIApplication sharedApplication] setIdleTimerDisabled:YES];
+    [[UIApplication sharedApplication] setIdleTimerDisabled:YES];
     
 }
 

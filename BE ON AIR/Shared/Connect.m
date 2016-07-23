@@ -247,6 +247,12 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 - (void) startServer
 {
     
+#ifdef TESTER
+    [[NSUserDefaults standardUserDefaults] setObject:[NSDate date] forKey:@"sessionStart"];
+    [[NSUserDefaults standardUserDefaults] synchronize];
+    NSLog(@"TESTER VERSION - Start session at %@, need check timer!", [[NSUserDefaults standardUserDefaults] objectForKey:@"sessionStart"]);
+#endif
+    
     self.sendedPackets = 0;
 
     
@@ -583,6 +589,15 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 
 - (void) closeByUser
 {
+#ifdef TESTER
+    if ([_mode isEqualToString:@"SPEAK"] || [_mode isEqualToString:@"TRANSLATE"]) {
+    [[NSUserDefaults standardUserDefaults] setObject:[NSDate date] forKey:@"sessionStop"];
+    [[NSUserDefaults standardUserDefaults] synchronize];
+    NSLog(@"TESTER VERSION - Stop session at %@, need check timer!", [[NSUserDefaults standardUserDefaults] objectForKey:@"sessionStop"]);
+    }
+#endif
+    
+    
     if ([_mode isEqualToString:@"LISTEN"] || [_mode isEqualToString:@"TRANSLATE"]) {
         [self sendMessage:[self pingMessage:@"bye"]];
         [self sendMessage:[self pingMessage:@"bye"]];

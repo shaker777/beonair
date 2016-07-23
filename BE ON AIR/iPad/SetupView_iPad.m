@@ -832,7 +832,7 @@
         [self presentViewController:navigationController animated:YES completion:nil];
     }
     // Disable lock screen
-    //[[UIApplication sharedApplication] setIdleTimerDisabled:YES];
+    [[UIApplication sharedApplication] setIdleTimerDisabled:YES];
     
 }
 
