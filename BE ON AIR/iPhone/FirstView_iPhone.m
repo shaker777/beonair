@@ -14,6 +14,10 @@
 @property (nonatomic,strong) NSURL *selectedFileURL;
 
 @property (nonatomic,strong) MBProgressHUD *hud;
+
+@property (nonatomic,strong) NSTimer *waitTimer;
+@property (nonatomic,strong) NSTimer *sessionTimer;
+
 @end
 
 @implementation FirstView_iPhone
@@ -24,6 +28,8 @@
 
 #define BLUE_COLOR [UIColor colorWithRed:0 green:.55 blue:1 alpha:1]
 
+#define waitInterval 300
+#define sessionInterval 300
 
 #pragma mark -
 #pragma mark LOAD
@@ -64,7 +70,21 @@
     startButton.titleLabel.font = [UIFont fontWithName:@"HelveticaNeue-Light" size:24];
     startButton.titleLabel.shadowOffset = CGSizeMake (0,0);
     startButton.titleLabel.shadowColor = [UIColor blackColor];
+    startButton.enabled = NO;
+    
+#ifdef TESTER
+    if ([mode isEqualToString:@"SPEAK"] || [mode isEqualToString:@"TRANSLATE"]) {
+        self.waitTimer = [NSTimer scheduledTimerWithTimeInterval:1 target:self selector:@selector(waitTimerAction) userInfo:nil repeats:YES];
+    }
+    else {
+        startButton.enabled = YES;
+        [startButton setTitle:SMLocalizedString(@"START", nil) forState:UIControlStateNormal];
+    }
+#else
+    startButton.enabled = YES;
     [startButton setTitle:SMLocalizedString(@"START", nil) forState:UIControlStateNormal];
+
+#endif
     
     [self.view addSubview:listenModeView];
     [self.view addSubview:speakModeView];
@@ -192,30 +212,6 @@
     wifiname =[connection currentWifiName];
     
     
-#ifdef TESTER
-    if ([mode isEqualToString:@"SPEAK"] || [mode isEqualToString:@"TRANSLATE"]) {
-        startButton.enabled = YES;
-        [startButton setTitle:SMLocalizedString(@"START", nil) forState:UIControlStateNormal];
-        //NSDate *previusSessionStart = [[NSUserDefaults standardUserDefaults] objectForKey:@"sessionStart"];
-        NSDate *previousSessionStop = [[NSUserDefaults standardUserDefaults] objectForKey:@"sessionStop"];
-        if (previousSessionStop) {
-            float timeSincePreviousStop = -[previousSessionStop timeIntervalSinceNow];
-            NSLog(@"timeSincePreviousStop: %f", timeSincePreviousStop);
-            if (timeSincePreviousStop<300) {
-                startButton.enabled = NO;
-                int waitRemain= 300-timeSincePreviousStop;
-                
-                int minutes = waitRemain / 60;
-                int seconds = waitRemain % 60;
-                
-                //NSLog(@"wait %i:%02i ", minutes, seconds);
-                NSString *waitTitle = [NSString stringWithFormat:@"Wait %i:%02i ", minutes, seconds];
-                [startButton setTitle:waitTitle forState:UIControlStateNormal];
-            }
-        }
-    }
-#endif
-    
 }
 
 - (void) viewDidAppear: (BOOL) animated
@@ -230,6 +226,53 @@
 
 #pragma mark -
 #pragma mark METHODS
+
+
+-(void) waitTimerAction {
+    NSDate *previousSessionStop = [[NSUserDefaults standardUserDefaults] objectForKey:@"sessionStop"];
+    if (previousSessionStop) {
+        int timeSincePreviousStop = -[previousSessionStop timeIntervalSinceNow];
+        //NSLog(@"timeSincePreviousStop: %f", timeSincePreviousStop);
+        if (timeSincePreviousStop<waitInterval) {
+            startButton.enabled = NO;
+            int waitRemain= waitInterval-timeSincePreviousStop;
+            int minutes = waitRemain / 60;
+            int seconds = waitRemain % 60;
+            NSString *waitTitle = [NSString stringWithFormat:@"Wait %i:%02i ", minutes, seconds];
+            [startButton setTitle:waitTitle forState:UIControlStateNormal];
+        }
+        else {
+            [self.waitTimer invalidate];
+            startButton.enabled = YES;
+            [startButton setTitle:SMLocalizedString(@"START", nil) forState:UIControlStateNormal];
+        }
+    }
+}
+
+-(void) sessionTimerAction {
+    NSDate *sessionStart = [[NSUserDefaults standardUserDefaults] objectForKey:@"sessionStart"];
+    if (sessionStart) {
+        int timeSinceSessionStart = -[sessionStart timeIntervalSinceNow];
+        NSLog(@"timeSincePreviousStop: %i", timeSinceSessionStart);
+        if (timeSinceSessionStart>sessionInterval) {
+            [self.sessionTimer invalidate];
+            
+            NSLog(@"Need show alert");
+            CustomAlertView *myAlert = [[CustomAlertView alloc] initWithTitle:nil
+                                                                          message:SMLocalizedString(@"This app limited to 5 min sessions",nil)
+                                                                         delegate:self
+                                                                cancelButtonTitle:SMLocalizedString(@"Ok",nil)
+                                                                otherButtonTitles:nil];
+            myAlert.tag = 7777777777;
+            [myAlert show];
+            
+            [secondViewController done];
+            
+        }
+    }
+}
+
+
 
 -(void) getOnAirStatus {
     [connection updateInterfaceWithReachability:connection.wifiReachability];
@@ -826,6 +869,11 @@
 
 - (IBAction) start:(id)sender
 {
+#ifdef TESTER
+    if ([mode isEqualToString:@"SPEAK"] || [mode isEqualToString:@"TRANSLATE"]) {
+        self.sessionTimer = [NSTimer scheduledTimerWithTimeInterval:1 target:self selector:@selector(sessionTimerAction) userInfo:nil repeats:YES];
+    }
+#endif
     
     // ============ FOR SPEAK MODE ======================
     
@@ -958,6 +1006,10 @@
 
 - (void)secondViewController:(SecondView_iPhone *)secondViewController didSecond:(BOOL) second
 {
+#ifdef TESTER
+    [self.sessionTimer invalidate];
+#endif
+    
     connection.activeSession = NO;
     if ([mode isEqualToString:@"LISTEN"]) {
         [connection disconnect];

@@ -591,9 +591,10 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 {
 #ifdef TESTER
     if ([_mode isEqualToString:@"SPEAK"] || [_mode isEqualToString:@"TRANSLATE"]) {
-    [[NSUserDefaults standardUserDefaults] setObject:[NSDate date] forKey:@"sessionStop"];
-    [[NSUserDefaults standardUserDefaults] synchronize];
-    NSLog(@"TESTER VERSION - Stop session at %@, need check timer!", [[NSUserDefaults standardUserDefaults] objectForKey:@"sessionStop"]);
+        [[NSUserDefaults standardUserDefaults] setObject:[NSDate date] forKey:@"sessionStop"];
+        [[NSUserDefaults standardUserDefaults] removeObjectForKey:@"sessionStart"];
+        [[NSUserDefaults standardUserDefaults] synchronize];
+    //NSLog(@"TESTER VERSION - Stop session at %@, need check timer!", [[NSUserDefaults standardUserDefaults] objectForKey:@"sessionStop"]);
     }
 #endif
     
