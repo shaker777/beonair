@@ -121,6 +121,7 @@
     
     [mySwitch addTarget:self action:@selector(setSampleRateValue:) forControlEvents:UIControlEventValueChanged];
     
+    cell.textLabel.text = @"High";
     NSNumber *sampleRate = [[NSUserDefaults standardUserDefaults] valueForKey:@"sampleRate"];
     if (sampleRate) {
         float value = [sampleRate floatValue];
@@ -140,7 +141,7 @@
     float val = 16000;
     
     if (!sender.isOn) {
-        NSLog(@"set 8000");
+        //NSLog(@"set 8000");
         val = 8000;
     }
     
