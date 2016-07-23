@@ -138,16 +138,17 @@
 }
 
 -(void) setSampleRateValue:(UISwitch *) sender {
-    float val = 16000;
+    float val = 8000;
     
-    if (!sender.isOn) {
-        //NSLog(@"set 8000");
-        val = 8000;
+    if (sender.isOn) {
+        val = 16000;
     }
     
     NSNumber *sampleRateNum = [NSNumber numberWithFloat:val];
     [[NSUserDefaults standardUserDefaults] setObject:sampleRateNum forKey:@"sampleRate"];
     [[NSUserDefaults standardUserDefaults] synchronize];
+    
+    NSLog(@"Set Sample rate: %@", [[NSUserDefaults standardUserDefaults] objectForKey:@"sampleRate"]);
     
     [self.tableView reloadData];
 }

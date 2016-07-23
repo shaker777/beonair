@@ -263,7 +263,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
             sampleRateNum = [[NSUserDefaults standardUserDefaults] objectForKey:@"sampleRate"];}
     [sessionSetupDataToSend setObject:sampleRateNum forKey:@"sampleRate"];
     
-    
+    NSLog(@"Speaker set Sample rate: %@", [[NSUserDefaults standardUserDefaults] objectForKey:@"sampleRate"]);
     
     if ([_mode isEqualToString:@"TRANSLATE"]) {
         [sessionSetupDataToSend setObject:[NSString stringWithFormat:@"%@", @1] forKey:@"subStream"];
@@ -923,10 +923,6 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     NSMutableDictionary* receivedData = (NSMutableDictionary*)[NSJSONSerialization JSONObjectWithData:decryptedStringData options:0 error:nil];
     sessionSetupData = [NSMutableDictionary dictionaryWithDictionary:receivedData];
     NSLog(@"RECIEVED sessionSetupData: %@", sessionSetupData);
-
-    NSString *audioPortStringValue = [sessionSetupData objectForKey:@"audio"];
-    NSString *controlPortStringValue = [sessionSetupData objectForKey:@"control"];
-    [self openUDPwithAudioPort:audioPortStringValue withControlPort:controlPortStringValue];
     
     
     // get sample rate
@@ -935,6 +931,15 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
         sampleRateNum = [sessionSetupData objectForKey:@"sampleRate"];}
     [[NSUserDefaults standardUserDefaults] setObject:sampleRateNum forKey:@"sampleRate"];
     [[NSUserDefaults standardUserDefaults] synchronize];
+    
+    NSLog(@"Set Sample rate from Speaker: %@", [[NSUserDefaults standardUserDefaults] objectForKey:@"sampleRate"]);
+    
+    
+    NSString *audioPortStringValue = [sessionSetupData objectForKey:@"audio"];
+    NSString *controlPortStringValue = [sessionSetupData objectForKey:@"control"];
+    [self openUDPwithAudioPort:audioPortStringValue withControlPort:controlPortStringValue];
+    
+    
     
     if (!self.streamName) {
         self.streamName = [sender name];}
