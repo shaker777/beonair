@@ -106,6 +106,7 @@
 - (void) handlePlaybackStateChanged: (id) notification;
 - (void) registerForAudioObjectNotifications;
 - (void) setOnAirStatus:                    (BOOL) status withName:(NSString*) name;
+- (void) done;
 
 
 - (IBAction) play:                  (UIButton*)sender;

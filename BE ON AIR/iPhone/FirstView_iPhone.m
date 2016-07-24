@@ -28,9 +28,6 @@
 
 #define BLUE_COLOR [UIColor colorWithRed:0 green:.55 blue:1 alpha:1]
 
-#define waitInterval 300
-#define sessionInterval 300
-
 #pragma mark -
 #pragma mark LOAD
 
@@ -232,7 +229,6 @@
     NSDate *previousSessionStop = [[NSUserDefaults standardUserDefaults] objectForKey:@"sessionStop"];
     if (previousSessionStop) {
         int timeSincePreviousStop = -[previousSessionStop timeIntervalSinceNow];
-        //NSLog(@"timeSincePreviousStop: %f", timeSincePreviousStop);
         if (timeSincePreviousStop<waitInterval) {
             startButton.enabled = NO;
             int waitRemain= waitInterval-timeSincePreviousStop;
@@ -259,11 +255,10 @@
             
             NSLog(@"Need show alert");
             CustomAlertView *myAlert = [[CustomAlertView alloc] initWithTitle:nil
-                                                                          message:SMLocalizedString(@"This app limited to 5 min sessions",nil)
-                                                                         delegate:self
-                                                                cancelButtonTitle:SMLocalizedString(@"Ok",nil)
-                                                                otherButtonTitles:nil];
-            myAlert.tag = 7777777777;
+                        message:SMLocalizedString(@"Session time is limited to 5 minutes",nil)
+                        delegate:nil
+                        cancelButtonTitle:SMLocalizedString(@"Ok",nil)
+                        otherButtonTitles:nil];
             [myAlert show];
             
             [secondViewController done];

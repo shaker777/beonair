@@ -16,6 +16,10 @@
 
 @interface SetupView_iPad ()
 @property (nonatomic,strong) MBProgressHUD *hud;
+
+@property (nonatomic,strong) NSTimer *waitTimer;
+@property (nonatomic,strong) NSTimer *sessionTimer;
+
 @end
 
 @implementation SetupView_iPad
@@ -64,7 +68,12 @@
     [startButton setBackgroundImage:[[UIImage imageNamed:@"button-start.png"] resizableImageWithCapInsets:UIEdgeInsetsMake(0, 12, 0, 12)] forState:UIControlStateNormal];
     startButton.titleLabel.shadowOffset = CGSizeMake (0,-1);
     startButton.titleLabel.shadowColor = [UIColor blackColor];
-    [startButton setTitle:SMLocalizedString(@"START", nil) forState:UIControlStateNormal];
+
+    startButton.enabled = NO;
+
+    
+    
+    
     
     connection = [[Connect alloc] init];
     connection.connectionDelegate = self;
@@ -137,10 +146,54 @@
     [connection refreshBrowser];
     [setupTable reloadData];
     [super viewWillAppear: animated];
+    
 }
 
 #pragma mark -
 #pragma mark METHODS
+
+
+-(void) waitTimerAction {
+    NSDate *previousSessionStop = [[NSUserDefaults standardUserDefaults] objectForKey:@"sessionStop"];
+    if (previousSessionStop) {
+        int timeSincePreviousStop = -[previousSessionStop timeIntervalSinceNow];
+        if (timeSincePreviousStop<waitInterval) {
+            startButton.enabled = NO;
+            int waitRemain= waitInterval-timeSincePreviousStop;
+            int minutes = waitRemain / 60;
+            int seconds = waitRemain % 60;
+            NSString *waitTitle = [NSString stringWithFormat:@"Wait %i:%02i ", minutes, seconds];
+            [startButton setTitle:waitTitle forState:UIControlStateNormal];
+        }
+        else {
+            [self.waitTimer invalidate];
+            startButton.enabled = YES;
+            [startButton setTitle:SMLocalizedString(@"START", nil) forState:UIControlStateNormal];
+        }
+    }
+}
+
+-(void) sessionTimerAction {
+    NSDate *sessionStart = [[NSUserDefaults standardUserDefaults] objectForKey:@"sessionStart"];
+    if (sessionStart) {
+        int timeSinceSessionStart = -[sessionStart timeIntervalSinceNow];
+        //NSLog(@"timeSincePreviousStop: %i", timeSinceSessionStart);
+        if (timeSinceSessionStart>sessionInterval) {
+            [self.sessionTimer invalidate];
+            
+            NSLog(@"Need show alert");
+            CustomAlertView *myAlert = [[CustomAlertView alloc] initWithTitle:nil
+                                                                      message:SMLocalizedString(@"Session time is limited to 5 minutes",nil)
+                                                                     delegate:nil
+                                                            cancelButtonTitle:SMLocalizedString(@"Ok",nil)
+                                                            otherButtonTitles:nil];
+            [myAlert show];
+            
+            [audioView done];
+            
+        }
+    }
+}
 
 -(void) getOnAirStatus {
     [connection updateInterfaceWithReachability:connection.wifiReachability];
@@ -261,7 +314,8 @@
 
 -(void) setupView
 {
-    [startButton setTitle:SMLocalizedString(@"START", nil) forState:UIControlStateNormal];
+
+    //[startButton setTitle:SMLocalizedString(@"START", nil) forState:UIControlStateNormal];
     savedDataArray = [NSMutableArray arrayWithObjects: SMLocalizedString(@"Streams", nil),
                       SMLocalizedString(@"Voice recordings", nil),
                       nil];
@@ -462,6 +516,22 @@
 
 -(void) refresh
 {
+#ifdef TESTER
+    NSLog(@"BANANA");
+    if ([mode isEqualToString:@"SPEAK"] || [mode isEqualToString:@"TRANSLATE"]) {
+        self.waitTimer = [NSTimer scheduledTimerWithTimeInterval:1 target:self selector:@selector(waitTimerAction) userInfo:nil repeats:YES];
+    }
+    else {
+        startButton.enabled = YES;
+        [startButton setTitle:SMLocalizedString(@"START", nil) forState:UIControlStateNormal];
+    }
+#else
+    startButton.enabled = YES;
+    [startButton setTitle:SMLocalizedString(@"START", nil) forState:UIControlStateNormal];
+    
+#endif
+    
+    
     [self.hud hide:YES afterDelay:0];
     
     self.navigationItem.title = header;
@@ -720,6 +790,12 @@
 
 - (IBAction) start:(id)sender
 {
+    
+#ifdef TESTER
+    if ([mode isEqualToString:@"SPEAK"] || [mode isEqualToString:@"TRANSLATE"]) {
+        self.sessionTimer = [NSTimer scheduledTimerWithTimeInterval:1 target:self selector:@selector(sessionTimerAction) userInfo:nil repeats:YES];
+    }
+#endif
     
     // ============ FOR SPEAK MODE ======================
     
@@ -1103,6 +1179,7 @@
         
     }
     [self reloadSavedData];
+    [self refresh];
 }
 
 - (void)passwordViewController:(PasswordView_iPad *)passwordViewController didPass:(BOOL) pass
