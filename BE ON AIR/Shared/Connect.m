@@ -148,7 +148,12 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 
 #pragma mark - Create KEY
 
-// key = [self base64String:[[NSUUID UUID] UUIDString]];
+-(NSString *) getSessionKey {
+    if (!self.key) {
+        self.key = [self base64String:[[NSUUID UUID] UUIDString]];
+    }
+    return self.key;
+}
 
 -(NSString *) base64String:(NSString *)str
 {
@@ -325,9 +330,13 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     
     NSString *jsonString = [[NSString alloc] initWithData:jsonData encoding:NSUTF8StringEncoding];
 
+    //NSString *token = [self getSessionKey];
     NSString* encryptedString = [jsonString encryptWithKey:KEY];
     
-    NSDictionary *info = [NSDictionary dictionaryWithObject:encryptedString forKey:@"setup"];
+    NSDictionary *info = @{@"setup": encryptedString};//, @"key":token};
+    NSLog(@"Session info: %@", info);
+    
+    
     NSData *txtRecordData = [NSNetService dataFromTXTRecordDictionary:info];
     if (!txtRecordData) {
         NSLog(@"failed create txtRecordData");
@@ -927,8 +936,15 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     
     NSData* data = sender.TXTRecordData;
     NSDictionary* txtDic = [NSNetService dictionaryFromTXTRecordData:data];
+    
+    //NSLog(@"Recieved session info: %@", txtDic);
 
     NSString *stringFromData = [[NSString alloc] initWithData:[txtDic objectForKey:@"setup"] encoding:NSUTF8StringEncoding];
+    
+    //NSString *token = [[NSString alloc] initWithData:[txtDic objectForKey:@"key"] encoding:NSUTF8StringEncoding];
+    
+    //NSLog(@"Recieved token: %@", token);
+    
     NSString *decoded = [stringFromData decryptWithKey:KEY];
     
     if(!decoded){
