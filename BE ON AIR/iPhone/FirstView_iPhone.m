@@ -886,7 +886,9 @@
             
         } else {
             // Present Store Product View Controller
-            [self presentViewController:storeProductViewController animated:YES completion:nil];
+            dispatch_async(dispatch_get_main_queue(), ^{
+                [self presentViewController:storeProductViewController animated:YES completion:nil];
+            });
         }
     }];
 }

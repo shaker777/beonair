@@ -859,7 +859,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     [packetNumberData getBytes:&packetNumber length:sizeof(packetNumber)];
     
     if (!(packetNumber == self.recievedPackets+1)) {
-        printf("LOST PACKET\n");
+        //printf("LOST PACKET\n");
     }
     
     self.recievedPackets = packetNumber;
