@@ -246,6 +246,7 @@
 }
 
 -(void) sessionTimerAction {
+    NSLog(@"sessionTimerAction");
     NSDate *sessionStart = [[NSUserDefaults standardUserDefaults] objectForKey:@"sessionStart"];
     if (sessionStart) {
         int timeSinceSessionStart = -[sessionStart timeIntervalSinceNow];
@@ -900,11 +901,7 @@
 
 - (IBAction) start:(id)sender
 {
-#ifdef TESTER
-    if ([mode isEqualToString:@"SPEAK"] || [mode isEqualToString:@"TRANSLATE"]) {
-        self.sessionTimer = [NSTimer scheduledTimerWithTimeInterval:1 target:self selector:@selector(sessionTimerAction) userInfo:nil repeats:YES];
-    }
-#endif
+    startButton.enabled = NO;
     
     // ============ FOR SPEAK MODE ======================
     
@@ -1007,6 +1004,16 @@
     // Disable lock screen
     [[UIApplication sharedApplication] setIdleTimerDisabled:YES];
     
+#ifdef TESTER
+    if ([mode isEqualToString:@"SPEAK"] || [mode isEqualToString:@"TRANSLATE"]) {
+        if ([mode isEqualToString:@"TRANSLATE"]) {
+            if (subStreamNameString == nil) {return;}
+        }
+        
+        self.sessionTimer = [NSTimer scheduledTimerWithTimeInterval:1 target:self selector:@selector(sessionTimerAction) userInfo:nil repeats:YES];
+    }
+#endif
+    
 }
 
 - (void)done
@@ -1054,7 +1061,7 @@
         [connection closeByUser];
         connection.restoreConnection = NO;
         [connection.reconnectTimer invalidate];
-        connection = nil;
+        //connection = nil;
         //[self.delegate firstViewController:self didFirst:YES];
 
     }
@@ -1079,7 +1086,7 @@
     
 #ifdef TESTER
     [self.sessionTimer invalidate];
-    self.sessionTimer = nil;
+    //self.sessionTimer = nil;
     if ([mode isEqualToString:@"SPEAK"] || [mode isEqualToString:@"TRANSLATE"]) {
         self.waitTimer = [NSTimer scheduledTimerWithTimeInterval:1 target:self selector:@selector(waitTimerAction) userInfo:nil repeats:YES];
     }
