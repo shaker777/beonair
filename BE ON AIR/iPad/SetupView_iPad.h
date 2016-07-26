@@ -24,7 +24,7 @@
 #import "FilesView_iPad.h"
 
 
-@interface SetupView_iPad : UIViewController <UINavigationControllerDelegate, UITableViewDelegate,UINavigationBarDelegate, UIPopoverControllerDelegate, UISplitViewControllerDelegate,UITextFieldDelegate, ConnectionDelegate,SettingsDelegate, AudioViewDelegate, MessageDelegate, PasswordViewDelegate, VoteDelegate, FilesDelegate>
+@interface SetupView_iPad : UIViewController <UINavigationControllerDelegate, UITableViewDelegate,UINavigationBarDelegate, UIPopoverControllerDelegate, UISplitViewControllerDelegate,UITextFieldDelegate, ConnectionDelegate,SettingsDelegate, AudioViewDelegate, MessageDelegate, PasswordViewDelegate, VoteDelegate, FilesDelegate, SKStoreProductViewControllerDelegate, UIAlertViewDelegate>
 {
     IBOutlet UITableView *setupTable;
     IBOutlet CellSetup *cellSetup;

@@ -180,14 +180,15 @@
         //NSLog(@"timeSincePreviousStop: %i", timeSinceSessionStart);
         if (timeSinceSessionStart>sessionInterval) {
             [self.sessionTimer invalidate];
-            
-            NSLog(@"Need show alert");
-            CustomAlertView *myAlert = [[CustomAlertView alloc] initWithTitle:nil
-                                                                      message:SMLocalizedString(@"Session time is limited to 5 minutes",nil)
-                                                                     delegate:nil
-                                                            cancelButtonTitle:SMLocalizedString(@"Ok",nil)
-                                                            otherButtonTitles:nil];
-            [myAlert show];
+            CustomAlertView *storeAlert = [[CustomAlertView alloc] initWithTitle:nil
+                                                                         message:SMLocalizedString(@"Session time is limited to 5 minutes",nil)
+                                                                        delegate:self
+                                                               cancelButtonTitle:SMLocalizedString(@"Cancel",nil)
+                                                               otherButtonTitles:SMLocalizedString(@"Store",nil),
+                                           nil];
+            storeAlert.tag = 333;
+            [storeAlert show];
+
             
             [audioView done];
             
@@ -514,23 +515,9 @@
     [self.settingsViewPopover dismissPopoverAnimated:NO];
 }
 
--(void) refresh
-{
-#ifdef TESTER
-    NSLog(@"BANANA");
-    if ([mode isEqualToString:@"SPEAK"] || [mode isEqualToString:@"TRANSLATE"]) {
-        self.waitTimer = [NSTimer scheduledTimerWithTimeInterval:1 target:self selector:@selector(waitTimerAction) userInfo:nil repeats:YES];
-    }
-    else {
-        startButton.enabled = YES;
-        [startButton setTitle:SMLocalizedString(@"START", nil) forState:UIControlStateNormal];
-    }
-#else
-    startButton.enabled = YES;
-    [startButton setTitle:SMLocalizedString(@"START", nil) forState:UIControlStateNormal];
-    
-#endif
-    
+-(void) refresh {
+
+    subStreamNameString = nil;
     
     [self.hud hide:YES afterDelay:0];
     
@@ -591,6 +578,23 @@
     
     [setupTable reloadData];
     [self.view setNeedsDisplay];
+    
+#ifdef TESTER
+    NSLog(@"refresh! Mode: %@", mode);
+    if ([mode isEqualToString:@"SPEAK"] || [mode isEqualToString:@"TRANSLATE"]) {
+        self.waitTimer = [NSTimer scheduledTimerWithTimeInterval:1 target:self selector:@selector(waitTimerAction) userInfo:nil repeats:YES];
+    }
+    else {
+        [self.waitTimer invalidate];
+        startButton.enabled = YES;
+        [startButton setTitle:SMLocalizedString(@"START", nil) forState:UIControlStateNormal];
+    }
+#else
+    
+    startButton.enabled = YES;
+    [startButton setTitle:SMLocalizedString(@"START", nil) forState:UIControlStateNormal];
+    
+#endif
 }
 
 - (void)updateServerList {
@@ -781,8 +785,38 @@
             navigationController.modalPresentationStyle = UIModalPresentationFormSheet;
             [self presentViewController:navigationController animated:YES completion:nil];
         }
-        
     }
+    
+    else if (alertView.tag == 333) {
+        if (buttonIndex == 1) {
+            NSLog(@"Go to App store");
+            [self openAppStore];
+        }
+    }
+}
+
+
+#pragma mark - APP STORE
+
+- (void)openAppStore {
+    // Initialize Product View Controller
+    SKStoreProductViewController *storeProductViewController = [[SKStoreProductViewController alloc] init];
+    
+    // Configure View Controller
+    [storeProductViewController setDelegate:self];
+    [storeProductViewController loadProductWithParameters:@{SKStoreProductParameterITunesItemIdentifier : @"1021092378"} completionBlock:^(BOOL result, NSError *error) {
+        if (error) {
+            NSLog(@"Error %@ with User Info %@.", error, [error userInfo]);
+            
+        } else {
+            // Present Store Product View Controller
+            [self presentViewController:storeProductViewController animated:YES completion:nil];
+        }
+    }];
+}
+
+- (void)productViewControllerDidFinish:(SKStoreProductViewController *)viewController {
+    [self dismissViewControllerAnimated:YES completion:nil];
 }
 
 #pragma mark -
@@ -791,11 +825,7 @@
 - (IBAction) start:(id)sender
 {
     
-#ifdef TESTER
-    if ([mode isEqualToString:@"SPEAK"] || [mode isEqualToString:@"TRANSLATE"]) {
-        self.sessionTimer = [NSTimer scheduledTimerWithTimeInterval:1 target:self selector:@selector(sessionTimerAction) userInfo:nil repeats:YES];
-    }
-#endif
+
     
     // ============ FOR SPEAK MODE ======================
     
@@ -909,6 +939,16 @@
     }
     // Disable lock screen
     [[UIApplication sharedApplication] setIdleTimerDisabled:YES];
+    
+#ifdef TESTER
+    if ([mode isEqualToString:@"SPEAK"] || [mode isEqualToString:@"TRANSLATE"]) {
+        if ([mode isEqualToString:@"TRANSLATE"]) {
+            if (subStreamNameString == nil) {return;}
+        }
+        startButton.enabled = NO;
+        self.sessionTimer = [NSTimer scheduledTimerWithTimeInterval:1 target:self selector:@selector(sessionTimerAction) userInfo:nil repeats:YES];
+    }
+#endif
     
 }
 
@@ -1151,7 +1191,7 @@
         [connection closeByUser];
         connection.restoreConnection = NO;
         [connection.reconnectTimer invalidate];
-        [self dismissViewControllerAnimated:YES completion:nil];
+        //[self dismissViewControllerAnimated:YES completion:nil];
     }
     
     if ([mode isEqualToString:@"SPEAK"]) {
@@ -1160,7 +1200,7 @@
         [connection disconnect];
         [connection closeByUser];
         [setupTable reloadData];
-        [self dismissViewControllerAnimated:YES completion:nil];
+        //[self dismissViewControllerAnimated:YES completion:nil];
         
     }
     
@@ -1171,15 +1211,29 @@
         [connection closeByUser];
         streamNameString = [self savedStreamName];
         [setupTable reloadData];
-        [self dismissViewControllerAnimated:YES completion:nil];
+        //[self dismissViewControllerAnimated:YES completion:nil];
         
     }
     if ([mode isEqualToString:@"VOICE_RECORDER"]) {
-        [self dismissViewControllerAnimated:YES completion:nil];
+        //[self dismissViewControllerAnimated:YES completion:nil];
         
     }
     [self reloadSavedData];
+    //[self refresh];
+    
+#ifdef TESTER
+    [self.sessionTimer invalidate];
+//    if ([mode isEqualToString:@"SPEAK"] || [mode isEqualToString:@"TRANSLATE"]) {
+//        self.waitTimer = [NSTimer scheduledTimerWithTimeInterval:1 target:self selector:@selector(waitTimerAction) userInfo:nil repeats:YES];
+//    }
+    [self dismissViewControllerAnimated:YES completion:nil];
+    
+#else
+    [self dismissViewControllerAnimated:YES completion:nil];
+#endif
+    
     [self refresh];
+    
 }
 
 - (void)passwordViewController:(PasswordView_iPad *)passwordViewController didPass:(BOOL) pass

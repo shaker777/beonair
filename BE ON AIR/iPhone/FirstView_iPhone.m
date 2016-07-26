@@ -226,6 +226,8 @@
 
 
 -(void) waitTimerAction {
+    if ([mode isEqualToString:@"SPEAK"] || [mode isEqualToString:@"TRANSLATE"]) {
+
     NSDate *previousSessionStop = [[NSUserDefaults standardUserDefaults] objectForKey:@"sessionStop"];
     if (previousSessionStop) {
         int timeSincePreviousStop = -[previousSessionStop timeIntervalSinceNow];
@@ -243,23 +245,19 @@
             [startButton setTitle:SMLocalizedString(@"START", nil) forState:UIControlStateNormal];
         }
     }
+    }
 }
 
 -(void) sessionTimerAction {
-    NSLog(@"sessionTimerAction");
+    //NSLog(@"sessionTimerAction");
     NSDate *sessionStart = [[NSUserDefaults standardUserDefaults] objectForKey:@"sessionStart"];
     if (sessionStart) {
         int timeSinceSessionStart = -[sessionStart timeIntervalSinceNow];
-        NSLog(@"timeSincePreviousStop: %i", timeSinceSessionStart);
+        //NSLog(@"timeSincePreviousStop: %i", timeSinceSessionStart);
         if (timeSinceSessionStart>sessionInterval) {
             [self.sessionTimer invalidate];
-            
-            //NSLog(@"Need show alert");
-            
-            NSString *alertTitle = SMLocalizedString(@"Session time is limited to 5 minutes",nil);
-            
             CustomAlertView *storeAlert = [[CustomAlertView alloc] initWithTitle:nil
-                                                                         message:alertTitle
+                                                                         message:SMLocalizedString(@"Session time is limited to 5 minutes",nil)
                                                                         delegate:self
                                                                cancelButtonTitle:SMLocalizedString(@"Cancel",nil)
                                                                otherButtonTitles:SMLocalizedString(@"Store",nil),
@@ -901,7 +899,6 @@
 
 - (IBAction) start:(id)sender
 {
-    startButton.enabled = NO;
     
     // ============ FOR SPEAK MODE ======================
     
@@ -1009,7 +1006,7 @@
         if ([mode isEqualToString:@"TRANSLATE"]) {
             if (subStreamNameString == nil) {return;}
         }
-        
+        startButton.enabled = NO;
         self.sessionTimer = [NSTimer scheduledTimerWithTimeInterval:1 target:self selector:@selector(sessionTimerAction) userInfo:nil repeats:YES];
     }
 #endif
