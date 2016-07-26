@@ -13,8 +13,8 @@
 #import "CustomAlertView.h"
 #import "LocalizationSystem.h"
 
-#define waitInterval 60
-#define sessionInterval 300
+#define waitInterval 10
+#define sessionInterval 10
 
 @class GCDAsyncSocket;
 @class GCDAsyncUdpSocket;

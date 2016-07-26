@@ -21,7 +21,7 @@
 #import "MBProgressHUD.h"
 
 @protocol FirstDelegate;
-@interface FirstView_iPhone : UIViewController<UINavigationBarDelegate, UITableViewDelegate, UITableViewDataSource, UITextFieldDelegate,SecondDelegate, ConnectionDelegate, MessageDelegate, VoteDelegate, UIApplicationDelegate, FilesDelegate>
+@interface FirstView_iPhone : UIViewController<UINavigationBarDelegate, UITableViewDelegate, UITableViewDataSource, UITextFieldDelegate,SecondDelegate, ConnectionDelegate, MessageDelegate, VoteDelegate, UIApplicationDelegate, FilesDelegate, SKStoreProductViewControllerDelegate, UIAlertViewDelegate>
 {
  
     id <FirstDelegate> __unsafe_unretained delegate;

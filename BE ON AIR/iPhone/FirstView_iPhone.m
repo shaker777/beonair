@@ -253,13 +253,18 @@
         if (timeSinceSessionStart>sessionInterval) {
             [self.sessionTimer invalidate];
             
-            NSLog(@"Need show alert");
-            CustomAlertView *myAlert = [[CustomAlertView alloc] initWithTitle:nil
-                        message:SMLocalizedString(@"Session time is limited to 5 minutes",nil)
-                        delegate:nil
-                        cancelButtonTitle:SMLocalizedString(@"Ok",nil)
-                        otherButtonTitles:nil];
-            [myAlert show];
+            //NSLog(@"Need show alert");
+            
+            NSString *alertTitle = SMLocalizedString(@"Session time is limited to 5 minutes",nil);
+            
+            CustomAlertView *storeAlert = [[CustomAlertView alloc] initWithTitle:nil
+                                                                         message:alertTitle
+                                                                        delegate:self
+                                                               cancelButtonTitle:SMLocalizedString(@"Cancel",nil)
+                                                               otherButtonTitles:SMLocalizedString(@"Store",nil),
+                                           nil];
+            storeAlert.tag = 333;
+            [storeAlert show];
             
             [secondViewController done];
             
@@ -829,6 +834,8 @@
 
 - (void)alertView:(CustomAlertView *)alertView didDismissWithButtonIndex:(NSInteger)buttonIndex
 {
+    
+    NSLog(@"alert: %li with button: %li",alertView.tag, buttonIndex);
     if (alertView.tag == 1) {
         NSMutableDictionary *newAnswerObject = [[NSMutableDictionary alloc] init];
         [newAnswerObject setObject:@"votingAnswer" forKey:@"id"];
@@ -856,8 +863,37 @@
             storeViewController.header = SMLocalizedString(@"Store", nil);
             [self.navigationController pushViewController:storeViewController animated:YES];
         }
-        
     }
+    
+    else if (alertView.tag == 333) {
+        if (buttonIndex == 1) {
+            NSLog(@"Go to App store");
+            [self openAppStore];
+        }
+    }
+}
+
+#pragma mark - APP STORE
+
+- (void)openAppStore {
+    // Initialize Product View Controller
+    SKStoreProductViewController *storeProductViewController = [[SKStoreProductViewController alloc] init];
+    
+    // Configure View Controller
+    [storeProductViewController setDelegate:self];
+    [storeProductViewController loadProductWithParameters:@{SKStoreProductParameterITunesItemIdentifier : @"1021092378"} completionBlock:^(BOOL result, NSError *error) {
+        if (error) {
+            NSLog(@"Error %@ with User Info %@.", error, [error userInfo]);
+            
+        } else {
+            // Present Store Product View Controller
+            [self presentViewController:storeProductViewController animated:YES completion:nil];
+        }
+    }];
+}
+
+- (void)productViewControllerDidFinish:(SKStoreProductViewController *)viewController {
+    [self dismissViewControllerAnimated:YES completion:nil];
 }
 
 #pragma mark -
@@ -1001,9 +1037,7 @@
 
 - (void)secondViewController:(SecondView_iPhone *)secondViewController didSecond:(BOOL) second
 {
-#ifdef TESTER
-    [self.sessionTimer invalidate];
-#endif
+
     
     connection.activeSession = NO;
     if ([mode isEqualToString:@"LISTEN"]) {
@@ -1011,7 +1045,7 @@
         [connection closeByUser];
         connection.restoreConnection = NO;
         [connection.reconnectTimer invalidate];
-        [self dismissViewControllerAnimated:YES completion:nil];
+        //[self dismissViewControllerAnimated:YES completion:nil];
     }
     
     if ([mode isEqualToString:@"SPEAK"]) {
@@ -1021,7 +1055,7 @@
         connection.restoreConnection = NO;
         [connection.reconnectTimer invalidate];
         connection = nil;
-        [self.delegate firstViewController:self didFirst:YES];
+        //[self.delegate firstViewController:self didFirst:YES];
 
     }
     
@@ -1033,15 +1067,27 @@
         streamNameString = [self savedStreamName];
         connection.restoreConnection = NO;
         [connection.reconnectTimer invalidate];
-        [self.delegate firstViewController:self didFirst:YES];
+        //[self.delegate firstViewController:self didFirst:YES];
 
     }
     if ([mode isEqualToString:@"VOICE_RECORDER"]) {
-        [self.delegate firstViewController:self didFirst:YES];
+        //[self.delegate firstViewController:self didFirst:YES];
         
     }
     
     [self reloadSavedData];
+    
+#ifdef TESTER
+    [self.sessionTimer invalidate];
+    self.sessionTimer = nil;
+    if ([mode isEqualToString:@"SPEAK"] || [mode isEqualToString:@"TRANSLATE"]) {
+        self.waitTimer = [NSTimer scheduledTimerWithTimeInterval:1 target:self selector:@selector(waitTimerAction) userInfo:nil repeats:YES];
+    }
+    [self dismissViewControllerAnimated:YES completion:nil];
+    
+#else
+    [self.delegate firstViewController:self didFirst:YES];
+#endif
     
 }
 
