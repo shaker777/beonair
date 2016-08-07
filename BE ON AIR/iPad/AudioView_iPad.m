@@ -326,6 +326,9 @@
         infoLabel.text = infoLabelString;
         messagesArray = [[NSMutableArray alloc] init];
         
+#ifdef TESTER
+        [self performSelector:@selector(beginAudioTransfer) withObject:nil afterDelay:1];
+#endif
         
         if ([[sessionSetupData objectForKey:@"localRecording"] boolValue]) {
             [self record];

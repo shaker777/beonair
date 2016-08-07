@@ -221,6 +221,10 @@
     
 }
 
+-(void) viewWillDisappear:(BOOL)animated {
+    [self.waitTimer invalidate];
+}
+
 #pragma mark -
 #pragma mark METHODS
 
@@ -229,6 +233,9 @@
     if ([mode isEqualToString:@"SPEAK"] || [mode isEqualToString:@"TRANSLATE"]) {
 
     NSDate *previousSessionStop = [[NSUserDefaults standardUserDefaults] objectForKey:@"sessionStop"];
+        
+        NSLog(@"previousSessionStop: %@", previousSessionStop);
+        
     if (previousSessionStop) {
         int timeSincePreviousStop = -[previousSessionStop timeIntervalSinceNow];
         if (timeSincePreviousStop<waitInterval) {
@@ -244,6 +251,11 @@
             startButton.enabled = YES;
             [startButton setTitle:SMLocalizedString(@"START", nil) forState:UIControlStateNormal];
         }
+    }
+    else {
+        [self.waitTimer invalidate];
+        startButton.enabled = YES;
+        [startButton setTitle:SMLocalizedString(@"START", nil) forState:UIControlStateNormal];
     }
     }
 }

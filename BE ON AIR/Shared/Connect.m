@@ -293,6 +293,17 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     [udpSocket_server_audio bindToPort:0 error:&err];
     if (!personalHotspotMode) {
         [udpSocket_server_audio enableBroadcast:YES error:&err];}
+    
+#ifdef TESTER
+    if(![udpSocket_server_audio joinMulticastGroup:kBroadcastHost error:&err]){
+        NSLog(@"Error connecting to multicast group: %@", err);}
+    if (![udpSocket_server_audio beginReceiving:&err]){
+        NSLog(@"Error beginReceiving: %@", err);}
+#endif
+    
+    
+    
+    
     [sessionSetupDataToSend setObject:[NSString stringWithFormat:@"%i",[udpSocket_server_audio localPort]] forKey:@"audio"];
     
     udpSocket_server_control = [[GCDAsyncUdpSocket alloc] initWithDelegate:self delegateQueue:dispatch_get_main_queue()];
@@ -446,6 +457,8 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 - (void)netServiceDidPublish:(NSNetService *)ns
 {
     NSLog(@"Service published: domain(%@) type(%@) name(%@) port(%i)", [ns domain], [ns type], [ns name], (int)[ns port]);
+    
+
 }
 
 - (void)netServiceDidStop:(NSNetService *)ns
@@ -501,6 +514,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     if ([serverList count]>0) {
         if (restoreConnection == NO) {
             serverService = [serverList objectAtIndex:selectedStream];
+
             currentServerService = serverService;
             //NSLog(@"connect to currentServerService: %@", [currentServerService name]);
             [currentServerService setDelegate:self];
@@ -851,6 +865,10 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     else {
         [connectionDelegate recieveUdpAudioData:aData];
     }
+    
+#ifdef TESTER
+    [connectionDelegate recieveUdpAudioData:aData];
+#endif
 }
 
 -(void) processPacketHeader:(NSData *) headerData {
@@ -859,7 +877,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     [packetNumberData getBytes:&packetNumber length:sizeof(packetNumber)];
     
     if (!(packetNumber == self.recievedPackets+1)) {
-        //printf("LOST PACKET\n");
+        printf("LOST PACKET Arter: %i\n",self.recievedPackets);
     }
     
     self.recievedPackets = packetNumber;
@@ -1002,10 +1020,15 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 withFilterContext:(id)filterContext
 {
     //NSLog(@"udpSocket didReceiveData from HOST: %@, PORT: %i == %@", [GCDAsyncUdpSocket hostFromAddress:address], [GCDAsyncUdpSocket portFromAddress:address], data);
+#ifdef TESTER
     
+#else
     //Self data
     if ([[GCDAsyncUdpSocket hostFromAddress:address] isEqualToString:[self localWiFiIPAddress]]) {
         return;}
+    
+#endif
+    
     // Audio data
     if (sock == udpSocket_server_audio || sock == udpSocket_client_audio) {
         [self recieveUdpAudioData:data];}

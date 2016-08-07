@@ -171,6 +171,10 @@
             [startButton setTitle:SMLocalizedString(@"START", nil) forState:UIControlStateNormal];
         }
     }
+    else {
+        startButton.enabled = YES;
+        [startButton setTitle:SMLocalizedString(@"START", nil) forState:UIControlStateNormal];
+    }
 }
 
 -(void) sessionTimerAction {

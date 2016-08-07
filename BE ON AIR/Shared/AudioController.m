@@ -291,8 +291,12 @@ static OSStatus playbackCallback_Speak (void *inRefCon,
     AudioBuffer buffer = ioData->mBuffers[0];
     UInt32 size = buffer.mDataByteSize;
     memset(buffer.mData, 0,  size);
-    [audioController->outCircularBuffer consumeBytesTo:buffer.mData OfLength:size];
     
+#ifdef TESTER
+    [audioController->inCircularBuffer consumeBytesTo:buffer.mData OfLength:size];
+#else
+    [audioController->outCircularBuffer consumeBytesTo:buffer.mData OfLength:size];
+#endif
     //printf("playbackCallback_Speak: %u - size %u\n", (unsigned int)buffer.mData, (unsigned int)buffer.mDataByteSize);
     
     if (audioController.mute == YES) {
