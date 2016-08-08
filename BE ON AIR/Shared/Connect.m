@@ -1033,7 +1033,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 - (void)udpSocket:(GCDAsyncUdpSocket *)sock didReceiveData:(NSData *)data fromAddress:(NSData *)address
 withFilterContext:(id)filterContext
 {
-    NSLog(@"udpSocket didReceiveData from HOST: %@, PORT: %i == %@", [GCDAsyncUdpSocket hostFromAddress:address], [GCDAsyncUdpSocket portFromAddress:address], data);
+    //NSLog(@"udpSocket didReceiveData from HOST: %@, PORT: %i == %@", [GCDAsyncUdpSocket hostFromAddress:address], [GCDAsyncUdpSocket portFromAddress:address], data);
 #ifdef TESTER
     
 #else
