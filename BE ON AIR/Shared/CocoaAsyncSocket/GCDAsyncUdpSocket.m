@@ -2015,7 +2015,6 @@ enum GCDAsyncUdpSocketConfig
             close(socketFD);
             return SOCKET_NULL;
         }
-		
         
 		return socketFD;
 	};
