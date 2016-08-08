@@ -308,14 +308,15 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     udpSocket_client_audio = [[GCDAsyncUdpSocket alloc] initWithDelegate:self delegateQueue:dispatch_get_main_queue()];
     
     
-    //if(![udpSocket_client_audio connectToHost:kBroadcastHost onPort:[udpSocket_server_audio localPort] error:&err]){
-    //    NSLog(@"Error connectToHost: %@", err);}
-    
 
     
     
     if (![udpSocket_client_audio bindToPort:[udpSocket_server_audio localPort] error:&err])
     {NSLog(@"Error binding to port: %@", err);}
+    
+//    if(![udpSocket_client_audio connectToHost:kBroadcastHost onPort:[udpSocket_server_audio localPort] error:&err]){
+//        NSLog(@"Error connectToHost: %@", err);}
+    
     if(![udpSocket_client_audio joinMulticastGroup:kBroadcastHost error:&err]){
         NSLog(@"Error connecting to multicast group: %@", err);}
     if (![udpSocket_client_audio beginReceiving:&err]){
@@ -1044,7 +1045,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 - (void)udpSocket:(GCDAsyncUdpSocket *)sock didReceiveData:(NSData *)data fromAddress:(NSData *)address
 withFilterContext:(id)filterContext
 {
-    //NSLog(@"udpSocket didReceiveData from HOST: %@, PORT: %i == %@", [GCDAsyncUdpSocket hostFromAddress:address], [GCDAsyncUdpSocket portFromAddress:address], data);
+    NSLog(@"udpSocket didReceiveData from HOST: %@, PORT: %i", [GCDAsyncUdpSocket hostFromAddress:address], [GCDAsyncUdpSocket portFromAddress:address]);
 #ifdef TESTER
     
 #else
@@ -1105,8 +1106,8 @@ withFilterContext:(id)filterContext
     
     //[udpSocket_client_audio bindToAddress:address error:&err];
     //if (err) {NSLog(@"bindToAddress error: %@", err.localizedDescription);}
-    [udpSocket_client_audio beginReceiving:&err];
-    if (err) {NSLog(@"beginReceiving error: %@", err.localizedDescription);}
+    //[udpSocket_client_audio beginReceiving:&err];
+    //if (err) {NSLog(@"beginReceiving error: %@", err.localizedDescription);}
     
     //[udpSocket_client_audio joinMulticastGroup:kBroadcastHost error:&err];
     //if (err) {NSLog(@"joinMulticastGroup error: %@", err.localizedDescription);}
