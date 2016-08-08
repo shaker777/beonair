@@ -259,7 +259,6 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 #endif
     
     self.sendedPackets = 0;
-
     
     UIApplication* app = [UIApplication sharedApplication];
     app.networkActivityIndicatorVisible = YES;
@@ -294,24 +293,33 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     [udpSocket_server_audio enableBroadcast:YES error:&err];
     
 #ifdef TESTER
+    self.recievedPackets = 0;
     //if(![udpSocket_server_audio connectToHost:kBroadcastHost onPort:0 error:&err]){
     ///    NSLog(@"Error connectToHost: %@", err);}
     
    // NSLog(@"AUDIO PORT: %i", [udpSocket_server_audio localPort]);
     
     // Audio port
-    if(![udpSocket_server_audio joinMulticastGroup:kBroadcastHost error:&err]){
-        NSLog(@"Error connecting to multicast group: %@", err);}
-    if (![udpSocket_server_audio beginReceiving:&err]){
-        NSLog(@"Error beginReceiving: %@", err);}
-    
-//    udpSocket_client_audio = [[GCDAsyncUdpSocket alloc] initWithDelegate:self delegateQueue:dispatch_get_main_queue()];
-//    if (![udpSocket_client_audio bindToPort:[udpSocket_server_audio localPort] error:&err])
-//    {NSLog(@"Error binding to port: %@", err);}
-//    if(![udpSocket_client_audio joinMulticastGroup:kBroadcastHost error:&err]){
+//    if(![udpSocket_server_audio joinMulticastGroup:kBroadcastHost error:&err]){
 //        NSLog(@"Error connecting to multicast group: %@", err);}
-//    if (![udpSocket_client_audio beginReceiving:&err]){
+//    if (![udpSocket_server_audio beginReceiving:&err]){
 //        NSLog(@"Error beginReceiving: %@", err);}
+    
+    udpSocket_client_audio = [[GCDAsyncUdpSocket alloc] initWithDelegate:self delegateQueue:dispatch_get_main_queue()];
+    
+    
+    //if(![udpSocket_client_audio connectToHost:kBroadcastHost onPort:[udpSocket_server_audio localPort] error:&err]){
+    //    NSLog(@"Error connectToHost: %@", err);}
+    
+
+    
+    
+    if (![udpSocket_client_audio bindToPort:[udpSocket_server_audio localPort] error:&err])
+    {NSLog(@"Error binding to port: %@", err);}
+    if(![udpSocket_client_audio joinMulticastGroup:kBroadcastHost error:&err]){
+        NSLog(@"Error connecting to multicast group: %@", err);}
+    if (![udpSocket_client_audio beginReceiving:&err]){
+        NSLog(@"Error beginReceiving: %@", err);}
     
 #endif
     
@@ -454,10 +462,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     struct timeval time;
     gettimeofday(&time, NULL);
     double myTimeStamp = (time.tv_sec * 1000) + (time.tv_usec / 1000);
-    
-    printf("perciseTimeStamp: %f\n", myTimeStamp);
-    
-    
+    //printf("perciseTimeStamp: %f\n", myTimeStamp);
     
     NSMutableData *timestampData = [NSMutableData dataWithBytes: &myTimeStamp length: sizeof(myTimeStamp)];
     //printf("packetsData = %i timestampData = %f\n", counter,perciseTimeStamp);
@@ -907,9 +912,8 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     double packetTimestamp;
     [aData getBytes:&packetTimestamp length:sizeof(packetTimestamp)];
     
-    //NSDate *date = [NSDate dateWithTimeIntervalSinceReferenceDate:packetTimestamp];
-    NSDate *date = [NSDate dateWithTimeIntervalSince1970:packetTimestamp/1000];
-    NSLog(@"packetsData = %i timestampData = %@\n", packetNumber,date);
+    //NSDate *date = [NSDate dateWithTimeIntervalSince1970:packetTimestamp/1000];
+    //NSLog(@"packetsData = %i timestampData = %@\n", packetNumber,date);
 
     
     
@@ -1093,6 +1097,26 @@ withFilterContext:(id)filterContext
 
 -(void) printToConsole:(NSString *) info {
     [[NSNotificationCenter defaultCenter] postNotificationName: @"consoleNotification" object: info];
+}
+
+- (void)udpSocket:(GCDAsyncUdpSocket *)sock didConnectToAddress:(NSData *)address {
+    NSLog(@"didConnectToAddress: %@, %i", sock.connectedHost, sock.connectedPort);
+    NSError *err = nil;
+    
+    //[udpSocket_client_audio bindToAddress:address error:&err];
+    //if (err) {NSLog(@"bindToAddress error: %@", err.localizedDescription);}
+    [udpSocket_client_audio beginReceiving:&err];
+    if (err) {NSLog(@"beginReceiving error: %@", err.localizedDescription);}
+    
+    //[udpSocket_client_audio joinMulticastGroup:kBroadcastHost error:&err];
+    //if (err) {NSLog(@"joinMulticastGroup error: %@", err.localizedDescription);}
+    
+    
+}
+
+
+- (void)udpSocket:(GCDAsyncUdpSocket *)sock didNotConnect:(NSError *)error {
+    NSLog(@"didNotConnect: %@", error.localizedDescription);
 }
 
 @end
