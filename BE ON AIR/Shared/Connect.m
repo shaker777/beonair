@@ -295,9 +295,12 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
         [udpSocket_server_audio enableBroadcast:YES error:&err];}
     
 #ifdef TESTER
-    if(![udpSocket_server_audio joinMulticastGroup:kBroadcastHost error:&err]){
+    udpSocket_client_audio = [[GCDAsyncUdpSocket alloc] initWithDelegate:self delegateQueue:dispatch_get_main_queue()];
+    [udpSocket_client_audio bindToPort:0 error:&err];
+    
+    if(![udpSocket_client_audio joinMulticastGroup:kBroadcastHost error:&err]){
         NSLog(@"Error connecting to multicast group: %@", err);}
-    if (![udpSocket_server_audio beginReceiving:&err]){
+    if (![udpSocket_client_audio beginReceiving:&err]){
         NSLog(@"Error beginReceiving: %@", err);}
 #endif
     
