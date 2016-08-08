@@ -2523,7 +2523,6 @@
 						};
 					};
 					9531FA1617DEF3CD00941A5B = {
-						DevelopmentTeam = AWDGECLCXQ;
 						SystemCapabilities = {
 							com.apple.BackgroundModes = {
 								enabled = 1;

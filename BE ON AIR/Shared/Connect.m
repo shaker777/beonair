@@ -300,6 +300,17 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 //        NSLog(@"Error connecting to multicast group: %@", err);}
 //    if (![udpSocket_server_audio beginReceiving:&err]){
 //        NSLog(@"Error beginReceiving: %@", err);}
+    
+    udpSocket_client_audio = [[GCDAsyncUdpSocket alloc] initWithDelegate:self delegateQueue:dispatch_get_main_queue()];
+    
+
+    if (![udpSocket_client_audio bindToPort:[udpSocket_server_audio localPort] error:&err])
+    {NSLog(@"Error binding to port: %@", err);}
+    if(![udpSocket_client_audio joinMulticastGroup:kBroadcastHost error:&err]){
+        NSLog(@"Error connecting to multicast group: %@", err);}
+    if (![udpSocket_client_audio beginReceiving:&err]){
+        NSLog(@"Error beginReceiving: %@", err);}
+    
 #endif
     
     
@@ -482,7 +493,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 
 - (void)udpSocket:(GCDAsyncUdpSocket *)sock didSendDataWithTag:(long)tag
 {
-    NSLog(@"udpSocket didSendDataWithTag: %li", tag);
+    //NSLog(@"udpSocket didSendDataWithTag: %li", tag);
 }
 
 
@@ -878,7 +889,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     int packetNumber;
     [packetNumberData getBytes:&packetNumber length:sizeof(packetNumber)];
     
-    printf("packet: %i\n", packetNumber);
+    //printf("packet: %i\n", packetNumber);
     if (!(packetNumber == self.recievedPackets+1)) {
         printf("LOST PACKET Arter: %i\n",self.recievedPackets);
     }
@@ -1022,7 +1033,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 - (void)udpSocket:(GCDAsyncUdpSocket *)sock didReceiveData:(NSData *)data fromAddress:(NSData *)address
 withFilterContext:(id)filterContext
 {
-    //NSLog(@"udpSocket didReceiveData from HOST: %@, PORT: %i == %@", [GCDAsyncUdpSocket hostFromAddress:address], [GCDAsyncUdpSocket portFromAddress:address], data);
+    NSLog(@"udpSocket didReceiveData from HOST: %@, PORT: %i == %@", [GCDAsyncUdpSocket hostFromAddress:address], [GCDAsyncUdpSocket portFromAddress:address], data);
 #ifdef TESTER
     
 #else
