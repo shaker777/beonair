@@ -291,25 +291,27 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     //OPEN UDP SOCKETS ============
     udpSocket_server_audio = [[GCDAsyncUdpSocket alloc] initWithDelegate:self delegateQueue:dispatch_get_main_queue()];
     [udpSocket_server_audio bindToPort:0 error:&err];
-    if (!personalHotspotMode) {
-        [udpSocket_server_audio enableBroadcast:YES error:&err];}
+    [udpSocket_server_audio enableBroadcast:YES error:&err];
     
 #ifdef TESTER
+    //if(![udpSocket_server_audio connectToHost:kBroadcastHost onPort:0 error:&err]){
+    ///    NSLog(@"Error connectToHost: %@", err);}
+    
+   // NSLog(@"AUDIO PORT: %i", [udpSocket_server_audio localPort]);
+    
     // Audio port
-//    if(![udpSocket_server_audio joinMulticastGroup:kBroadcastHost error:&err]){
-//        NSLog(@"Error connecting to multicast group: %@", err);}
-//    if (![udpSocket_server_audio beginReceiving:&err]){
-//        NSLog(@"Error beginReceiving: %@", err);}
-    
-    udpSocket_client_audio = [[GCDAsyncUdpSocket alloc] initWithDelegate:self delegateQueue:dispatch_get_main_queue()];
-    
-
-    if (![udpSocket_client_audio bindToPort:[udpSocket_server_audio localPort] error:&err])
-    {NSLog(@"Error binding to port: %@", err);}
-    if(![udpSocket_client_audio joinMulticastGroup:kBroadcastHost error:&err]){
+    if(![udpSocket_server_audio joinMulticastGroup:kBroadcastHost error:&err]){
         NSLog(@"Error connecting to multicast group: %@", err);}
-    if (![udpSocket_client_audio beginReceiving:&err]){
+    if (![udpSocket_server_audio beginReceiving:&err]){
         NSLog(@"Error beginReceiving: %@", err);}
+    
+//    udpSocket_client_audio = [[GCDAsyncUdpSocket alloc] initWithDelegate:self delegateQueue:dispatch_get_main_queue()];
+//    if (![udpSocket_client_audio bindToPort:[udpSocket_server_audio localPort] error:&err])
+//    {NSLog(@"Error binding to port: %@", err);}
+//    if(![udpSocket_client_audio joinMulticastGroup:kBroadcastHost error:&err]){
+//        NSLog(@"Error connecting to multicast group: %@", err);}
+//    if (![udpSocket_client_audio beginReceiving:&err]){
+//        NSLog(@"Error beginReceiving: %@", err);}
     
 #endif
     
@@ -433,6 +435,8 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     //printf("packetToSend size: %lu\n", (unsigned long)packetToSend.length);
     
     [udpSocket_server_audio sendData:packetToSend toHost:kBroadcastHost port:[udpSocket_server_audio localPort] withTimeout:-1 tag:1];
+    
+    //[udpSocket_server_audio sendData:packetToSend withTimeout:-1 tag:1];
 }
 
 
@@ -449,13 +453,13 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     
     struct timeval time;
     gettimeofday(&time, NULL);
-    long perciseTimeStamp = (time.tv_sec * 1000) + (time.tv_usec / 1000);
+    double myTimeStamp = (time.tv_sec * 1000) + (time.tv_usec / 1000);
     
-    //printf("perciseTimeStamp: %f\n", perciseTimeStamp);
+    printf("perciseTimeStamp: %f\n", myTimeStamp);
     
     
     
-    NSMutableData *timestampData = [NSMutableData dataWithBytes: &perciseTimeStamp length: sizeof(perciseTimeStamp)];
+    NSMutableData *timestampData = [NSMutableData dataWithBytes: &myTimeStamp length: sizeof(myTimeStamp)];
     //printf("packetsData = %i timestampData = %f\n", counter,perciseTimeStamp);
 
     [packetsData appendData:timestampData];
@@ -891,18 +895,21 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     
     //printf("packet: %i\n", packetNumber);
     if (!(packetNumber == self.recievedPackets+1)) {
-        printf("LOST PACKET Arter: %i\n",self.recievedPackets);
-    }
-    
+        printf("LOST PACKET Arter: %i\n",self.recievedPackets);}
     self.recievedPackets = packetNumber;
     
 
-    NSData *timestampData = [headerData subdataWithRange:NSMakeRange(4, 8)];
+    //NSData *timestampData = [headerData subdataWithRange:NSMakeRange(4, 8)];
+    
+    NSMutableData *aData = [NSMutableData dataWithData:headerData];
+    [aData replaceBytesInRange:NSMakeRange(0, 4) withBytes:NULL length:0];
+    
     double packetTimestamp;
-    [timestampData getBytes:&packetTimestamp length:sizeof(packetTimestamp)];
+    [aData getBytes:&packetTimestamp length:sizeof(packetTimestamp)];
     
-    
-    //printf("packetsData = %i timestampData = %f\n", packetNumber,packetTimestamp);
+    //NSDate *date = [NSDate dateWithTimeIntervalSinceReferenceDate:packetTimestamp];
+    NSDate *date = [NSDate dateWithTimeIntervalSince1970:packetTimestamp/1000];
+    NSLog(@"packetsData = %i timestampData = %@\n", packetNumber,date);
 
     
     
