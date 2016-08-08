@@ -296,15 +296,10 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     
 #ifdef TESTER
     // Audio port
-    NSLog(@"AAAAAAAAAAAAAA");
-    udpSocket_client_audio = [[GCDAsyncUdpSocket alloc] initWithDelegate:self delegateQueue:dispatch_get_main_queue()];
-    
-    if (![udpSocket_client_audio bindToPort:0 error:&err])
-    {NSLog(@"Error binding to port: %@", err);}
-    if(![udpSocket_client_audio joinMulticastGroup:kBroadcastHost error:&err]){
-        NSLog(@"Error connecting to multicast group: %@", err);}
-    if (![udpSocket_client_audio beginReceiving:&err]){
-        NSLog(@"Error beginReceiving: %@", err);}
+//    if(![udpSocket_server_audio joinMulticastGroup:kBroadcastHost error:&err]){
+//        NSLog(@"Error connecting to multicast group: %@", err);}
+//    if (![udpSocket_server_audio beginReceiving:&err]){
+//        NSLog(@"Error beginReceiving: %@", err);}
 #endif
     
     
@@ -441,9 +436,10 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     // timestamp
     //double timestamp = (long long)([[NSDate date] timeIntervalSince1970] * 1000.0);
     
-    struct timeval tv;
-    gettimeofday(&tv,NULL);
-    double perciseTimeStamp = tv.tv_sec + tv.tv_usec * 0.000001;
+    struct timeval time;
+    gettimeofday(&time, NULL);
+    long perciseTimeStamp = (time.tv_sec * 1000) + (time.tv_usec / 1000);
+    
     //printf("perciseTimeStamp: %f\n", perciseTimeStamp);
     
     
@@ -486,7 +482,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 
 - (void)udpSocket:(GCDAsyncUdpSocket *)sock didSendDataWithTag:(long)tag
 {
-    //NSLog(@"udpSocket didSendDataWithTag: %li", tag);
+    NSLog(@"udpSocket didSendDataWithTag: %li", tag);
 }
 
 
@@ -882,6 +878,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     int packetNumber;
     [packetNumberData getBytes:&packetNumber length:sizeof(packetNumber)];
     
+    printf("packet: %i\n", packetNumber);
     if (!(packetNumber == self.recievedPackets+1)) {
         printf("LOST PACKET Arter: %i\n",self.recievedPackets);
     }
@@ -1025,7 +1022,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 - (void)udpSocket:(GCDAsyncUdpSocket *)sock didReceiveData:(NSData *)data fromAddress:(NSData *)address
 withFilterContext:(id)filterContext
 {
-    NSLog(@"udpSocket didReceiveData from HOST: %@, PORT: %i == %@", [GCDAsyncUdpSocket hostFromAddress:address], [GCDAsyncUdpSocket portFromAddress:address], data);
+    //NSLog(@"udpSocket didReceiveData from HOST: %@, PORT: %i == %@", [GCDAsyncUdpSocket hostFromAddress:address], [GCDAsyncUdpSocket portFromAddress:address], data);
 #ifdef TESTER
     
 #else
