@@ -458,8 +458,6 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     //printf("packetsData = %i size: %lu\n", counter, (unsigned long)packetsData.length);
     
     // timestamp
-    //double timestamp = (long long)([[NSDate date] timeIntervalSince1970] * 1000.0);
-    
     struct timeval time;
     gettimeofday(&time, NULL);
     double myTimeStamp = (time.tv_sec * 1000) + (time.tv_usec / 1000);
