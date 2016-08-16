@@ -437,11 +437,11 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 // for server
 - (void) sendUdpAudioData:(NSData *) audioData
 {
-    //printf("audioData size: %lu\n", (unsigned long)audioData.length);
+    printf("audioData size: %lu\n", (unsigned long)audioData.length);
     
     NSData *packetToSend = [self packetWithAudioData:audioData];
     
-    //printf("packetToSend size: %lu\n", (unsigned long)packetToSend.length);
+    printf("packetToSend size: %lu\n", (unsigned long)packetToSend.length);
     
     [udpSocket_server_audio sendData:packetToSend toHost:kBroadcastHost port:[udpSocket_server_audio localPort] withTimeout:-1 tag:1];
     
