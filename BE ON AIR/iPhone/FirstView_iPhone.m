@@ -846,7 +846,7 @@
 - (void)alertView:(CustomAlertView *)alertView didDismissWithButtonIndex:(NSInteger)buttonIndex
 {
     
-    NSLog(@"alert: %li with button: %li",alertView.tag, buttonIndex);
+    //NSLog(@"alert: %li with button: %li",alertView.tag, buttonIndex);
     if (alertView.tag == 1) {
         NSMutableDictionary *newAnswerObject = [[NSMutableDictionary alloc] init];
         [newAnswerObject setObject:@"votingAnswer" forKey:@"id"];

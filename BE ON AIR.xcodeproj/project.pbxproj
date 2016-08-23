@@ -4320,8 +4320,8 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.speakermate.beonair.corporate.client;
 				PRODUCT_NAME = "BE ON AIR CLIENT";
-				PROVISIONING_PROFILE = "30f15237-0468-443f-9432-a2295ed07d56";
-				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "30f15237-0468-443f-9432-a2295ed07d56";
+				PROVISIONING_PROFILE = "685f40a4-e7d1-4aac-8ee8-05ab4c700a7f";
+				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "685f40a4-e7d1-4aac-8ee8-05ab4c700a7f";
 				TARGETED_DEVICE_FAMILY = "1,2";
 				WRAPPER_EXTENSION = app;
 			};
@@ -4354,8 +4354,8 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.speakermate.beonair.corporate.client;
 				PRODUCT_NAME = "BE ON AIR CLIENT";
-				PROVISIONING_PROFILE = "7d4d5ff5-a4fd-4ac2-b598-ea297bf9b59d";
-				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "7d4d5ff5-a4fd-4ac2-b598-ea297bf9b59d";
+				PROVISIONING_PROFILE = "9c8b49ea-829d-489a-82e2-6e851b7546e5";
+				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "9c8b49ea-829d-489a-82e2-6e851b7546e5";
 				TARGETED_DEVICE_FAMILY = "1,2";
 				WRAPPER_EXTENSION = app;
 			};
