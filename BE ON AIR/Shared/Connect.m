@@ -437,11 +437,11 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 // for server
 - (void) sendUdpAudioData:(NSData *) audioData
 {
-    printf("audioData size: %lu\n", (unsigned long)audioData.length);
+    //printf("audioData size: %lu\n", (unsigned long)audioData.length);
     
     NSData *packetToSend = [self packetWithAudioData:audioData];
     
-    printf("packetToSend size: %lu\n", (unsigned long)packetToSend.length);
+    //printf("packetToSend size: %lu\n", (unsigned long)packetToSend.length);
     
     [udpSocket_server_audio sendData:packetToSend toHost:kBroadcastHost port:[udpSocket_server_audio localPort] withTimeout:-1 tag:1];
     
@@ -720,7 +720,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 - (void) messageReceived:(NSMutableDictionary *) newMessage
 {
     NSString *idString = [newMessage objectForKey:@"id"];
-    NSLog(@"messageReceived -- ID: %@", idString);
+    //NSLog(@"messageReceived -- ID: %@", idString);
     
     if ([idString isEqualToString:@"message"]) {
         // Process message
@@ -789,7 +789,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     NSString *host = message[@"host"];
     
     if ([_mode isEqualToString:@"TRANSLATE"]){
-        NSLog(@"Process listeners to interpreter");
+        //NSLog(@"Process listeners to interpreter");
         if (![host isEqualToString:[self localWiFiIPAddress]]) {
             return;}
     }
@@ -899,7 +899,8 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     
     //printf("packet: %i\n", packetNumber);
     if (!(packetNumber == self.recievedPackets+1)) {
-        printf("LOST PACKET Arter: %i\n",self.recievedPackets);}
+        //printf("LOST PACKET Arter: %i\n",self.recievedPackets);
+    }
     self.recievedPackets = packetNumber;
     
 
@@ -1043,7 +1044,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 - (void)udpSocket:(GCDAsyncUdpSocket *)sock didReceiveData:(NSData *)data fromAddress:(NSData *)address
 withFilterContext:(id)filterContext
 {
-    NSLog(@"udpSocket didReceiveData from HOST: %@, PORT: %i", [GCDAsyncUdpSocket hostFromAddress:address], [GCDAsyncUdpSocket portFromAddress:address]);
+    //NSLog(@"udpSocket didReceiveData from HOST: %@, PORT: %i", [GCDAsyncUdpSocket hostFromAddress:address], [GCDAsyncUdpSocket portFromAddress:address]);
 #ifdef TESTER
     
 #else
@@ -1068,7 +1069,7 @@ withFilterContext:(id)filterContext
 
         [info setObject:[GCDAsyncUdpSocket hostFromAddress:address] forKey:@"ip"];
 
-        NSLog(@"IT'S CONTROL DATA: %@", info);
+        //NSLog(@"IT'S CONTROL DATA: %@", info);
         
         //NSString *output = [NSString stringWithFormat:@"%@ - %@", info[@"ip"], info[@"id"]];
         [self messageReceived:info];
@@ -1099,8 +1100,8 @@ withFilterContext:(id)filterContext
 }
 
 - (void)udpSocket:(GCDAsyncUdpSocket *)sock didConnectToAddress:(NSData *)address {
-    NSLog(@"didConnectToAddress: %@, %i", sock.connectedHost, sock.connectedPort);
-    NSError *err = nil;
+    //NSLog(@"didConnectToAddress: %@, %i", sock.connectedHost, sock.connectedPort);
+    //NSError *err = nil;
     
     //[udpSocket_client_audio bindToAddress:address error:&err];
     //if (err) {NSLog(@"bindToAddress error: %@", err.localizedDescription);}

@@ -697,7 +697,10 @@
                 [fileManager removeItemAtPath:fullNewFilePath error:nil];
             }
         }
+        
+        audioController = nil;
     }
+    
 	[self.delegate secondViewController:self didSecond:YES];
     
 }

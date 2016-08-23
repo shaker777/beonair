@@ -1056,6 +1056,13 @@
 - (void)secondViewController:(SecondView_iPhone *)secondViewController didSecond:(BOOL) second
 {
 
+#ifdef TESTER
+    [self.sessionTimer invalidate];
+    //self.sessionTimer = nil;
+    if ([mode isEqualToString:@"SPEAK"] || [mode isEqualToString:@"TRANSLATE"]) {
+        self.waitTimer = [NSTimer scheduledTimerWithTimeInterval:1 target:self selector:@selector(waitTimerAction) userInfo:nil repeats:YES];
+    }
+#endif
     
     connection.activeSession = NO;
     if ([mode isEqualToString:@"LISTEN"]) {
@@ -1063,7 +1070,7 @@
         [connection closeByUser];
         connection.restoreConnection = NO;
         [connection.reconnectTimer invalidate];
-        //[self dismissViewControllerAnimated:YES completion:nil];
+        [self dismissViewControllerAnimated:YES completion:nil];
     }
     
     if ([mode isEqualToString:@"SPEAK"]) {
@@ -1072,8 +1079,8 @@
         [connection closeByUser];
         connection.restoreConnection = NO;
         [connection.reconnectTimer invalidate];
-        //connection = nil;
-        //[self.delegate firstViewController:self didFirst:YES];
+        connection = nil;
+        [self.delegate firstViewController:self didFirst:YES];
 
     }
     
@@ -1085,27 +1092,17 @@
         streamNameString = [self savedStreamName];
         connection.restoreConnection = NO;
         [connection.reconnectTimer invalidate];
-        //[self.delegate firstViewController:self didFirst:YES];
+        [self.delegate firstViewController:self didFirst:YES];
 
     }
     if ([mode isEqualToString:@"VOICE_RECORDER"]) {
-        //[self.delegate firstViewController:self didFirst:YES];
+        [self.delegate firstViewController:self didFirst:YES];
         
     }
     
     [self reloadSavedData];
     
-#ifdef TESTER
-    [self.sessionTimer invalidate];
-    //self.sessionTimer = nil;
-    if ([mode isEqualToString:@"SPEAK"] || [mode isEqualToString:@"TRANSLATE"]) {
-        self.waitTimer = [NSTimer scheduledTimerWithTimeInterval:1 target:self selector:@selector(waitTimerAction) userInfo:nil repeats:YES];
-    }
-    [self dismissViewControllerAnimated:YES completion:nil];
-    
-#else
-    [self.delegate firstViewController:self didFirst:YES];
-#endif
+
     
 }
 
