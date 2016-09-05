@@ -437,7 +437,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 // for server
 - (void) sendUdpAudioData:(NSData *) audioData
 {
-    //printf("audioData size: %lu\n", (unsigned long)audioData.length);
+    NSLog(@"audioData to send size: %lu\n", (unsigned long)audioData.length);
     
     NSData *packetToSend = [self packetWithAudioData:audioData];
     
@@ -879,7 +879,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     [aData replaceBytesInRange:NSMakeRange(0, 12) withBytes:NULL length:0];
     
     
-    //printf("DATA RECIEVED: %lu\n", (unsigned long)audioData.length);
+    NSLog(@"DATA RECIEVED: %lu\n", (unsigned long)aData.length);
     if ([_mode isEqualToString:@"SPEAK"]) {
         // //NSLog(@"Audio recieved!");
     }
@@ -887,9 +887,9 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
         [connectionDelegate recieveUdpAudioData:aData];
     }
     
-#ifdef TESTER
-    [connectionDelegate recieveUdpAudioData:aData];
-#endif
+//#ifdef TESTER
+//    [connectionDelegate recieveUdpAudioData:aData];
+//#endif
 }
 
 -(void) processPacketHeader:(NSData *) headerData {
