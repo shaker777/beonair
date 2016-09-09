@@ -437,7 +437,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 // for server
 - (void) sendUdpAudioData:(NSData *) audioData
 {
-    NSLog(@"audioData to send size: %lu\n", (unsigned long)audioData.length);
+    //NSLog(@"audioData to send size: %lu\n", (unsigned long)audioData.length);
     
     NSData *packetToSend = [self packetWithAudioData:audioData];
     
@@ -870,6 +870,9 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 // for client
 - (void) recieveUdpAudioData:(NSData *) audioData
 {
+    
+    //NSLog(@"recieveUdpAudioData: %li", audioData.length);
+    
     // process header
     NSData *headerData = [audioData subdataWithRange:NSMakeRange(0, 12)];
     [self processPacketHeader:headerData];
@@ -879,7 +882,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     [aData replaceBytesInRange:NSMakeRange(0, 12) withBytes:NULL length:0];
     
     
-    NSLog(@"DATA RECIEVED: %lu\n", (unsigned long)aData.length);
+    //NSLog(@"DATA RECIEVED: %lu\n", (unsigned long)aData.length);
     if ([_mode isEqualToString:@"SPEAK"]) {
         // //NSLog(@"Audio recieved!");
     }
@@ -896,10 +899,12 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     NSData *packetNumberData = [headerData subdataWithRange:NSMakeRange(0, 4)];
     int packetNumber;
     [packetNumberData getBytes:&packetNumber length:sizeof(packetNumber)];
+    //int value = CFSwapInt32BigToHost(*(int*)([packetNumberData bytes]));
+
     
     //printf("packet: %i\n", packetNumber);
     if (!(packetNumber == self.recievedPackets+1)) {
-        //printf("LOST PACKET Arter: %i\n",self.recievedPackets);
+        NSLog(@"LOST PACKET Arter: %i\n",self.recievedPackets);
     }
     self.recievedPackets = packetNumber;
     

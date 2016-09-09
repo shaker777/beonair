@@ -949,7 +949,7 @@ static OSStatus playbackCallback_Translate(void *inRefCon,
     
     NSData *audioData = [NSData dataWithBytes:audioBufferList->mBuffers[0].mData length:audioBufferList->mBuffers[0].mDataByteSize];
     
-    NSLog(@"sendAudioData: %i", (int)[audioData length]);
+    //NSLog(@"sendAudioData: %i", (int)[audioData length]);
     
     [self.audioControllerDelegate sendUDP:audioData];
 }
