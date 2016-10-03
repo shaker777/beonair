@@ -1734,11 +1734,11 @@
 		95E13EAD17C94357006BE169 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/Localizable.strings; sourceTree = "<group>"; };
 		95E7C81817EB0F2A0018D9A8 /* navbar_7.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = navbar_7.png; sourceTree = "<group>"; };
 		95E7C81917EB0F2A0018D9A8 /* navbar_7@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "navbar_7@2x.png"; sourceTree = "<group>"; };
-		95F9DE821B5CF00F00DA6E35 /* BE ON AIR CORPORATE.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "BE ON AIR CORPORATE.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		95F9DE821B5CF00F00DA6E35 /* BE ON AIR SPEAKER.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "BE ON AIR SPEAKER.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		95F9DE831B5CF00F00DA6E35 /* BE ON AIR CORPORATE-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "BE ON AIR CORPORATE-Info.plist"; path = "/Users/shaker/Documents/_Xcode_Projects/Speakermate App/BE ON AIR CORPORATE-Info.plist"; sourceTree = "<absolute>"; };
 		95F9DE841B5CF36700DA6E35 /* BE ON AIR CORPORATE.entitlements */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xml; name = "BE ON AIR CORPORATE.entitlements"; path = "BE ON AIR/BE ON AIR CORPORATE.entitlements"; sourceTree = SOURCE_ROOT; };
 		95F9DE871B5CF5EB00DA6E35 /* Launch Screen.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = "Launch Screen.xib"; sourceTree = "<group>"; };
-		95F9DFA31B5D0A4800DA6E35 /* BE ON AIR CLIENT.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "BE ON AIR CLIENT.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		95F9DFA31B5D0A4800DA6E35 /* BE ON AIR LISTENER.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "BE ON AIR LISTENER.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		95F9DFA41B5D0A4800DA6E35 /* BE ON AIR CLIENT-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "BE ON AIR CLIENT-Info.plist"; path = "/Users/shaker/Documents/_Xcode_Projects/Speakermate App/BE ON AIR CLIENT-Info.plist"; sourceTree = "<absolute>"; };
 		95F9DFA51B5D0BDC00DA6E35 /* BE ON AIR CLIENT.entitlements */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xml; name = "BE ON AIR CLIENT.entitlements"; path = "BE ON AIR/BE ON AIR CLIENT.entitlements"; sourceTree = SOURCE_ROOT; };
 		95F9DFA81B5D0C4300DA6E35 /* Launch Screen.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = "Launch Screen.xib"; sourceTree = "<group>"; };
@@ -1941,8 +1941,8 @@
 				956788611580D7E1003BF279 /* Be On Air - Conference System.app */,
 				9531FB3417DEF3CD00941A5B /* BE ON AIR TESTER.app */,
 				950F3701180FF69E00F7BEE2 /* Be On Air Pro - Conference System.app */,
-				95F9DE821B5CF00F00DA6E35 /* BE ON AIR CORPORATE.app */,
-				95F9DFA31B5D0A4800DA6E35 /* BE ON AIR CLIENT.app */,
+				95F9DE821B5CF00F00DA6E35 /* BE ON AIR SPEAKER.app */,
+				95F9DFA31B5D0A4800DA6E35 /* BE ON AIR LISTENER.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -2462,9 +2462,9 @@
 			productReference = 956788611580D7E1003BF279 /* Be On Air - Conference System.app */;
 			productType = "com.apple.product-type.application";
 		};
-		95F9DD6A1B5CF00F00DA6E35 /* BE ON AIR CORPORATE */ = {
+		95F9DD6A1B5CF00F00DA6E35 /* BE ON AIR SPEAKER */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 95F9DE7F1B5CF00F00DA6E35 /* Build configuration list for PBXNativeTarget "BE ON AIR CORPORATE" */;
+			buildConfigurationList = 95F9DE7F1B5CF00F00DA6E35 /* Build configuration list for PBXNativeTarget "BE ON AIR SPEAKER" */;
 			buildPhases = (
 				95F9DD6B1B5CF00F00DA6E35 /* Sources */,
 				95F9DDA71B5CF00F00DA6E35 /* Frameworks */,
@@ -2474,14 +2474,14 @@
 			);
 			dependencies = (
 			);
-			name = "BE ON AIR CORPORATE";
+			name = "BE ON AIR SPEAKER";
 			productName = Conference;
-			productReference = 95F9DE821B5CF00F00DA6E35 /* BE ON AIR CORPORATE.app */;
+			productReference = 95F9DE821B5CF00F00DA6E35 /* BE ON AIR SPEAKER.app */;
 			productType = "com.apple.product-type.application";
 		};
-		95F9DE891B5D0A4800DA6E35 /* BE ON AIR CLIENT */ = {
+		95F9DE891B5D0A4800DA6E35 /* BE ON AIR LISTENER */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 95F9DFA01B5D0A4800DA6E35 /* Build configuration list for PBXNativeTarget "BE ON AIR CLIENT" */;
+			buildConfigurationList = 95F9DFA01B5D0A4800DA6E35 /* Build configuration list for PBXNativeTarget "BE ON AIR LISTENER" */;
 			buildPhases = (
 				95F9DE8A1B5D0A4800DA6E35 /* Sources */,
 				95F9DEC61B5D0A4800DA6E35 /* Frameworks */,
@@ -2491,9 +2491,9 @@
 			);
 			dependencies = (
 			);
-			name = "BE ON AIR CLIENT";
+			name = "BE ON AIR LISTENER";
 			productName = Conference;
-			productReference = 95F9DFA31B5D0A4800DA6E35 /* BE ON AIR CLIENT.app */;
+			productReference = 95F9DFA31B5D0A4800DA6E35 /* BE ON AIR LISTENER.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -2555,6 +2555,7 @@
 					};
 					95F9DE891B5D0A4800DA6E35 = {
 						DevelopmentTeam = AWDGECLCXQ;
+						ProvisioningStyle = Automatic;
 						SystemCapabilities = {
 							com.apple.InAppPurchase = {
 								enabled = 1;
@@ -2589,8 +2590,8 @@
 				956788601580D7E1003BF279 /* BE ON AIR */,
 				9531FA1617DEF3CD00941A5B /* BE ON AIR Network Monitor */,
 				950F35D8180FF69E00F7BEE2 /* BE ON AIR PRO */,
-				95F9DD6A1B5CF00F00DA6E35 /* BE ON AIR CORPORATE */,
-				95F9DE891B5D0A4800DA6E35 /* BE ON AIR CLIENT */,
+				95F9DD6A1B5CF00F00DA6E35 /* BE ON AIR SPEAKER */,
+				95F9DE891B5D0A4800DA6E35 /* BE ON AIR LISTENER */,
 			);
 		};
 /* End PBXProject section */
@@ -4251,7 +4252,7 @@
 					"-ObjC",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.speakermate.beonair.corporate;
-				PRODUCT_NAME = "BE ON AIR CORPORATE";
+				PRODUCT_NAME = "BE ON AIR SPEAKER";
 				PROVISIONING_PROFILE = "";
 				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "";
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -4285,7 +4286,7 @@
 					"-ObjC",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.speakermate.beonair.corporate;
-				PRODUCT_NAME = "BE ON AIR CORPORATE";
+				PRODUCT_NAME = "BE ON AIR SPEAKER";
 				PROVISIONING_PROFILE = "";
 				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "";
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -4302,6 +4303,7 @@
 				CODE_SIGN_ENTITLEMENTS = "BE ON AIR/BE ON AIR CLIENT.entitlements";
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				DEVELOPMENT_TEAM = AWDGECLCXQ;
 				ENABLE_BITCODE = NO;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
@@ -4319,9 +4321,10 @@
 					"-ObjC",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.speakermate.beonair.corporate.client;
-				PRODUCT_NAME = "BE ON AIR CLIENT";
-				PROVISIONING_PROFILE = "685f40a4-e7d1-4aac-8ee8-05ab4c700a7f";
-				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "685f40a4-e7d1-4aac-8ee8-05ab4c700a7f";
+				PRODUCT_NAME = "BE ON AIR LISTENER";
+				PROVISIONING_PROFILE = "";
+				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "";
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				TARGETED_DEVICE_FAMILY = "1,2";
 				WRAPPER_EXTENSION = app;
 			};
@@ -4336,6 +4339,7 @@
 				CODE_SIGN_ENTITLEMENTS = "BE ON AIR/BE ON AIR CLIENT.entitlements";
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				DEVELOPMENT_TEAM = AWDGECLCXQ;
 				ENABLE_BITCODE = NO;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
@@ -4353,9 +4357,10 @@
 					"-ObjC",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.speakermate.beonair.corporate.client;
-				PRODUCT_NAME = "BE ON AIR CLIENT";
-				PROVISIONING_PROFILE = "9c8b49ea-829d-489a-82e2-6e851b7546e5";
-				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "9c8b49ea-829d-489a-82e2-6e851b7546e5";
+				PRODUCT_NAME = "BE ON AIR LISTENER";
+				PROVISIONING_PROFILE = "";
+				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "";
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				TARGETED_DEVICE_FAMILY = "1,2";
 				WRAPPER_EXTENSION = app;
 			};
@@ -4400,7 +4405,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		95F9DE7F1B5CF00F00DA6E35 /* Build configuration list for PBXNativeTarget "BE ON AIR CORPORATE" */ = {
+		95F9DE7F1B5CF00F00DA6E35 /* Build configuration list for PBXNativeTarget "BE ON AIR SPEAKER" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				95F9DE801B5CF00F00DA6E35 /* Debug */,
@@ -4409,7 +4414,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		95F9DFA01B5D0A4800DA6E35 /* Build configuration list for PBXNativeTarget "BE ON AIR CLIENT" */ = {
+		95F9DFA01B5D0A4800DA6E35 /* Build configuration list for PBXNativeTarget "BE ON AIR LISTENER" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				95F9DFA11B5D0A4800DA6E35 /* Debug */,

@@ -4,15 +4,10 @@
 <dict>
 	<key>SchemeUserState</key>
 	<dict>
-		<key>BE ON AIR CLIENT.xcscheme</key>
+		<key>BE ON AIR LISTENER.xcscheme</key>
 		<dict>
 			<key>orderHint</key>
 			<integer>4</integer>
-		</dict>
-		<key>BE ON AIR CORPORATE.xcscheme</key>
-		<dict>
-			<key>orderHint</key>
-			<integer>3</integer>
 		</dict>
 		<key>BE ON AIR Network Monitor.xcscheme</key>
 		<dict>
@@ -23,6 +18,11 @@
 		<dict>
 			<key>orderHint</key>
 			<integer>2</integer>
+		</dict>
+		<key>BE ON AIR SPEAKER.xcscheme</key>
+		<dict>
+			<key>orderHint</key>
+			<integer>3</integer>
 		</dict>
 		<key>BE ON AIR.xcscheme</key>
 		<dict>
