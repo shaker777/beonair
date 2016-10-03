@@ -191,6 +191,10 @@ NSString *const FBSessionStateChangedNotification =
     }
     else {
         NSLog(@"didReceiveLocalNotification in bg");
+        [[UIApplication sharedApplication]cancelAllLocalNotifications];
+        [UIApplication sharedApplication].applicationIconBadgeNumber = notification.applicationIconBadgeNumber -1;
+        
+        notification.soundName = UILocalNotificationDefaultSoundName;
     }
     
     // Request to reload table view data
