@@ -291,7 +291,14 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     udpSocket_server_audio = [[GCDAsyncUdpSocket alloc] initWithDelegate:self delegateQueue:dispatch_get_main_queue()];
     
 #warning set audio port here
-    [udpSocket_server_audio bindToPort:0 error:&err];
+    
+    if ([[NSUserDefaults standardUserDefaults] objectForKey:@"audio_port"]) {
+        NSNumber *audioPortNum = [[NSUserDefaults standardUserDefaults] objectForKey:@"audio_port"];
+        NSLog(@"BANANANANANA: %li", audioPortNum.integerValue);
+        [udpSocket_server_audio bindToPort:audioPortNum.integerValue error:&err];}
+    else {
+        [udpSocket_server_audio bindToPort:0 error:&err];
+    }
     [udpSocket_server_audio enableBroadcast:YES error:&err];
     
 #ifdef TESTER
@@ -330,7 +337,14 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     udpSocket_server_control = [[GCDAsyncUdpSocket alloc] initWithDelegate:self delegateQueue:dispatch_get_main_queue()];
     
 #warning set control port here
-    [udpSocket_server_control bindToPort:0 error:&err];
+    
+    if ([[NSUserDefaults standardUserDefaults] objectForKey:@"control_port"]) {
+        NSNumber *controlPortNum = [[NSUserDefaults standardUserDefaults] objectForKey:@"control_port"];
+        [udpSocket_server_control bindToPort:controlPortNum.integerValue error:&err];
+    }
+    else {
+        [udpSocket_server_control bindToPort:0 error:&err];
+    }
     [udpSocket_server_control enableBroadcast:YES error:&err];
     if(![udpSocket_server_control joinMulticastGroup:kBroadcastHost error:&err]){
         NSLog(@"Error connecting to multicast group: %@", err);return;}

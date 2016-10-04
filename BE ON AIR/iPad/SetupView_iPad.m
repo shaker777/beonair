@@ -90,8 +90,7 @@
     
     
     
-    savedDataArray = [NSMutableArray arrayWithObjects: SMLocalizedString(@"Streams", nil),
-                                                SMLocalizedString(@"Voice recordings", nil),
+    savedDataArray = [NSMutableArray arrayWithObjects: SMLocalizedString(@"Voice recordings", nil),SMLocalizedString(@"Streams", nil),
                                                 nil];
     
     

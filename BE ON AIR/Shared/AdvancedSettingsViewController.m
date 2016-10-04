@@ -10,6 +10,8 @@
 #import "LocalizationSystem.h"
 
 #define BLUE_COLOR [UIColor colorWithRed:0 green:.55 blue:1 alpha:1]
+#define IPAD UI_USER_INTERFACE_IDIOM() == UIUserInterfaceIdiomPad
+
 
 @interface AdvancedSettingsViewController () <UITextFieldDelegate>
 
@@ -31,7 +33,10 @@
 }
 
 -(void) setupResetButton {
-    UIView *footerView = [[UIView alloc] initWithFrame:CGRectMake(0, 0, self.view.frame.size.width, 80)];
+    UIView *footerView = [[UIView alloc] initWithFrame:CGRectMake(0, 0, self.tableView.frame.size.width, 80)];
+    if (IPAD) {
+        footerView.frame = CGRectMake(0, 0, 320, 80);
+    }
     footerView.backgroundColor = [UIColor clearColor];
     
     UIButton *resetButton = [UIButton buttonWithType:UIButtonTypeSystem];

@@ -82,7 +82,7 @@
 {
     [super viewDidAppear:animated];
     
-    [self insert];
+    //[self insert];
 
 }
 

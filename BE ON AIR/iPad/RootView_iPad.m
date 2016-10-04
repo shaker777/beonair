@@ -249,8 +249,18 @@
     
     appDelegate.setupViewController.header = [actionArray objectAtIndex:indexPath.row];
     appDelegate.setupViewController.mode = [modeArray objectAtIndex:indexPath.row];
-    [appDelegate.detailNav popToRootViewControllerAnimated:YES];
     appDelegate.detailNav.navigationItem.title = [actionArray objectAtIndex:indexPath.row];
+    
+#ifdef CLIENT
+    if (indexPath.row==1) {
+        appDelegate.setupViewController.header = [actionArray objectAtIndex:indexPath.row+1];
+        appDelegate.setupViewController.mode = [modeArray objectAtIndex:indexPath.row+1];
+        appDelegate.detailNav.navigationItem.title = [actionArray objectAtIndex:indexPath.row+1];
+    }
+#endif
+    
+    
+    [appDelegate.detailNav popToRootViewControllerAnimated:YES];
     [appDelegate.setupViewController refresh];
     
 }
