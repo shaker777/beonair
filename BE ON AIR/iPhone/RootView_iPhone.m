@@ -94,9 +94,7 @@
     localNotification.userInfo = nil;
     localNotification.category = @"ACTIONABLE";
     localNotification.soundName = UILocalNotificationDefaultSoundName;
-    localNotification.alertBody = @"Hey looks like you're meeting up with %@, why don't you let your other friends know what fun they're missing out on? Share a photo :)";
-    localNotification.alertAction = NSLocalizedString(@"Read Msg", nil);
-    localNotification.applicationIconBadgeNumber=1;
+    localNotification.alertBody = @"Banana notification";
     localNotification.repeatInterval=0;
     //[[UIApplication sharedApplication] presentLocalNotificationNow:localNotification];
     [[UIApplication sharedApplication] scheduleLocalNotification:localNotification];

@@ -9,6 +9,8 @@
 #import "AdvancedSettingsViewController.h"
 #import "LocalizationSystem.h"
 
+#define BLUE_COLOR [UIColor colorWithRed:0 green:.55 blue:1 alpha:1]
+
 @interface AdvancedSettingsViewController () <UITextFieldDelegate>
 
 @end
@@ -23,7 +25,34 @@
     
     self.tableView.tintColor = [UIColor colorWithHue:.6 saturation:.9 brightness:.7 alpha:1.0];
     self.tableView.rowHeight = 50;
+    [self setupResetButton];
     
+}
+
+-(void) setupResetButton {
+    UIView *footerView = [[UIView alloc] initWithFrame:CGRectMake(0, 0, self.view.frame.size.width, 80)];
+    footerView.backgroundColor = [UIColor clearColor];
+    
+    UIButton *resetButton = [UIButton buttonWithType:UIButtonTypeSystem];
+    resetButton.frame = CGRectMake(0, 0, 280, 50);
+    resetButton.center = CGPointMake(footerView.center.x, footerView.center.y-15);
+    [resetButton setTitle:SMLocalizedString(@"Reset", nil) forState:UIControlStateNormal];
+    resetButton.titleLabel.font = [UIFont boldSystemFontOfSize:18];
+    [resetButton setTintColor:[UIColor whiteColor]];
+    resetButton.backgroundColor = BLUE_COLOR;
+    resetButton.layer.cornerRadius = 16;
+    [resetButton addTarget:self action:@selector(resetAction) forControlEvents:UIControlEventTouchUpInside];
+    [footerView addSubview:resetButton];
+    
+    
+    
+    self.tableView.tableFooterView = footerView;
+    
+    
+}
+
+-(void) resetAction {
+    NSLog(@"Reset action");
 }
 
 - (void) updateValue:(UIStepper *) sender {
@@ -53,7 +82,7 @@
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView
 {
-    return 3;
+    return 5;
 }
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
@@ -69,6 +98,12 @@
     
     else if (section == 1) {
         return @"Increase buffer size in case of weak wifi network to avoid audio glitches. Warning - increasing buffer will increase audio latency. For Listening only.";}
+    
+    else if (section == 3) {
+        return @"Control port";}
+    
+    else if (section == 4) {
+        return @"Audio port";}
     
     return @"Audio quality";
 }
@@ -115,6 +150,19 @@
         cell.textLabel.text = [NSString stringWithFormat:@"%@:  %i", @"Audio buffer size", (int)stepper.value];
         return cell;
     }
+    
+    else if (indexPath.section == 3) {
+        
+        cell.textLabel.text = @"Control port";
+        return cell;
+    }
+    
+    else if (indexPath.section == 4) {
+        
+        cell.textLabel.text = @"Audio port";
+        return cell;
+    }
+
     
     UISwitch *mySwitch = [[UISwitch alloc] init];
     mySwitch.on = YES;

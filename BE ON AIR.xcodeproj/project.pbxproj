@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		5A8495801DA3D71200EC0ECB /* BE ON AIR LISTENER-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 5A84957E1DA3D71200EC0ECB /* BE ON AIR LISTENER-Info.plist */; };
+		5A8495811DA3D71200EC0ECB /* BE ON AIR SPEAKER-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 5A84957F1DA3D71200EC0ECB /* BE ON AIR SPEAKER-Info.plist */; };
 		950AA7D21890DF0B00F8BA2D /* big_button.png in Resources */ = {isa = PBXBuildFile; fileRef = 950AA7D01890DF0B00F8BA2D /* big_button.png */; };
 		950AA7D31890DF0B00F8BA2D /* big_button@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 950AA7D11890DF0B00F8BA2D /* big_button@2x.png */; };
 		950AA7D41890F97900F8BA2D /* big_button.png in Resources */ = {isa = PBXBuildFile; fileRef = 950AA7D01890DF0B00F8BA2D /* big_button.png */; };
@@ -1382,6 +1384,8 @@
 
 /* Begin PBXFileReference section */
 		5A4823EB1CF8229000B4C81B /* ReadMe.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = ReadMe.txt; sourceTree = SOURCE_ROOT; };
+		5A84957E1DA3D71200EC0ECB /* BE ON AIR LISTENER-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "BE ON AIR LISTENER-Info.plist"; sourceTree = SOURCE_ROOT; };
+		5A84957F1DA3D71200EC0ECB /* BE ON AIR SPEAKER-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "BE ON AIR SPEAKER-Info.plist"; sourceTree = SOURCE_ROOT; };
 		950AA7D01890DF0B00F8BA2D /* big_button.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = big_button.png; sourceTree = "<group>"; };
 		950AA7D11890DF0B00F8BA2D /* big_button@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "big_button@2x.png"; sourceTree = "<group>"; };
 		950F3701180FF69E00F7BEE2 /* Be On Air Pro - Conference System.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Be On Air Pro - Conference System.app"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -1735,11 +1739,9 @@
 		95E7C81817EB0F2A0018D9A8 /* navbar_7.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = navbar_7.png; sourceTree = "<group>"; };
 		95E7C81917EB0F2A0018D9A8 /* navbar_7@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "navbar_7@2x.png"; sourceTree = "<group>"; };
 		95F9DE821B5CF00F00DA6E35 /* BE ON AIR SPEAKER.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "BE ON AIR SPEAKER.app"; sourceTree = BUILT_PRODUCTS_DIR; };
-		95F9DE831B5CF00F00DA6E35 /* BE ON AIR CORPORATE-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "BE ON AIR CORPORATE-Info.plist"; path = "/Users/shaker/Documents/_Xcode_Projects/Speakermate App/BE ON AIR CORPORATE-Info.plist"; sourceTree = "<absolute>"; };
 		95F9DE841B5CF36700DA6E35 /* BE ON AIR CORPORATE.entitlements */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xml; name = "BE ON AIR CORPORATE.entitlements"; path = "BE ON AIR/BE ON AIR CORPORATE.entitlements"; sourceTree = SOURCE_ROOT; };
 		95F9DE871B5CF5EB00DA6E35 /* Launch Screen.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = "Launch Screen.xib"; sourceTree = "<group>"; };
 		95F9DFA31B5D0A4800DA6E35 /* BE ON AIR LISTENER.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "BE ON AIR LISTENER.app"; sourceTree = BUILT_PRODUCTS_DIR; };
-		95F9DFA41B5D0A4800DA6E35 /* BE ON AIR CLIENT-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "BE ON AIR CLIENT-Info.plist"; path = "/Users/shaker/Documents/_Xcode_Projects/Speakermate App/BE ON AIR CLIENT-Info.plist"; sourceTree = "<absolute>"; };
 		95F9DFA51B5D0BDC00DA6E35 /* BE ON AIR CLIENT.entitlements */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xml; name = "BE ON AIR CLIENT.entitlements"; path = "BE ON AIR/BE ON AIR CLIENT.entitlements"; sourceTree = SOURCE_ROOT; };
 		95F9DFA81B5D0C4300DA6E35 /* Launch Screen.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = "Launch Screen.xib"; sourceTree = "<group>"; };
 		95F9DFAA1B5D0C7E00DA6E35 /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
@@ -2008,12 +2010,12 @@
 		9567886C1580D7E1003BF279 /* Supporting Files */ = {
 			isa = PBXGroup;
 			children = (
+				5A84957E1DA3D71200EC0ECB /* BE ON AIR LISTENER-Info.plist */,
+				5A84957F1DA3D71200EC0ECB /* BE ON AIR SPEAKER-Info.plist */,
 				95743FD21B8B1D5200B819DD /* Fonts */,
 				95CCEBF518104077005AD925 /* BE ON AIR PRO-Info.plist */,
 				959B721917E507DA00BE3E3E /* BE ON AIR CN-Info.plist */,
 				958A56EB17C1E91500B71456 /* main.m */,
-				95F9DE831B5CF00F00DA6E35 /* BE ON AIR CORPORATE-Info.plist */,
-				95F9DFA41B5D0A4800DA6E35 /* BE ON AIR CLIENT-Info.plist */,
 				958A56E817C1E90500B71456 /* BE ON AIR-Info.plist */,
 				958A56E917C1E90500B71456 /* BE ON AIR-Prefix.pch */,
 				959F690B174B643D00DDC69F /* Localizable.strings */,
@@ -3085,10 +3087,12 @@
 				958A585417C1EA1A00B71456 /* icon_mic_on@2x.png in Resources */,
 				958A585517C1EA1A00B71456 /* icon_online.png in Resources */,
 				958A585617C1EA1A00B71456 /* icon_online@2x.png in Resources */,
+				5A8495811DA3D71200EC0ECB /* BE ON AIR SPEAKER-Info.plist in Resources */,
 				958A585717C1EA1A00B71456 /* icon_pause.png in Resources */,
 				958A585817C1EA1A00B71456 /* icon_pause@2x.png in Resources */,
 				958A585917C1EA1A00B71456 /* icon_play.png in Resources */,
 				958A585A17C1EA1A00B71456 /* icon_play@2x.png in Resources */,
+				5A8495801DA3D71200EC0ECB /* BE ON AIR LISTENER-Info.plist in Resources */,
 				958A585B17C1EA1A00B71456 /* icon_rew.png in Resources */,
 				958A585C17C1EA1A00B71456 /* icon_rew@2x.png in Resources */,
 				958A585D17C1EA1A00B71456 /* icon_speak.png in Resources */,
@@ -4244,7 +4248,7 @@
 				GCC_PREFIX_HEADER = "BE ON AIR/BE ON AIR-Prefix.pch";
 				GCC_PREPROCESSOR_DEFINITIONS = CORPORATE;
 				"GCC_PREPROCESSOR_DEFINITIONS[arch=*]" = CORPORATE;
-				INFOPLIST_FILE = "$(SRCROOT)/BE ON AIR CORPORATE-Info.plist";
+				INFOPLIST_FILE = "$(SRCROOT)/BE ON AIR SPEAKER-Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 6.0;
 				LIBRARY_SEARCH_PATHS = "$(inherited)";
 				OTHER_LDFLAGS = (
@@ -4278,7 +4282,7 @@
 				GCC_PREFIX_HEADER = "BE ON AIR/BE ON AIR-Prefix.pch";
 				GCC_PREPROCESSOR_DEFINITIONS = CORPORATE;
 				"GCC_PREPROCESSOR_DEFINITIONS[arch=*]" = CORPORATE;
-				INFOPLIST_FILE = "$(SRCROOT)/BE ON AIR CORPORATE-Info.plist";
+				INFOPLIST_FILE = "$(SRCROOT)/BE ON AIR SPEAKER-Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 6.0;
 				LIBRARY_SEARCH_PATHS = "$(inherited)";
 				OTHER_LDFLAGS = (
@@ -4313,7 +4317,7 @@
 				GCC_PREFIX_HEADER = "BE ON AIR/BE ON AIR-Prefix.pch";
 				GCC_PREPROCESSOR_DEFINITIONS = CLIENT;
 				"GCC_PREPROCESSOR_DEFINITIONS[arch=*]" = CLIENT;
-				INFOPLIST_FILE = "$(SRCROOT)/BE ON AIR CLIENT-Info.plist";
+				INFOPLIST_FILE = "$(SRCROOT)/BE ON AIR LISTENER-Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 6.0;
 				LIBRARY_SEARCH_PATHS = "$(inherited)";
 				OTHER_LDFLAGS = (
@@ -4349,7 +4353,7 @@
 				GCC_PREFIX_HEADER = "BE ON AIR/BE ON AIR-Prefix.pch";
 				GCC_PREPROCESSOR_DEFINITIONS = CLIENT;
 				"GCC_PREPROCESSOR_DEFINITIONS[arch=*]" = CLIENT;
-				INFOPLIST_FILE = "$(SRCROOT)/BE ON AIR CLIENT-Info.plist";
+				INFOPLIST_FILE = "$(SRCROOT)/BE ON AIR LISTENER-Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 6.0;
 				LIBRARY_SEARCH_PATHS = "$(inherited)";
 				OTHER_LDFLAGS = (
