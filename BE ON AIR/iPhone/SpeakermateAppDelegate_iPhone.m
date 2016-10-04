@@ -21,6 +21,12 @@
 NSString *const FBSessionStateChangedNotification =
 @"com.shakerapps.speakermate:FBSessionStateChangedNotification";
 
+
+NSString * const NotificationCategoryIdent  = @"ACTIONABLE";
+NSString * const NotificationActionOneIdent = @"ACTION_ONE";
+NSString * const NotificationActionTwoIdent = @"ACTION_TWO";
+NSString * const NotificationActionThreeIdent = @"ACTION_THREE";
+
 @implementation SpeakermateAppDelegate_iPhone
 
 @synthesize window;
@@ -172,11 +178,57 @@ NSString *const FBSessionStateChangedNotification =
     
     
     if ([[[UIDevice currentDevice] systemVersion] floatValue] >= 8.0) {
-        [[UIApplication sharedApplication] registerUserNotificationSettings:[UIUserNotificationSettings settingsForTypes:(UIUserNotificationTypeSound | UIUserNotificationTypeAlert | UIUserNotificationTypeBadge) categories:nil]];
+        [self registerForNotification];
     }
     
 
     return YES;
+}
+
+#pragma mark - Local Notifications
+
+- (void)registerForNotification {
+    
+    UIMutableUserNotificationAction *action1;
+    action1 = [[UIMutableUserNotificationAction alloc] init];
+    [action1 setActivationMode:UIUserNotificationActivationModeBackground];
+    [action1 setTitle:@"Action 1"];
+    [action1 setIdentifier:NotificationActionOneIdent];
+    [action1 setDestructive:NO];
+    [action1 setAuthenticationRequired:NO];
+    
+    UIMutableUserNotificationAction *action2;
+    action2 = [[UIMutableUserNotificationAction alloc] init];
+    [action2 setActivationMode:UIUserNotificationActivationModeBackground];
+    [action2 setTitle:@"Action 2"];
+    [action2 setIdentifier:NotificationActionTwoIdent];
+    [action2 setDestructive:NO];
+    [action2 setAuthenticationRequired:NO];
+    
+    UIMutableUserNotificationAction *action3;
+    action3 = [[UIMutableUserNotificationAction alloc] init];
+    [action3 setActivationMode:UIUserNotificationActivationModeBackground];
+    [action3 setTitle:@"Action 3"];
+    [action3 setIdentifier:NotificationActionTwoIdent];
+    [action3 setDestructive:NO];
+    [action3 setAuthenticationRequired:NO];
+    
+    UIMutableUserNotificationCategory *actionCategory;
+    actionCategory = [[UIMutableUserNotificationCategory alloc] init];
+    [actionCategory setIdentifier:NotificationCategoryIdent];
+    [actionCategory setActions:@[action1, action2,action3]
+                    forContext:UIUserNotificationActionContextDefault];
+    
+    NSSet *categories = [NSSet setWithObject:actionCategory];
+    UIUserNotificationType types = (UIUserNotificationTypeAlert|
+                                    UIUserNotificationTypeSound|
+                                    UIUserNotificationTypeBadge);
+    
+    UIUserNotificationSettings *settings;
+    settings = [UIUserNotificationSettings settingsForTypes:types
+                                                 categories:categories];
+    
+    [[UIApplication sharedApplication] registerUserNotificationSettings:settings];
 }
 
 - (void)application:(UIApplication *)application didReceiveLocalNotification:(UILocalNotification *)notification
@@ -204,6 +256,29 @@ NSString *const FBSessionStateChangedNotification =
     application.applicationIconBadgeNumber = 0;
 }
 
+
+- (void)application:(UIApplication *)application handleActionWithIdentifier:(NSString *)identifier forRemoteNotification:(NSDictionary *)userInfo completionHandler:(void (^)())completionHandler {
+    
+    if ([identifier isEqualToString:NotificationActionOneIdent]) {
+        
+        NSLog(@"You chose action 1.");
+    }
+    else if ([identifier isEqualToString:NotificationActionTwoIdent]) {
+        
+        NSLog(@"You chose action 2.");
+    }
+    
+    else if ([identifier isEqualToString:NotificationActionThreeIdent]) {
+        
+        NSLog(@"You chose action 3.");
+    }
+    
+    
+    if (completionHandler) {
+        
+        completionHandler();
+    }
+}
 
 
 

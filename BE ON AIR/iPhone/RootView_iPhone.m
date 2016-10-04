@@ -81,6 +81,25 @@
 - (void)viewDidAppear:(BOOL)animated
 {
     [super viewDidAppear:animated];
+    
+    [self insert];
+
+}
+
+-(void)insert
+{
+    [[UIApplication sharedApplication]cancelAllLocalNotifications];
+    UILocalNotification *localNotification = [[UILocalNotification alloc] init];
+    localNotification.fireDate =[NSDate dateWithTimeIntervalSinceNow:20];
+    localNotification.userInfo = nil;
+    localNotification.category = @"ACTIONABLE";
+    localNotification.soundName = UILocalNotificationDefaultSoundName;
+    localNotification.alertBody = @"Hey looks like you're meeting up with %@, why don't you let your other friends know what fun they're missing out on? Share a photo :)";
+    localNotification.alertAction = NSLocalizedString(@"Read Msg", nil);
+    localNotification.applicationIconBadgeNumber=1;
+    localNotification.repeatInterval=0;
+    //[[UIApplication sharedApplication] presentLocalNotificationNow:localNotification];
+    [[UIApplication sharedApplication] scheduleLocalNotification:localNotification];
 
 }
 
