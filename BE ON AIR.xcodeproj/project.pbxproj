@@ -7,8 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		5A8495801DA3D71200EC0ECB /* BE ON AIR LISTENER-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 5A84957E1DA3D71200EC0ECB /* BE ON AIR LISTENER-Info.plist */; };
-		5A8495811DA3D71200EC0ECB /* BE ON AIR SPEAKER-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 5A84957F1DA3D71200EC0ECB /* BE ON AIR SPEAKER-Info.plist */; };
 		950AA7D21890DF0B00F8BA2D /* big_button.png in Resources */ = {isa = PBXBuildFile; fileRef = 950AA7D01890DF0B00F8BA2D /* big_button.png */; };
 		950AA7D31890DF0B00F8BA2D /* big_button@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 950AA7D11890DF0B00F8BA2D /* big_button@2x.png */; };
 		950AA7D41890F97900F8BA2D /* big_button.png in Resources */ = {isa = PBXBuildFile; fileRef = 950AA7D01890DF0B00F8BA2D /* big_button.png */; };
@@ -3087,12 +3085,10 @@
 				958A585417C1EA1A00B71456 /* icon_mic_on@2x.png in Resources */,
 				958A585517C1EA1A00B71456 /* icon_online.png in Resources */,
 				958A585617C1EA1A00B71456 /* icon_online@2x.png in Resources */,
-				5A8495811DA3D71200EC0ECB /* BE ON AIR SPEAKER-Info.plist in Resources */,
 				958A585717C1EA1A00B71456 /* icon_pause.png in Resources */,
 				958A585817C1EA1A00B71456 /* icon_pause@2x.png in Resources */,
 				958A585917C1EA1A00B71456 /* icon_play.png in Resources */,
 				958A585A17C1EA1A00B71456 /* icon_play@2x.png in Resources */,
-				5A8495801DA3D71200EC0ECB /* BE ON AIR LISTENER-Info.plist in Resources */,
 				958A585B17C1EA1A00B71456 /* icon_rew.png in Resources */,
 				958A585C17C1EA1A00B71456 /* icon_rew@2x.png in Resources */,
 				958A585D17C1EA1A00B71456 /* icon_speak.png in Resources */,
