@@ -25,6 +25,7 @@
     
     self.tableView.tintColor = [UIColor colorWithHue:.6 saturation:.9 brightness:.7 alpha:1.0];
     self.tableView.rowHeight = 50;
+    self.tableView.keyboardDismissMode = UIScrollViewKeyboardDismissModeInteractive;
     [self setupResetButton];
     
 }
@@ -53,6 +54,14 @@
 
 -(void) resetAction {
     NSLog(@"Reset action");
+    
+    [[NSUserDefaults standardUserDefaults] removeObjectForKey:@"udp_ttl"];
+    [[NSUserDefaults standardUserDefaults] removeObjectForKey:@"buffer_size"];
+    [[NSUserDefaults standardUserDefaults] removeObjectForKey:@"sampleRate"];
+    [[NSUserDefaults standardUserDefaults] removeObjectForKey:@"control_port"];
+    [[NSUserDefaults standardUserDefaults] removeObjectForKey:@"audio_port"];
+    [[NSUserDefaults standardUserDefaults] synchronize];
+    [self.tableView reloadData];
 }
 
 - (void) updateValue:(UIStepper *) sender {
@@ -82,11 +91,13 @@
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView
 {
-    return 5;
+    return 4;
 }
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-    
+    if (section == 3) {
+        return 2;
+    }
     return 1;
 }
 
@@ -100,10 +111,7 @@
         return @"Increase buffer size in case of weak wifi network to avoid audio glitches. Warning - increasing buffer will increase audio latency. For Listening only.";}
     
     else if (section == 3) {
-        return @"Control port";}
-    
-    else if (section == 4) {
-        return @"Audio port";}
+        return @"Ports";}
     
     return @"Audio quality";
 }
@@ -152,15 +160,41 @@
     }
     
     else if (indexPath.section == 3) {
+        if (indexPath.row == 0) {
+            UITextField *txtField = [[UITextField alloc] initWithFrame:CGRectMake(0, 0, 150, 30)];
+            txtField.tag = 1;
+            txtField.placeholder = @"automatic";
+            txtField.clearButtonMode = UITextFieldViewModeWhileEditing;
+            txtField.textAlignment = NSTextAlignmentRight;
+            txtField.keyboardType = UIKeyboardTypeNumberPad;
+            txtField.borderStyle = UITextBorderStyleRoundedRect;
+            txtField.delegate = self;
+            if ([[NSUserDefaults standardUserDefaults] objectForKey:@"control_port"]) {
+                NSNumber *controlPortNum = [[NSUserDefaults standardUserDefaults] objectForKey:@"control_port"];
+                txtField.text = [NSString stringWithFormat:@"%@", controlPortNum];}
+            cell.accessoryView  = txtField;
+            cell.textLabel.text = @"Control port";
+            return cell;
+        }
         
-        cell.textLabel.text = @"Control port";
-        return cell;
-    }
-    
-    else if (indexPath.section == 4) {
-        
-        cell.textLabel.text = @"Audio port";
-        return cell;
+        else {
+            
+            UITextField *txtField = [[UITextField alloc] initWithFrame:CGRectMake(0, 0, 150, 30)];
+            txtField.tag = 2;
+            txtField.textAlignment = NSTextAlignmentRight;
+            txtField.placeholder = @"automatic";
+            txtField.clearButtonMode = UITextFieldViewModeWhileEditing;
+            txtField.borderStyle = UITextBorderStyleRoundedRect;
+            txtField.keyboardType = UIKeyboardTypeNumberPad;
+            txtField.delegate = self;
+            cell.textLabel.text = @"Audio port";
+            if ([[NSUserDefaults standardUserDefaults] objectForKey:@"audio_port"]) {
+                NSNumber *audioPortNum = [[NSUserDefaults standardUserDefaults] objectForKey:@"audio_port"];
+                txtField.text = [NSString stringWithFormat:@"%@", audioPortNum];}
+            cell.accessoryView  = txtField;
+
+            return cell;
+        }
     }
 
     
@@ -196,9 +230,47 @@
     [[NSUserDefaults standardUserDefaults] setObject:sampleRateNum forKey:@"sampleRate"];
     [[NSUserDefaults standardUserDefaults] synchronize];
     
-    NSLog(@"Set Sample rate: %@", [[NSUserDefaults standardUserDefaults] objectForKey:@"sampleRate"]);
+    //NSLog(@"Set Sample rate: %@", [[NSUserDefaults standardUserDefaults] objectForKey:@"sampleRate"]);
     
     [self.tableView reloadData];
+}
+
+#pragma mark - Text Input
+
+- (BOOL)textFieldShouldBeginEditing:(UITextField *)textField {
+    return YES;
+}
+
+-(void) textFieldDidBeginEditing:(UITextField *)textField {
+    
+}
+
+- (void)textFieldDidEndEditing:(UITextField *)textField {
+    
+    NSNumber *num = [NSNumber numberWithInteger:textField.text.integerValue];
+    if (textField.tag == 1) {
+        NSLog(@"control port: %@", textField.text);
+        [[NSUserDefaults standardUserDefaults] setObject:num forKey:@"control_port"];
+        if (textField.text.length == 0) {
+            [[NSUserDefaults standardUserDefaults] removeObjectForKey:@"control_port"];
+        }
+    }
+    else if (textField.tag == 2) {
+        NSLog(@"audio port: %@", textField.text);
+        [[NSUserDefaults standardUserDefaults] setObject:num forKey:@"audio_port"];
+        if (textField.text.length == 0) {
+            [[NSUserDefaults standardUserDefaults] removeObjectForKey:@"audio_port"];
+        }
+    }
+    
+    [[NSUserDefaults standardUserDefaults] synchronize];
+    [self.tableView reloadData];
+}
+
+
+- (BOOL)textFieldShouldReturn:(UITextField *)currentTextField {
+    [currentTextField resignFirstResponder];
+    return YES;
 }
 
 
