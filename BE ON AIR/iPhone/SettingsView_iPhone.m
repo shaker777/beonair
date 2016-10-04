@@ -521,6 +521,9 @@ if (removeStore) {
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
     
     if (section == 0) {
+#ifdef CLIENT
+        return 1;
+#endif
         return 2;
     }
     else if (section == 1) {

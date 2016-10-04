@@ -133,8 +133,7 @@
         [self reloadSavedData];
         
         
-        savedDataArray = [NSMutableArray arrayWithObjects: SMLocalizedString(@"Streams", nil),
-                          SMLocalizedString(@"Voice recordings", nil),
+        savedDataArray = [NSMutableArray arrayWithObjects: SMLocalizedString(@"Voice recordings", nil),SMLocalizedString(@"Streams", nil),
                           nil];
         
         
@@ -1249,6 +1248,9 @@
             return 1;
         }
         if (section == 2) {
+#ifdef CLIENT
+            return 1;
+#endif
             return 2;
         }
     }
@@ -1427,14 +1429,16 @@
             [cell hideIcon:NO];
             [cell hideInfoLabel:NO];
             
+
             if (indexPath.row == 0) {
-                [cell setIcon:@"icon_stream.png"];
-                [cell setInfo:[NSString stringWithFormat:@"%lu", (unsigned long)[listenSavedStreamsArray count]]];
-            }
-            if (indexPath.row == 1) {
                 [cell setIcon:@"icon_dictaphone.png"];
                 [cell setInfo:[NSString stringWithFormat:@"%lu", (unsigned long)[listenSavedRecordsArray count]]];
             }
+            if (indexPath.row == 1) {
+                [cell setIcon:@"icon_stream.png"];
+                [cell setInfo:[NSString stringWithFormat:@"%lu", (unsigned long)[listenSavedStreamsArray count]]];
+            }
+            
             
             cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
         }
@@ -1628,14 +1632,21 @@
         if (indexPath.section == 2) {
             
             SavedDataView_iPhone *savedViewController = [[SavedDataView_iPhone alloc] initWithNibName:@"SavedDataView_iPhone" bundle:[NSBundle mainBundle]];
+            
+            
+            
             savedViewController.header = [savedDataArray objectAtIndex:indexPath.row];
             
             if (indexPath.row == 0) {
-                savedViewController.recordsArray = listenSavedStreamsArray;
-            }
-            if (indexPath.row == 1) {
                 savedViewController.recordsArray = listenSavedRecordsArray;
             }
+            if (indexPath.row == 1) {
+                savedViewController.recordsArray = listenSavedStreamsArray;
+            }
+            
+            
+            
+            
             
             [self.navigationController pushViewController:savedViewController animated:YES];
         }

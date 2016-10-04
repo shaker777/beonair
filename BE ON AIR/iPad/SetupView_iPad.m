@@ -1288,6 +1288,9 @@
             return 1;
         }
         if (section == 2) {
+#ifdef CLIENT
+            return 1;
+#endif
             return 2;
         }
     }
@@ -1471,12 +1474,13 @@
             [cell hideInfoLabel:NO];
             
             if (indexPath.row == 0) {
-                [cell setIcon:@"icon_stream.png"];
-                [cell setInfo:[NSString stringWithFormat:@"%lu", (unsigned long)[listenSavedStreamsArray count]]];
-            }
-            if (indexPath.row == 1) {
                 [cell setIcon:@"icon_dictaphone.png"];
                 [cell setInfo:[NSString stringWithFormat:@"%lu", (unsigned long)[listenSavedRecordsArray count]]];
+            }
+            if (indexPath.row == 1) {
+                [cell setIcon:@"icon_stream.png"];
+                [cell setInfo:[NSString stringWithFormat:@"%lu", (unsigned long)[listenSavedStreamsArray count]]];
+
             }
             
             cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
@@ -1669,10 +1673,10 @@
             savedViewController.header = [savedDataArray objectAtIndex:indexPath.row];
             
             if (indexPath.row == 0) {
-                savedViewController.recordsArray = listenSavedStreamsArray;
+                savedViewController.recordsArray = listenSavedRecordsArray;
             }
             if (indexPath.row == 1) {
-                savedViewController.recordsArray = listenSavedRecordsArray;
+                savedViewController.recordsArray = listenSavedStreamsArray;
             }
             
             [appDelegate.detailNav pushViewController:savedViewController animated:YES];
