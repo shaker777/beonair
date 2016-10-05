@@ -98,6 +98,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 - (instancetype)init {
     if(self = [super init]){
         [self setupReachability];
+        [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(sendVotingAnswerFromNotification:) name:@"VotingAnswerNotification" object:nil];
     }
     return self;
 }
@@ -294,7 +295,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     
     if ([[NSUserDefaults standardUserDefaults] objectForKey:@"audio_port"]) {
         NSNumber *audioPortNum = [[NSUserDefaults standardUserDefaults] objectForKey:@"audio_port"];
-        NSLog(@"BANANANANANA: %li", audioPortNum.integerValue);
+        //NSLog(@"BANANANANANA: %li", audioPortNum.integerValue);
         [udpSocket_server_audio bindToPort:audioPortNum.integerValue error:&err];}
     else {
         [udpSocket_server_audio bindToPort:0 error:&err];
@@ -735,6 +736,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 // for client and server
 - (void) messageReceived:(NSMutableDictionary *) newMessage
 {
+    //NSLog(@"messageReceived: %@", newMessage);
     NSString *idString = [newMessage objectForKey:@"id"];
     //NSLog(@"messageReceived -- ID: %@", idString);
     
@@ -743,20 +745,88 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
         receivedMessage = [NSMutableDictionary dictionaryWithDictionary:newMessage];
         [connectionDelegate updateMessagesList];
         
-        NSLog(@"messageReceived: %@", newMessage);
-        
         // Show notification in bg
         UIApplicationState state = [[UIApplication sharedApplication] applicationState];
         if (state != UIApplicationStateActive) {
             UILocalNotification *localNotification = [[UILocalNotification alloc] init];
-            localNotification.userInfo = @{@"id": idString};
+            localNotification.userInfo = newMessage;
             localNotification.alertTitle = newMessage[@"name"];
             localNotification.alertBody = newMessage[@"message"];
             localNotification.category = nil;
             localNotification.soundName = UILocalNotificationDefaultSoundName;
             localNotification.repeatInterval=0;
             [[UIApplication sharedApplication] presentLocalNotificationNow:localNotification];
+        }
+    }
+    
+    else if ([idString isEqualToString:@"votingData"]) {
+        // Process voting data
+        if (![_mode isEqualToString:@"TRANSLATE"]) {
+            receivedVotingData = newMessage;
+            
+            // Show notification in bg
+            UIApplicationState state = [[UIApplication sharedApplication] applicationState];
+            if (state != UIApplicationStateActive) {
+                UILocalNotification *localNotification = [[UILocalNotification alloc] init];
+                localNotification.userInfo = newMessage;
+                localNotification.alertTitle = SMLocalizedString(@"Voting", nil);
+                localNotification.alertBody = newMessage[@"questionText"];
+                
+                localNotification.category = @"ACTIONABLE1";
+                if ([newMessage[@"answerType"] boolValue] == YES) {
+                    localNotification.category = @"ACTIONABLE2";
+                }
+                
+                localNotification.soundName = UILocalNotificationDefaultSoundName;
+                localNotification.repeatInterval=0;
+                [[UIApplication sharedApplication] presentLocalNotificationNow:localNotification];
+            }
+            else {
+                [connectionDelegate recieveVotingData];
+            }
+        }
+    }
+    else if ([idString isEqualToString:@"finishedVotingResult"]) {
+        receivedVotingData = newMessage;
+        // Show notification in bg
+        UIApplicationState state = [[UIApplication sharedApplication] applicationState];
+        if (state != UIApplicationStateActive) {
+            
+            NSMutableArray *answerTypeArray  = [[NSMutableArray alloc] init];
+            [answerTypeArray addObject:SMLocalizedString(@"Answered yea", nil)];
+            [answerTypeArray addObject:SMLocalizedString(@"Answered nay", nil)];
+            if ([[newMessage objectForKey:@"answerType"] boolValue])
+            {
+                [answerTypeArray addObject:SMLocalizedString(@"Abstained", nil)];
+            }
+            
+            // Setup answers string
+            NSMutableString *answersString = [NSMutableString stringWithFormat:@"%@: %li, %@: %li",
+                                              [answerTypeArray objectAtIndex:0],
+                                              (long)[[newMessage objectForKey:@"yesCount"] integerValue],
+                                              [answerTypeArray objectAtIndex:1],
+                                              (long)[[newMessage objectForKey:@"noCount"] integerValue]];
+            if ([[newMessage objectForKey:@"answerType"] boolValue])
+            {
+                NSString *refrainedString = [NSString stringWithFormat:@", %@: %li",
+                                             [answerTypeArray objectAtIndex:2],
+                                             (long)[[newMessage objectForKey:@"refrainCount"] integerValue]];
+                [answersString appendString:refrainedString];
+            }
 
+            
+            
+            UILocalNotification *localNotification = [[UILocalNotification alloc] init];
+            localNotification.userInfo = newMessage;
+            localNotification.alertTitle = newMessage[@"question"];
+            localNotification.alertBody = answersString;
+            localNotification.category = nil;
+            localNotification.soundName = UILocalNotificationDefaultSoundName;
+            localNotification.repeatInterval=0;
+            [[UIApplication sharedApplication] presentLocalNotificationNow:localNotification];
+        }
+        else {
+           [connectionDelegate recieveVotingResult];
         }
     }
     
@@ -767,24 +837,6 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
         receivedVotingData = newMessage;
         [connectionDelegate recieveVotingAnswer];
     }
-    else if ([idString isEqualToString:@"votingData"]) {
-        // Process voting data
-        if (![_mode isEqualToString:@"TRANSLATE"]) {
-            receivedVotingData = newMessage;
-            [connectionDelegate recieveVotingData];
-        }
-    }
-    
-    
-    
-    
-    
-    else if ([idString isEqualToString:@"finishedVotingResult"]) {
-        // Process voting result
-        receivedVotingData = newMessage;
-        [connectionDelegate recieveVotingResult];
-    }
-    
     else if ([idString isEqualToString:@"listener"] || [idString isEqualToString:@"interpreter"] || [idString isEqualToString:@"bye"]) {
         if ([_mode isEqualToString:@"SPEAK"] || [_mode isEqualToString:@"TRANSLATE"]) {
             [self processPingMessage:newMessage];
@@ -882,6 +934,11 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
         
         [udpSocket_server_control sendData:votingData toHost:kBroadcastHost port:[udpSocket_server_control localPort] withTimeout:-1 tag:1];
     }
+}
+
+-(void) sendVotingAnswerFromNotification:(NSDictionary *)info {
+    NSLog(@"SEND ANSWER: %@", info);
+    [self sendVotingAnswer:info];
 }
 
 - (void) sendVotingAnswer:(NSDictionary *) newAnswer

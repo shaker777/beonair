@@ -822,7 +822,7 @@
                                                                 delegate:self
                                                     cancelButtonTitle:nil
                                                     otherButtonTitles:SMLocalizedString(@"Yea",nil),
-                                                                      SMLocalizedString(@"No",nil),
+                                                                      SMLocalizedString(@"Nay",nil),
                                                                       nil];
         votingAlert.tag = 1;
         [votingAlert show];
@@ -833,7 +833,7 @@
                                                              delegate:self
                                                     cancelButtonTitle:nil
                                                     otherButtonTitles:SMLocalizedString(@"Yea",nil),
-                                                                      SMLocalizedString(@"No",nil),
+                                                                      SMLocalizedString(@"Nay",nil),
                                                                       SMLocalizedString(@"Abstain",nil),
                                                                       nil];
         votingAlert.tag = 1;
@@ -841,6 +841,8 @@
     }
     
 }
+
+
 
 - (void)alertView:(UIAlertView *)alertView didDismissWithButtonIndex:(NSInteger)buttonIndex
 {

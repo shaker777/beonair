@@ -20,6 +20,11 @@
 NSString *const FacebookSessionStateChangedNotification =
 @"com.shakerapps.speakermate:FacebookSessionStateChangedNotification";
 
+NSString * const NotificationCategoryIdent  = @"ACTIONABLE";
+NSString * const NotificationActionOneIdent = @"ACTION_ONE";
+NSString * const NotificationActionTwoIdent = @"ACTION_TWO";
+NSString * const NotificationActionThreeIdent = @"ACTION_THREE";
+
 @implementation SpeakermateAppDelegate_iPad
 @synthesize window, splitViewController, rootViewController, setupViewController, detailNav;
 @synthesize loggedInUserID = _loggedInUserID;
@@ -170,14 +175,108 @@ NSString *const FacebookSessionStateChangedNotification =
     [[NSUserDefaults standardUserDefaults] synchronize];
 #endif
     
-    
     if ([[[UIDevice currentDevice] systemVersion] floatValue] >= 8.0) {
-        [[UIApplication sharedApplication] registerUserNotificationSettings:[UIUserNotificationSettings settingsForTypes:(UIUserNotificationTypeSound | UIUserNotificationTypeAlert | UIUserNotificationTypeBadge) categories:nil]];
+        [self registerForNotification];
     }
     
     return YES;
 }
 
+#pragma mark - Local Notifications
+
+- (void)registerForNotification {
+    
+    UIMutableUserNotificationAction *action1;
+    action1 = [[UIMutableUserNotificationAction alloc] init];
+    [action1 setActivationMode:UIUserNotificationActivationModeBackground];
+    [action1 setTitle:@"Yea"];
+    [action1 setIdentifier:NotificationActionOneIdent];
+    [action1 setDestructive:NO];
+    [action1 setAuthenticationRequired:NO];
+    
+    UIMutableUserNotificationAction *action2;
+    action2 = [[UIMutableUserNotificationAction alloc] init];
+    [action2 setActivationMode:UIUserNotificationActivationModeBackground];
+    [action2 setTitle:@"Nay"];
+    [action2 setIdentifier:NotificationActionTwoIdent];
+    [action2 setDestructive:NO];
+    [action2 setAuthenticationRequired:NO];
+    
+    UIMutableUserNotificationAction *action3;
+    action3 = [[UIMutableUserNotificationAction alloc] init];
+    [action3 setActivationMode:UIUserNotificationActivationModeBackground];
+    [action3 setTitle:@"Abstain"];
+    [action3 setIdentifier:NotificationActionThreeIdent];
+    [action3 setDestructive:NO];
+    [action3 setAuthenticationRequired:NO];
+    
+    UIMutableUserNotificationCategory *actionCategory;
+    actionCategory = [[UIMutableUserNotificationCategory alloc] init];
+    [actionCategory setIdentifier:NotificationCategoryIdent];
+    [actionCategory setActions:@[action1, action2,action3]
+                    forContext:UIUserNotificationActionContextDefault];
+    
+    NSSet *categories = [NSSet setWithObject:actionCategory];
+    UIUserNotificationType types = (UIUserNotificationTypeAlert|
+                                    UIUserNotificationTypeSound|
+                                    UIUserNotificationTypeBadge);
+    
+    UIUserNotificationSettings *settings;
+    settings = [UIUserNotificationSettings settingsForTypes:types
+                                                 categories:categories];
+    
+    [[UIApplication sharedApplication] registerUserNotificationSettings:settings];
+}
+
+
+
+- (void)application:(UIApplication *)application didReceiveLocalNotification:(UILocalNotification *)notification
+{
+    //NSLog(@"didReceiveLocalNotification: %@",notification );
+    //[[UIApplication sharedApplication]cancelAllLocalNotifications];
+    [UIApplication sharedApplication].applicationIconBadgeNumber = 0;
+    
+    UIApplicationState state = [application applicationState];
+    // Fires in FG - show alert
+    if (state == UIApplicationStateActive) {
+        NSLog(@"didReceiveLocalNotification in FG");
+        
+    }
+    
+    // Just press on notification
+    else {
+        NSLog(@"didReceiveLocalNotification from BG");
+        if ([notification.userInfo[@"id"] isEqualToString:@"message"]) {
+            NSLog(@"SPEAKER: GO TO MESSAGE SCREEN");
+        }
+    }
+}
+
+
+- (void)application:(UIApplication *)application handleActionWithIdentifier:(NSString *)identifier forLocalNotification:(NSDictionary *)userInfo completionHandler:(void (^)())completionHandler {
+    
+    if ([identifier isEqualToString:NotificationActionOneIdent]) {
+        
+        NSLog(@"You chose Yea");
+    }
+    else if ([identifier isEqualToString:NotificationActionTwoIdent]) {
+        
+        NSLog(@"You chose Nay");
+    }
+    
+    else if ([identifier isEqualToString:NotificationActionThreeIdent]) {
+        
+        NSLog(@"You chose Abstain");
+    }
+    
+    
+    if (completionHandler) {
+        
+        completionHandler();
+    }
+}
+
+#pragma mark - Dropbox
 
 - (BOOL)application:(UIApplication *)application handleOpenURL:(NSURL *)url {
     if ([[DBSession sharedSession] handleOpenURL:url]) {
