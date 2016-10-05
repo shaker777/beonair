@@ -181,8 +181,16 @@ NSString * const NotificationActionThreeIdent = @"ACTION_THREE";
         [self registerForNotification];
     }
     
-    NSLog(@"banana banana");
-
+    // see if we've been woken by a notification
+    //NSDictionary *notificationOptions = [launchOptions objectForKey:UIApplicationLaunchOptionsLocalNotificationKey];
+    //NSLog(@"notificationOptions: %@", notificationOptions);
+    /*
+    if ([notificationOptions objectForKey:@"message"]) {
+        NSLog(@"%@", [notificationOptions objectForKey:@"message"]);
+    } else {
+        NSLog(@"Haven't been launched as a result of my notification");
+    }
+     */
     return YES;
 }
 
@@ -210,7 +218,7 @@ NSString * const NotificationActionThreeIdent = @"ACTION_THREE";
     action3 = [[UIMutableUserNotificationAction alloc] init];
     [action3 setActivationMode:UIUserNotificationActivationModeBackground];
     [action3 setTitle:@"Abstain"];
-    [action3 setIdentifier:NotificationActionTwoIdent];
+    [action3 setIdentifier:NotificationActionThreeIdent];
     [action3 setDestructive:NO];
     [action3 setAuthenticationRequired:NO];
     
@@ -232,35 +240,32 @@ NSString * const NotificationActionThreeIdent = @"ACTION_THREE";
     [[UIApplication sharedApplication] registerUserNotificationSettings:settings];
 }
 
+
+
 - (void)application:(UIApplication *)application didReceiveLocalNotification:(UILocalNotification *)notification
 {
-    NSLog(@"didReceiveLocalNotification: %@",notification );
+    //NSLog(@"didReceiveLocalNotification: %@",notification );
+    //[[UIApplication sharedApplication]cancelAllLocalNotifications];
+    [UIApplication sharedApplication].applicationIconBadgeNumber = 0;
     
     UIApplicationState state = [application applicationState];
+// Fires in FG - show alert
     if (state == UIApplicationStateActive) {
-        UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"Test alert in fg"
-                                                        message:notification.alertBody
-                                                       delegate:self cancelButtonTitle:@"OK"
-                                              otherButtonTitles:nil];
-        [alert show];
+        NSLog(@"didReceiveLocalNotification in FG");
+
     }
+    
+// Just press on notification
     else {
-        NSLog(@"didReceiveLocalNotification in bg");
-        [[UIApplication sharedApplication]cancelAllLocalNotifications];
-        [UIApplication sharedApplication].applicationIconBadgeNumber = notification.applicationIconBadgeNumber -1;
-        
-        notification.soundName = UILocalNotificationDefaultSoundName;
+        NSLog(@"didReceiveLocalNotification from BG");
+        if ([notification.userInfo[@"id"] isEqualToString:@"message"]) {
+            NSLog(@"SPEAKER: GO TO MESSAGE SCREEN");
+        }
     }
-    
-    // Request to reload table view data
-    //[[NSNotificationCenter defaultCenter] postNotificationName:@"reloadData" object:self];
-    
-    // Set icon badge number to zero
-    application.applicationIconBadgeNumber = 0;
 }
 
 
-- (void)application:(UIApplication *)application handleActionWithIdentifier:(NSString *)identifier forRemoteNotification:(NSDictionary *)userInfo completionHandler:(void (^)())completionHandler {
+- (void)application:(UIApplication *)application handleActionWithIdentifier:(NSString *)identifier forLocalNotification:(NSDictionary *)userInfo completionHandler:(void (^)())completionHandler {
     
     if ([identifier isEqualToString:NotificationActionOneIdent]) {
         

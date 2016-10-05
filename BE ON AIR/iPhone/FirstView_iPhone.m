@@ -817,7 +817,7 @@
         votingTitle = SMLocalizedString(@"Anonymous voting", nil);
     }
     if (![[newVotingData objectForKey:@"answerType"] boolValue]) {
-        CustomAlertView *votingAlert = [[CustomAlertView alloc] initWithTitle:votingTitle
+        UIAlertView *votingAlert = [[UIAlertView alloc] initWithTitle:votingTitle
                                                               message:votingQuestionText
                                                                 delegate:self
                                                     cancelButtonTitle:nil
@@ -828,7 +828,7 @@
         [votingAlert show];
     }
     else {
-        CustomAlertView *votingAlert = [[CustomAlertView alloc] initWithTitle:votingTitle
+        UIAlertView *votingAlert = [[UIAlertView alloc] initWithTitle:votingTitle
                                                               message:votingQuestionText
                                                              delegate:self
                                                     cancelButtonTitle:nil
@@ -842,7 +842,7 @@
     
 }
 
-- (void)alertView:(CustomAlertView *)alertView didDismissWithButtonIndex:(NSInteger)buttonIndex
+- (void)alertView:(UIAlertView *)alertView didDismissWithButtonIndex:(NSInteger)buttonIndex
 {
     
     //NSLog(@"alert: %li with button: %li",alertView.tag, buttonIndex);
@@ -863,9 +863,12 @@
         }
         
         [newAnswerObject setObject:[NSNumber numberWithInt:(int)buttonIndex] forKey:@"answer"];
-    
         [connection sendVotingAnswer:newAnswerObject];
     }
+    
+    
+    
+    
     else if (alertView.tag == 3) {
         if (buttonIndex == 1) {
             StoreView_iPhone *storeViewController = [[StoreView_iPhone alloc] initWithNibName:@"StoreView_iPhone" bundle:[NSBundle mainBundle]];

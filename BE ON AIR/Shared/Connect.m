@@ -742,7 +742,26 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
         // Process message
         receivedMessage = [NSMutableDictionary dictionaryWithDictionary:newMessage];
         [connectionDelegate updateMessagesList];
+        
+        NSLog(@"messageReceived: %@", newMessage);
+        
+        // Show notification in bg
+        UIApplicationState state = [[UIApplication sharedApplication] applicationState];
+        if (state != UIApplicationStateActive) {
+            UILocalNotification *localNotification = [[UILocalNotification alloc] init];
+            localNotification.userInfo = @{@"id": idString};
+            localNotification.alertTitle = newMessage[@"name"];
+            localNotification.alertBody = newMessage[@"message"];
+            localNotification.category = nil;
+            localNotification.soundName = UILocalNotificationDefaultSoundName;
+            localNotification.repeatInterval=0;
+            [[UIApplication sharedApplication] presentLocalNotificationNow:localNotification];
+
+        }
     }
+    
+    
+    
     else if ([idString isEqualToString:@"votingAnswer"]) {
         // Process voting answer
         receivedVotingData = newMessage;
@@ -755,6 +774,11 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
             [connectionDelegate recieveVotingData];
         }
     }
+    
+    
+    
+    
+    
     else if ([idString isEqualToString:@"finishedVotingResult"]) {
         // Process voting result
         receivedVotingData = newMessage;

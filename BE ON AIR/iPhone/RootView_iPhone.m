@@ -90,11 +90,13 @@
 {
     [[UIApplication sharedApplication]cancelAllLocalNotifications];
     UILocalNotification *localNotification = [[UILocalNotification alloc] init];
-    localNotification.fireDate =[NSDate dateWithTimeIntervalSinceNow:20];
-    localNotification.userInfo = nil;
+    localNotification.fireDate =[NSDate dateWithTimeIntervalSinceNow:10];
+    localNotification.alertTitle = SMLocalizedString(@"Voting", nil);
+    //localNotification.userInfo = nil;
+    localNotification.userInfo = @{@"id": @"message"};
     localNotification.category = @"ACTIONABLE";
     localNotification.soundName = UILocalNotificationDefaultSoundName;
-    localNotification.alertBody = @"Banana notification";
+    localNotification.alertBody = @"Voting question here";
     localNotification.repeatInterval=0;
     //[[UIApplication sharedApplication] presentLocalNotificationNow:localNotification];
     [[UIApplication sharedApplication] scheduleLocalNotification:localNotification];
