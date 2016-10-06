@@ -252,42 +252,26 @@ NSString *const FBSessionStateChangedNotification =
 
 - (void)application:(UIApplication *)application didReceiveLocalNotification:(UILocalNotification *)notification
 {
-    //NSLog(@"didReceiveLocalNotification: %@",notification );
     //[[UIApplication sharedApplication]cancelAllLocalNotifications];
     [UIApplication sharedApplication].applicationIconBadgeNumber = 0;
-    
     UIApplicationState state = [application applicationState];
-// Fires in FG - show alert
     if (state == UIApplicationStateActive) {
-        NSLog(@"didReceiveLocalNotification in FG");
-    }
-    
-// Just press on notification
+        NSLog(@"didReceiveLocalNotification in FG");}
     else {
-        NSLog(@"didReceiveLocalNotification from BG");
-    }
+        NSLog(@"didReceiveLocalNotification from BG");}
 }
 
 
 - (void)application:(UIApplication *)application handleActionWithIdentifier:(NSString *)identifier forLocalNotification:(UILocalNotification *)notification completionHandler:(void (^)())completionHandler {
     
-    NSLog(@"USER INFO: %@", notification.userInfo);
-    
-    
     NSNumber *answerInd = nil;
     if ([identifier isEqualToString:@"ACTION_ONE"]) {
-        answerInd = @0;
-        NSLog(@"You chose Yea");
-    }
+        answerInd = @0;}
     else if ([identifier isEqualToString:@"ACTION_TWO"]) {
-        answerInd = @1;
-        NSLog(@"You chose Nay");
-    }
+        answerInd = @1;}
     
     else if ([identifier isEqualToString:@"ACTION_THREE"]) {
-        answerInd = @2;
-        NSLog(@"You chose Abstain");
-    }
+        answerInd = @2;}
     
     NSNumber *votingID = notification.userInfo[@"votingID"];
     NSMutableDictionary *newAnswerObject = [[NSMutableDictionary alloc] init];
@@ -308,12 +292,9 @@ NSString *const FBSessionStateChangedNotification =
     [newAnswerObject setObject:answerInd forKey:@"answer"];    
     
     FirstView_iPhone *vc = self.navigationController.childViewControllers.lastObject;
-    //FirstView_iPhone *first = root.firstViewController;
     [vc.connection sendVotingAnswer:newAnswerObject];
-    //[[NSNotificationCenter defaultCenter] postNotificationName:@"VotingAnswerNotification" object:nil userInfo:dict];
     
     if (completionHandler) {
-        
         completionHandler();
     }
 }

@@ -23,7 +23,7 @@
 @end
 
 @implementation SetupView_iPad
-@synthesize header, mode;
+@synthesize header, mode,connection;
 
 #pragma mark -
 #pragma mark LOAD

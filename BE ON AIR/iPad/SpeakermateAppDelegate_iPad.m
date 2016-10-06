@@ -13,6 +13,7 @@
 #import <FacebookSDK/FacebookSDK.h>
 #import "BeonairIAPHelper.h"
 
+
 #define IS_IOS7_AND_UP ([[UIDevice currentDevice].systemVersion floatValue] >= 7.0)
 #define IS_NOT_IOS7 ([[UIDevice currentDevice].systemVersion floatValue] < 7.0)
 #define BLUE_COLOR [UIColor colorWithRed:0 green:.55 blue:1 alpha:1]
@@ -189,34 +190,40 @@ NSString * const NotificationActionThreeIdent = @"ACTION_THREE";
     UIMutableUserNotificationAction *action1;
     action1 = [[UIMutableUserNotificationAction alloc] init];
     [action1 setActivationMode:UIUserNotificationActivationModeBackground];
-    [action1 setTitle:@"Yea"];
-    [action1 setIdentifier:NotificationActionOneIdent];
+    [action1 setTitle:SMLocalizedString(@"yea",nil)];
+    [action1 setIdentifier:@"ACTION_ONE"];
     [action1 setDestructive:NO];
     [action1 setAuthenticationRequired:NO];
     
     UIMutableUserNotificationAction *action2;
     action2 = [[UIMutableUserNotificationAction alloc] init];
     [action2 setActivationMode:UIUserNotificationActivationModeBackground];
-    [action2 setTitle:@"Nay"];
-    [action2 setIdentifier:NotificationActionTwoIdent];
+    [action2 setTitle:SMLocalizedString(@"nay",nil)];
+    [action2 setIdentifier:@"ACTION_TWO"];
     [action2 setDestructive:NO];
     [action2 setAuthenticationRequired:NO];
     
     UIMutableUserNotificationAction *action3;
     action3 = [[UIMutableUserNotificationAction alloc] init];
     [action3 setActivationMode:UIUserNotificationActivationModeBackground];
-    [action3 setTitle:@"Abstain"];
-    [action3 setIdentifier:NotificationActionThreeIdent];
+    [action3 setTitle:SMLocalizedString(@"abstain", nil)];
+    [action3 setIdentifier:@"ACTION_THREE"];
     [action3 setDestructive:NO];
     [action3 setAuthenticationRequired:NO];
     
-    UIMutableUserNotificationCategory *actionCategory;
-    actionCategory = [[UIMutableUserNotificationCategory alloc] init];
-    [actionCategory setIdentifier:NotificationCategoryIdent];
-    [actionCategory setActions:@[action1, action2,action3]
-                    forContext:UIUserNotificationActionContextDefault];
+    UIMutableUserNotificationCategory *actionCategory1;
+    actionCategory1 = [[UIMutableUserNotificationCategory alloc] init];
+    [actionCategory1 setIdentifier:@"ACTIONABLE1"];
+    [actionCategory1 setActions:@[action1, action2]
+                     forContext:UIUserNotificationActionContextDefault];
     
-    NSSet *categories = [NSSet setWithObject:actionCategory];
+    UIMutableUserNotificationCategory *actionCategory2;
+    actionCategory2 = [[UIMutableUserNotificationCategory alloc] init];
+    [actionCategory2 setIdentifier:@"ACTIONABLE2"];
+    [actionCategory2 setActions:@[action1, action2,action3]
+                     forContext:UIUserNotificationActionContextDefault];
+    
+    NSSet *categories = [NSSet setWithObjects:actionCategory1,actionCategory2,nil];
     UIUserNotificationType types = (UIUserNotificationTypeAlert|
                                     UIUserNotificationTypeSound|
                                     UIUserNotificationTypeBadge);
@@ -232,46 +239,48 @@ NSString * const NotificationActionThreeIdent = @"ACTION_THREE";
 
 - (void)application:(UIApplication *)application didReceiveLocalNotification:(UILocalNotification *)notification
 {
-    //NSLog(@"didReceiveLocalNotification: %@",notification );
     //[[UIApplication sharedApplication]cancelAllLocalNotifications];
     [UIApplication sharedApplication].applicationIconBadgeNumber = 0;
-    
     UIApplicationState state = [application applicationState];
-    // Fires in FG - show alert
     if (state == UIApplicationStateActive) {
-        NSLog(@"didReceiveLocalNotification in FG");
-        
-    }
-    
-    // Just press on notification
+        NSLog(@"didReceiveLocalNotification in FG");}
     else {
-        NSLog(@"didReceiveLocalNotification from BG");
-        if ([notification.userInfo[@"id"] isEqualToString:@"message"]) {
-            NSLog(@"SPEAKER: GO TO MESSAGE SCREEN");
-        }
-    }
+        NSLog(@"didReceiveLocalNotification from BG");}
 }
 
 
-- (void)application:(UIApplication *)application handleActionWithIdentifier:(NSString *)identifier forLocalNotification:(NSDictionary *)userInfo completionHandler:(void (^)())completionHandler {
+- (void)application:(UIApplication *)application handleActionWithIdentifier:(NSString *)identifier forLocalNotification:(UILocalNotification *)notification completionHandler:(void (^)())completionHandler {
     
-    if ([identifier isEqualToString:NotificationActionOneIdent]) {
-        
-        NSLog(@"You chose Yea");
+    NSNumber *answerInd = nil;
+    if ([identifier isEqualToString:@"ACTION_ONE"]) {
+        answerInd = @0;}
+    else if ([identifier isEqualToString:@"ACTION_TWO"]) {
+        answerInd = @1;}
+    
+    else if ([identifier isEqualToString:@"ACTION_THREE"]) {
+        answerInd = @2;}
+    
+    NSNumber *votingID = notification.userInfo[@"votingID"];
+    NSMutableDictionary *newAnswerObject = [[NSMutableDictionary alloc] init];
+    [newAnswerObject setObject:@"votingAnswer" forKey:@"id"];
+    [newAnswerObject setObject:votingID forKey:@"votingID"];
+    if ([[NSUserDefaults standardUserDefaults] objectForKey:@"facebookUser"] !=nil) {
+        [newAnswerObject setObject:[[NSUserDefaults standardUserDefaults] objectForKey:@"facebookUser"] forKey:@"name"];
     }
-    else if ([identifier isEqualToString:NotificationActionTwoIdent]) {
-        
-        NSLog(@"You chose Nay");
+    else {
+        if ([[NSUserDefaults standardUserDefaults] objectForKey:@"userName"] != nil) {
+            [newAnswerObject setObject:[[NSUserDefaults standardUserDefaults] objectForKey:@"userName"] forKey:@"name"];
+        }
+        else {
+            [newAnswerObject setObject:[UIDevice currentDevice].name forKey:@"name"];
+        }
     }
     
-    else if ([identifier isEqualToString:NotificationActionThreeIdent]) {
-        
-        NSLog(@"You chose Abstain");
-    }
+    [newAnswerObject setObject:answerInd forKey:@"answer"];
     
+    [self.setupViewController.connection sendVotingAnswer:newAnswerObject];
     
     if (completionHandler) {
-        
         completionHandler();
     }
 }

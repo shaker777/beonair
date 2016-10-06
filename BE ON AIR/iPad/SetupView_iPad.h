@@ -89,6 +89,6 @@
 @property (nonatomic,strong) NSURL *selectedFileURL;
 
 @property (nonatomic, strong) UIPopoverController *settingsViewPopover;
-
+@property (nonatomic, strong) Connect *connection;
 
 @end
