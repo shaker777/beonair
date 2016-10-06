@@ -98,7 +98,6 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 - (instancetype)init {
     if(self = [super init]){
         [self setupReachability];
-        [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(sendVotingAnswerFromNotification:) name:@"VotingAnswerNotification" object:nil];
     }
     return self;
 }
@@ -936,13 +935,12 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     }
 }
 
--(void) sendVotingAnswerFromNotification:(NSDictionary *)info {
-    NSLog(@"SEND ANSWER: %@", info);
-    [self sendVotingAnswer:info];
-}
 
 - (void) sendVotingAnswer:(NSDictionary *) newAnswer
 {
+    
+    NSLog(@"sendVotingAnswer: %@", newAnswer);
+    
     NSDictionary *dictionaryToSend = newAnswer;
     NSString *terminatorString = @"\r\n";
     

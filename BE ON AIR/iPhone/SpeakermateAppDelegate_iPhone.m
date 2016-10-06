@@ -10,7 +10,7 @@
 #import <DropboxSDK/DropboxSDK.h>
 #import "BeonairIAPHelper.h"
 #import "LocalizationSystem.h"
-
+#import "RootView_iPhone.h"
 
 #define IS_IPHONE5 (([[UIScreen mainScreen] bounds].size.height-568)?NO:YES)
 #define IS_IOS7_AND_UP ([[UIDevice currentDevice].systemVersion floatValue] >= 7.0)
@@ -269,7 +269,10 @@ NSString *const FBSessionStateChangedNotification =
 }
 
 
-- (void)application:(UIApplication *)application handleActionWithIdentifier:(NSString *)identifier forLocalNotification:(NSDictionary *)userInfo completionHandler:(void (^)())completionHandler {
+- (void)application:(UIApplication *)application handleActionWithIdentifier:(NSString *)identifier forLocalNotification:(UILocalNotification *)notification completionHandler:(void (^)())completionHandler {
+    
+    NSLog(@"USER INFO: %@", notification.userInfo);
+    
     
     NSNumber *answerInd = nil;
     if ([identifier isEqualToString:@"ACTION_ONE"]) {
@@ -286,7 +289,7 @@ NSString *const FBSessionStateChangedNotification =
         NSLog(@"You chose Abstain");
     }
     
-    NSNumber *votingID = userInfo[@"votingID"];
+    NSNumber *votingID = notification.userInfo[@"votingID"];
     NSMutableDictionary *newAnswerObject = [[NSMutableDictionary alloc] init];
     [newAnswerObject setObject:@"votingAnswer" forKey:@"id"];
     [newAnswerObject setObject:votingID forKey:@"votingID"];
@@ -302,9 +305,12 @@ NSString *const FBSessionStateChangedNotification =
         }
     }
     
-    [newAnswerObject setObject:answerInd forKey:@"answer"];
-    NSDictionary *dict = [NSDictionary dictionaryWithDictionary:newAnswerObject];
-    [[NSNotificationCenter defaultCenter] postNotificationName:@"VotingAnswerNotification" object:nil userInfo:dict];
+    [newAnswerObject setObject:answerInd forKey:@"answer"];    
+    
+    FirstView_iPhone *vc = self.navigationController.childViewControllers.lastObject;
+    //FirstView_iPhone *first = root.firstViewController;
+    [vc.connection sendVotingAnswer:newAnswerObject];
+    //[[NSNotificationCenter defaultCenter] postNotificationName:@"VotingAnswerNotification" object:nil userInfo:dict];
     
     if (completionHandler) {
         

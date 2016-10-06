@@ -39,6 +39,6 @@
 }
 
 - (void)settings;
-
+@property (nonatomic, strong) FirstView_iPhone *firstViewController;
 
 @end

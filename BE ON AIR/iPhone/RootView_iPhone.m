@@ -331,24 +331,24 @@
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
         
-    FirstView_iPhone *firstViewController = [[FirstView_iPhone alloc] initWithNibName:@"FirstView_iPhone" bundle:[NSBundle mainBundle]];
+    self.firstViewController = [[FirstView_iPhone alloc] initWithNibName:@"FirstView_iPhone" bundle:[NSBundle mainBundle]];
     
-    firstViewController.header = [actionArray objectAtIndex:indexPath.row];
-    firstViewController.mode = [modeArray objectAtIndex:indexPath.row];
+    self.firstViewController.header = [actionArray objectAtIndex:indexPath.row];
+    self.firstViewController.mode = [modeArray objectAtIndex:indexPath.row];
     
 #ifdef CLIENT
     if (indexPath.row == 1) {
-        firstViewController.header = [actionArray objectAtIndex:indexPath.row+1];
-        firstViewController.mode = [modeArray objectAtIndex:indexPath.row+1];}
+        self.firstViewController.header = [actionArray objectAtIndex:indexPath.row+1];
+        self.firstViewController.mode = [modeArray objectAtIndex:indexPath.row+1];}
 #endif
 
     if (indexPath.row == 0) {
-        [self.navigationController pushViewController:firstViewController animated:YES];
+        [self.navigationController pushViewController:self.firstViewController animated:YES];
     }
     
     else {
-        firstViewController.delegate = self;
-        UINavigationController *navigationController = [[UINavigationController alloc] initWithRootViewController:firstViewController];
+        self.firstViewController.delegate = self;
+        UINavigationController *navigationController = [[UINavigationController alloc] initWithRootViewController:self.firstViewController];
         if (IS_IOS7_AND_UP) {
             navigationController.navigationBar.tintColor = BLUE_COLOR;
             navigationController.navigationBar.barStyle = UIStatusBarStyleDefault;

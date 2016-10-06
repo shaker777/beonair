@@ -21,7 +21,7 @@
 @end
 
 @implementation FirstView_iPhone
-@synthesize header, mode, delegate;
+@synthesize header, mode, delegate, connection;
 #define IS_IPHONE5 (([[UIScreen mainScreen] bounds].size.height-568)?NO:YES)
 #define IS_IOS7_AND_UP ([[UIDevice currentDevice].systemVersion floatValue] >= 7.0)
 #define IS_NOT_IOS7 ([[UIDevice currentDevice].systemVersion floatValue] < 7.0)
