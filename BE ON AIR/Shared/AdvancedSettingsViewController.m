@@ -116,7 +116,7 @@
         return @"Increase buffer size in case of weak wifi network to avoid audio glitches. Warning - increasing buffer will increase audio latency. For Listening only.";}
     
     else if (section == 3) {
-        return @"Ports";}
+        return @"Override automatic setting for multicast and control ports. Port numbers should be different from ports on another devices with interpreter or speaker running.";}
     
     return @"Audio quality";
 }
