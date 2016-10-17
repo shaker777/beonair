@@ -168,12 +168,12 @@ NSString *const FBSessionStateChangedNotification =
     [[NSUserDefaults standardUserDefaults] synchronize];
 #endif
     
-#ifdef CORPORATE
+#ifdef SPEAKER
     [[NSUserDefaults standardUserDefaults] setBool:YES forKey:@"com.speakermate.beonair.fullversion"];
     [[NSUserDefaults standardUserDefaults] synchronize];
 #endif
     
-#ifdef CLIENT
+#ifdef LISTENER
     [[NSUserDefaults standardUserDefaults] setBool:YES forKey:@"com.speakermate.beonair.fullversion"];
     [[NSUserDefaults standardUserDefaults] synchronize];
 #endif

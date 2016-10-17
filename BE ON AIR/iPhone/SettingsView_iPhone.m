@@ -51,11 +51,11 @@
     removeStore = YES;
 #endif
     
-#ifdef CORPORATE
+#ifdef SPEAKER
     removeStore = YES;
 #endif
     
-#ifdef CLIENT
+#ifdef LISTENER
     removeStore = YES;
 #endif
     
@@ -521,7 +521,7 @@ if (removeStore) {
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
     
     if (section == 0) {
-#ifdef CLIENT
+#ifdef LISTENER
         return 1;
 #endif
         return 2;

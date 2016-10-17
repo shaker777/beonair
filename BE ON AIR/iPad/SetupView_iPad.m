@@ -379,7 +379,7 @@
     [setupData setObject:[NSString stringWithFormat:@"%@", @0] forKey:@"protected"];
     [setupData setObject:[NSString stringWithFormat:@"%@", @0] forKey:@"subStream"];
     [setupData setObject:[NSString stringWithFormat:@"%@", @0] forKey:@"corp"];
-#ifdef CORPORATE
+#ifdef SPEAKER
     [setupData setObject:[NSString stringWithFormat:@"%@", @1] forKey:@"corp"];
 #endif
     
@@ -433,7 +433,7 @@
     
     [self.hud hide:YES afterDelay:0];
     
-#ifdef CLIENT
+#ifdef LISTENER
     BOOL corporate = [[connection.sessionSetupData objectForKey:@"corp"] boolValue];
     if (!corporate) {
         [self updateServerList];
@@ -1287,7 +1287,7 @@
             return 1;
         }
         if (section == 2) {
-#ifdef CLIENT
+#ifdef LISTENER
             return 1;
 #endif
             return 2;

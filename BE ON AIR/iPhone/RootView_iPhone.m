@@ -252,7 +252,7 @@
     fullStatus = YES;
 #endif
     
-#ifdef CORPORATE
+#ifdef SPEAKER
     fullStatus = YES;
     return 3;
 #endif
@@ -264,7 +264,7 @@
         count = [actionArray count]-2;
     }
     
-#ifdef CLIENT
+#ifdef LISTENER
     count =  2;
 #endif 
     
@@ -310,7 +310,7 @@
     [cell setName:[actionArray objectAtIndex:indexPath.row]];
     [cell setComment:[actionCommentArray objectAtIndex:indexPath.row]];
     
-#ifdef CLIENT
+#ifdef LISTENER
     if (indexPath.row == 1) {
         [cell setIcon:[actionIconArray objectAtIndex:indexPath.row+1]];
         [cell setName:[actionArray objectAtIndex:indexPath.row+1]];
@@ -336,7 +336,7 @@
     self.firstViewController.header = [actionArray objectAtIndex:indexPath.row];
     self.firstViewController.mode = [modeArray objectAtIndex:indexPath.row];
     
-#ifdef CLIENT
+#ifdef LISTENER
     if (indexPath.row == 1) {
         self.firstViewController.header = [actionArray objectAtIndex:indexPath.row+1];
         self.firstViewController.mode = [modeArray objectAtIndex:indexPath.row+1];}
