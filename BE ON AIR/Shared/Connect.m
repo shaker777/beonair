@@ -383,7 +383,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     //NSString *token = [self getSessionKey];
     NSString* encryptedString = [jsonString encryptWithKey:KEY];
     
-    NSDictionary *info = @{@"setup": encryptedString};//, @"key":token};
+    NSDictionary *info = @{@"setup": encryptedString, @"string":@"NsOooN5Al1BbyqIAr5soY0n0b2Q=\n"};
     NSLog(@"Session info: %@", info);
     
     
@@ -1080,13 +1080,20 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     NSData* data = sender.TXTRecordData;
     NSDictionary* txtDic = [NSNetService dictionaryFromTXTRecordData:data];
     
-    //NSLog(@"Recieved session info: %@", txtDic);
+    NSLog(@"Recieved session info: %@", txtDic);
 
     NSString *stringFromData = [[NSString alloc] initWithData:[txtDic objectForKey:@"setup"] encoding:NSUTF8StringEncoding];
     
-    //NSString *token = [[NSString alloc] initWithData:[txtDic objectForKey:@"key"] encoding:NSUTF8StringEncoding];
+    NSString *token = [[NSString alloc] initWithData:[txtDic objectForKey:@"string"] encoding:NSUTF8StringEncoding];
+    NSLog(@"Recieved token: %@", token);
     
-    //NSLog(@"Recieved token: %@", token);
+    if (![token isEqualToString:@"NsOooN5Al1BbyqIAr5soY0n0b2Q=\n"]) {
+        [self showAuthorizationAlert];
+        return;
+    }
+    
+    
+    // NsOooN5Al1BbyqIAr5soY0n0b2Q=
     
     NSString *decoded = [stringFromData decryptWithKey:KEY];
     
@@ -1136,6 +1143,17 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     NSLog(@"didUpdateTXTRecordData: %@", data);
 }
 
+
+- (void) showAuthorizationAlert {
+    UIAlertView *storeAlert = [[UIAlertView alloc] initWithTitle:SMLocalizedString(@"Warning", nil)
+                                                                 message:SMLocalizedString(@"The session is not authorized",nil)
+                                                                delegate:self
+                                                       cancelButtonTitle:SMLocalizedString(@"Ok",nil)
+                                                       otherButtonTitles:nil,
+                                   nil];
+    storeAlert.tag = 333;
+    [storeAlert show];
+}
 
 
 #pragma mark UDP Socket delegate
