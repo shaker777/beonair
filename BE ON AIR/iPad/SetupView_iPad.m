@@ -379,7 +379,7 @@
     [setupData setObject:[NSString stringWithFormat:@"%@", @0] forKey:@"protected"];
     [setupData setObject:[NSString stringWithFormat:@"%@", @0] forKey:@"subStream"];
     [setupData setObject:[NSString stringWithFormat:@"%@", @0] forKey:@"corp"];
-#ifdef SPEAKER
+#ifdef CORPORATE
     [setupData setObject:[NSString stringWithFormat:@"%@", @1] forKey:@"corp"];
 #endif
     

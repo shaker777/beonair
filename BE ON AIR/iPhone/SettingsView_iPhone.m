@@ -51,7 +51,7 @@
     removeStore = YES;
 #endif
     
-#ifdef SPEAKER
+#ifdef CORPORATE
     removeStore = YES;
 #endif
     

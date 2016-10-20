@@ -252,9 +252,9 @@
     fullStatus = YES;
 #endif
     
-#ifdef SPEAKER
+#ifdef CORPORATE
     fullStatus = YES;
-    return 3;
+    //return 3;
 #endif
 
     if (fullStatus == YES) {

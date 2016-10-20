@@ -166,7 +166,7 @@ NSString * const NotificationActionThreeIdent = @"ACTION_THREE";
     [[NSUserDefaults standardUserDefaults] synchronize];
 #endif
     
-#ifdef SPEAKER
+#ifdef CORPORATE
     [[NSUserDefaults standardUserDefaults] setBool:YES forKey:@"com.speakermate.beonair.fullversion"];
     [[NSUserDefaults standardUserDefaults] synchronize];
 #endif
