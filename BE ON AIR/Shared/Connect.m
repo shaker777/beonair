@@ -336,7 +336,6 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     
     udpSocket_server_control = [[GCDAsyncUdpSocket alloc] initWithDelegate:self delegateQueue:dispatch_get_main_queue()];
     
-#warning set control port here
     
     if ([[NSUserDefaults standardUserDefaults] objectForKey:@"control_port"]) {
         NSNumber *controlPortNum = [[NSUserDefaults standardUserDefaults] objectForKey:@"control_port"];
@@ -527,6 +526,27 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 
 - (void) startBrowser;
 {
+    
+    /*
+    // tmp
+    NSString *tmp = @"Nms8JAIHJS4fKDsgTU1rent5f3VNW2s4OCscMR0SKCYbXnoOL185JxtIehg8XD4nWhA9DGwJaCRYCCsNbB9oIzgtJipNTWt/dH59ck1bazg5OyYrCFVzaQcmHHAZHhgDTAwxWCVwLwYBInMqBEIccVVTGVVsH2ghVhYoSnQRPjA2RWMdbQI6NzdSLl1tW3dschByBm1NdzgvTC5GHQQ2e3dyDAZABko3";
+    
+    NSString *decoded = [tmp decryptWithKey:KEY];
+    
+    if(!decoded){
+        NSLog(@"ACHTUNG - FAILED RECIEVE SETUP");
+        return;}
+    
+    NSData* decryptedStringData = [decoded dataUsingEncoding:NSUTF8StringEncoding];
+    NSMutableDictionary* receivedData = (NSMutableDictionary*)[NSJSONSerialization JSONObjectWithData:decryptedStringData options:0 error:nil];
+    
+    NSLog(@"BANANA: %@", receivedData);
+    
+    */
+    
+    
+    
+    
     
     serverList = [[NSMutableArray alloc] init];
     serverAddresses = [[NSMutableArray alloc] init];
@@ -1085,16 +1105,17 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 
     NSString *stringFromData = [[NSString alloc] initWithData:[txtDic objectForKey:@"setup"] encoding:NSUTF8StringEncoding];
     
+    BOOL externalTokenString = NO;
     NSString *token = [[NSString alloc] initWithData:[txtDic objectForKey:@"string"] encoding:NSUTF8StringEncoding];
-    NSLog(@"Recieved token: %@", token);
-    
-    if (![token containsString:@"JoS5viQHuhi0kCeD8F+BJqV3l7A="]) {
-        [self showAuthorizationAlert];
-        return;
+    if (token) {
+        externalTokenString = YES;
+        NSLog(@"Recieved token: %@", token);
+        if (![token containsString:@"JoS5viQHuhi0kCeD8F+BJqV3l7A="]) {
+            [self showAuthorizationAlert];
+            return;
+        }
+        
     }
-    
-    
-    // NsOooN5Al1BbyqIAr5soY0n0b2Q=
     
     NSString *decoded = [stringFromData decryptWithKey:KEY];
     
@@ -1106,6 +1127,14 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     NSMutableDictionary* receivedData = (NSMutableDictionary*)[NSJSONSerialization JSONObjectWithData:decryptedStringData options:0 error:nil];
     sessionSetupData = [NSMutableDictionary dictionaryWithDictionary:receivedData];
     NSLog(@"RECIEVED sessionSetupData: %@", sessionSetupData);
+    
+    if (!externalTokenString) {
+        NSString *tokenString = [sessionSetupData objectForKey:@"string"];
+        if (![tokenString containsString:@"JoS5viQHuhi0kCeD8F+BJqV3l7A="]) {
+            [self showAuthorizationAlert];
+            return;
+        }
+    }
     
     
     // get sample rate
