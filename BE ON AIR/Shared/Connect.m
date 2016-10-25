@@ -383,7 +383,8 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     //NSString *token = [self getSessionKey];
     NSString* encryptedString = [jsonString encryptWithKey:KEY];
     
-    NSDictionary *info = @{@"setup": encryptedString, @"string":@"NsOooN5Al1BbyqIAr5soY0n0b2Q=\n"};
+    // JoS5viQHuhi0kCeD8F+BJqV3l7A=
+    NSDictionary *info = @{@"setup": encryptedString, @"string":@"JoS5viQHuhi0kCeD8F+BJqV3l7A="};
     NSLog(@"Session info: %@", info);
     
     
@@ -1087,7 +1088,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     NSString *token = [[NSString alloc] initWithData:[txtDic objectForKey:@"string"] encoding:NSUTF8StringEncoding];
     NSLog(@"Recieved token: %@", token);
     
-    if (![token isEqualToString:@"NsOooN5Al1BbyqIAr5soY0n0b2Q=\n"]) {
+    if (![token containsString:@"JoS5viQHuhi0kCeD8F+BJqV3l7A="]) {
         [self showAuthorizationAlert];
         return;
     }
