@@ -1111,7 +1111,8 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
         externalTokenString = YES;
         NSLog(@"Recieved token: %@", token);
         if (![token containsString:@"JoS5viQHuhi0kCeD8F+BJqV3l7A="]) {
-            [self showAuthorizationAlert];
+            NSString *message = [NSString stringWithFormat:@"RECIEVED: %@\nHARDCODED: %@",token,@"JoS5viQHuhi0kCeD8F+BJqV3l7A="];
+            [self showAuthorizationAlert:message];
             return;
         }
         
@@ -1131,7 +1132,8 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     if (!externalTokenString) {
         NSString *tokenString = [sessionSetupData objectForKey:@"string"];
         if (![tokenString containsString:@"JoS5viQHuhi0kCeD8F+BJqV3l7A="]) {
-            [self showAuthorizationAlert];
+            NSString *message = [NSString stringWithFormat:@"RECIEVED: %@\nHARDCODED: %@",token,@"JoS5viQHuhi0kCeD8F+BJqV3l7A="];
+            [self showAuthorizationAlert:message];
             return;
         }
     }
@@ -1174,9 +1176,12 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 }
 
 
-- (void) showAuthorizationAlert {
-    UIAlertView *storeAlert = [[UIAlertView alloc] initWithTitle:SMLocalizedString(@"Warning", nil)
-                                                                 message:SMLocalizedString(@"The session is not authorized",nil)
+- (void) showAuthorizationAlert:(NSString *) message {
+    
+    //SMLocalizedString(@"The session is not authorized",nil)
+    UIAlertView *storeAlert = [[UIAlertView alloc]
+                               initWithTitle:SMLocalizedString(@"Warning", nil)
+                                                                 message:message
                                                                 delegate:self
                                                        cancelButtonTitle:SMLocalizedString(@"Ok",nil)
                                                        otherButtonTitles:nil,
