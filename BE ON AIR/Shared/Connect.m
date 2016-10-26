@@ -290,7 +290,6 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     //OPEN UDP SOCKETS ============
     udpSocket_server_audio = [[GCDAsyncUdpSocket alloc] initWithDelegate:self delegateQueue:dispatch_get_main_queue()];
     
-#warning set audio port here
     
     if ([[NSUserDefaults standardUserDefaults] objectForKey:@"audio_port"]) {
         NSNumber *audioPortNum = [[NSUserDefaults standardUserDefaults] objectForKey:@"audio_port"];
@@ -382,8 +381,10 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     //NSString *token = [self getSessionKey];
     NSString* encryptedString = [jsonString encryptWithKey:KEY];
     
-    // JoS5viQHuhi0kCeD8F+BJqV3l7A=
-    NSDictionary *info = @{@"setup": encryptedString, @"string":@"JoS5viQHuhi0kCeD8F+BJqV3l7A="};
+    //NSDictionary *info = @{@"setup": encryptedString, @"string":@"JoS5viQHuhi0kCeD8F+BJqV3l7A="};
+    
+    NSDictionary *info = @{@"setup": encryptedString};
+    
     NSLog(@"Session info: %@", info);
     
     
@@ -1105,14 +1106,16 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 
     NSString *stringFromData = [[NSString alloc] initWithData:[txtDic objectForKey:@"setup"] encoding:NSUTF8StringEncoding];
     
+    
     BOOL externalTokenString = NO;
     NSString *token = [[NSString alloc] initWithData:[txtDic objectForKey:@"string"] encoding:NSUTF8StringEncoding];
-    if (token) {
+    if (token.length>0) {
+        // ANDROID
         externalTokenString = YES;
         NSLog(@"Recieved token: %@", token);
         if (![token containsString:@"JoS5viQHuhi0kCeD8F+BJqV3l7A="]) {
-            NSString *message = [NSString stringWithFormat:@"RECIEVED: %@\nHARDCODED: %@",token,@"JoS5viQHuhi0kCeD8F+BJqV3l7A="];
-            [self showAuthorizationAlert:message];
+            //NSString *message = [NSString stringWithFormat:@"RECIEVED: %@\nHARDCODED: %@",token,@"JoS5viQHuhi0kCeD8F+BJqV3l7A="];
+            [self showAuthorizationAlert:nil];
             return;
         }
         
@@ -1129,9 +1132,10 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     sessionSetupData = [NSMutableDictionary dictionaryWithDictionary:receivedData];
     NSLog(@"RECIEVED sessionSetupData: %@", sessionSetupData);
     
+    
     if (!externalTokenString) {
         NSString *tokenString = [sessionSetupData objectForKey:@"string"];
-        if (![tokenString containsString:@"JoS5viQHuhi0kCeD8F+BJqV3l7A="]) {
+        if (tokenString.length>0 && ![tokenString containsString:@"JoS5viQHuhi0kCeD8F+BJqV3l7A="]) {
             NSString *message = [NSString stringWithFormat:@"RECIEVED: %@\nHARDCODED: %@",token,@"JoS5viQHuhi0kCeD8F+BJqV3l7A="];
             [self showAuthorizationAlert:message];
             return;
@@ -1181,7 +1185,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     //SMLocalizedString(@"The session is not authorized",nil)
     UIAlertView *storeAlert = [[UIAlertView alloc]
                                initWithTitle:SMLocalizedString(@"Warning", nil)
-                                                                 message:message
+                                                                 message:@"Please, ask your speaker to download app from Google Play Store"
                                                                 delegate:self
                                                        cancelButtonTitle:SMLocalizedString(@"Ok",nil)
                                                        otherButtonTitles:nil,
