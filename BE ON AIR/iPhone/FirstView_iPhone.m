@@ -619,7 +619,7 @@
                 myBool = [[setupData objectForKey:@"protected"] boolValue];
                 [setupData setObject:[NSString stringWithFormat:@"%i", !myBool] forKey:@"protected"];
                 
-                NSLog(@"SET NEW VALUE FOR PROTECT: %@", [setupData objectForKey:@"protected"] );
+                //NSLog(@"SET NEW VALUE FOR PROTECT: %@", [setupData objectForKey:@"protected"] );
                 
                 NSMutableArray *insertIndexPaths = [[NSMutableArray alloc] init];
                 

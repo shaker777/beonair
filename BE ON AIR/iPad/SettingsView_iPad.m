@@ -75,7 +75,7 @@
 -(void) viewWillAppear:(BOOL)animated
 {
     [self.navigationController.navigationBar setBackgroundImage:nil forBarMetrics:UIBarMetricsDefault];
-    self.contentSizeForViewInPopover = CGSizeMake(320, 570);
+    self.preferredContentSize = CGSizeMake(320, 570);
     [self setupView];
     [super viewWillAppear: animated];
 }
