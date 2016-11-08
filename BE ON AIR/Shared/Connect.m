@@ -378,15 +378,10 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     
     NSString *jsonString = [[NSString alloc] initWithData:jsonData encoding:NSUTF8StringEncoding];
 
-    //NSString *token = [self getSessionKey];
     NSString* encryptedString = [jsonString encryptWithKey:KEY];
-    
-    //NSDictionary *info = @{@"setup": encryptedString, @"string":@"JoS5viQHuhi0kCeD8F+BJqV3l7A="};
-    
     NSDictionary *info = @{@"setup": encryptedString};
     
     NSLog(@"Session info: %@", info);
-    
     
     NSData *txtRecordData = [NSNetService dataFromTXTRecordDictionary:info];
     if (!txtRecordData) {
@@ -527,28 +522,6 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 
 - (void) startBrowser;
 {
-    
-    /*
-    // tmp
-    NSString *tmp = @"Nms8JAIHJS4fKDsgTU1rent5f3VNW2s4OCscMR0SKCYbXnoOL185JxtIehg8XD4nWhA9DGwJaCRYCCsNbB9oIzgtJipNTWt/dH59ck1bazg5OyYrCFVzaQcmHHAZHhgDTAwxWCVwLwYBInMqBEIccVVTGVVsH2ghVhYoSnQRPjA2RWMdbQI6NzdSLl1tW3dschByBm1NdzgvTC5GHQQ2e3dyDAZABko3";
-    
-    NSString *decoded = [tmp decryptWithKey:KEY];
-    
-    if(!decoded){
-        NSLog(@"ACHTUNG - FAILED RECIEVE SETUP");
-        return;}
-    
-    NSData* decryptedStringData = [decoded dataUsingEncoding:NSUTF8StringEncoding];
-    NSMutableDictionary* receivedData = (NSMutableDictionary*)[NSJSONSerialization JSONObjectWithData:decryptedStringData options:0 error:nil];
-    
-    NSLog(@"BANANA: %@", receivedData);
-    
-    */
-    
-    
-    
-    
-    
     serverList = [[NSMutableArray alloc] init];
     serverAddresses = [[NSMutableArray alloc] init];
     netServiceBrowser = [[NSNetServiceBrowser alloc] init];
@@ -1105,21 +1078,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     NSLog(@"Recieved session info: %@", txtDic);
 
     NSString *stringFromData = [[NSString alloc] initWithData:[txtDic objectForKey:@"setup"] encoding:NSUTF8StringEncoding];
-    
-    
-    BOOL externalTokenString = NO;
-    NSString *token = [[NSString alloc] initWithData:[txtDic objectForKey:@"string"] encoding:NSUTF8StringEncoding];
-    if (token.length>0) {
-        // ANDROID
-        externalTokenString = YES;
-        NSLog(@"Recieved token: %@", token);
-        if (![token containsString:@"JoS5viQHuhi0kCeD8F+BJqV3l7A="]) {
-            //NSString *message = [NSString stringWithFormat:@"RECIEVED: %@\nHARDCODED: %@",token,@"JoS5viQHuhi0kCeD8F+BJqV3l7A="];
-            [self showAuthorizationAlert:nil];
-            return;
-        }
-        
-    }
+
     
     NSString *decoded = [stringFromData decryptWithKey:KEY];
     
@@ -1132,12 +1091,12 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     sessionSetupData = [NSMutableDictionary dictionaryWithDictionary:receivedData];
     NSLog(@"RECIEVED sessionSetupData: %@", sessionSetupData);
     
+    // ANDROID  CHECK
+    NSString *tString = [sessionSetupData objectForKey:@"string"];
     
-    if (!externalTokenString) {
-        NSString *tokenString = [sessionSetupData objectForKey:@"string"];
-        if (tokenString.length>0 && ![tokenString containsString:@"JoS5viQHuhi0kCeD8F+BJqV3l7A="]) {
-            NSString *message = [NSString stringWithFormat:@"RECIEVED: %@\nHARDCODED: %@",token,@"JoS5viQHuhi0kCeD8F+BJqV3l7A="];
-            [self showAuthorizationAlert:message];
+    if (tString.length>0) {
+        if (![tString containsString:[@"ByYccDsgHg05KSJzJwIuB01+RRs/SThqVG9zDw==" decryptWithKey:KEY]]) {
+            [self showAuthorizationAlert:nil];
             return;
         }
     }
