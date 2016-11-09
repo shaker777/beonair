@@ -1070,10 +1070,12 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     [reconnectTimer invalidate];
     restoreConnection = NO;
     serverAddresses = [[sender addresses] mutableCopy];
-    //NSLog(@"Resolve Service: %@ with port: %@",sender.name, portStringValue);
+    
     
     NSData* data = sender.TXTRecordData;
     NSDictionary* txtDic = [NSNetService dictionaryFromTXTRecordData:data];
+    
+    NSLog(@"Resolve Service: %@ with txt: %@",sender.name, txtDic);
     
     NSLog(@"Recieved session info: %@", txtDic);
 
