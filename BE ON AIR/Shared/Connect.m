@@ -328,7 +328,12 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     
 #endif
     
+    NSNumber *mult = @1;
+    if ([[NSUserDefaults standardUserDefaults] objectForKey:@"mult"]) {
+        mult = [[NSUserDefaults standardUserDefaults] objectForKey:@"mult"];
+    }
     
+    [sessionSetupDataToSend setObject:[NSString stringWithFormat:@"%@",mult] forKey:@"mult"];
     
     
     [sessionSetupDataToSend setObject:[NSString stringWithFormat:@"%i",[udpSocket_server_audio localPort]] forKey:@"audio"];
@@ -455,7 +460,14 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     
     //printf("packetToSend size: %lu\n", (unsigned long)packetToSend.length);
     
-    [udpSocket_server_audio sendData:packetToSend toHost:kBroadcastHost port:[udpSocket_server_audio localPort] withTimeout:-1 tag:1];
+    NSNumber *mult = @1;
+    if ([[NSUserDefaults standardUserDefaults] objectForKey:@"mult"]) {
+        mult = [[NSUserDefaults standardUserDefaults] objectForKey:@"mult"];
+    }
+    
+    for (int i=0; i<mult.integerValue; i++) {
+        [udpSocket_server_audio sendData:packetToSend toHost:kBroadcastHost port:[udpSocket_server_audio localPort] withTimeout:-1 tag:1];
+    }
     
     //[udpSocket_server_audio sendData:packetToSend withTimeout:-1 tag:1];
 }
@@ -961,7 +973,13 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 - (void) recieveUdpAudioData:(NSData *) audioData
 {
     
-    //NSLog(@"recieveUdpAudioData: %li", audioData.length);
+    NSNumber *mult = @1;
+    if ([[NSUserDefaults standardUserDefaults] objectForKey:@"mult"]) {
+        mult = [[NSUserDefaults standardUserDefaults] objectForKey:@"mult"];
+    }
+    
+    
+    NSLog(@"recieveUdpAudioData: %li", audioData.length);
     
     // process header
     NSData *headerData = [audioData subdataWithRange:NSMakeRange(0, 12)];
