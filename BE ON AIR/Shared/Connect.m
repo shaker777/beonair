@@ -1002,31 +1002,30 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     //int value = CFSwapInt32BigToHost(*(int*)([packetNumberData bytes]));
 
     
-    printf("packet: %i\n", packetNumber);
+    //printf("packet: %i\n", packetNumber);
     
-    if (packetNumber != self.recievedPackets) {
+    if (packetNumber != self.recievedPackets && packetNumber>self.recievedPackets) {
+        self.recievedPackets = packetNumber;
         return YES;
     }
     
-    
-    if (!(packetNumber == self.recievedPackets+1)) {
-        NSLog(@"LOST PACKET Arter: %i\n",self.recievedPackets);
-    }
     self.recievedPackets = packetNumber;
+    return NO;
     
-
+    //if (!(packetNumber == self.recievedPackets+1)) {
+    //    NSLog(@"LOST PACKET Arter: %i\n",self.recievedPackets);}
     //NSData *timestampData = [headerData subdataWithRange:NSMakeRange(4, 8)];
     
-    NSMutableData *aData = [NSMutableData dataWithData:headerData];
-    [aData replaceBytesInRange:NSMakeRange(0, 4) withBytes:NULL length:0];
+//    NSMutableData *aData = [NSMutableData dataWithData:headerData];
+//    [aData replaceBytesInRange:NSMakeRange(0, 4) withBytes:NULL length:0];
+//    
+//    double packetTimestamp;
+//    [aData getBytes:&packetTimestamp length:sizeof(packetTimestamp)];
+//    
     
-    double packetTimestamp;
-    [aData getBytes:&packetTimestamp length:sizeof(packetTimestamp)];
     
     
-    
-    
-    return NO;
+   
     
     //NSDate *date = [NSDate dateWithTimeIntervalSince1970:packetTimestamp/1000];
     //NSLog(@"packetsData = %i timestampData = %@\n", packetNumber,date);
