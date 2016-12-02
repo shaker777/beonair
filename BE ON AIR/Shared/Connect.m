@@ -327,14 +327,14 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
         NSLog(@"Error beginReceiving: %@", err);}
     
 #endif
-    
+    /*
     NSNumber *mult = @1;
     if ([[NSUserDefaults standardUserDefaults] objectForKey:@"mult"]) {
         mult = [[NSUserDefaults standardUserDefaults] objectForKey:@"mult"];
     }
     
     [sessionSetupDataToSend setObject:[NSString stringWithFormat:@"%@",mult] forKey:@"mult"];
-    
+    */
     
     [sessionSetupDataToSend setObject:[NSString stringWithFormat:@"%i",[udpSocket_server_audio localPort]] forKey:@"audio"];
     
