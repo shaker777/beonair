@@ -972,45 +972,43 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 // for client
 - (void) recieveUdpAudioData:(NSData *) audioData
 {
-    
-    NSNumber *mult = @1;
-    if ([[NSUserDefaults standardUserDefaults] objectForKey:@"mult"]) {
-        mult = [[NSUserDefaults standardUserDefaults] objectForKey:@"mult"];
+    if ([_mode isEqualToString:@"SPEAK"]) {
+        return;
     }
     
+//    NSNumber *mult = @2;
+//    if ([[NSUserDefaults standardUserDefaults] objectForKey:@"mult"]) {
+//        mult = [[NSUserDefaults standardUserDefaults] objectForKey:@"mult"];}
     
-    NSLog(@"recieveUdpAudioData: %li", audioData.length);
+    //NSLog(@"recieveUdpAudioData: %li", audioData.length);
     
     // process header
     NSData *headerData = [audioData subdataWithRange:NSMakeRange(0, 12)];
-    [self processPacketHeader:headerData];
-    
-    //Removing from the beginning
-    NSMutableData *aData = [NSMutableData dataWithData:audioData];
-    [aData replaceBytesInRange:NSMakeRange(0, 12) withBytes:NULL length:0];
-    
-    
-    //NSLog(@"DATA RECIEVED: %lu\n", (unsigned long)aData.length);
-    if ([_mode isEqualToString:@"SPEAK"]) {
-        // //NSLog(@"Audio recieved!");
-    }
-    else {
+    BOOL res = [self processPacketHeader:headerData];
+    if (res) {
+        //Removing from the beginning
+        NSMutableData *aData = [NSMutableData dataWithData:audioData];
+        [aData replaceBytesInRange:NSMakeRange(0, 12) withBytes:NULL length:0];
+        
+        //NSLog(@"DATA RECIEVED: %lu\n", (unsigned long)aData.length);
         [connectionDelegate recieveUdpAudioData:aData];
     }
-    
-//#ifdef TESTER
-//    [connectionDelegate recieveUdpAudioData:aData];
-//#endif
 }
 
--(void) processPacketHeader:(NSData *) headerData {
+-(BOOL) processPacketHeader:(NSData *) headerData {
     NSData *packetNumberData = [headerData subdataWithRange:NSMakeRange(0, 4)];
     int packetNumber;
     [packetNumberData getBytes:&packetNumber length:sizeof(packetNumber)];
     //int value = CFSwapInt32BigToHost(*(int*)([packetNumberData bytes]));
 
     
-    //printf("packet: %i\n", packetNumber);
+    printf("packet: %i\n", packetNumber);
+    
+    if (packetNumber != self.recievedPackets) {
+        return YES;
+    }
+    
+    
     if (!(packetNumber == self.recievedPackets+1)) {
         NSLog(@"LOST PACKET Arter: %i\n",self.recievedPackets);
     }
@@ -1024,6 +1022,11 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     
     double packetTimestamp;
     [aData getBytes:&packetTimestamp length:sizeof(packetTimestamp)];
+    
+    
+    
+    
+    return NO;
     
     //NSDate *date = [NSDate dateWithTimeIntervalSince1970:packetTimestamp/1000];
     //NSLog(@"packetsData = %i timestampData = %@\n", packetNumber,date);

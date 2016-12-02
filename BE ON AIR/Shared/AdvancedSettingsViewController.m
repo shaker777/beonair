@@ -65,6 +65,7 @@
     [[NSUserDefaults standardUserDefaults] removeObjectForKey:@"sampleRate"];
     [[NSUserDefaults standardUserDefaults] removeObjectForKey:@"control_port"];
     [[NSUserDefaults standardUserDefaults] removeObjectForKey:@"audio_port"];
+    [[NSUserDefaults standardUserDefaults] removeObjectForKey:@"mult"];
     [[NSUserDefaults standardUserDefaults] synchronize];
     [self.tableView reloadData];
 }
@@ -96,7 +97,7 @@
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView
 {
-    return 4;
+    return 5;
 }
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
@@ -117,6 +118,9 @@
     
     else if (section == 3) {
         return @"Override automatic setting for multicast and control ports. Port numbers should be different from ports on another devices with interpreter or speaker running.";}
+    
+    else if (section == 4) {
+        return @"Number of packets";}
     
     return @"Audio quality";
 }
@@ -201,6 +205,23 @@
             return cell;
         }
     }
+    
+    else if (indexPath.section == 4) {
+        NSArray *itemArray = [NSArray arrayWithObjects: @"1", @"2", @"3", nil];
+        UISegmentedControl *segmentedControl = [[UISegmentedControl alloc] initWithItems:itemArray];
+        segmentedControl.frame = CGRectMake(5, 5, 280, 30);
+        [segmentedControl addTarget:self action:@selector(MySegmentControlAction:) forControlEvents: UIControlEventValueChanged];
+        
+        segmentedControl.selectedSegmentIndex = 0;
+        if ([[NSUserDefaults standardUserDefaults] objectForKey:@"mult"]) {
+            NSNumber *mult = [[NSUserDefaults standardUserDefaults] objectForKey:@"mult"];
+            segmentedControl.selectedSegmentIndex = mult.integerValue-1;
+        }
+        //[cell.contentView addSubview:segmentedControl];
+        cell.accessoryView = segmentedControl;
+        cell.textLabel.text = nil;
+        return cell;
+    }
 
     
     UISwitch *mySwitch = [[UISwitch alloc] init];
@@ -277,6 +298,20 @@
     [currentTextField resignFirstResponder];
     return YES;
 }
+
+
+- (void)MySegmentControlAction:(UISegmentedControl *)segment
+{
+    NSNumber *numPackets = @(segment.selectedSegmentIndex+1);
+    [[NSUserDefaults standardUserDefaults] setObject:numPackets forKey:@"mult"];
+    [[NSUserDefaults standardUserDefaults] synchronize];
+    [self.tableView reloadData];
+    
+}
+
+//if ([[NSUserDefaults standardUserDefaults] objectForKey:@"mult"]) {
+ //   mult = [[NSUserDefaults standardUserDefaults] objectForKey:@"mult"];
+//}
 
 
 @end
