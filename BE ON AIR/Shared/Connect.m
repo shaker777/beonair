@@ -252,12 +252,6 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 - (void) startServer
 {
     
-#ifdef TESTER
-    [[NSUserDefaults standardUserDefaults] setObject:[NSDate date] forKey:@"sessionStart"];
-    [[NSUserDefaults standardUserDefaults] synchronize];
-    NSLog(@"TESTER VERSION - Start session at %@, need check timer!", [[NSUserDefaults standardUserDefaults] objectForKey:@"sessionStart"]);
-#endif
-    
     self.sendedPackets = 0;
     
     UIApplication* app = [UIApplication sharedApplication];
@@ -293,48 +287,12 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     
     if ([[NSUserDefaults standardUserDefaults] objectForKey:@"audio_port"]) {
         NSNumber *audioPortNum = [[NSUserDefaults standardUserDefaults] objectForKey:@"audio_port"];
-        //NSLog(@"BANANANANANA: %li", audioPortNum.integerValue);
         [udpSocket_server_audio bindToPort:audioPortNum.integerValue error:&err];}
     else {
         [udpSocket_server_audio bindToPort:0 error:&err];
     }
     [udpSocket_server_audio enableBroadcast:YES error:&err];
     
-#ifdef TESTER
-    self.recievedPackets = 0;
-    //if(![udpSocket_server_audio connectToHost:kBroadcastHost onPort:0 error:&err]){
-    ///    NSLog(@"Error connectToHost: %@", err);}
-    
-   // NSLog(@"AUDIO PORT: %i", [udpSocket_server_audio localPort]);
-    
-    // Audio port
-//    if(![udpSocket_server_audio joinMulticastGroup:kBroadcastHost error:&err]){
-//        NSLog(@"Error connecting to multicast group: %@", err);}
-//    if (![udpSocket_server_audio beginReceiving:&err]){
-//        NSLog(@"Error beginReceiving: %@", err);}
-    
-    udpSocket_client_audio = [[GCDAsyncUdpSocket alloc] initWithDelegate:self delegateQueue:dispatch_get_main_queue()];
-    
-    if (![udpSocket_client_audio bindToPort:[udpSocket_server_audio localPort] error:&err])
-    {NSLog(@"Error binding to port: %@", err);}
-    
-//    if(![udpSocket_client_audio connectToHost:kBroadcastHost onPort:[udpSocket_server_audio localPort] error:&err]){
-//        NSLog(@"Error connectToHost: %@", err);}
-    
-    if(![udpSocket_client_audio joinMulticastGroup:kBroadcastHost error:&err]){
-        NSLog(@"Error connecting to multicast group: %@", err);}
-    if (![udpSocket_client_audio beginReceiving:&err]){
-        NSLog(@"Error beginReceiving: %@", err);}
-    
-#endif
-    /*
-    NSNumber *mult = @1;
-    if ([[NSUserDefaults standardUserDefaults] objectForKey:@"mult"]) {
-        mult = [[NSUserDefaults standardUserDefaults] objectForKey:@"mult"];
-    }
-    
-    [sessionSetupDataToSend setObject:[NSString stringWithFormat:@"%@",mult] forKey:@"mult"];
-    */
     
     [sessionSetupDataToSend setObject:[NSString stringWithFormat:@"%i",[udpSocket_server_audio localPort]] forKey:@"audio"];
     
