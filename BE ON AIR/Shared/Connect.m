@@ -329,6 +329,11 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     [netService scheduleInRunLoop:[NSRunLoop currentRunLoop] forMode:NSRunLoopCommonModes];
     [netService setDelegate:self];
     
+    
+    // Remove android key if present
+    if ([sessionSetupDataToSend objectForKey:@"string"]){
+        [sessionSetupDataToSend removeObjectForKey:@"string"];}
+    
     NSLog(@"sessionSetupData: %@", sessionSetupDataToSend);
     
     NSError *error;
