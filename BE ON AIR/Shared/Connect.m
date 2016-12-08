@@ -318,6 +318,11 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     [sessionSetupDataToSend removeObjectForKey:@"localRecording"];
     [sessionSetupDataToSend removeObjectForKey:@"streamName"];
     
+    // Remove android key if present
+    //if ([sessionSetupDataToSend objectForKey:@"string"]){
+        [sessionSetupDataToSend removeObjectForKey:@"string"];
+    //}
+    
     if ([_mode isEqualToString:@"SPEAK"]) {
         [sessionSetupData setObject:[NSString stringWithFormat:@"%i",[udpSocket_server_control localPort]] forKey:@"control"];}
 
@@ -330,11 +335,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     [netService setDelegate:self];
     
     
-    // Remove android key if present
-    if ([sessionSetupDataToSend objectForKey:@"string"]){
-        [sessionSetupDataToSend removeObjectForKey:@"string"];}
-    
-    //NSLog(@"sessionSetupData: %@", sessionSetupDataToSend);
+    NSLog(@"sessionSetupData: %@", sessionSetupDataToSend);
     
     NSError *error;
     NSData *jsonData = [NSJSONSerialization dataWithJSONObject:sessionSetupDataToSend
