@@ -335,7 +335,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     [netService setDelegate:self];
     
     
-    NSLog(@"sessionSetupData: %@", sessionSetupDataToSend);
+    //NSLog(@"sessionSetupData: %@", sessionSetupDataToSend);
     
     NSError *error;
     NSData *jsonData = [NSJSONSerialization dataWithJSONObject:sessionSetupDataToSend
@@ -1101,9 +1101,36 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     //NSLog(@"Set Sample rate from Speaker: %@", [[NSUserDefaults standardUserDefaults] objectForKey:@"sampleRate"]);
     
     
+    
+    /*
+    
+    if ([_mode isEqualToString:@"TRANSLATE"]) {
+        BOOL allowRec = sessionSetupData[@"allowRec"];
+        [sessionSetupData setObject:[NSString stringWithFormat:@"%@", @(allowRec)] forKey:@"allowRec"];
+        
+        BOOL corp = sessionSetupData[@"corp"];
+        [sessionSetupData setObject:[NSString stringWithFormat:@"%@", @(corp)] forKey:@"corp"];
+        
+        id protected = sessionSetupData[@"protected"];
+        
+        NSLog(@"PROTECTED: %@, %@", sessionSetupData[@"protected"], protected);
+        
+        [sessionSetupData setObject:[NSString stringWithFormat:@"%@", @(protected)] forKey:@"protected"];
+        
+        BOOL sStream = sessionSetupData[@"subStream"];
+        [sessionSetupData setObject:[NSString stringWithFormat:@"%@", @(sStream)] forKey:@"subStream"];
+        
+    }
+    
+    */
+    
+    
+    
     NSString *audioPortStringValue = [sessionSetupData objectForKey:@"audio"];
     NSString *controlPortStringValue = [sessionSetupData objectForKey:@"control"];
     [self openUDPwithAudioPort:audioPortStringValue withControlPort:controlPortStringValue];
+    
+
     
     
     
