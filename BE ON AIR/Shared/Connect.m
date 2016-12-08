@@ -334,7 +334,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     if ([sessionSetupDataToSend objectForKey:@"string"]){
         [sessionSetupDataToSend removeObjectForKey:@"string"];}
     
-    NSLog(@"sessionSetupData: %@", sessionSetupDataToSend);
+    //NSLog(@"sessionSetupData: %@", sessionSetupDataToSend);
     
     NSError *error;
     NSData *jsonData = [NSJSONSerialization dataWithJSONObject:sessionSetupDataToSend
@@ -349,7 +349,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     NSString* encryptedString = [jsonString encryptWithKey:KEY];
     NSDictionary *info = @{@"setup": encryptedString};
     
-    NSLog(@"Session info: %@", info);
+    //NSLog(@"Session info: %@", info);
     
     NSData *txtRecordData = [NSNetService dataFromTXTRecordDictionary:info];
     if (!txtRecordData) {
@@ -422,7 +422,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     NSData *packetToSend = [self packetWithAudioData:audioData];
     
     //printf("packetToSend size: %lu\n", (unsigned long)packetToSend.length);
-    
+    /*
     NSNumber *mult = @1;
     if ([[NSUserDefaults standardUserDefaults] objectForKey:@"mult"]) {
         mult = [[NSUserDefaults standardUserDefaults] objectForKey:@"mult"];
@@ -431,6 +431,10 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     for (int i=0; i<mult.integerValue; i++) {
         [udpSocket_server_audio sendData:packetToSend toHost:kBroadcastHost port:[udpSocket_server_audio localPort] withTimeout:-1 tag:1];
     }
+    */
+    
+    [udpSocket_server_audio sendData:packetToSend toHost:kBroadcastHost port:[udpSocket_server_audio localPort] withTimeout:-1 tag:1];
+    
     
     //[udpSocket_server_audio sendData:packetToSend withTimeout:-1 tag:1];
 }
@@ -1058,9 +1062,8 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     NSData* data = sender.TXTRecordData;
     NSDictionary* txtDic = [NSNetService dictionaryFromTXTRecordData:data];
     
-    NSLog(@"Resolve Service: %@ with txt: %@",sender.name, txtDic);
-    
-    NSLog(@"Recieved session info: %@", txtDic);
+    //NSLog(@"Resolve Service: %@ with txt: %@",sender.name, txtDic);
+    //NSLog(@"Recieved session info: %@", txtDic);
 
     NSString *stringFromData = [[NSString alloc] initWithData:[txtDic objectForKey:@"setup"] encoding:NSUTF8StringEncoding];
 
@@ -1074,7 +1077,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     NSData* decryptedStringData = [decoded dataUsingEncoding:NSUTF8StringEncoding];
     NSMutableDictionary* receivedData = (NSMutableDictionary*)[NSJSONSerialization JSONObjectWithData:decryptedStringData options:0 error:nil];
     sessionSetupData = [NSMutableDictionary dictionaryWithDictionary:receivedData];
-    NSLog(@"RECIEVED sessionSetupData: %@", sessionSetupData);
+    //NSLog(@"RECIEVED sessionSetupData: %@", sessionSetupData);
     
     // ANDROID  CHECK
     NSString *tString = [sessionSetupData objectForKey:@"string"];
@@ -1094,7 +1097,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     [[NSUserDefaults standardUserDefaults] setObject:sampleRateNum forKey:@"sampleRate"];
     [[NSUserDefaults standardUserDefaults] synchronize];
     
-    NSLog(@"Set Sample rate from Speaker: %@", [[NSUserDefaults standardUserDefaults] objectForKey:@"sampleRate"]);
+    //NSLog(@"Set Sample rate from Speaker: %@", [[NSUserDefaults standardUserDefaults] objectForKey:@"sampleRate"]);
     
     
     NSString *audioPortStringValue = [sessionSetupData objectForKey:@"audio"];
