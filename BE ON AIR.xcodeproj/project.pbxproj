@@ -346,9 +346,7 @@
 		9531FA4D17DEF3CD00941A5B /* VoteResultView_iPhone.m in Sources */ = {isa = PBXBuildFile; fileRef = 958A58FA17C1EA3600B71456 /* VoteResultView_iPhone.m */; };
 		9531FA4E17DEF3CD00941A5B /* VoteView_iPhone.m in Sources */ = {isa = PBXBuildFile; fileRef = 958A58FD17C1EA3600B71456 /* VoteView_iPhone.m */; };
 		9531FA4F17DEF3CD00941A5B /* VerificationController.m in Sources */ = {isa = PBXBuildFile; fileRef = 95BE822017C727940092A06A /* VerificationController.m */; };
-		9531FA5217DEF3CD00941A5B /* iAd.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 954ABFFB17DD8DEA004074F4 /* iAd.framework */; };
 		9531FA5417DEF3CD00941A5B /* libsqlite3.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 952EB218178DFFAD00FBA3D6 /* libsqlite3.dylib */; settings = {ATTRIBUTES = (Weak, ); }; };
-		9531FA5517DEF3CD00941A5B /* AdSupport.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 952EB216178DFF6300FBA3D6 /* AdSupport.framework */; settings = {ATTRIBUTES = (Weak, ); }; };
 		9531FA5717DEF3CD00941A5B /* Accounts.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 952EB210178DF3E800FBA3D6 /* Accounts.framework */; settings = {ATTRIBUTES = (Weak, ); }; };
 		9531FA5817DEF3CD00941A5B /* Social.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 952EB20E178DF3DA00FBA3D6 /* Social.framework */; settings = {ATTRIBUTES = (Weak, ); }; };
 		9531FA5917DEF3CD00941A5B /* MessageUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 95A4AB4F1710C9BD00BB8583 /* MessageUI.framework */; };
@@ -830,7 +828,6 @@
 		95C969301CF8977600288ACB /* FacebookSDK.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 95C9692D1CF8977600288ACB /* FacebookSDK.framework */; };
 		95C969311CF8977600288ACB /* FacebookSDK.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 95C9692D1CF8977600288ACB /* FacebookSDK.framework */; };
 		95C969321CF8977600288ACB /* FacebookSDK.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 95C9692D1CF8977600288ACB /* FacebookSDK.framework */; };
-		95C969341CF897D300288ACB /* GoogleMobileAds.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 95C969331CF897D300288ACB /* GoogleMobileAds.framework */; };
 		95DBC09515B17E870032AF06 /* SystemConfiguration.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 95DBC09415B17E870032AF06 /* SystemConfiguration.framework */; };
 		95DF16EC15F6592700668D6B /* CoreMIDI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 95DF16EB15F6592700668D6B /* CoreMIDI.framework */; };
 		95E7C81A17EB0F2A0018D9A8 /* navbar_7.png in Resources */ = {isa = PBXBuildFile; fileRef = 95E7C81817EB0F2A0018D9A8 /* navbar_7.png */; };
@@ -1785,14 +1782,11 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				95C969341CF897D300288ACB /* GoogleMobileAds.framework in Frameworks */,
 				9528C1D21B5BA73F0072C898 /* CoreMedia.framework in Frameworks */,
 				9528C1CD1B5B80BD0072C898 /* EventKitUI.framework in Frameworks */,
 				957734961A14B6D900521E22 /* CoreTelephony.framework in Frameworks */,
 				957734951A14B6D100521E22 /* EventKit.framework in Frameworks */,
-				9531FA5217DEF3CD00941A5B /* iAd.framework in Frameworks */,
 				9531FA5417DEF3CD00941A5B /* libsqlite3.dylib in Frameworks */,
-				9531FA5517DEF3CD00941A5B /* AdSupport.framework in Frameworks */,
 				9531FA5717DEF3CD00941A5B /* Accounts.framework in Frameworks */,
 				9531FA5817DEF3CD00941A5B /* Social.framework in Frameworks */,
 				9531FA5917DEF3CD00941A5B /* MessageUI.framework in Frameworks */,
