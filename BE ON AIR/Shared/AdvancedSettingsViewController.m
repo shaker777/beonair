@@ -66,6 +66,7 @@
     [[NSUserDefaults standardUserDefaults] removeObjectForKey:@"control_port"];
     [[NSUserDefaults standardUserDefaults] removeObjectForKey:@"audio_port"];
     [[NSUserDefaults standardUserDefaults] removeObjectForKey:@"mult"];
+    [[NSUserDefaults standardUserDefaults] setObject:@"224.0.0.251" forKey:@"broadcastHost"];
     [[NSUserDefaults standardUserDefaults] synchronize];
     [self.tableView reloadData];
 }
@@ -97,7 +98,7 @@
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView
 {
-    return 4;
+    return 5;
 }
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
@@ -116,13 +117,17 @@
     else if (section == 1) {
         return @"Increase buffer size in case of weak wifi network to avoid audio glitches. Warning - increasing buffer will increase audio latency. For Listening only.";}
     
+    else if (section == 2) {
+        return @"Audio quality";
+    }
+    
     else if (section == 3) {
         return @"Override automatic setting for multicast and control ports. Port numbers should be different from ports on another devices with interpreter or speaker running.";}
     
-    else if (section == 4) {
-        return @"Number of packets";}
+    //else if (section == 4) {
+    //    return @"Number of packets";}
     
-    return @"Audio quality";
+    return @"Broadcast address. Default 224.0.0.251";
 }
         
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
@@ -207,19 +212,21 @@
     }
     
     else if (indexPath.section == 4) {
-        NSArray *itemArray = [NSArray arrayWithObjects: @"1", @"2", @"3", nil];
-        UISegmentedControl *segmentedControl = [[UISegmentedControl alloc] initWithItems:itemArray];
-        segmentedControl.frame = CGRectMake(5, 5, 280, 30);
-        [segmentedControl addTarget:self action:@selector(MySegmentControlAction:) forControlEvents: UIControlEventValueChanged];
         
-        segmentedControl.selectedSegmentIndex = 0;
-        if ([[NSUserDefaults standardUserDefaults] objectForKey:@"mult"]) {
-            NSNumber *mult = [[NSUserDefaults standardUserDefaults] objectForKey:@"mult"];
-            segmentedControl.selectedSegmentIndex = mult.integerValue-1;
-        }
-        //[cell.contentView addSubview:segmentedControl];
-        cell.accessoryView = segmentedControl;
+        UITextField *txtField = [[UITextField alloc] initWithFrame:CGRectMake(0, 0, 280, 30)];
+        txtField.tag = 3;
+        txtField.textAlignment = NSTextAlignmentCenter;
+        txtField.clearButtonMode = UITextFieldViewModeWhileEditing;
+        txtField.borderStyle = UITextBorderStyleRoundedRect;
+        //txtField.keyboardType = UIKeyboardTypeNumberPad;
+        txtField.delegate = self;
         cell.textLabel.text = nil;
+        if ([[NSUserDefaults standardUserDefaults] objectForKey:@"broadcastHost"]) {
+            NSString *broadcastHost = [[NSUserDefaults standardUserDefaults] objectForKey:@"broadcastHost"];
+            txtField.text = broadcastHost;}
+        cell.accessoryView  = txtField;
+        
+        
         return cell;
     }
 
@@ -287,6 +294,12 @@
         if (textField.text.length == 0) {
             [[NSUserDefaults standardUserDefaults] removeObjectForKey:@"audio_port"];
         }
+    }
+    
+    else if (textField.tag == 3) {
+        NSLog(@"broadcast host: %@", textField.text);
+        [[NSUserDefaults standardUserDefaults] setObject:textField.text forKey:@"broadcastHost"];
+        
     }
     
     [[NSUserDefaults standardUserDefaults] synchronize];

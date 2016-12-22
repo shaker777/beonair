@@ -26,7 +26,8 @@
 #endif
 
 
-#define kBroadcastHost @"224.0.0.251"
+//#define kBroadcastHost @"224.0.0.251"
+#define kBroadcastHost [[NSUserDefaults standardUserDefaults] objectForKey:@"broadcastHost"]
 
 
 #warning Check for the correct KEY
@@ -234,7 +235,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
         }
         freeifaddrs(addrs);
     }
-    //NSLog(@"localIP: %@",address);
+    NSLog(@"localIP: %@",address);
     self.localIP = address;
     return self.localIP;
 }
@@ -308,8 +309,13 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     }
     [udpSocket_server_control enableBroadcast:YES error:&err];
     if(![udpSocket_server_control joinMulticastGroup:kBroadcastHost error:&err]){
-        NSLog(@"Error connecting to multicast group: %@", err);return;}
-    if (![udpSocket_server_control beginReceiving:&err]){return;}
+        NSLog(@"Error connecting to multicast group: %@", err);
+        //return;
+    }
+    if (![udpSocket_server_control beginReceiving:&err]){
+        NSLog(@"Error beginReceiving: %@", err);
+        //return;
+    }
     
     
     if ([_mode isEqualToString:@"SPEAK"]) {
@@ -555,11 +561,18 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     // Audio port
     udpSocket_client_audio = [[GCDAsyncUdpSocket alloc] initWithDelegate:self delegateQueue:dispatch_get_main_queue()];
     
-    if (![udpSocket_client_audio bindToPort:[audioPort integerValue] error:&error])
-    {NSLog(@"Error binding to port: %@", error);return;}
+    if (![udpSocket_client_audio bindToPort:[audioPort integerValue] error:&error]){
+        NSLog(@"Error binding to port: %@", error);
+        return;
+    }
     if(![udpSocket_client_audio joinMulticastGroup:kBroadcastHost error:&error]){
-        NSLog(@"Error connecting to multicast group: %@", error);return;}
-    if (![udpSocket_client_audio beginReceiving:&error]){return;}
+        NSLog(@"Error connecting to multicast group: %@", error);
+        //return;
+    }
+    if (![udpSocket_client_audio beginReceiving:&error]){
+        NSLog(@"Error beginReceiving: %@", error);
+        return;
+    }
     
     // Control port
     udpSocket_client_control = [[GCDAsyncUdpSocket alloc] initWithDelegate:self delegateQueue:dispatch_get_main_queue()];
@@ -624,15 +637,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 
 - (void) closeByUser
 {
-#ifdef TESTER
-    if ([_mode isEqualToString:@"SPEAK"] || [_mode isEqualToString:@"TRANSLATE"]) {
-        [[NSUserDefaults standardUserDefaults] setObject:[NSDate date] forKey:@"sessionStop"];
-        [[NSUserDefaults standardUserDefaults] removeObjectForKey:@"sessionStart"];
-        [[NSUserDefaults standardUserDefaults] synchronize];
-    //NSLog(@"TESTER VERSION - Stop session at %@, need check timer!", [[NSUserDefaults standardUserDefaults] objectForKey:@"sessionStop"]);
-    }
-#endif
-    
+
     
     if ([_mode isEqualToString:@"LISTEN"] || [_mode isEqualToString:@"TRANSLATE"]) {
         [self sendMessage:[self pingMessage:@"bye"]];
@@ -1177,14 +1182,11 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 withFilterContext:(id)filterContext
 {
     //NSLog(@"udpSocket didReceiveData from HOST: %@, PORT: %i", [GCDAsyncUdpSocket hostFromAddress:address], [GCDAsyncUdpSocket portFromAddress:address]);
-#ifdef TESTER
-    
-#else
+
     //Self data
     if ([[GCDAsyncUdpSocket hostFromAddress:address] isEqualToString:[self localWiFiIPAddress]]) {
         return;}
-    
-#endif
+
     
     // Audio data
     if (sock == udpSocket_server_audio || sock == udpSocket_client_audio) {

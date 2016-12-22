@@ -107,6 +107,9 @@
 - (void) sendUdpAudioData:(NSData *) audioData;
 - (void) recieveUdpAudioData:(NSData *) audioData;
 
+
+- (NSString *) localWiFiIPAddress;
+
 //- (void) sendUdpControlData;
 
 

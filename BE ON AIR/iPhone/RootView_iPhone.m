@@ -38,6 +38,10 @@
     
     self.navigationItem.title = @"BeONAIR";
     
+#ifdef TESTER
+    self.navigationItem.title = @"SpeakEasy";
+#endif
+    
     UIBarButtonItem *settingsButtonItem = [[UIBarButtonItem alloc]initWithImage:[UIImage imageNamed:@"bar-button-settings.png"]
         style:UIBarButtonItemStylePlain target:self action:@selector(settings)];
     self.navigationItem.rightBarButtonItem = settingsButtonItem;
@@ -267,6 +271,10 @@
 #ifdef LISTENER
     count =  2;
 #endif 
+    
+#ifdef TESTER
+    count =  2;
+#endif
     
     return count;
 

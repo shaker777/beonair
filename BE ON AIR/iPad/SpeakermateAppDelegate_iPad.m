@@ -151,6 +151,12 @@ NSString * const NotificationActionThreeIdent = @"ACTION_THREE";
     
     [BeonairIAPHelper sharedInstance];
     
+    
+    if (![[NSUserDefaults standardUserDefaults] objectForKey:@"broadcastHost"]) {
+        [[NSUserDefaults standardUserDefaults] setObject:@"224.0.0.251" forKey:@"broadcastHost"];
+        [[NSUserDefaults standardUserDefaults] synchronize];
+    }
+    
 #ifdef TESTER
     //NSLog(@"It's Chinese version");
     [[NSUserDefaults standardUserDefaults] setBool:YES forKey:@"com.speakermate.beonair.fullversion"];
