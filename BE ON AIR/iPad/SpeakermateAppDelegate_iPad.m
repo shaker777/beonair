@@ -153,7 +153,7 @@ NSString * const NotificationActionThreeIdent = @"ACTION_THREE";
     
     
     if (![[NSUserDefaults standardUserDefaults] objectForKey:@"broadcastHost"]) {
-        [[NSUserDefaults standardUserDefaults] setObject:@"224.0.0.251" forKey:@"broadcastHost"];
+        [[NSUserDefaults standardUserDefaults] setObject:@"228.227.226.225" forKey:@"broadcastHost"];
         [[NSUserDefaults standardUserDefaults] synchronize];
     }
     

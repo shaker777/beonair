@@ -26,8 +26,8 @@
 #endif
 
 
-//#define kBroadcastHost @"224.0.0.251"
-#define kBroadcastHost [[NSUserDefaults standardUserDefaults] objectForKey:@"broadcastHost"]
+#define kBroadcastHost @"228.227.226.225"
+//#define kBroadcastHost [[NSUserDefaults standardUserDefaults] objectForKey:@"broadcastHost"]
 
 
 #warning Check for the correct KEY
