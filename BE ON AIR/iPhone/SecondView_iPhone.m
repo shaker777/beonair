@@ -358,6 +358,16 @@
     [[UIApplication sharedApplication] beginReceivingRemoteControlEvents];
     [self becomeFirstResponder];
     
+    
+#warning HERE NEW ALERT START
+    if ([mode isEqualToString:@"SPEAK"]) {
+        [self showUpdateMessageAlert];
+    }
+    
+}
+
+-(void) showUpdateMessageAlert {
+    
 }
 
 -(void) positionButtons {
