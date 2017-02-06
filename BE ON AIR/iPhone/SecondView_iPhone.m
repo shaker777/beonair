@@ -359,16 +359,27 @@
     [self becomeFirstResponder];
     
     
-#warning HERE NEW ALERT START
     if ([mode isEqualToString:@"SPEAK"]) {
-        [self showUpdateMessageAlert];
+        BOOL show = [[NSUserDefaults standardUserDefaults] boolForKey:@"dontShowUpdateAlert"];
+        if (!show) {
+            [self showUpdateMessageAlert];}
     }
     
 }
 
 -(void) showUpdateMessageAlert {
-    
+    UIAlertView *myAlert = [[UIAlertView alloc] initWithTitle:@"Attention!"
+                                                                 message:@"Please ask your listeners to update the application"
+                                                                delegate:self
+                                                       cancelButtonTitle:SMLocalizedString(@"Ok",nil)
+                                                       otherButtonTitles:SMLocalizedString(@"Do not show again",nil),
+                                   nil];
+    myAlert.tag = 888;
+    [myAlert show];
+
 }
+
+
 
 -(void) positionButtons {
     float vshift = 50;
@@ -472,6 +483,16 @@
 
 - (void)alertView:(CustomAlertView *)alertView didDismissWithButtonIndex:(NSInteger)buttonIndex
 {
+    if (alertView.tag == 888) {
+        if (buttonIndex == 1) {
+            [[NSUserDefaults standardUserDefaults] setBool:YES forKey:@"dontShowUpdateAlert"];
+            [[NSUserDefaults standardUserDefaults] synchronize];
+            
+            return;
+        }
+    }
+    
+    
   if (buttonIndex == 1) {
       ////NSLog(@"go to store");
       StoreView_iPhone *storeViewController = [[StoreView_iPhone alloc] initWithNibName:@"StoreView_iPhone" bundle:[NSBundle mainBundle]];
