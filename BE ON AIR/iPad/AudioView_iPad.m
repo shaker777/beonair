@@ -435,6 +435,12 @@
     [super viewDidAppear: animated];
     [[UIApplication sharedApplication] beginReceivingRemoteControlEvents];
     [self becomeFirstResponder];
+    
+    if ([mode isEqualToString:@"SPEAK"]) {
+        BOOL show = [[NSUserDefaults standardUserDefaults] boolForKey:@"dontShowUpdateAlert"];
+        if (!show) {
+            [self showUpdateMessageAlert];}
+    }
 }
 
 - (BOOL) canBecomeFirstResponder {
@@ -448,6 +454,18 @@
 
 #pragma mark -
 #pragma mark METHODS
+
+-(void) showUpdateMessageAlert {
+    UIAlertView *myAlert = [[UIAlertView alloc] initWithTitle:@"Attention!"
+                                                      message:@"Please ask your listeners to update the application"
+                                                     delegate:self
+                                            cancelButtonTitle:SMLocalizedString(@"Ok",nil)
+                                            otherButtonTitles:SMLocalizedString(@"Do not show again",nil),
+                            nil];
+    myAlert.tag = 888;
+    [myAlert show];
+    
+}
 
 - (void) getOnAirStatus
 {
@@ -469,6 +487,16 @@
 
 - (void)alertView:(CustomAlertView *)alertView didDismissWithButtonIndex:(NSInteger)buttonIndex
 {
+    
+    if (alertView.tag == 888) {
+        if (buttonIndex == 1) {
+            [[NSUserDefaults standardUserDefaults] setBool:YES forKey:@"dontShowUpdateAlert"];
+            [[NSUserDefaults standardUserDefaults] synchronize];
+            
+            return;
+        }
+    }
+    
     if (buttonIndex == 1) {
         StoreView_iPhone *storeViewController = [[StoreView_iPhone alloc] initWithNibName:@"StoreView_iPhone" bundle:[NSBundle mainBundle]];
         storeViewController.header = SMLocalizedString(@"Store", nil);
