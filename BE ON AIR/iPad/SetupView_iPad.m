@@ -796,6 +796,12 @@
             [self openAppStore];
         }
     }
+    
+    else if (alertView.tag == 2500) {
+        if (buttonIndex == 1) {
+            [[UIApplication sharedApplication] openURL:[NSURL URLWithString:UIApplicationOpenSettingsURLString]];
+        }
+    }
 }
 
 
@@ -827,10 +833,36 @@
 #pragma mark -
 
 
+-(BOOL) checkMicPermission {
+    __block BOOL res = NO;
+    [[AVAudioSession sharedInstance] requestRecordPermission:^(BOOL granted) {
+        if (granted) {
+            res = YES;
+            NSLog(@"Microphone OK");
+        }
+        else {
+            res = NO;
+            NSLog(@"Microphone disabled");
+            
+            CustomAlertView *myAlert = [[CustomAlertView alloc] initWithTitle:@"IMPORTANT"
+                                                                      message:@"Please give the application permission to use the microphone"
+                                                                     delegate:self
+                                                            cancelButtonTitle:@"Ok"
+                                                            otherButtonTitles: SMLocalizedString(@"Settings", nil), nil];
+            myAlert.tag = 2500;
+            [myAlert show];
+            
+        }
+    }];
+    
+    return res;
+}
+
 - (IBAction) start:(id)sender
 {
-    
-
+    if (![self checkMicPermission]) {
+        return;
+    }
     
     // ============ FOR SPEAK MODE ======================
     
