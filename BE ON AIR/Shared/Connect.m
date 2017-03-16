@@ -362,10 +362,9 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     if (!txtRecordData) {
         NSLog(@"failed create txtRecordData");
     }
+    
     BOOL res = [netService setTXTRecordData:[NSNetService dataFromTXTRecordDictionary:info]];
-    if (!res) {
-        NSLog(@"Failed set TXT Records");
-    }
+    if (!res) {NSLog(@"Failed set TXT Records");}
     
     [netService publishWithOptions:NSNetServiceListenForConnections];
     
@@ -1033,6 +1032,15 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
                moreComing:(BOOL)moreServicesComing
 {
     NSLog(@"Did Find Service: %@", [net_Service name]);
+    
+    NSData* data = net_Service.TXTRecordData;
+    NSDictionary* txtDic = [NSNetService dictionaryFromTXTRecordData:data];
+    if (!txtDic) {
+        return;
+    }
+    
+    
+    
     [serverList addObject:net_Service];
     [connectionDelegate updateServerList];
 }
