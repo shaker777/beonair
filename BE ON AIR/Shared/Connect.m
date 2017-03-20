@@ -647,6 +647,8 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     
     if ([_mode isEqualToString:@"SPEAK"] || [_mode isEqualToString:@"TRANSLATE"]) {
         [self sendMessage:[self pingMessage:@"end"]];
+        [self sendMessage:[self pingMessage:@"end"]];
+        [self sendMessage:[self pingMessage:@"end"]];
     }
     
     sessionSetupData = nil;
@@ -719,6 +721,9 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     //NSLog(@"messageReceived -- ID: %@", idString);
     
     if ([idString isEqualToString:@"message"]) {
+        if (![_mode isEqualToString:@"SPEAKER"]) {
+            return;
+        }
         // Process message
         receivedMessage = [NSMutableDictionary dictionaryWithDictionary:newMessage];
         [connectionDelegate updateMessagesList];
