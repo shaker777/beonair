@@ -127,7 +127,7 @@
 - (void) numberOfListeners;
 - (void) updateServerList;
 - (void) connectionStatus;
-- (void) updateMessagesList;
+- (void) updateMessagesList:(NSDictionary *) info;
 - (void) setupSession;
 - (void) recieveUdpAudioData:(NSData *) audioData;
 

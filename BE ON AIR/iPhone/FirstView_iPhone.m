@@ -722,9 +722,9 @@
     [secondViewController connectionStatus:connection.connectStatus];
 }
 
-- (void) updateMessagesList
+- (void) updateMessagesList:(NSDictionary *) info
 {
-    [secondViewController updateMessages:connection.receivedMessage];
+    [secondViewController updateMessages:info];
 }
 
 - (void)updateMessagesCounter:(NSInteger) index

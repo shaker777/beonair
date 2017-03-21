@@ -224,7 +224,7 @@
         messageItem = [filteredMessagesArray objectAtIndex:sButton.tag];
     }
     else{
-        messageItem = [messagesArray objectAtIndex:sButton.tag];
+        messageItem = [messagesArray.allObjects objectAtIndex:sButton.tag];
     }
 
     if (star == YES) {
@@ -331,7 +331,7 @@
         messageItem = [filteredMessagesArray objectAtIndex:indexPath.section];
     }
     else{
-        messageItem = [messagesArray objectAtIndex:indexPath.section];
+        messageItem = [messagesArray.allObjects objectAtIndex:indexPath.section];
     }
     NSString *temp =[messageItem objectForKey:@"message"];
 
@@ -365,7 +365,7 @@
         messageItem = [filteredMessagesArray objectAtIndex:section];
     }
     else{
-        messageItem = [messagesArray objectAtIndex:section];
+        messageItem = [messagesArray.allObjects objectAtIndex:section];
     }
     
     headerString = [messageItem objectForKey:@"name"];
@@ -391,7 +391,7 @@
         messageItem = [filteredMessagesArray objectAtIndex:indexPath.section];
     }
     else{
-        messageItem = [messagesArray objectAtIndex:indexPath.section];
+        messageItem = [messagesArray.allObjects objectAtIndex:indexPath.section];
     }
     
     
@@ -411,31 +411,31 @@
     if (filterEnable) {
         return NO;
     }
-    return YES;
+    return NO;
 }
 
 - (UITableViewCellEditingStyle)tableView:(UITableView *)aTableView editingStyleForRowAtIndexPath:(NSIndexPath *)indexPath {
     return UITableViewCellEditingStyleDelete;
 }
 
-
+/*
 - (void)tableView:(UITableView *)tableView commitEditingStyle:(UITableViewCellEditingStyle)editingStyle forRowAtIndexPath:(NSIndexPath *)indexPath {
 	
     if (editingStyle == UITableViewCellEditingStyleDelete) {
         
-        [messagesArray removeObjectAtIndex:indexPath.section ];
+        [messagesArray.allObjects removeObjectAtIndex:indexPath.section ];
         [tableView deleteSections:[NSIndexSet indexSetWithIndex:indexPath.section] withRowAnimation:UITableViewRowAnimationFade];
         [messagesTable reloadData];
         [self updateMessagesCounter];
     }
 }
-
+*/
 
 -(void) refreshFilteredArray {
     [filteredMessagesArray removeAllObjects];
     for (int i = 0; i<[messagesArray count]; i++) {
         NSDictionary *messageItem;
-        messageItem = [messagesArray objectAtIndex:i];        
+        messageItem = [messagesArray.allObjects objectAtIndex:i];
         if ([[messageItem valueForKey:@"star"] boolValue]) {
             [filteredMessagesArray addObject:messageItem];
         }

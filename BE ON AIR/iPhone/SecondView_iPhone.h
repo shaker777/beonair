@@ -61,7 +61,7 @@
     NSString                *infoLabelString;
     id <SecondDelegate>     __unsafe_unretained delegate;
     MessageView_iPhone      __unsafe_unretained *messageViewController;
-    NSMutableArray          *messagesArray;
+    NSMutableSet          *messagesArray;
     NSInteger               messagesCounter;
     VoteView_iPhone         __unsafe_unretained *voteViewController;
     NSMutableDictionary            __unsafe_unretained *sessionSetupData;
