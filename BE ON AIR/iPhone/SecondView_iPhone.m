@@ -250,7 +250,7 @@
         
         infoLabelString= [NSString stringWithFormat:@"%@: %i", listenersString, 0];
         infoLabel.text = infoLabelString;
-        messagesArray = [[NSMutableArray alloc] init];
+        messagesArray = [[NSMutableSet alloc] init];
 #ifdef TESTER
         [self performSelector:@selector(beginAudioTransfer) withObject:nil afterDelay:1];
 #endif
@@ -1136,6 +1136,7 @@
 
 - (void)updateMessages:(NSDictionary *) newMessage
 {
+    NSLog(@"MESSAGES SET: %@", messagesArray);
     [messagesArray addObject:newMessage];
     
     messagesCounter= [messagesArray count];

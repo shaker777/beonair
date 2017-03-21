@@ -65,7 +65,7 @@
     NSString                    *infoLabelString;
     id <AudioViewDelegate>      __unsafe_unretained delegate;
     MessageView_iPad            __unsafe_unretained *messageViewController;
-    NSMutableArray              *messagesArray;
+    NSMutableSet              *messagesArray;
     NSInteger                   messagesCounter;
     VoteView_iPad               __unsafe_unretained *voteViewController;
     NSDictionary                __unsafe_unretained *sessionSetupData;

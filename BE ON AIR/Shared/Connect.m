@@ -728,7 +728,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 // for client and server
 - (void) messageReceived:(NSMutableDictionary *) newMessage
 {
-    NSLog(@"messageReceived: %@", newMessage);
+    //NSLog(@"messageReceived: %@", newMessage);
     NSString *idString = [newMessage objectForKey:@"id"];
     //NSLog(@"messageReceived -- ID: %@", idString);
     
@@ -1207,7 +1207,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 - (void)udpSocket:(GCDAsyncUdpSocket *)sock didReceiveData:(NSData *)data fromAddress:(NSData *)address
 withFilterContext:(id)filterContext
 {
-    NSLog(@"udpSocket didReceiveData from HOST: %@, PORT: %i", [GCDAsyncUdpSocket hostFromAddress:address], [GCDAsyncUdpSocket portFromAddress:address]);
+    //NSLog(@"udpSocket didReceiveData from HOST: %@, PORT: %i", [GCDAsyncUdpSocket hostFromAddress:address], [GCDAsyncUdpSocket portFromAddress:address]);
 
     //Self data
     if ([[GCDAsyncUdpSocket hostFromAddress:address] isEqualToString:[self localWiFiIPAddress]]) {
@@ -1229,7 +1229,7 @@ withFilterContext:(id)filterContext
 
         [info setObject:[GCDAsyncUdpSocket hostFromAddress:address] forKey:@"ip"];
 
-        NSLog(@"IT'S CONTROL DATA: %@", info);
+        //NSLog(@"IT'S CONTROL DATA: %@", info);
         
         //NSString *output = [NSString stringWithFormat:@"%@ - %@", info[@"ip"], info[@"id"]];
         [self messageReceived:info];
@@ -1260,7 +1260,7 @@ withFilterContext:(id)filterContext
 }
 
 - (void)udpSocket:(GCDAsyncUdpSocket *)sock didConnectToAddress:(NSData *)address {
-    NSLog(@"didConnectToAddress: %@, %i", sock.connectedHost, sock.connectedPort);
+    //NSLog(@"didConnectToAddress: %@, %i", sock.connectedHost, sock.connectedPort);
     //NSError *err = nil;
     
     //[udpSocket_client_audio bindToAddress:address error:&err];

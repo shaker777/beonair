@@ -32,7 +32,7 @@
     IBOutlet UIButton *nameButton;
     
     
-    NSMutableArray *messagesArray;
+    NSMutableSet *messagesArray;
     NSMutableArray *filteredMessagesArray;
     BOOL transitioning;
     NSString *mode;
@@ -49,7 +49,7 @@
 
 @property (nonatomic, strong) NSString *mode;
 @property(nonatomic, unsafe_unretained) id <MessageDelegate> delegate;
-@property(nonatomic,retain) NSMutableArray *messagesArray;
+@property(nonatomic,retain) NSMutableSet *messagesArray;
 @property (weak, nonatomic) IBOutlet FBLoginView *loginView;
 
 @end

@@ -634,9 +634,9 @@
     [audioView connectionStatus:connection.connectStatus];
 }
 
-- (void) updateMessagesList
+- (void) updateMessagesList:(NSDictionary *) info
 {
-    [audioView updateMessages:connection.receivedMessage];
+    [audioView updateMessages:info];
 }
 
 - (void)updateMessagesCounter:(NSInteger) index
