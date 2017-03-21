@@ -356,7 +356,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     NSString* encryptedString = [jsonString encryptWithKey:KEY];
     NSDictionary *info = @{@"setup": encryptedString};
     
-    //NSLog(@"Session info: %@", info);
+    NSLog(@"Session info: %@", info);
     
     NSData *txtRecordData = [NSNetService dataFromTXTRecordDictionary:info];
     if (!txtRecordData) {
@@ -675,6 +675,12 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 }
 
 #pragma mark For messages
+
+- (void) sendTextMessage:(NSDictionary *) newMessage {
+    [self sendMessage:newMessage];
+    [self sendMessage:newMessage];
+    [self sendMessage:newMessage];
+}
 
 - (void) sendMessage:(NSDictionary *) newMessage
 {
@@ -1038,11 +1044,11 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 {
     NSLog(@"Did Find Service: %@", [net_Service name]);
     
-    NSData* data = net_Service.TXTRecordData;
-    NSDictionary* txtDic = [NSNetService dictionaryFromTXTRecordData:data];
-    if (!txtDic) {
-        return;
-    }
+//    NSData* data = net_Service.TXTRecordData;
+//    NSDictionary* txtDic = [NSNetService dictionaryFromTXTRecordData:data];
+//    NSLog(@"net_Service.TXTRecordData: %@", data);
+    //if (!txtDic) {
+    //    return;}
     
     
     

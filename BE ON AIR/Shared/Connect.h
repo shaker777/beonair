@@ -100,6 +100,7 @@
 
 - (void) messageReceived:(NSMutableDictionary *) newMessage;
 - (void) sendMessage:(NSDictionary *) newMessage;
+- (void) sendTextMessage:(NSDictionary *) newMessage;
 
 - (void) sendVotingData:(NSDictionary *) votingData;
 - (void) sendVotingAnswer:(NSDictionary *) newAnswer;

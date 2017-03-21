@@ -647,7 +647,7 @@
 
 - (void)sendMessage: (NSDictionary *) message
 {
-    [connection sendMessage:message];
+    [connection sendTextMessage:message];
 }
 
 #pragma mark Voting
