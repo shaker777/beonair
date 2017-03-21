@@ -12,8 +12,6 @@
 #define IS_IOS7_AND_UP ([[UIDevice currentDevice].systemVersion floatValue] >= 7.0)
 #define IS_NOT_IOS7 ([[UIDevice currentDevice].systemVersion floatValue] < 7.0)
 
-#define MY_BANNER_UNIT_ID @"a15261092ec77ab"
-
 #define BLUE_COLOR [UIColor colorWithRed:0 green:.55 blue:1 alpha:1]
 
 
@@ -91,29 +89,24 @@
 
 -(void) setupView
 {
-    actionArray = [NSArray arrayWithObjects:SMLocalizedString(@"Listen",nil),
+    actionArray = [NSArray arrayWithObjects:
+                   SMLocalizedString(@"Listen",nil),
                    SMLocalizedString(@"Speak",nil),
-                   SMLocalizedString(@"Voice recorder", nil),
-                   SMLocalizedString(@"Interpreter mode",nil),
-                   SMLocalizedString(@"Conference", nil),nil];
+                   SMLocalizedString(@"Interpreter mode",nil),nil];
     
-    actionCommentArray = [NSArray arrayWithObjects:SMLocalizedString(@"Listen to a stream",nil),
+    actionCommentArray = [NSArray arrayWithObjects:
+                          SMLocalizedString(@"Listen to a stream",nil),
                           SMLocalizedString(@"Create a stream",nil),
-                          SMLocalizedString(@"Record voice",nil),
-                          SMLocalizedString(@"Connect to a stream",nil),
-                          SMLocalizedString(@"Join group voice chat", nil), nil];
+                          SMLocalizedString(@"Connect to a stream",nil), nil];
     
-    modeArray = [NSArray arrayWithObjects:@"LISTEN",
+    modeArray = [NSArray arrayWithObjects:
+                 @"LISTEN",
                  @"SPEAK",
-                 @"VOICE_RECORDER",
-                 @"TRANSLATE",
-                 @"CONFERENCE",nil];
+                 @"TRANSLATE",nil];
     
     actionIconArray = [NSArray arrayWithObjects:@"ic-listen.png",
                        @"ic-speak.png",
-                       @"ic-mic.png",
-                       @"ic-translate.png",
-                       @"icon_conference.png",nil];
+                       @"ic-translate.png",nil];
 
     
     
@@ -181,18 +174,18 @@
 #endif
     
     if (fullStatus == YES) {
-        count = [actionArray count]-1;
+        count = [actionArray count];
     }
     else {
-        count = [actionArray count]-2;
+        count = [actionArray count]-1;
     }
     
 #ifdef LISTENER
-    count =  2;
+    count =  1;
 #endif
     
 #ifdef TESTER
-    count =  2;
+    count =  1;
 #endif
     
     return count;

@@ -16,9 +16,6 @@
 #define BLUE_COLOR [UIColor colorWithRed:0 green:.55 blue:1 alpha:1]
 
 
-
-#define MY_BANNER_UNIT_ID @"a15261092ec77ab"
-
 @implementation RootView_iPhone
 
 
@@ -148,29 +145,30 @@
 
 -(void) setupView
 {
-    actionArray = [NSArray arrayWithObjects:SMLocalizedString(@"Listen",nil),
+    actionArray = [NSArray arrayWithObjects:
+                   SMLocalizedString(@"Listen",nil),
                    SMLocalizedString(@"Speak",nil),
-                   SMLocalizedString(@"Voice recorder", nil),
-                   SMLocalizedString(@"Interpreter mode",nil),
-                   SMLocalizedString(@"Conference", nil),nil];
+                   //SMLocalizedString(@"Voice recorder", nil),
+                   SMLocalizedString(@"Interpreter mode",nil),nil];
+                   //SMLocalizedString(@"Conference", nil),nil];
     
     actionCommentArray = [NSArray arrayWithObjects:SMLocalizedString(@"Listen to a stream",nil),
                           SMLocalizedString(@"Create a stream",nil),
-                          SMLocalizedString(@"Record voice",nil),
+                          //SMLocalizedString(@"Record voice",nil),
                           SMLocalizedString(@"Connect to a stream",nil),
-                          SMLocalizedString(@"Join group voice chat", nil), nil];
+                          nil];
     
     modeArray = [NSArray arrayWithObjects:  @"LISTEN",
                                             @"SPEAK",
-                                            @"VOICE_RECORDER",
-                                            @"TRANSLATE",
-                                            @"CONFERENCE",nil];
+                                            //@"VOICE_RECORDER",
+                                            @"TRANSLATE",nil];
+                                            //@"CONFERENCE",nil];
     
     actionIconArray = [NSArray arrayWithObjects:@"ic-listen.png",
                                                 @"ic-speak.png",
-                                                @"ic-mic.png",
-                                                @"ic-translate.png",
-                                                @"icon_conference.png",nil];
+                                                //@"ic-mic.png",
+                                                @"ic-translate.png",nil];
+                                                //@"icon_conference.png",nil];
     
     [actionTable reloadData];
     
@@ -262,18 +260,18 @@
 #endif
 
     if (fullStatus == YES) {
-        count = [actionArray count]-1;
+        count = [actionArray count];
     }
     else {
-        count = [actionArray count]-2;
+        count = [actionArray count]-1;
     }
     
 #ifdef LISTENER
-    count =  2;
+    count =  1;
 #endif 
     
 #ifdef TESTER
-    count =  2;
+    count =  1;
 #endif
     
     return count;
