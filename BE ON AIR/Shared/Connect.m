@@ -690,6 +690,9 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 
 - (void) sendMessage:(NSDictionary *) newMessage
 {
+    
+    NSLog(@"Send message dict: %@", newMessage);
+    
     //message
     NSMutableDictionary *dictionaryToSend = [NSMutableDictionary dictionaryWithDictionary:newMessage];
     // packets separator
@@ -728,7 +731,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 // for client and server
 - (void) messageReceived:(NSMutableDictionary *) newMessage
 {
-    //NSLog(@"messageReceived: %@", newMessage);
+    NSLog(@"messageReceived: %@", newMessage);
     NSString *idString = [newMessage objectForKey:@"id"];
     //NSLog(@"messageReceived -- ID: %@", idString);
     
