@@ -392,7 +392,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 
 -(void) restartNetService
 {
-    [netService publish];
+    //[netService publish];
 }
 
 
@@ -405,7 +405,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 }
 
 - (void)applicationWillEnterForeground:(UIApplication *)application {
-    [netService publish];
+    //[netService publish];
 }
 
 - (void) monitorOnAirStatus
