@@ -1060,10 +1060,10 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     //if (!txtDic) {
     //    return;}
     
-    
-    
-    [serverList addObject:net_Service];
-    [connectionDelegate updateServerList];
+    if ([serverList containsObject:net_Service] == NO) {
+        [serverList addObject:net_Service];
+        [connectionDelegate updateServerList];
+    }
 }
 
 // for client
