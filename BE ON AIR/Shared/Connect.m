@@ -766,19 +766,24 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
             // Show notification in bg
             UIApplicationState state = [[UIApplication sharedApplication] applicationState];
             if (state != UIApplicationStateActive) {
-                UILocalNotification *localNotification = [[UILocalNotification alloc] init];
-                localNotification.userInfo = newMessage;
-                localNotification.alertTitle = SMLocalizedString(@"Voting", nil);
-                localNotification.alertBody = newMessage[@"questionText"];
-                
-                localNotification.category = @"ACTIONABLE1";
-                if ([newMessage[@"answerType"] boolValue] == YES) {
-                    localNotification.category = @"ACTIONABLE2";
+                if ([[[UIDevice currentDevice] systemVersion] floatValue] >= 8.0) {
+                    UILocalNotification *localNotification = [[UILocalNotification alloc] init];
+                    localNotification.userInfo = newMessage;
+                    localNotification.alertTitle = SMLocalizedString(@"Voting", nil);
+                    localNotification.alertBody = newMessage[@"questionText"];
+                    
+                    localNotification.category = @"ACTIONABLE1";
+                    if ([newMessage[@"answerType"] boolValue] == YES) {
+                        localNotification.category = @"ACTIONABLE2";
+                    }
+                    
+                    localNotification.soundName = UILocalNotificationDefaultSoundName;
+                    localNotification.repeatInterval=0;
+                    [[UIApplication sharedApplication] presentLocalNotificationNow:localNotification];
                 }
-                
-                localNotification.soundName = UILocalNotificationDefaultSoundName;
-                localNotification.repeatInterval=0;
-                [[UIApplication sharedApplication] presentLocalNotificationNow:localNotification];
+                else {
+                    [connectionDelegate recieveVotingData];
+                }
             }
             else {
                 [connectionDelegate recieveVotingData];

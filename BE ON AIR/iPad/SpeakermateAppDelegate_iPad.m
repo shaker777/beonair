@@ -245,13 +245,24 @@ NSString * const NotificationActionThreeIdent = @"ACTION_THREE";
 
 - (void)application:(UIApplication *)application didReceiveLocalNotification:(UILocalNotification *)notification
 {
+    
+    if ([[[UIDevice currentDevice] systemVersion] floatValue] < 8.0) {
+        return;
+    }
+    
     //[[UIApplication sharedApplication]cancelAllLocalNotifications];
     [UIApplication sharedApplication].applicationIconBadgeNumber = 0;
     UIApplicationState state = [application applicationState];
     if (state == UIApplicationStateActive) {
         NSLog(@"didReceiveLocalNotification in FG");}
     else {
-        NSLog(@"didReceiveLocalNotification from BG");}
+        NSLog(@"didReceiveLocalNotification from BG");
+        NSDictionary *info = notification.userInfo;
+        NSString *messageType = info[@"id"];
+        if ([messageType isEqualToString:@"votingData"]) {
+            [self.setupViewController recieveVotingData];
+        }
+    }
 }
 
 

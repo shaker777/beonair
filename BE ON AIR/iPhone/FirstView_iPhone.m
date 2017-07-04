@@ -821,8 +821,8 @@
                                                               message:votingQuestionText
                                                                 delegate:self
                                                     cancelButtonTitle:nil
-                                                    otherButtonTitles:SMLocalizedString(@"Yea",nil),
-                                                                      SMLocalizedString(@"Nay",nil),
+                                                    otherButtonTitles:SMLocalizedString(@"yea",nil),
+                                                                      SMLocalizedString(@"nay",nil),
                                                                       nil];
         votingAlert.tag = 1;
         [votingAlert show];
@@ -832,8 +832,8 @@
                                                               message:votingQuestionText
                                                              delegate:self
                                                     cancelButtonTitle:nil
-                                                    otherButtonTitles:SMLocalizedString(@"Yea",nil),
-                                                                      SMLocalizedString(@"Nay",nil),
+                                                    otherButtonTitles:SMLocalizedString(@"yea",nil),
+                                                                      SMLocalizedString(@"nay",nil),
                                                                       SMLocalizedString(@"Abstain",nil),
                                                                       nil];
         votingAlert.tag = 1;
