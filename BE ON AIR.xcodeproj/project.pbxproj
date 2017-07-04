@@ -284,7 +284,6 @@
 		9528C1CB1B5B74B90072C898 /* Launch Screen.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9528C1CA1B5B74B90072C898 /* Launch Screen.xib */; };
 		9528C1CC1B5B80BC0072C898 /* EventKitUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 957734991A14B81E00521E22 /* EventKitUI.framework */; };
 		9528C1CD1B5B80BD0072C898 /* EventKitUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 957734991A14B81E00521E22 /* EventKitUI.framework */; };
-		9528C1CE1B5B8E3E0072C898 /* Launch Screen.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9528C1C71B5B74AA0072C898 /* Launch Screen.xib */; };
 		9528C1D21B5BA73F0072C898 /* CoreMedia.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9528C1D11B5BA73F0072C898 /* CoreMedia.framework */; };
 		952B51431810734E009E56D4 /* NSData+MKBase64.m in Sources */ = {isa = PBXBuildFile; fileRef = 95FCA7C418082964009617DA /* NSData+MKBase64.m */; };
 		952B514418107354009E56D4 /* Base64.m in Sources */ = {isa = PBXBuildFile; fileRef = 95FCA7C11808269E009617DA /* Base64.m */; };
@@ -911,7 +910,6 @@
 		95A5A1691F0C30F40013DF3F /* CellRoot.xib in Resources */ = {isa = PBXBuildFile; fileRef = 958A570317C1EA0900B71456 /* CellRoot.xib */; };
 		95A5A16A1F0C30F40013DF3F /* CellSettings.xib in Resources */ = {isa = PBXBuildFile; fileRef = 958A570617C1EA0900B71456 /* CellSettings.xib */; };
 		95A5A16B1F0C30F40013DF3F /* CellSetup.xib in Resources */ = {isa = PBXBuildFile; fileRef = 958A570917C1EA0900B71456 /* CellSetup.xib */; };
-		95A5A16C1F0C30F40013DF3F /* Launch Screen.xib in Resources */ = {isa = PBXBuildFile; fileRef = 95F9DE871B5CF5EB00DA6E35 /* Launch Screen.xib */; };
 		95A5A16D1F0C30F40013DF3F /* CellStore.xib in Resources */ = {isa = PBXBuildFile; fileRef = 958A570C17C1EA0900B71456 /* CellStore.xib */; };
 		95A5A16E1F0C30F40013DF3F /* navbar_7@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 95E7C81917EB0F2A0018D9A8 /* navbar_7@2x.png */; };
 		95A5A16F1F0C30F40013DF3F /* CellVote.xib in Resources */ = {isa = PBXBuildFile; fileRef = 958A570F17C1EA0900B71456 /* CellVote.xib */; };
@@ -1093,6 +1091,7 @@
 		95A5A21F1F0C30F40013DF3F /* button_big_rec_off@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 954B186017E98357005A3B35 /* button_big_rec_off@2x.png */; };
 		95A5A2201F0C30F40013DF3F /* button_big_rec_on.png in Resources */ = {isa = PBXBuildFile; fileRef = 954B186117E98357005A3B35 /* button_big_rec_on.png */; };
 		95A5A2211F0C30F40013DF3F /* button_big_rec_on@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 954B186217E98357005A3B35 /* button_big_rec_on@2x.png */; };
+		95A5A2271F0C34640013DF3F /* Launch Screen.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9528C1C71B5B74AA0072C898 /* Launch Screen.xib */; };
 		95A6F5E015CE95C2001C62D9 /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 95A6F5DF15CE95C2001C62D9 /* AVFoundation.framework */; };
 		95A6F5E215CE95CB001C62D9 /* CoreAudio.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 95A6F5E115CE95CB001C62D9 /* CoreAudio.framework */; };
 		95A6F5FA15CEC465001C62D9 /* AudioToolbox.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 95A6F5F915CEC465001C62D9 /* AudioToolbox.framework */; };
@@ -2871,6 +2870,11 @@
 					};
 					95A5A10C1F0C30F40013DF3F = {
 						DevelopmentTeam = AWDGECLCXQ;
+						SystemCapabilities = {
+							com.apple.InAppPurchase = {
+								enabled = 1;
+							};
+						};
 					};
 					95F9DD6A1B5CF00F00DA6E35 = {
 						DevelopmentTeam = AWDGECLCXQ;
@@ -3275,7 +3279,6 @@
 				9531FB0517DEF3CD00941A5B /* volume_on@2x.png in Resources */,
 				9531FB0817DEF3CD00941A5B /* voting-progress-blue.png in Resources */,
 				9531FB0917DEF3CD00941A5B /* voting-progress-blue@2x.png in Resources */,
-				9528C1CE1B5B8E3E0072C898 /* Launch Screen.xib in Resources */,
 				9531FB0A17DEF3CD00941A5B /* voting-progress-green.png in Resources */,
 				9531FB0B17DEF3CD00941A5B /* voting-progress-green@2x.png in Resources */,
 				9531FB0C17DEF3CD00941A5B /* voting-progress-red.png in Resources */,
@@ -3524,7 +3527,6 @@
 				95A5A1691F0C30F40013DF3F /* CellRoot.xib in Resources */,
 				95A5A16A1F0C30F40013DF3F /* CellSettings.xib in Resources */,
 				95A5A16B1F0C30F40013DF3F /* CellSetup.xib in Resources */,
-				95A5A16C1F0C30F40013DF3F /* Launch Screen.xib in Resources */,
 				95A5A16D1F0C30F40013DF3F /* CellStore.xib in Resources */,
 				95A5A16E1F0C30F40013DF3F /* navbar_7@2x.png in Resources */,
 				95A5A16F1F0C30F40013DF3F /* CellVote.xib in Resources */,
@@ -3544,6 +3546,7 @@
 				95A5A17D1F0C30F40013DF3F /* bar-button-edit@2x.png in Resources */,
 				95A5A17E1F0C30F40013DF3F /* bar-button-settings.png in Resources */,
 				95A5A17F1F0C30F40013DF3F /* bar-button-settings@2x.png in Resources */,
+				95A5A2271F0C34640013DF3F /* Launch Screen.xib in Resources */,
 				95A5A1801F0C30F40013DF3F /* bar-button-share.png in Resources */,
 				95A5A1811F0C30F40013DF3F /* bar-button-share@2x.png in Resources */,
 				95A5A1821F0C30F40013DF3F /* bar-button-star-yellow.png in Resources */,

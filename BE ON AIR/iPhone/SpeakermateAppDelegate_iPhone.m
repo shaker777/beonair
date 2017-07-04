@@ -39,8 +39,12 @@ NSString *const FBSessionStateChangedNotification =
 #pragma mark -
 #pragma mark Application lifecycle
 
-- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {    
-        
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
+    
+    #ifdef BeONAIR
+    NSLog(@"BeONAIR CONFRENCE SYSTEM APP");
+    #endif
+    
     [window addSubview:navigationController.view];
     window.rootViewController = navigationController;
     [window makeKeyAndVisible];
