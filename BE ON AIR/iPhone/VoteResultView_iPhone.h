@@ -9,7 +9,6 @@
 #import <UIKit/UIKit.h>
 #import <AudioToolbox/AudioToolbox.h>
 #import "CustomHeader.h"
-#import <DropboxSDK/DropboxSDK.h>
 #import "MBProgressHUD.h"
 #import <MessageUI/MessageUI.h>
 #import <MessageUI/MFMailComposeViewController.h>
@@ -19,13 +18,12 @@
 #import "LocalizationSystem.h"
 
 @protocol VoteResultDelegate;
-@interface VoteResultView_iPhone : UIViewController <UINavigationBarDelegate, UITableViewDelegate, UITableViewDataSource, DBRestClientDelegate, UITextViewDelegate, UIActionSheetDelegate, MFMailComposeViewControllerDelegate, DBRestClientDelegate>
+@interface VoteResultView_iPhone : UIViewController <UINavigationBarDelegate, UITableViewDelegate, UITableViewDataSource, UITextViewDelegate, UIActionSheetDelegate, MFMailComposeViewControllerDelegate>
 {
     NSMutableArray          *voteResultsArray;
     IBOutlet UITableView    *voteResultTable;
     IBOutlet CellVoteResult *cellVoteResult;
     
-    DBRestClient            *restClient;
     MBProgressHUD           *hud;
     
     int                     numberOfListenersCount;

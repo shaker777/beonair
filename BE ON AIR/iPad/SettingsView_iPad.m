@@ -51,23 +51,9 @@
     removeStore = YES;
 #endif
     
-    // ===============================================================================================
-    
-    // Setup for facebook
-    
-    [[NSNotificationCenter defaultCenter]
-     addObserver:self
-     selector:@selector(sessionStateChanged:)
-     name:FacebookSessionStateChangedNotification
-     object:nil];
-    
-    [self setupView];
-    
-    settingsTable.backgroundColor = [UIColor clearColor];
-    
-    settingsTable.tableFooterView = footerView;
-    
-    [self registerForNotifications];
+#ifdef BeONAIR
+    removeStore = YES;
+#endif
     
    
 }
@@ -87,35 +73,6 @@
 {
     self.navigationItem.title = SMLocalizedString(@"Settings", nil);
     
-    // Setup for dropbox
-    if ([[NSUserDefaults standardUserDefaults] objectForKey:@"dropboxConnected"] == nil) {
-        dropboxConnected = NO;
-    }
-    else {
-        dropboxConnected = [[NSUserDefaults standardUserDefaults] boolForKey:@"dropboxConnected"];
-    }
-    
-    if ([[NSUserDefaults standardUserDefaults] objectForKey:@"dropboxUser"]== nil) {
-        dropboxUserName = SMLocalizedString(@"Unlinked", nil);
-    }
-    else {
-        dropboxUserName = [[NSUserDefaults standardUserDefaults] objectForKey:@"dropboxUser"];
-    }
-
-    
-    if ([[NSUserDefaults standardUserDefaults] objectForKey:@"facebookConnected"] == nil) {
-        facebookConnected = NO;
-    }
-    else {
-        facebookConnected = [[NSUserDefaults standardUserDefaults] boolForKey:@"facebookConnected"];
-    }
-    
-    if ([[NSUserDefaults standardUserDefaults] objectForKey:@"facebookUser"]== nil) {
-        facebookUserName = SMLocalizedString(@"Unlinked", nil);
-    }
-    else {
-        facebookUserName = [[NSUserDefaults standardUserDefaults] objectForKey:@"facebookUser"];
-    }
     
     // Language
     
@@ -124,8 +81,6 @@
     currentLanguage = lang;
     
     settingsArray = [NSArray arrayWithObjects:  SMLocalizedString(@"Language", nil),
-                     @"Dropbox",
-                     @"Facebook",
                      SMLocalizedString(@"Store", nil),
                      SMLocalizedString(@"Do you like the app?", nil),
                      SMLocalizedString(@"Need more info?", nil),
@@ -134,8 +89,6 @@
     
     settingsAccountsArray = [NSMutableArray arrayWithObjects:
                              currentLanguage,
-                             dropboxUserName,
-                             facebookUserName,
                              @"",
                              SMLocalizedString(@"Share with friends", nil),
                              @"www.facebook.com/Speakermate",
@@ -144,8 +97,6 @@
     
     settingsIconsArray = [NSArray arrayWithObjects:
                           @"icon_language.png",
-                          @"icon_dropbox.png",
-                          @"icon_facebook.png",
                           @"icon_store.png",
                           @"",
                           @"",
@@ -155,16 +106,12 @@
     
     if (removeStore) {
         settingsArray = [NSArray arrayWithObjects:  SMLocalizedString(@"Language", nil),
-                         @"Dropbox",
-                         @"Facebook",
                          SMLocalizedString(@"Do you like the app?", nil),
                          SMLocalizedString(@"Need more info?", nil),
                          SMLocalizedString(@"Have any questions?", nil),
                          nil];
         settingsAccountsArray = [NSMutableArray arrayWithObjects:
                                  currentLanguage,
-                                 dropboxUserName,
-                                 facebookUserName,
                                  SMLocalizedString(@"Share with friends", nil),
                                  @"www.facebook.com/Speakermate",
                                  @"support@speakermate.com",
@@ -172,8 +119,6 @@
         
         settingsIconsArray = [NSArray arrayWithObjects:
                               @"icon_language.png",
-                              @"icon_dropbox.png",
-                              @"icon_facebook.png",
                               @"",
                               @"",
                               @"",
@@ -191,96 +136,19 @@
 }
 
 
-- (void) registerForNotifications {
-    [[NSNotificationCenter defaultCenter] addObserver: self
-                                             selector: @selector (refreshDropboxInfo)
-                                                 name: @"dropboxConnectedNotification"
-                                               object: nil];
-    
-}
 
--(void) refreshDropboxInfo
-{
-    if ([[DBSession sharedSession] isLinked]) {
-        [[self restClient] loadAccountInfo];
-    }
-    [settingsTable reloadData];
-}
-
-- (IBAction)loginAction:(UIButton *) currentButton
-{
-    if (currentButton.tag == 1) {
-        if (dropboxConnected == NO) {
-            [[DBSession sharedSession] linkFromController:self];
-        }
-        else {
-            NSString *headerForActionView = [NSString stringWithFormat:@"%@ %@", SMLocalizedString(@"Log Off", nil), @"dropbox"];
-            UIActionSheet *actionSheet = [[UIActionSheet alloc] initWithTitle:headerForActionView
-                                                                     delegate:self
-                                                            cancelButtonTitle:SMLocalizedString(@"Cancel", nil)
-                                                       destructiveButtonTitle:SMLocalizedString(@"Log Off",nil)
-                                                            otherButtonTitles:nil];
-            actionSheet.tag = 1;
-            [actionSheet showInView:self.view];
-        }
-    }
-    else if (currentButton.tag == 2)
-    {
-        if (FBSession.activeSession.isOpen) {
-            UIActionSheet *actionSheet = [[UIActionSheet alloc] initWithTitle:@"Facebook"
-                                                                     delegate:self
-                                                            cancelButtonTitle:SMLocalizedString(@"Cancel", nil)
-                                                       destructiveButtonTitle:SMLocalizedString(@"Log Off",nil)
-                                                            otherButtonTitles:nil];
-            actionSheet.tag = 2;
-            [actionSheet showInView:self.view];
-            
-        } else {
-            SpeakermateAppDelegate_iPad *appDelegate = [[UIApplication sharedApplication] delegate];
-            [appDelegate openSessionWithAllowLoginUI:YES];
-            
-        }
-    }
-    [settingsTable reloadData];
-}
 
 - (void)actionSheet:(UIActionSheet *)actionSheet clickedButtonAtIndex:(NSInteger)buttonIndex
 {
-    // Dropbox log off
-    if (actionSheet.tag == 1) {
-        if (buttonIndex == 0) {
-            [self unlinkDropbox];
-        }
-    }
-    // Facebook log off
-    else if (actionSheet.tag == 2) {
-        if (buttonIndex == 0) {
-            [self unlinkFacebook];
-        }
-    }
     
     // Share with friends
-    else if (actionSheet.tag == 3) {
+    if (actionSheet.tag == 3) {
         // mail
         if (buttonIndex == 0) {
             mailToSupport = NO;
             [self checkMailClient];
         }
-        // facebook
-        else if (buttonIndex == 1) {
-            BOOL didDialog = NO;
-            didDialog = [self shareLink];
-            if (!didDialog) {
-                CustomAlertView *facebookAlert = [[CustomAlertView alloc]
-                                                  initWithTitle:@"Facebook"
-                                                  message:SMLocalizedString(@"Upgrade the Facebook application on your device and get new sharing features for this application", nil)
-                                                  delegate:self
-                                                  cancelButtonTitle:SMLocalizedString(@"Cancel", nil)
-                                                  otherButtonTitles: SMLocalizedString(@"Upgrade", nil), nil];
-                [facebookAlert show];
-                
-            }
-        }
+        
     }
 }
 
@@ -294,34 +162,7 @@
     [self.view setNeedsDisplay];
 }
 
--(BOOL) shareLink
-{
-    NSURL* url = [NSURL URLWithString:@"http://www.facebook.com/608144582553138"];
-    return nil !=
-    [FBDialogs presentShareDialogWithLink:url handler:^(FBAppCall *call, NSDictionary *results, NSError *error) {
-        if(error) {
-            //NSLog(@"Error: %@", error.description);
-        } else {
-            //NSLog(@"Success!");
-        }
-    }];
-    
-}
 
--(void) unlinkFacebook
-{
-    SpeakermateAppDelegate_iPad *appDelegate = [[UIApplication sharedApplication] delegate];
-    [appDelegate closeSession];
-    facebookConnected = NO;
-    [[NSUserDefaults standardUserDefaults] setBool:NO forKey:@"facebookConnected"];
-    
-    facebookUserName = SMLocalizedString(@"Unlinked", nil);
-    [settingsAccountsArray removeObjectAtIndex:2];
-    [settingsAccountsArray insertObject:facebookUserName atIndex:2];
-    [[NSUserDefaults standardUserDefaults] setObject:facebookUserName forKey:@"facebookUser"];
-    [[NSUserDefaults standardUserDefaults] synchronize];
-    [settingsTable reloadData];
-}
 
 #pragma mark MAIL methods
 -(void) checkMailClient
@@ -406,82 +247,6 @@
 }
 
 
--(void)unlinkDropbox
-{
-    [[DBSession sharedSession] unlinkAll];
-    [[NSUserDefaults standardUserDefaults] setBool:NO forKey:@"dropboxConnected"];
-    [[NSUserDefaults standardUserDefaults] setObject:nil forKey:@"dropboxUser"];
-    [[NSUserDefaults standardUserDefaults]  synchronize];
-    dropboxUserName = SMLocalizedString(@"Unlinked", nil);
-    [settingsAccountsArray removeObjectAtIndex:1];
-    [settingsAccountsArray insertObject:dropboxUserName atIndex:1];
-    dropboxConnected = NO;
-    ////NSLog(@"Dropbox unlinked");
-    [settingsTable reloadData];
-}
-- (DBRestClient *)restClient {
-    if (!restClient) {
-        restClient =
-        [[DBRestClient alloc] initWithSession:[DBSession sharedSession]];
-        restClient.delegate = self;
-    }
-    return restClient;
-}
-
-- (void)restClient:(DBRestClient*)client loadedAccountInfo:(DBAccountInfo*)info
-{
-    dropboxUserName = [info displayName];
-    [settingsAccountsArray removeObjectAtIndex:1];
-    [settingsAccountsArray insertObject:dropboxUserName atIndex:1];
-    
-    dropboxConnected = YES;
-    [[NSUserDefaults standardUserDefaults] setBool:YES forKey:@"dropboxConnected"];
-    
-    [[NSUserDefaults standardUserDefaults] setObject:dropboxUserName forKey:@"dropboxUser"];
-    [[NSUserDefaults standardUserDefaults] synchronize];
-    [settingsTable reloadData];
-}
-
-- (void)restClient:(DBRestClient*)client loadAccountInfoFailedWithError:(NSError*)error
-{
-    //NSLog(@"loadAccountInfoFailedWithError: %@", error);
-}
-
-
-
-#pragma mark -
-#pragma mark - Facebook methods
-// Configure the logged in versus logged out UI
-
-- (void)sessionStateChanged:(NSNotification*)notification {
-    if (FBSession.activeSession.isOpen) {
-        //[self.authButton setTitle:@"Logout" forState:UIControlStateNormal];
-        //facebookConnected = !facebookConnected;
-        //[[NSUserDefaults standardUserDefaults] setBool:YES forKey:@"facebookConnected"];
-        [self getInfo];
-    }
-}
-
--(void) getInfo
-{
-    
-    // Fetch user data
-    [FBRequestConnection
-     startForMeWithCompletionHandler:^(FBRequestConnection *connection,
-                                       id<FBGraphUser> user,
-                                       NSError *error) {
-         if (!error) {
-             facebookConnected = YES;
-             facebookUserName = user.name;
-             [settingsAccountsArray removeObjectAtIndex:2];
-             [settingsAccountsArray insertObject:facebookUserName atIndex:2];
-             [[NSUserDefaults standardUserDefaults] setObject:facebookUserName forKey:@"facebookUser"];
-             [[NSUserDefaults standardUserDefaults] setBool:YES forKey:@"facebookConnected"];
-             [[NSUserDefaults standardUserDefaults] synchronize];
-             [settingsTable reloadData];
-         }
-     }];
-}
 
 
 
@@ -573,15 +338,6 @@
             [cell hideAccountLabel:NO];
             cell.selectionStyle = UITableViewCellSelectionStyleNone;
             
-            // Dropbox
-            if (indexPath.row == 0) {
-                [cell setButtonStatus:dropboxConnected];
-            }
-            // Facebook
-            if (indexPath.row == 1) {
-                [cell setButtonStatus:facebookConnected];
-            }
-            
         }
         if (indexPath.section == 0) {
             // Languages
@@ -641,14 +397,6 @@
             [cell hideAccountLabel:NO];
             cell.selectionStyle = UITableViewCellSelectionStyleNone;
             
-            // Dropbox
-            if (indexPath.row == 0) {
-                [cell setButtonStatus:dropboxConnected];
-            }
-            // Facebook
-            if (indexPath.row == 1) {
-                [cell setButtonStatus:facebookConnected];
-            }
             
         }
         if (indexPath.section == 0) {
@@ -813,21 +561,7 @@
 	return YES;
 }
 
-- (void) unregisterForNotifications {
-    
-    [[NSNotificationCenter defaultCenter] removeObserver: self
-                                                    name: @"dropboxConnectedNotification"
-                                                  object: nil];
-    [[NSNotificationCenter defaultCenter] removeObserver:self];
-}
 
-- (void)viewDidUnload
-{
-    [super viewDidUnload];
-    [self unregisterForNotifications];
-    // Release any retained subviews of the main view.
-    // e.g. self.myOutlet = nil;
-}
 
 
 @end

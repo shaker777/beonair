@@ -852,17 +852,17 @@
         NSMutableDictionary *newAnswerObject = [[NSMutableDictionary alloc] init];
         [newAnswerObject setObject:@"votingAnswer" forKey:@"id"];
         [newAnswerObject setObject:[NSNumber numberWithInt:votingID] forKey:@"votingID"];
-        if ([[NSUserDefaults standardUserDefaults] objectForKey:@"facebookUser"] !=nil) {
-            [newAnswerObject setObject:[[NSUserDefaults standardUserDefaults] objectForKey:@"facebookUser"] forKey:@"name"];
+        
+        [newAnswerObject setObject:@"" forKey:@"name"];
+        
+        
+        if ([[NSUserDefaults standardUserDefaults] objectForKey:@"userName"] != nil) {
+            [newAnswerObject setObject:[[NSUserDefaults standardUserDefaults] objectForKey:@"userName"] forKey:@"name"];
         }
         else {
-            if ([[NSUserDefaults standardUserDefaults] objectForKey:@"userName"] != nil) {
-                [newAnswerObject setObject:[[NSUserDefaults standardUserDefaults] objectForKey:@"userName"] forKey:@"name"];
-            }
-            else {
-                [newAnswerObject setObject:[UIDevice currentDevice].name forKey:@"name"];
-            }
+            [newAnswerObject setObject:[UIDevice currentDevice].name forKey:@"name"];
         }
+        
         
         [newAnswerObject setObject:[NSNumber numberWithInt:(int)buttonIndex] forKey:@"answer"];
         [connection sendVotingAnswer:newAnswerObject];

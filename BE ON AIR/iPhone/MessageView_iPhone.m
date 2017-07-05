@@ -16,7 +16,7 @@
 
 
 @implementation MessageView_iPhone
-@synthesize mode, delegate, messagesArray, loginView = _loginView;
+@synthesize mode, delegate, messagesArray;
 
 #pragma mark -
 #pragma mark LOAD
@@ -77,9 +77,8 @@
     }
     
     if ([mode isEqualToString:@"LISTEN_LIVE"]) {
-        if ([[NSUserDefaults standardUserDefaults] boolForKey:@"facebookConnected"] == YES) {
-            
-            [nameButton setTitle:[[NSUserDefaults standardUserDefaults] objectForKey:@"facebookUser"] forState:UIControlStateNormal];
+        
+            [nameButton setTitle:@"" forState:UIControlStateNormal];
             
             [textView becomeFirstResponder];
             [textView setDelegate:self];
@@ -88,8 +87,7 @@
             idCardView.hidden = YES;
             messageView.hidden = NO;
             
-        }
-        else {
+        
             if ([[NSUserDefaults standardUserDefaults] objectForKey:@"userName"] != nil) {
                 [nameButton setTitle:[[NSUserDefaults standardUserDefaults] objectForKey:@"userName"] forState:UIControlStateNormal];
                 [textView becomeFirstResponder];
@@ -99,17 +97,8 @@
                 idCardView.hidden = YES;
                 messageView.hidden = NO;
             }
-            else {
-                
-                loginLabel.text = SMLocalizedString(@"To send a message, please login to your Facebook account or enter your name", nil);
-                
-                // Ask for the required permissions
-                self.loginView.readPermissions = @[@"basic_info"];
-                // Login to Facebook!
-                idCardView.hidden = NO;
-                messageView.hidden = YES;
-            }
-        }
+            
+        
     }
 
 }
@@ -250,12 +239,10 @@
     NSMutableDictionary *newMessageObject = [[NSMutableDictionary alloc] init];
     [newMessageObject setObject:@"message" forKey:@"id"];
     
-    if ([[NSUserDefaults standardUserDefaults] boolForKey:@"facebookConnected"] == YES) {
-        [newMessageObject setObject:[[NSUserDefaults standardUserDefaults] objectForKey:@"facebookUser"] forKey:@"name"];
-    }
-    else {
+        [newMessageObject setObject:@"" forKey:@"name"];
+    
         [newMessageObject setObject:[[NSUserDefaults standardUserDefaults] objectForKey:@"userName"] forKey:@"name"];
-    }
+    
     
     [newMessageObject setObject:textView.text forKey:@"message"];
     
@@ -270,39 +257,7 @@
     [self.delegate updateMessagesCounter:[messagesArray count]];
 }
 
-#pragma mark - LoginView Delegate Methods
-/*
- * Handle the logged in scenario
- */
-- (void)loginViewShowingLoggedInUser:(FBLoginView *)loginView {
-    if ([mode isEqualToString:@"LISTEN_LIVE"]) {
-    // Fetch user data
-    [FBRequestConnection
-     startForMeWithCompletionHandler:^(FBRequestConnection *connection,
-                                       id<FBGraphUser> user,
-                                       NSError *error) {
-         if (!error) {
-             NSString *facebookUserName = user.name;
-             [[NSUserDefaults standardUserDefaults] setObject:facebookUserName forKey:@"facebookUser"];
-             [[NSUserDefaults standardUserDefaults] setBool:YES forKey:@"facebookConnected"];
-             [[NSUserDefaults standardUserDefaults] setObject:nil forKey:@"userName"];
-             [[NSUserDefaults standardUserDefaults] synchronize];
-             
-             [nameButton setTitle:[[NSUserDefaults standardUserDefaults] objectForKey:@"facebookUser"] forState:UIControlStateNormal];
-        }
-     }];
-    
-    [self performTransition];
-    
-    idCardView.hidden = YES;
-    messageView.hidden = NO;
-    
-    [textView becomeFirstResponder];
-    textView.keyboardType =UIKeyboardTypeDefault;
-    [textView setDelegate:self];
-    [textView setReturnKeyType:UIReturnKeyDone];
-    }
-}
+
 
 
 

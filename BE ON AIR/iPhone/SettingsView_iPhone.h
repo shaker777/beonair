@@ -10,7 +10,6 @@
 #import "CellSettings.h"
 #import "StoreView_iPhone.h"
 #import <AudioToolbox/AudioToolbox.h>
-#import <DropboxSDK/DropboxSDK.h>
 #import "MBProgressHUD.h"
 #import <MessageUI/MessageUI.h>
 #import <MessageUI/MFMailComposeViewController.h>
@@ -20,7 +19,7 @@
 #import "LanguageView_iPhone.h"
 
 @protocol SettingsDelegate;
-@interface SettingsView_iPhone : UIViewController <UINavigationBarDelegate, UITableViewDelegate, UITableViewDataSource, UIActionSheetDelegate, DBRestClientDelegate, MFMailComposeViewControllerDelegate>
+@interface SettingsView_iPhone : UIViewController <UINavigationBarDelegate, UITableViewDelegate, UITableViewDataSource, UIActionSheetDelegate, MFMailComposeViewControllerDelegate>
 
 {
     IBOutlet UITableView    *settingsTable;
@@ -35,14 +34,6 @@
     NSArray *settingsIconsArray;
     NSMutableArray *settingsAccountsArray;
     
-    //NSString *header;
-    DBRestClient *restClient;
-    NSString *dropboxUserName;
-    NSString *facebookUserName;
-    
-    BOOL dropboxConnected;
-    BOOL facebookConnected;
-    
     BOOL mailToSupport;
     Sharing                 *sharing;
     
@@ -53,8 +44,6 @@
 
 @property(nonatomic, unsafe_unretained) id <SettingsDelegate> delegate;
 @property (nonatomic, strong) NSString *header;
-
-- (IBAction)loginAction:(UIButton *) currentButton;
 
 
 @end

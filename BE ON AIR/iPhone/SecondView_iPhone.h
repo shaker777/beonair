@@ -16,7 +16,6 @@
 #import "AudioController.h"
 #import <MediaPlayer/MediaPlayer.h>
 #import <AudioToolbox/AudioToolbox.h>
-#import <DropboxSDK/DropboxSDK.h>
 #import "MBProgressHUD.h"
 #import "Sharing.h"
 #import "CustomAlertView.h"
@@ -24,7 +23,7 @@
 #import "StoreView_iPhone.h"
 
 @protocol SecondDelegate;
-@interface SecondView_iPhone : UIViewController <UINavigationBarDelegate, UITableViewDelegate, UITableViewDataSource, UIScrollViewDelegate, UIActionSheetDelegate, MFMailComposeViewControllerDelegate, AudioPlayerDelegate, AudioControllerDelegate, DBRestClientDelegate>
+@interface SecondView_iPhone : UIViewController <UINavigationBarDelegate, UITableViewDelegate, UITableViewDataSource, UIScrollViewDelegate, UIActionSheetDelegate, MFMailComposeViewControllerDelegate, AudioPlayerDelegate, AudioControllerDelegate>
 
 {
     IBOutlet UILabel        *blackBgLabel;
@@ -75,7 +74,6 @@
     AudioController         *audioController;
     NSTimer                 *timerForLevelMeter;
     BOOL                    personalHotspotMode;
-    DBRestClient            *restClient;
     MBProgressHUD           *hud;
     BOOL                    votingActive;
     int                     numberOfListenersCount;

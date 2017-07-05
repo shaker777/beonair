@@ -41,8 +41,6 @@
     
     voteDetailsView_iPad = [[VoteDetailsView_iPad alloc] initWithNibName:@"VoteDetailsView_iPad" bundle:[NSBundle mainBundle]];
     
-    [self registerForNotifications];
-    
 }
 
 - (void) viewWillAppear: (BOOL) animated
@@ -181,9 +179,7 @@
     if (buttonIndex == 0) {
         [self checkMailClient];
     }
-    if (buttonIndex == 1) {
-        [self uploadToDropbox];
-    }
+
 }
 
 
@@ -249,103 +245,6 @@
     [[UIApplication sharedApplication] openURL:[NSURL URLWithString:email]];
 }
 
-// ====================================================================================================================
-
-
-
-#pragma mark DROPBOX methods
-- (void) registerForNotifications {
-    [[NSNotificationCenter defaultCenter] addObserver: self
-                                             selector: @selector (refreshDropboxInfo)
-                                                 name: @"dropboxConnectedNotification"
-                                               object: nil];
-    
-}
-
--(void) refreshDropboxInfo
-{
-    if ([[DBSession sharedSession] isLinked]) {
-        [[self restClient] loadAccountInfo];
-        [self uploadFile];
-    }
-}
-
-- (void)uploadToDropbox {
-    if (![[DBSession sharedSession] isLinked]) {
-        [[DBSession sharedSession] linkFromController:self];
-    }
-    else
-    {
-        [self uploadFile];
-    }
-}
-
--(void) uploadFile
-{
-    // Save to file
-    NSString *generatedString = [sharing setMailBody:SHARE_DATA_VOTING withAttachmentFileSize:0];
-    NSData* voteData = [generatedString dataUsingEncoding:NSUnicodeStringEncoding];
-    
-    
-    NSFileHandle *fileHandle = nil;
-    NSString *cachePath = [NSSearchPathForDirectoriesInDomains(NSCachesDirectory, NSUserDomainMask, YES) objectAtIndex:0];
-    if (![[NSFileManager defaultManager] fileExistsAtPath:cachePath isDirectory:&(BOOL){0}])
-        [[NSFileManager defaultManager] createDirectoryAtPath:cachePath withIntermediateDirectories:YES attributes:nil error:nil];
-    NSString *filePath = [cachePath stringByAppendingPathComponent:[NSString stringWithFormat:@"Voting-%@.html", broadcastTitleString]];
-    [[NSFileManager defaultManager] createFileAtPath:filePath contents:nil attributes:nil];
-    [(fileHandle = [NSFileHandle fileHandleForWritingAtPath:filePath]) truncateFileAtOffset:0];
-    
-    if (fileHandle) [fileHandle writeData:voteData];
-    
-    
-    NSString *localPath = filePath;
-    NSString *filename = [NSString stringWithFormat:@"Voting-%@.html", broadcastTitleString];
-    NSString *destDir = @"/";
-    [[self restClient] uploadFile:filename toPath:destDir withParentRev:nil fromPath:localPath];
-    
-    hud = [MBProgressHUD showHUDAddedTo:self.navigationController.view animated:YES];
-    hud.labelText = SMLocalizedString(@"Uploading...", @"Uploading...");
-    
-}
-
-- (DBRestClient *)restClient {
-    if (!restClient) {
-        restClient =
-        [[DBRestClient alloc] initWithSession:[DBSession sharedSession]];
-        restClient.delegate = self;
-    }
-    return restClient;
-}
-
-- (void)restClient:(DBRestClient*)client uploadedFile:(NSString*)destPath
-              from:(NSString*)srcPath metadata:(DBMetadata*)metadata {
-    hud.labelText = SMLocalizedString(@"File uploaded successfully", nil);
-    hud.customView = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"checkmark.png"]];
-    hud.mode = MBProgressHUDModeCustomView;
-    
-    [self performSelector:@selector(hideHud) withObject:nil afterDelay:3];
-}
-
-- (void)restClient:(DBRestClient*)client uploadFileFailedWithError:(NSError*)error {
-    ////NSLog(@"File upload failed with error - %@", error);
-    hud.labelText = SMLocalizedString(@"File upload failed", nil);
-    
-    [self performSelector:@selector(hideHud) withObject:nil afterDelay:3];
-}
-
-- (void)restClient:(DBRestClient*)client loadedAccountInfo:(DBAccountInfo*)info
-{
-    ////NSLog(@"UserID: %@", [info displayName]);
-    
-    [[NSUserDefaults standardUserDefaults] setBool:YES forKey:@"dropboxConnected"];
-    [[NSUserDefaults standardUserDefaults] setObject:[info displayName] forKey:@"dropboxUser"];
-    [[NSUserDefaults standardUserDefaults] synchronize];
-}
-
-- (void)restClient:(DBRestClient*)client loadAccountInfoFailedWithError:(NSError*)error
-{
-    //NSLog(@"loadAccountInfoFailedWithError: %@", error);
-}
 
 -(void) hideHud
 {
@@ -497,28 +396,6 @@
         [tableView deleteSections:[NSIndexSet indexSetWithIndex:indexPath.section] withRowAnimation:UITableViewRowAnimationFade];
         [voteResultTable reloadData];
     }
-}
-
-
-
-
-#pragma mark -
-#pragma mark OTHER
-
-- (void) unregisterForNotifications {
-    
-    [[NSNotificationCenter defaultCenter] removeObserver: self
-                                                    name: @"dropboxConnectedNotification"
-                                                  object: nil];
-}
-
-
-- (void)viewDidUnload
-{
-    [super viewDidUnload];
-    [self unregisterForNotifications];
-    // Release any retained subviews of the main view.
-    // e.g. self.myOutlet = nil;
 }
 
 

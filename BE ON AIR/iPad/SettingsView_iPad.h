@@ -10,7 +10,6 @@
 #import "CellSettings.h"
 #import "StoreView_iPad.h"
 #import <AudioToolbox/AudioToolbox.h>
-#import <DropboxSDK/DropboxSDK.h>
 #import "MBProgressHUD.h"
 #import <MessageUI/MessageUI.h>
 #import <MessageUI/MFMailComposeViewController.h>
@@ -22,7 +21,7 @@
 
 
 @protocol SettingsDelegate;
-@interface SettingsView_iPad : UIViewController <UITableViewDelegate, UITableViewDataSource, DBRestClientDelegate, UINavigationBarDelegate, UIActionSheetDelegate, MFMailComposeViewControllerDelegate>
+@interface SettingsView_iPad : UIViewController <UITableViewDelegate, UITableViewDataSource, UINavigationBarDelegate, UIActionSheetDelegate, MFMailComposeViewControllerDelegate>
 {
     
     IBOutlet UITableView    *settingsTable;
@@ -35,14 +34,9 @@
     NSArray                 *settingsArray;
     NSMutableArray          *settingsAccountsArray;
     NSArray                 *settingsIconsArray;   
-    DBRestClient            *restClient;
-    NSString                *dropboxUserName;
-    NSString                *facebookUserName;
     NSString                *userName;
     StoreView_iPad          *storeViewController;
     id <SettingsDelegate>   __unsafe_unretained delegate;
-    BOOL                    dropboxConnected;
-    BOOL                    facebookConnected;
     BOOL                    mailToSupport;
     Sharing                 *sharing;
     NSString                *currentLanguage;
@@ -58,8 +52,6 @@
 @property(nonatomic, unsafe_unretained)   id <SettingsDelegate> delegate;
 //@property(nonatomic, strong) SpeakermateAppDelegate_iPad *appDelegate;
 
-
-- (IBAction)loginAction:(UIButton *) currentButton;
 
 @end
 

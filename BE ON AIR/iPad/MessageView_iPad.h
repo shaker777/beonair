@@ -25,7 +25,6 @@
     IBOutlet CellMessage *cellMessage;
     IBOutlet UIButton *sendButton;
     IBOutlet UIImageView *sendButtonBGView;
-    IBOutlet FBLoginView *loginView;
     IBOutlet UILabel *loginLabel;
     
     IBOutlet UITextField *nameField;
@@ -50,7 +49,6 @@
 @property (nonatomic, strong) NSString *mode;
 @property(nonatomic, unsafe_unretained) id <MessageDelegate> delegate;
 @property(nonatomic,retain) NSMutableSet *messagesArray;
-@property (weak, nonatomic) IBOutlet FBLoginView *loginView;
 
 @end
 

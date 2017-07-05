@@ -188,6 +188,10 @@
     count =  1;
 #endif
     
+#ifdef BeONAIR
+    count =  3;
+#endif
+    
     return count;
 }
 

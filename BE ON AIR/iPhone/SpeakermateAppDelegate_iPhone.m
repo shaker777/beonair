@@ -7,7 +7,6 @@
 //
 
 #import "SpeakermateAppDelegate_iPhone.h"
-#import <DropboxSDK/DropboxSDK.h>
 #import "BeonairIAPHelper.h"
 #import "LocalizationSystem.h"
 #import "RootView_iPhone.h"
@@ -20,8 +19,6 @@
 
 #define BLUE_COLOR [UIColor colorWithRed:0 green:.55 blue:1 alpha:1]
 
-NSString *const FBSessionStateChangedNotification =
-@"com.shakerapps.speakermate:FBSessionStateChangedNotification";
 
 
 //NSString * const NotificationCategoryIdent  = @"ACTIONABLE";
@@ -33,8 +30,7 @@ NSString *const FBSessionStateChangedNotification =
 
 @synthesize window;
 @synthesize navigationController;
-@synthesize loggedInUserID = _loggedInUserID;
-@synthesize loggedInSession = _loggedInSession;
+
 
 #pragma mark -
 #pragma mark Application lifecycle
@@ -141,16 +137,6 @@ NSString *const FBSessionStateChangedNotification =
     [[UISlider appearance] setThumbImage:thumbImage forState:UIControlStateNormal];
     [[UISlider appearance] setThumbImage:thumbImage forState:UIControlStateHighlighted];
     [[UISlider appearance] setThumbImage:thumbImage forState:UIControlStateSelected];
-    
-    // Dropbox
-    
-    DBSession* dbSession =
-    [[DBSession alloc]
-      initWithAppKey:@"njew2k2cavqerh2"
-      appSecret:@"j5g8x2lnzk2ksjo"
-      root:kDBRootAppFolder] 
-     ;
-    [DBSession setSharedSession:dbSession];
     
     
     // Store
@@ -300,16 +286,9 @@ NSString *const FBSessionStateChangedNotification =
     NSMutableDictionary *newAnswerObject = [[NSMutableDictionary alloc] init];
     [newAnswerObject setObject:@"votingAnswer" forKey:@"id"];
     [newAnswerObject setObject:votingID forKey:@"votingID"];
-    if ([[NSUserDefaults standardUserDefaults] objectForKey:@"facebookUser"] !=nil) {
-        [newAnswerObject setObject:[[NSUserDefaults standardUserDefaults] objectForKey:@"facebookUser"] forKey:@"name"];
-    }
-    else {
-        if ([[NSUserDefaults standardUserDefaults] objectForKey:@"userName"] != nil) {
-            [newAnswerObject setObject:[[NSUserDefaults standardUserDefaults] objectForKey:@"userName"] forKey:@"name"];
-        }
-        else {
-            [newAnswerObject setObject:[UIDevice currentDevice].name forKey:@"name"];
-        }
+    [newAnswerObject setObject:[UIDevice currentDevice].name forKey:@"name"];
+    if ([[NSUserDefaults standardUserDefaults] objectForKey:@"userName"] != nil) {
+        [newAnswerObject setObject:[[NSUserDefaults standardUserDefaults] objectForKey:@"userName"] forKey:@"name"];
     }
     
     [newAnswerObject setObject:answerInd forKey:@"answer"];    
@@ -320,114 +299,6 @@ NSString *const FBSessionStateChangedNotification =
     if (completionHandler) {
         completionHandler();
     }
-}
-
-#pragma mark - Dropbox
-
-
-- (BOOL)application:(UIApplication *)application handleOpenURL:(NSURL *)url {
-    if ([[DBSession sharedSession] handleOpenURL:url]) {
-        if ([[DBSession sharedSession] isLinked]) {
-            ////NSLog(@"App linked successfully!");
-            // At this point you can start making API calls
-
-            [[NSNotificationCenter defaultCenter] postNotificationName: @"dropboxConnectedNotification" object: self];
-        }
-        return YES;
-    }
-    // Add whatever other url handling code your app requires here
-    return NO;
-}
-
-- (BOOL)application:(UIApplication *)application
-            openURL:(NSURL *)url
-  sourceApplication:(NSString *)sourceApplication
-         annotation:(id)annotation {
-    
-    if ([[DBSession sharedSession] handleOpenURL:url]) {
-        if ([[DBSession sharedSession] isLinked]) {
-            ////NSLog(@"App linked successfully!");
-            // At this point you can start making API calls
-            
-            [[NSNotificationCenter defaultCenter] postNotificationName: @"dropboxConnectedNotification" object: self];
-        }
-        return YES;
-    }
-    // Add whatever other url handling code your app requires here
-    
-    
-    // attempt to extract a token from the url
-    return [FBAppCall handleOpenURL:url sourceApplication:sourceApplication];
-    
-    //return NO;
-}
-
-
-// For Facebook
-
-// Callback for session changes.
-- (void)sessionStateChanged:(FBSession *)session
-                      state:(FBSessionState) state
-                      error:(NSError *)error
-{
-    switch (state) {
-        case FBSessionStateOpen:
-            if (!error) {
-                // We have a valid session
-                ////NSLog(@"User session found");
-                [FBRequestConnection
-                 startForMeWithCompletionHandler:^(FBRequestConnection *connection,
-                                                   NSDictionary<FBGraphUser> *user,
-                                                   NSError *error) {
-                     if (!error) {
-                         self.loggedInUserID = [user objectForKey:@"id"];
-                         self.loggedInSession = FBSession.activeSession;
-                     }
-                 }];
-            }
-            break;
-        case FBSessionStateClosed:
-        case FBSessionStateClosedLoginFailed:
-            [FBSession.activeSession closeAndClearTokenInformation];
-            break;
-        default:
-            break;
-    }
-    
-    [[NSNotificationCenter defaultCenter]
-     postNotificationName:FBSessionStateChangedNotification
-     object:session];
-    
-    if (error) {
-        CustomAlertView *alertView = [[CustomAlertView alloc]
-                                  initWithTitle:@"Error"
-                                  message:error.localizedDescription
-                                  delegate:nil
-                                  cancelButtonTitle:@"OK"
-                                  otherButtonTitles:nil];
-        [alertView show];
-    }
-}
-
-
-// Opens a Facebook session and optionally shows the login UX.
- 
-- (BOOL)openSessionWithAllowLoginUI:(BOOL)allowLoginUI {
-    return [FBSession openActiveSessionWithReadPermissions:nil
-                                              allowLoginUI:allowLoginUI
-                                         completionHandler:^(FBSession *session,
-                                                             FBSessionState state,
-                                                             NSError *error) {
-                                             [self sessionStateChanged:session
-                                                                 state:state
-                                                                 error:error];
-                                         }];
-}
-
-- (void) closeSession {
-    [FBSession.activeSession closeAndClearTokenInformation];
-    [[NSUserDefaults standardUserDefaults] setBool:NO forKey:@"facebookConnected"];
-    [[NSUserDefaults standardUserDefaults] setObject:nil forKey:@"facebookUser"];
 }
 
 
@@ -453,13 +324,11 @@ NSString *const FBSessionStateChangedNotification =
 {
     
     // Restart any tasks that were paused (or not yet started) while the application was inactive. If the application was previously in the background, optionally refresh the user interface.
-    [FBAppCall handleDidBecomeActive];
 }
 
 - (void)applicationWillTerminate:(UIApplication *)application
 {
     // Called when the application is about to terminate. Save data if appropriate. See also applicationDidEnterBackground:.
-    [FBSession.activeSession close];
 }
 
 @end

@@ -7,14 +7,12 @@
 //
 
 #import <UIKit/UIKit.h>
-#import <FacebookSDK/FacebookSDK.h>
 #import "CustomAlertView.h"
 
 
 @class RootView_iPad;
 @class SetupView_iPad;
 
-extern NSString *const FacebookSessionStateChangedNotification;
 
 @interface SpeakermateAppDelegate_iPad : NSObject 
 {
@@ -34,10 +32,5 @@ extern NSString *const FacebookSessionStateChangedNotification;
 @property (nonatomic, retain)  SetupView_iPad *setupViewController;
 @property (nonatomic, retain)  UINavigationController *detailNav;
 
-// For Facebook
-@property (strong, nonatomic) NSString *loggedInUserID;
-@property (strong, nonatomic) FBSession *loggedInSession;
-- (BOOL)openSessionWithAllowLoginUI:(BOOL)allowLoginUI;
-- (void) closeSession;
 
 @end

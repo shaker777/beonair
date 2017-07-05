@@ -61,9 +61,7 @@
         if (personalHotspotMode) {
             self.navigationItem.leftBarButtonItem.enabled = NO;
         }
-        
-        [self registerForNotifications];
-        
+                
     }
     
     if ([mode isEqualToString:@"VOICE_RECORDER"])
@@ -724,7 +722,6 @@
         [audioPlayer.playerTimer invalidate];
         audioPlayer.playerTimer = nil;
         [audioPlayer closeAudioSession];
-        [self unregisterForNotifications];
     }
     
     else
@@ -887,7 +884,7 @@
         [self checkMailClient];
     }
     else if (buttonIndex == 1) {
-        [self uploadToDropbox];
+        
     }}
 
 
@@ -962,91 +959,12 @@
     [[UIApplication sharedApplication] openURL:[NSURL URLWithString:email]];
 }
 
-#pragma mark DROPBOX methods
 
-- (void) registerForNotifications {
-    [[NSNotificationCenter defaultCenter] addObserver: self
-                                             selector: @selector (refreshDropboxInfo)
-                                                 name: @"dropboxConnectedNotification"
-                                               object: nil];
-    
-}
-
--(void) refreshDropboxInfo
-{
-    if ([[DBSession sharedSession] isLinked]) {
-        [[self restClient] loadAccountInfo];
-        [self uploadFile];
-    }
-}
-
-- (void)uploadToDropbox {
-    if (![[DBSession sharedSession] isLinked]) {
-        [[DBSession sharedSession] linkFromController:self];
-    }
-    else
-    {
-        [self uploadFile];
-    }
-}
-
--(void) uploadFile
-{
-    NSString *localPath = soundFilePath;
-    NSString *filename = soundFilePath.lastPathComponent;
-    NSString *destDir = @"/";
-    [[self restClient] uploadFile:filename toPath:destDir withParentRev:nil fromPath:localPath];
-    
-    hud = [MBProgressHUD showHUDAddedTo:self.navigationController.view animated:YES];
-    hud.labelText = SMLocalizedString(@"Uploading...", nil);
-}
-
-- (DBRestClient *)restClient {
-    if (!restClient) {
-        restClient =
-        [[DBRestClient alloc] initWithSession:[DBSession sharedSession]];
-        restClient.delegate = self;
-    }
-    return restClient;
-}
-
-- (void)restClient:(DBRestClient*)client uploadedFile:(NSString*)destPath
-              from:(NSString*)srcPath metadata:(DBMetadata*)metadata {
-    
-    ////NSLog(@"File uploaded successfully to path: %@", metadata.path);
-    
-    hud.labelText = SMLocalizedString(@"File uploaded successfully", nil);
-    hud.customView = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"checkmark.png"]];
-    hud.mode = MBProgressHUDModeCustomView;
-    
-    [self performSelector:@selector(hideHud) withObject:nil afterDelay:3];
-}
-
-- (void)restClient:(DBRestClient*)client uploadFileFailedWithError:(NSError*)error {
-    ////NSLog(@"File upload failed with error - %@", error);
-    hud.labelText = SMLocalizedString(@"File upload failed",nil);
-    
-    [self performSelector:@selector(hideHud) withObject:nil afterDelay:3];
-}
 
 -(void) hideHud
 {
     [MBProgressHUD hideHUDForView:self.navigationController.view animated:YES];
     hud = nil;
-}
-
-- (void)restClient:(DBRestClient*)client loadedAccountInfo:(DBAccountInfo*)info
-{
-    ////NSLog(@"UserID: %@", [info displayName]);
-    
-    [[NSUserDefaults standardUserDefaults] setBool:YES forKey:@"dropboxConnected"];
-    [[NSUserDefaults standardUserDefaults] setObject:[info displayName] forKey:@"dropboxUser"];
-    [[NSUserDefaults standardUserDefaults] synchronize];
-}
-
-- (void)restClient:(DBRestClient*)client loadAccountInfoFailedWithError:(NSError*)error
-{
-    //NSLog(@"loadAccountInfoFailedWithError: %@", error);
 }
 
 
@@ -1376,12 +1294,7 @@
                                                   object: nil];
 }
 
-- (void) unregisterForNotifications {
-    
-    [[NSNotificationCenter defaultCenter] removeObserver: self
-                                                    name: @"dropboxConnectedNotification"
-                                                  object: nil];
-}
+
 
 - (void)viewDidUnload
 {
@@ -1390,9 +1303,7 @@
     
     [self unregisterForAudioObjectNotifications];
     audioController = nil;
-    
-    [self unregisterForNotifications];
-    
+        
 }
 
 

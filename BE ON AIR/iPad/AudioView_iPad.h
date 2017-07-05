@@ -16,7 +16,6 @@
 #import "AudioController.h"
 #import <MediaPlayer/MediaPlayer.h>
 #import <AudioToolbox/AudioToolbox.h>
-#import <DropboxSDK/DropboxSDK.h>
 #import "MBProgressHUD.h"
 #import "NSObject+UINavigationController_KeyboardDismiss.h"
 #import "Sharing.h"
@@ -29,7 +28,7 @@
 //#endif
 
 @protocol AudioViewDelegate;
-@interface AudioView_iPad : UIViewController <UINavigationControllerDelegate, UINavigationBarDelegate, UITableViewDelegate, UITableViewDataSource, UIScrollViewDelegate, UIActionSheetDelegate, MFMailComposeViewControllerDelegate, UIPopoverControllerDelegate, AudioPlayerDelegate, AudioControllerDelegate, DBRestClientDelegate>
+@interface AudioView_iPad : UIViewController <UINavigationControllerDelegate, UINavigationBarDelegate, UITableViewDelegate, UITableViewDataSource, UIScrollViewDelegate, UIActionSheetDelegate, MFMailComposeViewControllerDelegate, UIPopoverControllerDelegate, AudioPlayerDelegate, AudioControllerDelegate>
 {
     IBOutlet UILabel            *blackBgLabel;
     IBOutlet UITableView        *actionTable;
@@ -81,7 +80,6 @@
     NSTimer                     *checkOnAirTimer;
     NSString                    *subDir;
     BOOL                        personalHotspotMode;
-    DBRestClient                *restClient;
     MBProgressHUD               *hud;
     UIPopoverController         *messagesViewPopover;
     UIPopoverController         *voteViewPopover;
