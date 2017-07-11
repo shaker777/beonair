@@ -1293,7 +1293,7 @@
         }
         if (section == 2) {
 #ifdef LISTENER
-            return 1;
+            return 2;
 #endif
             return 2;
         }
