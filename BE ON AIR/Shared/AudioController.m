@@ -536,45 +536,25 @@ static OSStatus playbackCallback_Translate(void *inRefCon,
     
     mySession = [AVAudioSession sharedInstance];
     NSError *audioSessionError = nil;
-    [mySession setCategory:AVAudioSessionCategoryPlayAndRecord  error:&audioSessionError];
+    [mySession setCategory:AVAudioSessionCategoryPlayAndRecord
+               withOptions:AVAudioSessionCategoryOptionAllowBluetooth
+                     error:&audioSessionError];
     
     // Set hardware buffer
     Float32 preferredBufferSize = [self getHardwareBufferDuration];
-    CheckError(AudioSessionSetProperty(kAudioSessionProperty_PreferredHardwareIOBufferDuration,
-                                           sizeof(preferredBufferSize),
-                                           &preferredBufferSize),
-                   "couldn't set i/o buffer duration");
-    
-    // Enable bluetooth
-    UInt32 allowBluetoothInput = 1;
-    AudioSessionSetProperty (
-                             kAudioSessionProperty_OverrideCategoryEnableBluetoothInput,
-                             sizeof (allowBluetoothInput),
-                             &allowBluetoothInput
-                             );
+    [mySession setPreferredIOBufferDuration:preferredBufferSize error:nil];
 
     [self checkInputDevice];
     
     if(!inputDeviceIsAvailable)
-        {
-            isRecording = NO;
-            isPlaying = NO;
-            
-            UInt32 audioCategory = kAudioSessionCategory_MediaPlayback;
-            CheckError(AudioSessionSetProperty(kAudioSessionProperty_AudioCategory,
-                                               sizeof(audioCategory),
-                                               &audioCategory),
-                       "couldn't set audio category");
-        }
+    {
+        isRecording = NO;
+        isPlaying = NO;
+        [mySession setCategory:AVAudioSessionCategoryPlayback error:&audioSessionError];
+    }
 
-    
-    // Register the audio route change listener callback function with the audio session.
-    AudioSessionAddPropertyListener (kAudioSessionProperty_AudioRouteChange,
-                                     audioRouteChangeListenerCallback,
-                                     (__bridge void *)(self)
-                                     );
-    
-    AudioSessionSetActive(true);
+
+    [mySession setActive:YES error:&audioSessionError];
     
 }
 
@@ -583,6 +563,16 @@ static OSStatus playbackCallback_Translate(void *inRefCon,
                                              selector: @selector (restoreAudioSession)
                                                  name: @"UIApplicationDidBecomeActiveNotification"
                                                object: nil];
+    
+    [[NSNotificationCenter defaultCenter] addObserver:self
+                                             selector:@selector(audioSessionWasInterrupted:)
+                                                 name:AVAudioSessionInterruptionNotification
+                                               object:nil];
+    
+    [[NSNotificationCenter defaultCenter] addObserver:self
+                                             selector:@selector(audioSessionRouteChanged:)
+                                                 name:AVAudioSessionRouteChangeNotification
+                                               object:nil];
 }
 
 - (void) unregisterForNotifications {
@@ -590,7 +580,89 @@ static OSStatus playbackCallback_Translate(void *inRefCon,
     [[NSNotificationCenter defaultCenter] removeObserver: self
                                                     name: @"UIApplicationDidBecomeActiveNotification"
                                                   object: nil];
+    
+    [[NSNotificationCenter defaultCenter] removeObserver: self
+                                                    name: AVAudioSessionInterruptionNotification
+                                                  object: nil];
+    
+    [[NSNotificationCenter defaultCenter] removeObserver: self
+                                                    name: AVAudioSessionRouteChangeNotification
+                                                  object: nil];
 }
+
+
+#pragma mark - Notifications
+
+// Route change
+- (void)audioSessionRouteChanged:(NSNotification *)notification {
+    if ([notification.name isEqualToString:AVAudioSessionRouteChangeNotification]) {
+        NSLog(@"Route changed notification");
+        [self checkInputDevice];
+        if (self.inputDeviceIsAvailable == YES) {
+            if (NO == self.isPlaying) {
+                [[NSNotificationCenter defaultCenter] postNotificationName: @"inputDeviceIsAvailableNotification" object: self];
+                return;
+            }
+            else {
+                NSNumber* reasonValue = [notification.userInfo valueForKey:AVAudioSessionRouteChangeReasonKey];
+                int reason = [reasonValue intValue];
+                if (reason == kAudioSessionRouteChangeReason_OldDeviceUnavailable) {
+                    [[NSNotificationCenter defaultCenter] postNotificationName: @"PlaybackStateDidChangeNotification" object: self];
+                }
+            }
+        }
+        else {
+            [self stop];
+            [[NSNotificationCenter defaultCenter] postNotificationName: @"inputDeviceIsAvailableNotification" object: self];
+        }
+    }
+}
+
+// Interruption
+- (void)audioSessionWasInterrupted:(NSNotification *)notification {
+    if ([notification.name isEqualToString:AVAudioSessionInterruptionNotification]) {
+        NSLog(@"Interruption notification");
+        
+        if ([[notification.userInfo valueForKey:AVAudioSessionInterruptionTypeKey] isEqualToNumber:[NSNumber numberWithInt:AVAudioSessionInterruptionTypeBegan]]) {
+            NSLog(@"InterruptionTypeBegan");
+            
+            [[NSNotificationCenter defaultCenter] postNotificationName: @"PlaybackStateDidChangeNotification" object: self];
+            [[NSNotificationCenter defaultCenter] postNotificationName: @"BeginInterruptionNotification" object: self];
+            
+            if (isPlaying) {
+                self.interruptedDuringPlayback = YES;
+                self.isRecording = NO;
+                [self stop];
+            }
+            
+            
+        } else {
+            NSLog(@"InterruptionTypeEnded");
+            
+            [[NSNotificationCenter defaultCenter] postNotificationName: @"EndInterruptionNotification" object: self];
+            
+            NSError *endInterruptionError = nil;
+            [[AVAudioSession sharedInstance] setActive: YES
+                                                 error: &endInterruptionError];
+            if (endInterruptionError != nil) {
+                NSLog (@"Unable to reactivate the audio session after the interruption ended.");
+                return;
+                
+            } else {
+                //NSLog (@"Audio session reactivated after interruption.");
+                [[NSNotificationCenter defaultCenter] postNotificationName: @"PlaybackStateDidChangeNotification" object: self];
+                if (interruptedDuringPlayback) {
+                    [self start];
+                    self.interruptedDuringPlayback = NO;
+                    self.isRecording = YES;
+                    self.isPlaying = YES;
+                }
+            }
+        }
+    }
+}
+
+
 
 - (void) restoreAudioSession
 {
@@ -1050,8 +1122,7 @@ static OSStatus playbackCallback_Translate(void *inRefCon,
 
     }
     
-    AudioSessionRemovePropertyListenerWithUserData (kAudioSessionProperty_AudioRouteChange, audioRouteChangeListenerCallback, (__bridge void *)(self));
-    AudioSessionSetActive(false);
+    [mySession setActive:NO error:nil];
     
     [self unregisterForNotifications];
 
@@ -1076,45 +1147,6 @@ static OSStatus playbackCallback_Translate(void *inRefCon,
 }
 
 
-#pragma mark -
-#pragma mark Interruption Methods
-
-- (void) beginInterruption {
-    [[NSNotificationCenter defaultCenter] postNotificationName: @"PlaybackStateDidChangeNotification" object: self];
-    [[NSNotificationCenter defaultCenter] postNotificationName: @"BeginInterruptionNotification" object: self];
-    
-    if (isPlaying) {
-        self.interruptedDuringPlayback = YES;
-        self.isRecording = NO;
-        [self stop];
-    }
-}
-
-
-- (void) endInterruptionWithFlags: (NSUInteger) flags {
-    if (flags & AVAudioSessionInterruptionOptionShouldResume) {
-        
-        [[NSNotificationCenter defaultCenter] postNotificationName: @"EndInterruptionNotification" object: self];
-        
-        NSError *endInterruptionError = nil;
-        [[AVAudioSession sharedInstance] setActive: YES
-                                             error: &endInterruptionError];
-        if (endInterruptionError != nil) {
-            //NSLog (@"Unable to reactivate the audio session after the interruption ended.");
-            return;
-            
-        } else {
-            //NSLog (@"Audio session reactivated after interruption.");
-            [[NSNotificationCenter defaultCenter] postNotificationName: @"PlaybackStateDidChangeNotification" object: self];
-            if (interruptedDuringPlayback) {
-                [self start];
-                self.interruptedDuringPlayback = NO;
-                self.isRecording = YES;
-                self.isPlaying = YES;
-            }
-        }
-    }
-}
 
 
  
@@ -1145,7 +1177,7 @@ static OSStatus playbackCallback_Translate(void *inRefCon,
 #pragma mark Deallocate
 
 - (void) dealloc {
-
+    [self unregisterForNotifications];
 }
 
 

@@ -42,8 +42,9 @@
         mySession = [AVAudioSession sharedInstance];
         [mySession setCategory: AVAudioSessionCategoryPlayback error: &audioSessionError];
         
-        AudioSessionAddPropertyListener (kAudioSessionProperty_AudioRouteChange, RouteChangeListener, (__bridge void *)(self));
+        [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(audioSessionWasInterrupted:) name:AVAudioSessionInterruptionNotification object:nil];
         
+        [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(audioSessionRouteChanged:) name:AVAudioSessionRouteChangeNotification object:nil];
         [mySession setActive:YES error:&audioSessionError];
         
         // Player Setup
@@ -62,6 +63,43 @@
         
     }
     return self;
+}
+
+#pragma mark - Notifications
+
+// Route change
+- (void)audioSessionRouteChanged:(NSNotification *)notification {
+    if ([notification.name isEqualToString:AVAudioSessionRouteChangeNotification]) {
+        NSLog(@"Route changed notification");
+        
+        NSNumber* reasonValue = [notification.userInfo valueForKey:AVAudioSessionRouteChangeReasonKey];
+        int reason = [reasonValue intValue];
+        if (reason == kAudioSessionRouteChangeReason_OldDeviceUnavailable) {
+            [self pause];
+        }
+    }
+}
+
+
+// Interruption
+- (void)audioSessionWasInterrupted:(NSNotification *)notification {
+    if ([notification.name isEqualToString:AVAudioSessionInterruptionNotification]) {
+        NSLog(@"Interruption notification");
+        
+        if ([[notification.userInfo valueForKey:AVAudioSessionInterruptionTypeKey] isEqualToNumber:[NSNumber numberWithInt:AVAudioSessionInterruptionTypeBegan]]) {
+            NSLog(@"InterruptionTypeBegan");
+            if (inBackground)
+            {
+                [self updateViewForPlayerStateInBackground:self.player];
+            }
+            else
+            {
+                [self updateViewForPlayerState:self.player];
+            }
+        } else {
+            NSLog(@"InterruptionTypeEnded");
+        }
+    }
 }
 
 #pragma mark Methods
@@ -214,33 +252,10 @@
 
 - (void)closeAudioSession
 {
-    AudioSessionRemovePropertyListenerWithUserData (kAudioSessionProperty_AudioRouteChange, RouteChangeListener, (__bridge void *)(self));
     
     mySession = nil;
 }
 
-#pragma mark AudioSession handlers
-
-void RouteChangeListener(	void *                  inClientData,
-                         AudioSessionPropertyID	inID,
-                         UInt32                  inDataSize,
-                         const void *            inData)
-{
-	AudioPlayer* This = (__bridge AudioPlayer*)inClientData;
-	
-	if (inID == kAudioSessionProperty_AudioRouteChange) {
-		
-		CFDictionaryRef routeDict = (CFDictionaryRef)inData;
-		NSNumber* reasonValue = (__bridge NSNumber*)CFDictionaryGetValue(routeDict, CFSTR(kAudioSession_AudioRouteChangeKey_Reason));
-		
-		int reason = [reasonValue intValue];
-        
-		if (reason == kAudioSessionRouteChangeReason_OldDeviceUnavailable) {
-            
-			[This pause];
-		}
-	}
-}
 
 #pragma mark Delegate methods
 
