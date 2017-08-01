@@ -6,6 +6,9 @@
 //  Copyright © 2017 shaker@me.com. All rights reserved.
 //
 
+// Shared key
+// 2eca9c910ecb4483a99f25457c6bcbfc
+
 import Foundation
 import UIKit
 import StoreKit
