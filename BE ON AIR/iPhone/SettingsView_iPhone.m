@@ -462,11 +462,12 @@ if (removeStore) {
     if (indexPath.section == 2 && indexPath.row == 0) {
         //AudioServicesPlaySystemSound(0x450);
         [settingsTable deselectRowAtIndexPath:[settingsTable indexPathForSelectedRow] animated:YES];
-
+/*
         StoreView_iPhone *storeViewController = [[StoreView_iPhone alloc] initWithNibName:@"StoreView_iPhone" bundle:[NSBundle mainBundle]];
         
         storeViewController.header = SMLocalizedString(@"Store", nil);
         [self.navigationController pushViewController:storeViewController animated:YES];
+ */
     }
     }
     

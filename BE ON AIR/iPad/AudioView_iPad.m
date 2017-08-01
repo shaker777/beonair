@@ -496,9 +496,11 @@
     }
     
     if (buttonIndex == 1) {
+        /*
         StoreView_iPhone *storeViewController = [[StoreView_iPhone alloc] initWithNibName:@"StoreView_iPhone" bundle:[NSBundle mainBundle]];
         storeViewController.header = SMLocalizedString(@"Store", nil);
         [self.navigationController pushViewController:storeViewController animated:YES];
+        */
     }
     
 }

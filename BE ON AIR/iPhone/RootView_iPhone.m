@@ -213,12 +213,12 @@
 
 #pragma mark -
 #pragma mark DELEGATES
-
+/*
 - (void)storeViewController:(StoreView_iPhone *)storeViewController didStore:(BOOL) store
 {
     [self dismissViewControllerAnimated:YES completion:nil];
 }
-
+*/
 - (void)settingsViewController:(SettingsView_iPhone *)settingsViewController didSettings:(BOOL) settings
 {
     [self dismissViewControllerAnimated:YES completion:nil];

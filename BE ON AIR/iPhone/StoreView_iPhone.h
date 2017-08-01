@@ -9,8 +9,7 @@
 #import <UIKit/UIKit.h>
 #import "CellStore.h"
 #import "LocalizationSystem.h"
-#import "BeonairIAPHelper.h"
-#import <StoreKit/StoreKit.h>
+
 #import "MBProgressHUD.h"
 
 @protocol StoreDelegate;

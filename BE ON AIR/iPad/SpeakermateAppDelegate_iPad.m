@@ -9,7 +9,6 @@
 #import "SpeakermateAppDelegate_iPad.h"
 #import "RootView_iPad.h"
 #import "SetupView_iPad.h"
-#import "BeonairIAPHelper.h"
 
 
 #define IS_IOS7_AND_UP ([[UIDevice currentDevice].systemVersion floatValue] >= 7.0)
@@ -132,8 +131,6 @@ NSString * const NotificationActionThreeIdent = @"ACTION_THREE";
     [[UISlider appearance] setThumbImage:thumbImage forState:UIControlStateSelected];
     
     // Store
-    
-    [BeonairIAPHelper sharedInstance];
     
     
     if (![[NSUserDefaults standardUserDefaults] objectForKey:@"broadcastHost"]) {

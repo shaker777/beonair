@@ -873,17 +873,19 @@
     
     else if (alertView.tag == 3) {
         if (buttonIndex == 1) {
+            /*
             StoreView_iPhone *storeViewController = [[StoreView_iPhone alloc] initWithNibName:@"StoreView_iPhone" bundle:[NSBundle mainBundle]];
             
             storeViewController.header = SMLocalizedString(@"Store", nil);
             [self.navigationController pushViewController:storeViewController animated:YES];
+            */
         }
     }
     
     else if (alertView.tag == 333) {
         if (buttonIndex == 1) {
             NSLog(@"Go to App store");
-            [self openAppStore];
+            //[self openAppStore];
         }
     }
     
@@ -895,7 +897,7 @@
 }
 
 #pragma mark - APP STORE
-
+/*
 - (void)openAppStore {
     // Initialize Product View Controller
     SKStoreProductViewController *storeProductViewController = [[SKStoreProductViewController alloc] init];
@@ -919,7 +921,7 @@
 - (void)productViewControllerDidFinish:(SKStoreProductViewController *)viewController {
     [self dismissViewControllerAnimated:YES completion:nil];
 }
-
+*/
 #pragma mark -
 
 

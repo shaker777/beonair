@@ -16,12 +16,11 @@
 #import "CellSetup.h"
 #import "CustomAlertView.h"
 #import "LocalizationSystem.h"
-#import "StoreView_iPhone.h"
 #import "FilesView_iPhone.h"
 #import "MBProgressHUD.h"
 
 @protocol FirstDelegate;
-@interface FirstView_iPhone : UIViewController<UINavigationBarDelegate, UITableViewDelegate, UITableViewDataSource, UITextFieldDelegate,SecondDelegate, ConnectionDelegate, MessageDelegate, VoteDelegate, UIApplicationDelegate, FilesDelegate, SKStoreProductViewControllerDelegate, UIAlertViewDelegate>
+@interface FirstView_iPhone : UIViewController<UINavigationBarDelegate, UITableViewDelegate, UITableViewDataSource, UITextFieldDelegate,SecondDelegate, ConnectionDelegate, MessageDelegate, VoteDelegate, UIApplicationDelegate, FilesDelegate, UIAlertViewDelegate>
 {
  
     id <FirstDelegate> __unsafe_unretained delegate;

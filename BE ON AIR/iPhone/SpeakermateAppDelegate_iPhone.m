@@ -7,9 +7,11 @@
 //
 
 #import "SpeakermateAppDelegate_iPhone.h"
-#import "BeonairIAPHelper.h"
 #import "LocalizationSystem.h"
 #import "RootView_iPhone.h"
+//#import AppStoreManager
+//#import <BeONAIR/BeONAIR-Swift.h>
+#import "BeONAIR-Swift.h"
 
 #define IS_IPHONE5 (([[UIScreen mainScreen] bounds].size.height-568)?NO:YES)
 #define IS_IOS7_AND_UP ([[UIDevice currentDevice].systemVersion floatValue] >= 7.0)
@@ -140,40 +142,16 @@
     
     
     // Store
-    [BeonairIAPHelper sharedInstance];
+    //[AppStoreManager.shared]
+    //AppStoreManager *appStoreManager = [[AppStoreManager alloc] init];
+    //AppStoreManager.sharedInstance()
     
-    
+    id test = AppStoreManager.sharedInstance;
     
     if (![[NSUserDefaults standardUserDefaults] objectForKey:@"broadcastHost"]) {
         [[NSUserDefaults standardUserDefaults] setObject:@"228.227.226.225" forKey:@"broadcastHost"];
         [[NSUserDefaults standardUserDefaults] synchronize];
     }
-    
-    
-#ifdef TESTER
-   // NSLog(@"It's Chinese version");
-    [[NSUserDefaults standardUserDefaults] setBool:YES forKey:@"com.speakermate.beonair.fullversion"];
-    [[NSUserDefaults standardUserDefaults] synchronize];
-#else
-   // NSLog(@"It's Worldwide version");
-#endif
-    
-#ifdef PRO
-   // NSLog(@"It's PRO version");
-    
-    [[NSUserDefaults standardUserDefaults] setBool:YES forKey:@"com.speakermate.beonair.fullversion"];
-    [[NSUserDefaults standardUserDefaults] synchronize];
-#endif
-    
-#ifdef CORPORATE
-    [[NSUserDefaults standardUserDefaults] setBool:YES forKey:@"com.speakermate.beonair.fullversion"];
-    [[NSUserDefaults standardUserDefaults] synchronize];
-#endif
-    
-#ifdef LISTENER
-    [[NSUserDefaults standardUserDefaults] setBool:YES forKey:@"com.speakermate.beonair.fullversion"];
-    [[NSUserDefaults standardUserDefaults] synchronize];
-#endif
     
     
     if ([[[UIDevice currentDevice] systemVersion] floatValue] >= 8.0) {

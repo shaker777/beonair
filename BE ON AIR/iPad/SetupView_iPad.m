@@ -776,19 +776,21 @@
     }
     else if (alertView.tag == 3) {
         if (buttonIndex == 1) {
+            /*
             StoreView_iPad *storeViewController = [[StoreView_iPad alloc] initWithNibName:@"StoreView_iPad" bundle:[NSBundle mainBundle]];
             storeViewController.header = SMLocalizedString(@"Store", nil);
             
             UINavigationController *navigationController = [[UINavigationController alloc] initWithRootViewController:storeViewController];
             navigationController.modalPresentationStyle = UIModalPresentationFormSheet;
             [self presentViewController:navigationController animated:YES completion:nil];
+             */
         }
     }
     
     else if (alertView.tag == 333) {
         if (buttonIndex == 1) {
             NSLog(@"Go to App store");
-            [self openAppStore];
+            //[self openAppStore];
         }
     }
     
@@ -801,8 +803,9 @@
 
 
 #pragma mark - APP STORE
-
+/*
 - (void)openAppStore {
+    
     // Initialize Product View Controller
     SKStoreProductViewController *storeProductViewController = [[SKStoreProductViewController alloc] init];
     
@@ -824,7 +827,7 @@
 - (void)productViewControllerDidFinish:(SKStoreProductViewController *)viewController {
     [self dismissViewControllerAnimated:YES completion:nil];
 }
-
+*/
 #pragma mark -
 
 

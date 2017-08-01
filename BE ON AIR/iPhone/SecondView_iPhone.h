@@ -20,7 +20,6 @@
 #import "Sharing.h"
 #import "CustomAlertView.h"
 #import "LocalizationSystem.h"
-#import "StoreView_iPhone.h"
 
 @protocol SecondDelegate;
 @interface SecondView_iPhone : UIViewController <UINavigationBarDelegate, UITableViewDelegate, UITableViewDataSource, UIScrollViewDelegate, UIActionSheetDelegate, MFMailComposeViewControllerDelegate, AudioPlayerDelegate, AudioControllerDelegate>

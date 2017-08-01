@@ -7,7 +7,6 @@
 //
 
 #import <UIKit/UIKit.h>
-#import "StoreView_iPhone.h"
 #import "SettingsView_iPhone.h"
 #import "FirstView_iPhone.h"
 #import "CellRoot.h"

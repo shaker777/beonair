@@ -8,7 +8,6 @@
 
 #import <UIKit/UIKit.h>
 #import "CellSettings.h"
-#import "StoreView_iPhone.h"
 #import <AudioToolbox/AudioToolbox.h>
 #import "MBProgressHUD.h"
 #import <MessageUI/MessageUI.h>

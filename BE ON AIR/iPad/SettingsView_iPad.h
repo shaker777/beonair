@@ -8,7 +8,6 @@
 
 #import <UIKit/UIKit.h>
 #import "CellSettings.h"
-#import "StoreView_iPad.h"
 #import <AudioToolbox/AudioToolbox.h>
 #import "MBProgressHUD.h"
 #import <MessageUI/MessageUI.h>
@@ -35,7 +34,6 @@
     NSMutableArray          *settingsAccountsArray;
     NSArray                 *settingsIconsArray;   
     NSString                *userName;
-    StoreView_iPad          *storeViewController;
     id <SettingsDelegate>   __unsafe_unretained delegate;
     BOOL                    mailToSupport;
     Sharing                 *sharing;

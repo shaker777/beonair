@@ -20,7 +20,6 @@
 #import "NSObject+UINavigationController_KeyboardDismiss.h"
 #import "Sharing.h"
 #import "LocalizationSystem.h"
-#import "StoreView_iPhone.h"
 
 //#ifdef TESTER
 //#import "GADBannerView.h"

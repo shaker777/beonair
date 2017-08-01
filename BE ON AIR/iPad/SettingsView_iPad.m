@@ -445,7 +445,7 @@
     if (indexPath.section == 2 && indexPath.row == 0) {
         [settingsTable deselectRowAtIndexPath:[settingsTable indexPathForSelectedRow] animated:YES];
         
-        
+        /*
         storeViewController = [[StoreView_iPad alloc] initWithNibName:@"StoreView_iPad" bundle:[NSBundle mainBundle]];
         storeViewController.header = SMLocalizedString(@"Store", nil);
         
@@ -457,7 +457,7 @@
                 navigationController.modalPresentationStyle = UIModalPresentationFormSheet;
         
         [self presentViewController:navigationController animated:YES completion:nil];
-
+        */
     }
     }
     
