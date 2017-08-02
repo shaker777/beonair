@@ -67,21 +67,10 @@
     startButton.titleLabel.font = [UIFont fontWithName:@"HelveticaNeue-Light" size:24];
     startButton.titleLabel.shadowOffset = CGSizeMake (0,0);
     startButton.titleLabel.shadowColor = [UIColor blackColor];
-    startButton.enabled = NO;
     
-#ifdef TESTER
-    if ([mode isEqualToString:@"SPEAK"] || [mode isEqualToString:@"TRANSLATE"]) {
-        self.waitTimer = [NSTimer scheduledTimerWithTimeInterval:1 target:self selector:@selector(waitTimerAction) userInfo:nil repeats:YES];
-    }
-    else {
-        startButton.enabled = YES;
-        [startButton setTitle:SMLocalizedString(@"START", nil) forState:UIControlStateNormal];
-    }
-#else
     startButton.enabled = YES;
     [startButton setTitle:SMLocalizedString(@"START", nil) forState:UIControlStateNormal];
 
-#endif
     
     [self.view addSubview:listenModeView];
     [self.view addSubview:speakModeView];
@@ -198,14 +187,11 @@
     [setupData setObject:[NSString stringWithFormat:@"%@", @1] forKey:@"allowRec"];
     [setupData setObject:[NSString stringWithFormat:@"%@", @0] forKey:@"protected"];
     [setupData setObject:[NSString stringWithFormat:@"%@", @0] forKey:@"subStream"];
-    [setupData setObject:[NSString stringWithFormat:@"%@", @0] forKey:@"corp"];
-#ifdef CORPORATE
     [setupData setObject:[NSString stringWithFormat:@"%@", @1] forKey:@"corp"];
-#endif
      
 
     votingID = 0;
-    wifiname =[connection currentWifiName];
+    wifiname = [connection currentWifiName];
     
     
 }
@@ -226,61 +212,6 @@
 
 #pragma mark -
 #pragma mark METHODS
-
-
--(void) waitTimerAction {
-    if ([mode isEqualToString:@"SPEAK"] || [mode isEqualToString:@"TRANSLATE"]) {
-
-    NSDate *previousSessionStop = [[NSUserDefaults standardUserDefaults] objectForKey:@"sessionStop"];
-        
-        NSLog(@"previousSessionStop: %@", previousSessionStop);
-        
-    if (previousSessionStop) {
-        int timeSincePreviousStop = -[previousSessionStop timeIntervalSinceNow];
-        if (timeSincePreviousStop<waitInterval) {
-            startButton.enabled = NO;
-            int waitRemain= waitInterval-timeSincePreviousStop;
-            int minutes = waitRemain / 60;
-            int seconds = waitRemain % 60;
-            NSString *waitTitle = [NSString stringWithFormat:@"Wait %i:%02i ", minutes, seconds];
-            [startButton setTitle:waitTitle forState:UIControlStateNormal];
-        }
-        else {
-            [self.waitTimer invalidate];
-            startButton.enabled = YES;
-            [startButton setTitle:SMLocalizedString(@"START", nil) forState:UIControlStateNormal];
-        }
-    }
-    else {
-        [self.waitTimer invalidate];
-        startButton.enabled = YES;
-        [startButton setTitle:SMLocalizedString(@"START", nil) forState:UIControlStateNormal];
-    }
-    }
-}
-
--(void) sessionTimerAction {
-    //NSLog(@"sessionTimerAction");
-    NSDate *sessionStart = [[NSUserDefaults standardUserDefaults] objectForKey:@"sessionStart"];
-    if (sessionStart) {
-        int timeSinceSessionStart = -[sessionStart timeIntervalSinceNow];
-        //NSLog(@"timeSincePreviousStop: %i", timeSinceSessionStart);
-        if (timeSinceSessionStart>sessionInterval) {
-            [self.sessionTimer invalidate];
-            CustomAlertView *storeAlert = [[CustomAlertView alloc] initWithTitle:nil
-                                                                         message:SMLocalizedString(@"Session time is limited to 5 minutes",nil)
-                                                                        delegate:self
-                                                               cancelButtonTitle:SMLocalizedString(@"Cancel",nil)
-                                                               otherButtonTitles:SMLocalizedString(@"Store",nil),
-                                           nil];
-            storeAlert.tag = 333;
-            [storeAlert show];
-            
-            [secondViewController done];
-            
-        }
-    }
-}
 
 
 
@@ -517,29 +448,7 @@
         [self presentViewController:navigationController animated:YES completion:nil];
     }
 */
-    
-    
-    
-    
-#ifdef LISTENER
-    BOOL corporate = [[connection.sessionSetupData objectForKey:@"corp"]  boolValue];
-     if (!corporate) {
-         NSLog (@"IT'S NOT CORPORATE VERSION");
-         [self updateServerList];
-         needsActivityIndicator = NO;
-         [listenSetupTable reloadData];
-         
-         CustomAlertView *myAlert = [[CustomAlertView alloc] initWithTitle:nil
-                                                                      message:SMLocalizedString(@"This app can only connect to the stream created by BeOnAir Corporate",nil)
-                                                                     delegate:self
-                                                            cancelButtonTitle:SMLocalizedString(@"Ok",nil)
-                                                            otherButtonTitles:nil];
-         myAlert.tag = 9999;
-         [myAlert show];
-         return;
-     }
-     
-#endif
+
      
     
     sessionSetupData = [NSMutableDictionary dictionaryWithDictionary:connection.sessionSetupData];
@@ -568,6 +477,7 @@
 - (IBAction) switchAction:(id)sender
 {
     UISwitch *setSwitch = sender;
+        
     BOOL myBool;
     switch (setSwitch.tag)
     {
@@ -575,47 +485,27 @@
         case 1:
         // Speak local Recording
         {
-            if (self.fromFile) {
-                [speakSetupTable reloadData];
-            }
-            else {
-            if ([[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.speakerpack"] == YES ||
-                [[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.fullversion"] == YES) {
-                    myBool = [[setupData objectForKey:@"localRecording"] boolValue];
+            
+            myBool = [[setupData objectForKey:@"localRecording"] boolValue];
                 
                 [setupData setObject:[NSString stringWithFormat:@"%i", !myBool] forKey:@"localRecording"];
                     //NSLog (@"LocalRecording: %@",[NSString stringWithFormat:@"%@",[NSNumber numberWithBool:[[setupData objectForKey:@"localRecording"] boolValue]]]);
-            }
-            else {
-                [self showStoreAlert:SMLocalizedString(@"Recording", nil)];
-                [setupData setObject:[NSString stringWithFormat:@"%@", @0] forKey:@"localRecording"];
-                [speakSetupTable reloadData];
-            }
-            }
             break;
         }
         case 2:
         // Speak remote Recording
         {
-            if ([[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.speakerpack"] == YES ||
-                [[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.fullversion"] == YES) {
                     myBool = [[setupData objectForKey:@"allowRec"] boolValue];
                     [setupData setObject:[NSString stringWithFormat:@"%i", !myBool] forKey:@"allowRec"];
                     //NSLog (@"AllowRecording: %@",[NSString stringWithFormat:@"%@",[NSNumber numberWithBool:[[setupData objectForKey:@"allowRec"] boolValue]]]);
-            }
-            else {
-                [self showStoreAlert:SMLocalizedString(@"Forbid recording", nil)];
-                [setupData setObject:[NSString stringWithFormat:@"%i", 1] forKey:@"allowRec"];
-                [speakSetupTable reloadData];
-            }
+            
             break;
         }
 
         case 3:
         // Access by Passcode
         {
-            if ([[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.speakerpack"] == YES ||
-                [[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.fullversion"] == YES) {
+           
                 myBool = [[setupData objectForKey:@"protected"] boolValue];
                 [setupData setObject:[NSString stringWithFormat:@"%i", !myBool] forKey:@"protected"];
                 
@@ -639,44 +529,18 @@
                 }
                 
                 [speakSetupTable reloadData];
-            }
-            else {
-                [self showStoreAlert:SMLocalizedString(@"Access by passcode", nil)];
-                [setupData setObject:[NSString stringWithFormat:@"%@", @0] forKey:@"protected"];
-                [speakSetupTable reloadData];
-            }
-            break;
+                break;
         }
         case 4:
         // Listen Live Recording
         {
-            if ([[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.listenerpack"] == YES ||
-                [[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.fullversion"] == YES) {
                 listenLiveLocalRecording = !listenLiveLocalRecording;
                 //NSLog (@"LocalRecording: %@",[NSString stringWithFormat:@"%@",[NSNumber numberWithBool:listenLiveLocalRecording]]);
-            }
-            else {
-                [self showStoreAlert:SMLocalizedString(@"Recording", nil)];
-                listenLiveLocalRecording = NO;
-                [listenSetupTable reloadData];
-            }
-            break;
+                break;
         }
     }
 }
 
-- (void)showStoreAlert:(NSString *) title
-{
-    NSString *alertText = SMLocalizedString(@"You can add this option through in-app purchase", nil);
-    CustomAlertView *storeAlert = [[CustomAlertView alloc] initWithTitle:title
-                                                            message:alertText
-                                                            delegate:self
-                                                    cancelButtonTitle:SMLocalizedString(@"Cancel",nil)
-                                                    otherButtonTitles:SMLocalizedString(@"Add",nil),
-                                                                                      nil];
-    storeAlert.tag = 3;
-    [storeAlert show];
-}
 
 
 - (void)updateServerList {
@@ -1102,13 +966,7 @@
 - (void)secondViewController:(SecondView_iPhone *)secondViewController didSecond:(BOOL) second
 {
 
-#ifdef TESTER
-    [self.sessionTimer invalidate];
-    //self.sessionTimer = nil;
-    if ([mode isEqualToString:@"SPEAK"] || [mode isEqualToString:@"TRANSLATE"]) {
-        self.waitTimer = [NSTimer scheduledTimerWithTimeInterval:1 target:self selector:@selector(waitTimerAction) userInfo:nil repeats:YES];
-    }
-#endif
+
     
     connection.activeSession = NO;
     if ([mode isEqualToString:@"LISTEN"]) {
@@ -1290,14 +1148,11 @@
         if (section == 0) {
             return [listenLiveStreamsArray count];
         }
-        if (section == 1) {
+        else if (section == 1) {
             return 1;
         }
-        if (section == 2) {
-#ifdef LISTENER
-            return 2;
-#endif
-            return 2;
+        else if (section == 2) {
+            return 1;
         }
     }
     if ([mode isEqualToString:@"SPEAK"]) {
@@ -1349,9 +1204,6 @@
                 headerString = [NSString stringWithFormat:@"%@ (wifi: %@)",SMLocalizedString(@"Streams On Air",nil), wifiname ];}
             else {
                 headerString = SMLocalizedString(@"Streams On Air",nil);}
-        }
-        if (section == 2) {
-            headerString = SMLocalizedString(@"Saved data",nil);
         }
     }
     if ([mode isEqualToString:@"SPEAK"]) {
@@ -1465,27 +1317,19 @@
         
         if (indexPath.section == 2) {
             
-            
             // LISTEN SAVED
             
-            NSString *nameText = [savedDataArray objectAtIndex:indexPath.row];
+            //NSString *nameText = [savedDataArray objectAtIndex:indexPath.row];
                        
-            [cell setTitle:nameText];
+            [cell setTitle:SMLocalizedString(@"Saved data",nil)];
             [cell hideSwitch:YES];
             [cell hideIcon:NO];
             [cell hideInfoLabel:NO];
             
 
-            if (indexPath.row == 0) {
-                [cell setIcon:@"icon_dictaphone.png"];
-                [cell setInfo:[NSString stringWithFormat:@"%lu", (unsigned long)[listenSavedRecordsArray count]]];
-            }
-            if (indexPath.row == 1) {
-                [cell setIcon:@"icon_stream.png"];
-                [cell setInfo:[NSString stringWithFormat:@"%lu", (unsigned long)[listenSavedStreamsArray count]]];
-            }
-            
-            
+            [cell setIcon:@"icon_stream.png"];
+            [cell setInfo:[NSString stringWithFormat:@"%lu", (unsigned long)[listenSavedStreamsArray count]]];
+ 
             cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
         }
     }
@@ -1501,19 +1345,7 @@
             [cell setTitle:[speakSetupArray objectAtIndex:indexPath.row]];
             [cell hideSwitch:YES];
             if (indexPath.row == 0) {
-                if (self.fromFile == YES) {
-                    NSString *fileName = SMLocalizedString(@"Select file", nil);
-                    [cell setTitleColor:NO];
-                    if (self.selectedFileURL) {
-                        fileName = [self getFileName:self.selectedFileURL];
-                        [cell setTitleColor:YES];
-                    }
-                    [cell setTitle:fileName];
-                    [cell hideTitle:NO];
-                    [cell hideTitleTextField:YES];
-                    cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
-                }
-                else {
+                
                     [cell hideTitle:YES];
                     [cell hideTitleTextField:NO];
                     [cell setupTextFieldView:1];
@@ -1521,7 +1353,6 @@
                     [cell setTitle:[listenLiveStreamsArray objectAtIndex:0]];
                     [cell setTitleColor:NO];
                     cell.selectionStyle = UITableViewCellSelectionStyleNone;
-                }
             }
            
             if (indexPath.row == 1) {
@@ -1679,21 +1510,8 @@
             
             SavedDataView_iPhone *savedViewController = [[SavedDataView_iPhone alloc] initWithNibName:@"SavedDataView_iPhone" bundle:[NSBundle mainBundle]];
             
-            
-            
-            savedViewController.header = [savedDataArray objectAtIndex:indexPath.row];
-            
-            if (indexPath.row == 0) {
-                savedViewController.recordsArray = listenSavedRecordsArray;
-            }
-            if (indexPath.row == 1) {
-                savedViewController.recordsArray = listenSavedStreamsArray;
-            }
-            
-            
-            
-            
-            
+            savedViewController.header = SMLocalizedString(@"Saved data",nil);
+            savedViewController.recordsArray = listenSavedStreamsArray;
             [self.navigationController pushViewController:savedViewController animated:YES];
         }
     }

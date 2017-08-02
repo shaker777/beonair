@@ -1378,9 +1378,7 @@
             else {
                 headerString = SMLocalizedString(@"Streams On Air",nil);}
         }
-        if (section == 2) {
-            headerString = SMLocalizedString(@"Saved data",nil);
-        }
+        
     }
     if ([mode isEqualToString:@"SPEAK"]) {
         if (section == 0) {
@@ -1495,22 +1493,15 @@
             
             // LISTEN SAVED
             
-            NSString *nameText = [savedDataArray objectAtIndex:indexPath.row];
-            
-            [cell setTitle:nameText];
+            [cell setTitle:SMLocalizedString(@"Saved data",nil)];
             [cell hideSwitch:YES];
             [cell hideIcon:NO];
             [cell hideInfoLabel:NO];
             
-            if (indexPath.row == 0) {
-                [cell setIcon:@"icon_dictaphone.png"];
-                [cell setInfo:[NSString stringWithFormat:@"%lu", (unsigned long)[listenSavedRecordsArray count]]];
-            }
-            if (indexPath.row == 1) {
-                [cell setIcon:@"icon_stream.png"];
-                [cell setInfo:[NSString stringWithFormat:@"%lu", (unsigned long)[listenSavedStreamsArray count]]];
+            
+            [cell setIcon:@"icon_stream.png"];
+            [cell setInfo:[NSString stringWithFormat:@"%lu", (unsigned long)[listenSavedStreamsArray count]]];
 
-            }
             
             cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
         }
@@ -1699,14 +1690,8 @@
         if (indexPath.section == 2) {
             
             SavedDataView_iPad *savedViewController = [[SavedDataView_iPad alloc] initWithNibName:@"SavedDataView_iPad" bundle:[NSBundle mainBundle]];
-            savedViewController.header = [savedDataArray objectAtIndex:indexPath.row];
-            
-            if (indexPath.row == 0) {
-                savedViewController.recordsArray = listenSavedRecordsArray;
-            }
-            if (indexPath.row == 1) {
-                savedViewController.recordsArray = listenSavedStreamsArray;
-            }
+            savedViewController.header = SMLocalizedString(@"Saved data",nil);
+            savedViewController.recordsArray = listenSavedStreamsArray;
             
             [appDelegate.detailNav pushViewController:savedViewController animated:YES];
         }
