@@ -535,6 +535,8 @@
 		954B186417E98357005A3B35 /* button_big_rec_off@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 954B186017E98357005A3B35 /* button_big_rec_off@2x.png */; };
 		954B186517E98357005A3B35 /* button_big_rec_on.png in Resources */ = {isa = PBXBuildFile; fileRef = 954B186117E98357005A3B35 /* button_big_rec_on.png */; };
 		954B186617E98357005A3B35 /* button_big_rec_on@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 954B186217E98357005A3B35 /* button_big_rec_on@2x.png */; };
+		95510CCF1F422E4D0042C460 /* SettingsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 95510CCD1F422E4D0042C460 /* SettingsViewController.m */; };
+		95510CD01F422E4D0042C460 /* SettingsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 95510CCE1F422E4D0042C460 /* SettingsViewController.xib */; };
 		955E59761B0A46F200D6726B /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 955E59751B0A46F200D6726B /* Images.xcassets */; };
 		955E59771B0A46F200D6726B /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 955E59751B0A46F200D6726B /* Images.xcassets */; };
 		955E59781B0A46F200D6726B /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 955E59751B0A46F200D6726B /* Images.xcassets */; };
@@ -1624,6 +1626,9 @@
 		954B186117E98357005A3B35 /* button_big_rec_on.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = button_big_rec_on.png; sourceTree = "<group>"; };
 		954B186217E98357005A3B35 /* button_big_rec_on@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "button_big_rec_on@2x.png"; sourceTree = "<group>"; };
 		954C4B7517A2D2AC00692FFA /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ko; path = ko.lproj/Localizable.strings; sourceTree = "<group>"; };
+		95510CCC1F422E4D0042C460 /* SettingsViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SettingsViewController.h; path = "BE ON AIR/v3/SettingsViewController.h"; sourceTree = SOURCE_ROOT; };
+		95510CCD1F422E4D0042C460 /* SettingsViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SettingsViewController.m; path = "BE ON AIR/v3/SettingsViewController.m"; sourceTree = SOURCE_ROOT; };
+		95510CCE1F422E4D0042C460 /* SettingsViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; name = SettingsViewController.xib; path = "BE ON AIR/v3/SettingsViewController.xib"; sourceTree = SOURCE_ROOT; };
 		955E59751B0A46F200D6726B /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = "BE ON AIR/Images.xcassets"; sourceTree = SOURCE_ROOT; };
 		956788611580D7E1003BF279 /* Be On Air - Conference System.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Be On Air - Conference System.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		956788651580D7E1003BF279 /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
@@ -1929,7 +1934,7 @@
 		95DF16EB15F6592700668D6B /* CoreMIDI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreMIDI.framework; path = System/Library/Frameworks/CoreMIDI.framework; sourceTree = SDKROOT; };
 		95E13EAD17C94357006BE169 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/Localizable.strings; sourceTree = "<group>"; };
 		95E30AC01F308646003A54D6 /* BeONAIR-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "BeONAIR-Bridging-Header.h"; sourceTree = "<group>"; };
-		95E30AC11F308646003A54D6 /* AppStoreManager.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = AppStoreManager.swift; path = "BE ON AIR/Shared/AppStoreManager.swift"; sourceTree = SOURCE_ROOT; };
+		95E30AC11F308646003A54D6 /* AppStoreManager.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = AppStoreManager.swift; path = "BE ON AIR/v3/AppStoreManager.swift"; sourceTree = SOURCE_ROOT; };
 		95E7C81817EB0F2A0018D9A8 /* navbar_7.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = navbar_7.png; sourceTree = "<group>"; };
 		95E7C81917EB0F2A0018D9A8 /* navbar_7@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "navbar_7@2x.png"; sourceTree = "<group>"; };
 		95F9DE821B5CF00F00DA6E35 /* BE ON AIR CORPORATE.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "BE ON AIR CORPORATE.app"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -2562,6 +2567,9 @@
 			children = (
 				95E30AC11F308646003A54D6 /* AppStoreManager.swift */,
 				95E30AC01F308646003A54D6 /* BeONAIR-Bridging-Header.h */,
+				95510CCC1F422E4D0042C460 /* SettingsViewController.h */,
+				95510CCD1F422E4D0042C460 /* SettingsViewController.m */,
+				95510CCE1F422E4D0042C460 /* SettingsViewController.xib */,
 			);
 			name = V3;
 			sourceTree = "<group>";
@@ -3408,6 +3416,7 @@
 				95A5A17E1F0C30F40013DF3F /* bar-button-settings.png in Resources */,
 				95A5A17F1F0C30F40013DF3F /* bar-button-settings@2x.png in Resources */,
 				95A5A2271F0C34640013DF3F /* Launch Screen.xib in Resources */,
+				95510CD01F422E4D0042C460 /* SettingsViewController.xib in Resources */,
 				95A5A1801F0C30F40013DF3F /* bar-button-share.png in Resources */,
 				95A5A1811F0C30F40013DF3F /* bar-button-share@2x.png in Resources */,
 				95A5A1821F0C30F40013DF3F /* bar-button-star-yellow.png in Resources */,
@@ -4186,6 +4195,7 @@
 				95A5A12D1F0C30F40013DF3F /* NSObject+UINavigationController_KeyboardDismiss.m in Sources */,
 				95A5A12E1F0C30F40013DF3F /* NSString+Crypt.m in Sources */,
 				95A5A12F1F0C30F40013DF3F /* Reachability.m in Sources */,
+				95510CCF1F422E4D0042C460 /* SettingsViewController.m in Sources */,
 				95A5A1301F0C30F40013DF3F /* Sharing.m in Sources */,
 				95A5A1311F0C30F40013DF3F /* AudioView_iPad.m in Sources */,
 				95A5A1321F0C30F40013DF3F /* LanguageView_iPad.m in Sources */,
