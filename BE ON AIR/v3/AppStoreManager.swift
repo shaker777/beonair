@@ -14,6 +14,59 @@ import Foundation
 import UIKit
 import StoreKit
 
+class RTSubscriptionResponse: Mappable {
+    var expirationDate: Date?
+    var isTrial: Bool?
+    var productId: String?
+    
+    required convenience init?(map: Map) {
+        self.init()
+    }
+    
+    func mapping(map: Map) {
+        guard let latestReceiptInfo = (map.JSON["latest_receipt_info"] as? [[String: AnyObject]])?.first else {return}
+        
+        if let expirationDateStringWithTimeZone = latestReceiptInfo["expires_date"] as? String,
+            let range = expirationDateStringWithTimeZone.range(of: "Etc/GMT") {
+            let expirationDateString = expirationDateStringWithTimeZone.substring(to: range.lowerBound)
+            let dateFormatter = DateFormatter()
+            dateFormatter.dateFormat = "yyy-MM-dd HH:mm:ss"
+            dateFormatter.timeZone = TimeZone(secondsFromGMT: 0)
+            self.expirationDate = dateFormatter.date(from: expirationDateString)
+        }
+        self.isTrial = Bool(latestReceiptInfo["is_trial_period"] as? String ?? "false")
+        self.productId = latestReceiptInfo["product_id"] as? String
+    }
+    
+    func checkSubscriptionAvailability(_ completionHandler: @escaping (Bool) -> Void) {
+        guard let receiptUrl = Bundle.main.appStoreReceiptURL,
+            let receipt = try? Data(contentsOf: receiptUrl).base64EncodedString() as AnyObject else {
+                completionHandler(false)
+                return
+        }
+        
+        let _ = Router.User.sendReceipt(receipt: receipt).request(baseUrl: "https:sandbox.itunes.apple.com").responseObject { (response: DataResponse<RTSubscriptionResponse>) in
+            switch response.result {
+            case .success(let value):
+                guard let expirationDate = value.expirationDate,
+                    let productId = value.productId else {completionHandler(false); return}
+                self.expirationDate = expirationDate
+                self.isTrialPurchased = value.isTrial
+                self.purchasedProduct = ProductType(rawValue: productId)
+                completionHandler(Date().timeIntervalSince1970 < expirationDate.timeIntervalSince1970)
+            case .failure(let error):
+                completionHandler(false)
+            }
+        }
+    }
+    
+    func updateSubscriptionStatus() {
+        self.checkSubscriptionAvailability({ [weak self] (isSubscribed) in
+            self?.isSubscriptionAvailable = isSubscribed
+        })
+    }
+}
+
 let IAPRecieved = "IAPRecieved"
 
 enum ProductType: String {
@@ -68,7 +121,13 @@ enum InAppErrors: Swift.Error {
     
     
     
-    var products = [SKProduct]()
+    weak var delegate: InAppManagerDelegate?
+    
+    var products: [SKProduct] = []
+    
+    var isTrialPurchased: Bool?
+    var expirationDate: Date?
+    var purchasedProduct: ProductType?
     
     // MARK: - SETUP
     func setup () {
@@ -81,7 +140,7 @@ enum InAppErrors: Swift.Error {
     }
     
     func goToForeground () {
-        if products.count == 0 {
+        if self.products.count == 0 {
             fetchAvailableProducts()
         }
     }
@@ -90,7 +149,7 @@ enum InAppErrors: Swift.Error {
     func fetchAvailableProducts()  {
         let productIdentifiers = Set<String>(ProductType.all.map({$0.rawValue}))
 
-        print("fetchAvailableProducts: \(productIdentifiers)")
+        //print("fetchAvailableProducts: \(productIdentifiers)")
         
         let productsRequest = SKProductsRequest(productIdentifiers: productIdentifiers)
         productsRequest.delegate = self
@@ -99,18 +158,17 @@ enum InAppErrors: Swift.Error {
     
     // MARK: - RECIEVE AVAILABLE IAP PRODUCTS
     public func productsRequest (_ request:SKProductsRequest, didReceive response:SKProductsResponse) {
-        
-        print("BANANA: \(response)")
+        if self.products.count > 0 {
+            return
+        }
+        //print("BANANA: \(response)")
         if (response.products.count > 0) {
-            
-            print("productsRequest didReceive response: \(response.products)")
+            print("PRODUCTS LIST RECIEVED:")
             self.products = response.products
-            
             NotificationCenter.default.post(name: NSNotification.Name(rawValue: IAPRecieved), object:nil)
-            
              for product in response.products {
-                 print("product: \(product.localizedTitle)")}
-            
+                 print("\(product.localizedTitle)")
+            }
         }
     }
     
@@ -144,29 +202,32 @@ enum InAppErrors: Swift.Error {
     }
     
     // MARK:- IAP PAYMENT QUEUE
-    public func paymentQueue(_ queue: SKPaymentQueue, updatedTransactions transactions: [SKPaymentTransaction]) {
-        for transaction:AnyObject in transactions {
-            if let trans = transaction as? SKPaymentTransaction {
-                switch trans.transactionState {
-                case .purchased:
-                    print("purchased: \(transaction.productIdentifier)")
-                    //complete(transaction: trans)
-                    break
-                case .failed:
-                    print("failed: \(transaction.productIdentifier)")
-                    //fail(transaction: trans)
-                    break
-                case .restored:
-                    print("restored: \(transaction.productIdentifier)")
-                    //restore(transaction: trans)
-                    break
-                case .deferred:
-                    print("deferred: \(transaction.productIdentifier)")
-                    break
-                case .purchasing:
-                    print("purchasing: \(transaction.productIdentifier)")
-                    break
+    func paymentQueue(_ queue: SKPaymentQueue, updatedTransactions transactions: [SKPaymentTransaction]) {
+        for transaction in transactions {
+            guard let productType = ProductType(rawValue: transaction.payment.productIdentifier) else {fatalError()}
+            switch transaction.transactionState {
+            case .purchasing:
+                self.delegate?.inAppLoadingStarted()
+            case .purchased:
+                SKPaymentQueue.default().finishTransaction(transaction)
+                self.updateSubscriptionStatus()
+                self.isSubscriptionAvailable = true
+                self.delegate?.inAppLoadingSucceded(productType: productType)
+            case .failed:
+                if let transactionError = transaction.error as NSError?,
+                    transactionError.code != SKError.paymentCancelled.rawValue {
+                    self.delegate?.inAppLoadingFailed(error: transaction.error)
+                } else {
+                    self.delegate?.inAppLoadingFailed(error: InAppErrors.noSubscriptionPurchased)
                 }
+                SKPaymentQueue.default().finishTransaction(transaction)
+            case .restored:
+                SKPaymentQueue.default().finishTransaction(transaction)
+                self.updateSubscriptionStatus()
+                self.isSubscriptionAvailable = true
+                self.delegate?.inAppLoadingSucceded(productType: productType)
+            case .deferred:
+                self.delegate?.inAppLoadingSucceded(productType: productType)
             }
         }
     }
@@ -175,8 +236,21 @@ enum InAppErrors: Swift.Error {
     {
         didSet(value) {
             print("isSubscriptionAvailable: \(value)")
-            //self.delegate?.subscriptionStatusUpdated(value: value)
+            self.delegate?.subscriptionStatusUpdated(value: value)
         }
+    }
+    
+    func stopMonitoring() {
+        SKPaymentQueue.default().remove(self)
+    }
+    
+    func restoreSubscription() {
+        SKPaymentQueue.default().restoreCompletedTransactions()
+        self.delegate?.inAppLoadingStarted()
+    }
+    
+    public func paymentQueue(_ queue: SKPaymentQueue, restoreCompletedTransactionsFailedWithError error: Swift.Error) {
+        self.delegate?.inAppLoadingFailed(error: error)
     }
 
 
