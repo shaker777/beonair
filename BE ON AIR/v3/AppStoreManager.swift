@@ -174,7 +174,8 @@ enum InAppErrors: Swift.Error {
     var isSubscriptionAvailable: Bool = true
     {
         didSet(value) {
-            self.delegate?.subscriptionStatusUpdated(value: value)
+            print("isSubscriptionAvailable: \(value)")
+            //self.delegate?.subscriptionStatusUpdated(value: value)
         }
     }
 
