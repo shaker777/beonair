@@ -10,7 +10,7 @@
 #import "CellSetup.h"
 #import "Connect.h"
 #import "CustomHeader.h"
-#import "SettingsView_iPad.h"
+//#import "SettingsView_iPad.h"
 #import "SavedDataView_iPad.h"
 #import "AudioView_iPad.h"
 #import "MessageView_iPad.h"
@@ -21,7 +21,7 @@
 #import "CustomAlertView.h"
 #import "LocalizationSystem.h"
 #import "FilesView_iPad.h"
-
+#import "SettingsViewController.h"
 
 @interface SetupView_iPad : UIViewController <UINavigationControllerDelegate, UITableViewDelegate,UINavigationBarDelegate, UIPopoverControllerDelegate, UISplitViewControllerDelegate,UITextFieldDelegate, ConnectionDelegate,SettingsDelegate, AudioViewDelegate, MessageDelegate, PasswordViewDelegate, VoteDelegate, FilesDelegate, UIAlertViewDelegate>
 {
@@ -60,7 +60,7 @@
     
     Connect *connection;
     
-    SettingsView_iPad *settingsView;
+    SettingsViewController *settingsView;
     AudioView_iPad *audioView;
     MessageView_iPad *messageViewController;
     PasswordView_iPad *passwordViewContriller;

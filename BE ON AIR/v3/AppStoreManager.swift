@@ -13,7 +13,7 @@
 import Foundation
 import UIKit
 import StoreKit
-
+/*
 class RTSubscriptionResponse: Mappable {
     var expirationDate: Date?
     var isTrial: Bool?
@@ -66,7 +66,7 @@ class RTSubscriptionResponse: Mappable {
         })
     }
 }
-
+*/
 let IAPRecieved = "IAPRecieved"
 
 enum ProductType: String {
@@ -201,8 +201,10 @@ enum InAppErrors: Swift.Error {
         }
     }
     
+    
     // MARK:- IAP PAYMENT QUEUE
-    func paymentQueue(_ queue: SKPaymentQueue, updatedTransactions transactions: [SKPaymentTransaction]) {
+    public func paymentQueue(_ queue: SKPaymentQueue, updatedTransactions transactions: [SKPaymentTransaction]) {
+        /*
         for transaction in transactions {
             guard let productType = ProductType(rawValue: transaction.payment.productIdentifier) else {fatalError()}
             switch transaction.transactionState {
@@ -230,8 +232,9 @@ enum InAppErrors: Swift.Error {
                 self.delegate?.inAppLoadingSucceded(productType: productType)
             }
         }
+         */
     }
-    
+ 
     var isSubscriptionAvailable: Bool = true
     {
         didSet(value) {

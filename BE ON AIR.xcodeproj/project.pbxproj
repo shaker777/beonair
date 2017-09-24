@@ -10,6 +10,7 @@
 		5A76BEEC1F0CC2E60066F011 /* Launch Screen.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9528C1C71B5B74AA0072C898 /* Launch Screen.xib */; };
 		5A76BEED1F0CC2E60066F011 /* Launch Screen.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9528C1C71B5B74AA0072C898 /* Launch Screen.xib */; };
 		5A76BEEE1F0CC2E70066F011 /* Launch Screen.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9528C1C71B5B74AA0072C898 /* Launch Screen.xib */; };
+		950635F41F78460400E213DD /* LanguagesViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 950635F31F78460400E213DD /* LanguagesViewController.m */; };
 		950AA7D21890DF0B00F8BA2D /* big_button.png in Resources */ = {isa = PBXBuildFile; fileRef = 950AA7D01890DF0B00F8BA2D /* big_button.png */; };
 		950AA7D31890DF0B00F8BA2D /* big_button@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 950AA7D11890DF0B00F8BA2D /* big_button@2x.png */; };
 		950AA7D41890F97900F8BA2D /* big_button.png in Resources */ = {isa = PBXBuildFile; fileRef = 950AA7D01890DF0B00F8BA2D /* big_button.png */; };
@@ -536,7 +537,6 @@
 		954B186517E98357005A3B35 /* button_big_rec_on.png in Resources */ = {isa = PBXBuildFile; fileRef = 954B186117E98357005A3B35 /* button_big_rec_on.png */; };
 		954B186617E98357005A3B35 /* button_big_rec_on@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 954B186217E98357005A3B35 /* button_big_rec_on@2x.png */; };
 		95510CCF1F422E4D0042C460 /* SettingsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 95510CCD1F422E4D0042C460 /* SettingsViewController.m */; };
-		95510CD01F422E4D0042C460 /* SettingsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 95510CCE1F422E4D0042C460 /* SettingsViewController.xib */; };
 		955E59761B0A46F200D6726B /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 955E59751B0A46F200D6726B /* Images.xcassets */; };
 		955E59771B0A46F200D6726B /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 955E59751B0A46F200D6726B /* Images.xcassets */; };
 		955E59781B0A46F200D6726B /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 955E59751B0A46F200D6726B /* Images.xcassets */; };
@@ -827,12 +827,10 @@
 		95A5A12F1F0C30F40013DF3F /* Reachability.m in Sources */ = {isa = PBXBuildFile; fileRef = 958A573617C1EA0900B71456 /* Reachability.m */; };
 		95A5A1301F0C30F40013DF3F /* Sharing.m in Sources */ = {isa = PBXBuildFile; fileRef = 958A573817C1EA0900B71456 /* Sharing.m */; };
 		95A5A1311F0C30F40013DF3F /* AudioView_iPad.m in Sources */ = {isa = PBXBuildFile; fileRef = 958A589A17C1EA2900B71456 /* AudioView_iPad.m */; };
-		95A5A1321F0C30F40013DF3F /* LanguageView_iPad.m in Sources */ = {isa = PBXBuildFile; fileRef = 958A589D17C1EA2900B71456 /* LanguageView_iPad.m */; };
 		95A5A1331F0C30F40013DF3F /* MessageView_iPad.m in Sources */ = {isa = PBXBuildFile; fileRef = 958A58A117C1EA2900B71456 /* MessageView_iPad.m */; };
 		95A5A1341F0C30F40013DF3F /* PasswordView_iPad.m in Sources */ = {isa = PBXBuildFile; fileRef = 958A58A417C1EA2900B71456 /* PasswordView_iPad.m */; };
 		95A5A1351F0C30F40013DF3F /* RootView_iPad.m in Sources */ = {isa = PBXBuildFile; fileRef = 958A58A717C1EA2900B71456 /* RootView_iPad.m */; };
 		95A5A1361F0C30F40013DF3F /* SavedDataView_iPad.m in Sources */ = {isa = PBXBuildFile; fileRef = 958A58AA17C1EA2900B71456 /* SavedDataView_iPad.m */; };
-		95A5A1371F0C30F40013DF3F /* SettingsView_iPad.m in Sources */ = {isa = PBXBuildFile; fileRef = 958A58AD17C1EA2900B71456 /* SettingsView_iPad.m */; };
 		95A5A1381F0C30F40013DF3F /* SetupView_iPad.m in Sources */ = {isa = PBXBuildFile; fileRef = 958A58B017C1EA2900B71456 /* SetupView_iPad.m */; };
 		95A5A1391F0C30F40013DF3F /* SpeakermateAppDelegate_iPad.m in Sources */ = {isa = PBXBuildFile; fileRef = 958A58B317C1EA2900B71456 /* SpeakermateAppDelegate_iPad.m */; };
 		95A5A13A1F0C30F40013DF3F /* Base64.m in Sources */ = {isa = PBXBuildFile; fileRef = 95FCA7C11808269E009617DA /* Base64.m */; };
@@ -841,12 +839,10 @@
 		95A5A13D1F0C30F40013DF3F /* VoteResultView_iPad.m in Sources */ = {isa = PBXBuildFile; fileRef = 958A58BB17C1EA2900B71456 /* VoteResultView_iPad.m */; };
 		95A5A13E1F0C30F40013DF3F /* VoteView_iPad.m in Sources */ = {isa = PBXBuildFile; fileRef = 958A58BE17C1EA2900B71456 /* VoteView_iPad.m */; };
 		95A5A13F1F0C30F40013DF3F /* FirstView_iPhone.m in Sources */ = {isa = PBXBuildFile; fileRef = 958A58DC17C1EA3600B71456 /* FirstView_iPhone.m */; };
-		95A5A1401F0C30F40013DF3F /* LanguageView_iPhone.m in Sources */ = {isa = PBXBuildFile; fileRef = 958A58DF17C1EA3600B71456 /* LanguageView_iPhone.m */; };
 		95A5A1411F0C30F40013DF3F /* MessageView_iPhone.m in Sources */ = {isa = PBXBuildFile; fileRef = 958A58E317C1EA3600B71456 /* MessageView_iPhone.m */; };
 		95A5A1421F0C30F40013DF3F /* RootView_iPhone.m in Sources */ = {isa = PBXBuildFile; fileRef = 958A58E617C1EA3600B71456 /* RootView_iPhone.m */; };
 		95A5A1431F0C30F40013DF3F /* SavedDataView_iPhone.m in Sources */ = {isa = PBXBuildFile; fileRef = 958A58E917C1EA3600B71456 /* SavedDataView_iPhone.m */; };
 		95A5A1441F0C30F40013DF3F /* SecondView_iPhone.m in Sources */ = {isa = PBXBuildFile; fileRef = 958A58EC17C1EA3600B71456 /* SecondView_iPhone.m */; };
-		95A5A1451F0C30F40013DF3F /* SettingsView_iPhone.m in Sources */ = {isa = PBXBuildFile; fileRef = 958A58EF17C1EA3600B71456 /* SettingsView_iPhone.m */; };
 		95A5A1461F0C30F40013DF3F /* SpeakermateAppDelegate_iPhone.m in Sources */ = {isa = PBXBuildFile; fileRef = 958A58F217C1EA3600B71456 /* SpeakermateAppDelegate_iPhone.m */; };
 		95A5A1471F0C30F40013DF3F /* VoteDetailsView_iPhone.m in Sources */ = {isa = PBXBuildFile; fileRef = 958A58F717C1EA3600B71456 /* VoteDetailsView_iPhone.m */; };
 		95A5A1481F0C30F40013DF3F /* VoteResultView_iPhone.m in Sources */ = {isa = PBXBuildFile; fileRef = 958A58FA17C1EA3600B71456 /* VoteResultView_iPhone.m */; };
@@ -1030,27 +1026,23 @@
 		95A5A2001F0C30F40013DF3F /* voting-progress-white@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 958A57FD17C1EA1A00B71456 /* voting-progress-white@2x.png */; };
 		95A5A2011F0C30F40013DF3F /* AudioView_iPad.xib in Resources */ = {isa = PBXBuildFile; fileRef = 958A589B17C1EA2900B71456 /* AudioView_iPad.xib */; };
 		95A5A2021F0C30F40013DF3F /* Default-Portrait-Full.png in Resources */ = {isa = PBXBuildFile; fileRef = 9516F71B17EC3CF700275073 /* Default-Portrait-Full.png */; };
-		95A5A2031F0C30F40013DF3F /* LanguageView_iPad.xib in Resources */ = {isa = PBXBuildFile; fileRef = 958A589E17C1EA2900B71456 /* LanguageView_iPad.xib */; };
 		95A5A2041F0C30F40013DF3F /* MainWindow-iPad.xib in Resources */ = {isa = PBXBuildFile; fileRef = 958A589F17C1EA2900B71456 /* MainWindow-iPad.xib */; };
 		95A5A2051F0C30F40013DF3F /* MessageView_iPad.xib in Resources */ = {isa = PBXBuildFile; fileRef = 958A58A217C1EA2900B71456 /* MessageView_iPad.xib */; };
 		95A5A2061F0C30F40013DF3F /* Roboto-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 95743FD31B8B1D5200B819DD /* Roboto-Light.ttf */; };
 		95A5A2071F0C30F40013DF3F /* PasswordView_iPad.xib in Resources */ = {isa = PBXBuildFile; fileRef = 958A58A517C1EA2900B71456 /* PasswordView_iPad.xib */; };
 		95A5A2081F0C30F40013DF3F /* RootView_iPad.xib in Resources */ = {isa = PBXBuildFile; fileRef = 958A58A817C1EA2900B71456 /* RootView_iPad.xib */; };
 		95A5A2091F0C30F40013DF3F /* SavedDataView_iPad.xib in Resources */ = {isa = PBXBuildFile; fileRef = 958A58AB17C1EA2900B71456 /* SavedDataView_iPad.xib */; };
-		95A5A20A1F0C30F40013DF3F /* SettingsView_iPad.xib in Resources */ = {isa = PBXBuildFile; fileRef = 958A58AE17C1EA2900B71456 /* SettingsView_iPad.xib */; };
 		95A5A20B1F0C30F40013DF3F /* SetupView_iPad.xib in Resources */ = {isa = PBXBuildFile; fileRef = 958A58B117C1EA2900B71456 /* SetupView_iPad.xib */; };
 		95A5A20D1F0C30F40013DF3F /* VoteDetailsView_iPad.xib in Resources */ = {isa = PBXBuildFile; fileRef = 958A58B917C1EA2900B71456 /* VoteDetailsView_iPad.xib */; };
 		95A5A20E1F0C30F40013DF3F /* VoteResultView_iPad.xib in Resources */ = {isa = PBXBuildFile; fileRef = 958A58BC17C1EA2900B71456 /* VoteResultView_iPad.xib */; };
 		95A5A20F1F0C30F40013DF3F /* VoteView_iPad.xib in Resources */ = {isa = PBXBuildFile; fileRef = 958A58BF17C1EA2900B71456 /* VoteView_iPad.xib */; };
 		95A5A2101F0C30F40013DF3F /* FirstView_iPhone.xib in Resources */ = {isa = PBXBuildFile; fileRef = 958A58DD17C1EA3600B71456 /* FirstView_iPhone.xib */; };
 		95A5A2111F0C30F40013DF3F /* BE ON AIR CORPORATE.entitlements in Resources */ = {isa = PBXBuildFile; fileRef = 95F9DE841B5CF36700DA6E35 /* BE ON AIR CORPORATE.entitlements */; };
-		95A5A2121F0C30F40013DF3F /* LanguageView_iPhone.xib in Resources */ = {isa = PBXBuildFile; fileRef = 958A58E017C1EA3600B71456 /* LanguageView_iPhone.xib */; };
 		95A5A2131F0C30F40013DF3F /* MainWindow.xib in Resources */ = {isa = PBXBuildFile; fileRef = 958A58E117C1EA3600B71456 /* MainWindow.xib */; };
 		95A5A2141F0C30F40013DF3F /* MessageView_iPhone.xib in Resources */ = {isa = PBXBuildFile; fileRef = 958A58E417C1EA3600B71456 /* MessageView_iPhone.xib */; };
 		95A5A2151F0C30F40013DF3F /* RootView_iPhone.xib in Resources */ = {isa = PBXBuildFile; fileRef = 958A58E717C1EA3600B71456 /* RootView_iPhone.xib */; };
 		95A5A2161F0C30F40013DF3F /* SavedDataView_iPhone.xib in Resources */ = {isa = PBXBuildFile; fileRef = 958A58EA17C1EA3600B71456 /* SavedDataView_iPhone.xib */; };
 		95A5A2171F0C30F40013DF3F /* SecondView_iPhone.xib in Resources */ = {isa = PBXBuildFile; fileRef = 958A58ED17C1EA3600B71456 /* SecondView_iPhone.xib */; };
-		95A5A2181F0C30F40013DF3F /* SettingsView_iPhone.xib in Resources */ = {isa = PBXBuildFile; fileRef = 958A58F017C1EA3600B71456 /* SettingsView_iPhone.xib */; };
 		95A5A21A1F0C30F40013DF3F /* VoteDetailsView_iPhone.xib in Resources */ = {isa = PBXBuildFile; fileRef = 958A58F817C1EA3600B71456 /* VoteDetailsView_iPhone.xib */; };
 		95A5A21B1F0C30F40013DF3F /* VoteResultView_iPhone.xib in Resources */ = {isa = PBXBuildFile; fileRef = 958A58FB17C1EA3600B71456 /* VoteResultView_iPhone.xib */; };
 		95A5A21C1F0C30F40013DF3F /* VoteView_iPhone.xib in Resources */ = {isa = PBXBuildFile; fileRef = 958A58FE17C1EA3600B71456 /* VoteView_iPhone.xib */; };
@@ -1597,6 +1589,8 @@
 		5A4823EB1CF8229000B4C81B /* ReadMe.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = ReadMe.txt; sourceTree = SOURCE_ROOT; };
 		5A84957E1DA3D71200EC0ECB /* BE ON AIR LISTENER-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "BE ON AIR LISTENER-Info.plist"; sourceTree = SOURCE_ROOT; };
 		5A84957F1DA3D71200EC0ECB /* BE ON AIR CORPORATE-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "BE ON AIR CORPORATE-Info.plist"; sourceTree = SOURCE_ROOT; };
+		950635F21F78460400E213DD /* LanguagesViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = LanguagesViewController.h; path = "BE ON AIR/v3/LanguagesViewController.h"; sourceTree = SOURCE_ROOT; };
+		950635F31F78460400E213DD /* LanguagesViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = LanguagesViewController.m; path = "BE ON AIR/v3/LanguagesViewController.m"; sourceTree = SOURCE_ROOT; };
 		950AA7D01890DF0B00F8BA2D /* big_button.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = big_button.png; sourceTree = "<group>"; };
 		950AA7D11890DF0B00F8BA2D /* big_button@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "big_button@2x.png"; sourceTree = "<group>"; };
 		950F3701180FF69E00F7BEE2 /* Be On Air Pro - Conference System.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Be On Air Pro - Conference System.app"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -1628,7 +1622,6 @@
 		954C4B7517A2D2AC00692FFA /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ko; path = ko.lproj/Localizable.strings; sourceTree = "<group>"; };
 		95510CCC1F422E4D0042C460 /* SettingsViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SettingsViewController.h; path = "BE ON AIR/v3/SettingsViewController.h"; sourceTree = SOURCE_ROOT; };
 		95510CCD1F422E4D0042C460 /* SettingsViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SettingsViewController.m; path = "BE ON AIR/v3/SettingsViewController.m"; sourceTree = SOURCE_ROOT; };
-		95510CCE1F422E4D0042C460 /* SettingsViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; name = SettingsViewController.xib; path = "BE ON AIR/v3/SettingsViewController.xib"; sourceTree = SOURCE_ROOT; };
 		955E59751B0A46F200D6726B /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = "BE ON AIR/Images.xcassets"; sourceTree = SOURCE_ROOT; };
 		956788611580D7E1003BF279 /* Be On Air - Conference System.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Be On Air - Conference System.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		956788651580D7E1003BF279 /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
@@ -2569,7 +2562,8 @@
 				95E30AC01F308646003A54D6 /* BeONAIR-Bridging-Header.h */,
 				95510CCC1F422E4D0042C460 /* SettingsViewController.h */,
 				95510CCD1F422E4D0042C460 /* SettingsViewController.m */,
-				95510CCE1F422E4D0042C460 /* SettingsViewController.xib */,
+				950635F21F78460400E213DD /* LanguagesViewController.h */,
+				950635F31F78460400E213DD /* LanguagesViewController.m */,
 			);
 			name = V3;
 			sourceTree = "<group>";
@@ -3416,7 +3410,6 @@
 				95A5A17E1F0C30F40013DF3F /* bar-button-settings.png in Resources */,
 				95A5A17F1F0C30F40013DF3F /* bar-button-settings@2x.png in Resources */,
 				95A5A2271F0C34640013DF3F /* Launch Screen.xib in Resources */,
-				95510CD01F422E4D0042C460 /* SettingsViewController.xib in Resources */,
 				95A5A1801F0C30F40013DF3F /* bar-button-share.png in Resources */,
 				95A5A1811F0C30F40013DF3F /* bar-button-share@2x.png in Resources */,
 				95A5A1821F0C30F40013DF3F /* bar-button-star-yellow.png in Resources */,
@@ -3548,27 +3541,23 @@
 				95A5A2001F0C30F40013DF3F /* voting-progress-white@2x.png in Resources */,
 				95A5A2011F0C30F40013DF3F /* AudioView_iPad.xib in Resources */,
 				95A5A2021F0C30F40013DF3F /* Default-Portrait-Full.png in Resources */,
-				95A5A2031F0C30F40013DF3F /* LanguageView_iPad.xib in Resources */,
 				95A5A2041F0C30F40013DF3F /* MainWindow-iPad.xib in Resources */,
 				95A5A2051F0C30F40013DF3F /* MessageView_iPad.xib in Resources */,
 				95A5A2061F0C30F40013DF3F /* Roboto-Light.ttf in Resources */,
 				95A5A2071F0C30F40013DF3F /* PasswordView_iPad.xib in Resources */,
 				95A5A2081F0C30F40013DF3F /* RootView_iPad.xib in Resources */,
 				95A5A2091F0C30F40013DF3F /* SavedDataView_iPad.xib in Resources */,
-				95A5A20A1F0C30F40013DF3F /* SettingsView_iPad.xib in Resources */,
 				95A5A20B1F0C30F40013DF3F /* SetupView_iPad.xib in Resources */,
 				95A5A20D1F0C30F40013DF3F /* VoteDetailsView_iPad.xib in Resources */,
 				95A5A20E1F0C30F40013DF3F /* VoteResultView_iPad.xib in Resources */,
 				95A5A20F1F0C30F40013DF3F /* VoteView_iPad.xib in Resources */,
 				95A5A2101F0C30F40013DF3F /* FirstView_iPhone.xib in Resources */,
 				95A5A2111F0C30F40013DF3F /* BE ON AIR CORPORATE.entitlements in Resources */,
-				95A5A2121F0C30F40013DF3F /* LanguageView_iPhone.xib in Resources */,
 				95A5A2131F0C30F40013DF3F /* MainWindow.xib in Resources */,
 				95A5A2141F0C30F40013DF3F /* MessageView_iPhone.xib in Resources */,
 				95A5A2151F0C30F40013DF3F /* RootView_iPhone.xib in Resources */,
 				95A5A2161F0C30F40013DF3F /* SavedDataView_iPhone.xib in Resources */,
 				95A5A2171F0C30F40013DF3F /* SecondView_iPhone.xib in Resources */,
-				95A5A2181F0C30F40013DF3F /* SettingsView_iPhone.xib in Resources */,
 				95A5A21A1F0C30F40013DF3F /* VoteDetailsView_iPhone.xib in Resources */,
 				95A5A21B1F0C30F40013DF3F /* VoteResultView_iPhone.xib in Resources */,
 				95A5A21C1F0C30F40013DF3F /* VoteView_iPhone.xib in Resources */,
@@ -4198,12 +4187,11 @@
 				95510CCF1F422E4D0042C460 /* SettingsViewController.m in Sources */,
 				95A5A1301F0C30F40013DF3F /* Sharing.m in Sources */,
 				95A5A1311F0C30F40013DF3F /* AudioView_iPad.m in Sources */,
-				95A5A1321F0C30F40013DF3F /* LanguageView_iPad.m in Sources */,
 				95A5A1331F0C30F40013DF3F /* MessageView_iPad.m in Sources */,
 				95A5A1341F0C30F40013DF3F /* PasswordView_iPad.m in Sources */,
+				950635F41F78460400E213DD /* LanguagesViewController.m in Sources */,
 				95A5A1351F0C30F40013DF3F /* RootView_iPad.m in Sources */,
 				95A5A1361F0C30F40013DF3F /* SavedDataView_iPad.m in Sources */,
-				95A5A1371F0C30F40013DF3F /* SettingsView_iPad.m in Sources */,
 				95A5A1381F0C30F40013DF3F /* SetupView_iPad.m in Sources */,
 				95A5A1391F0C30F40013DF3F /* SpeakermateAppDelegate_iPad.m in Sources */,
 				95A5A13A1F0C30F40013DF3F /* Base64.m in Sources */,
@@ -4212,12 +4200,10 @@
 				95A5A13D1F0C30F40013DF3F /* VoteResultView_iPad.m in Sources */,
 				95A5A13E1F0C30F40013DF3F /* VoteView_iPad.m in Sources */,
 				95A5A13F1F0C30F40013DF3F /* FirstView_iPhone.m in Sources */,
-				95A5A1401F0C30F40013DF3F /* LanguageView_iPhone.m in Sources */,
 				95A5A1411F0C30F40013DF3F /* MessageView_iPhone.m in Sources */,
 				95A5A1421F0C30F40013DF3F /* RootView_iPhone.m in Sources */,
 				95A5A1431F0C30F40013DF3F /* SavedDataView_iPhone.m in Sources */,
 				95A5A1441F0C30F40013DF3F /* SecondView_iPhone.m in Sources */,
-				95A5A1451F0C30F40013DF3F /* SettingsView_iPhone.m in Sources */,
 				95A5A1461F0C30F40013DF3F /* SpeakermateAppDelegate_iPhone.m in Sources */,
 				95A5A1471F0C30F40013DF3F /* VoteDetailsView_iPhone.m in Sources */,
 				95A5A1481F0C30F40013DF3F /* VoteResultView_iPhone.m in Sources */,

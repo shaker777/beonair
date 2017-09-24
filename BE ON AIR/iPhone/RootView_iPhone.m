@@ -197,9 +197,9 @@
 }
 
 
-- (void)settings
+- (void) settings
 {
-    SettingsView_iPhone *settingsView = [[SettingsView_iPhone alloc] initWithNibName:@"SettingsView_iPhone" bundle:nil];
+    SettingsViewController *settingsView = [[SettingsViewController alloc] initWithStyle:UITableViewStyleGrouped];
     settingsView.delegate = self;
     UINavigationController *navigationController = [[UINavigationController alloc] initWithRootViewController:settingsView];
     if (IS_IOS7_AND_UP) {
@@ -219,7 +219,7 @@
     [self dismissViewControllerAnimated:YES completion:nil];
 }
 */
-- (void)settingsViewController:(SettingsView_iPhone *)settingsViewController didSettings:(BOOL) settings
+- (void)settingsViewController:(SettingsViewController *)settingsViewController didSettings:(BOOL) settings
 {
     [self dismissViewControllerAnimated:YES completion:nil];
 }

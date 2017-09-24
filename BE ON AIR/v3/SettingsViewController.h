@@ -14,8 +14,6 @@
 #import <MessageUI/MFMailComposeViewController.h>
 #import "Sharing.h"
 #import "CustomAlertView.h"
-#import "LocalizationSystem.h"
-#import "LanguageView_iPhone.h"
 
 @protocol SettingsDelegate;
 
@@ -28,16 +26,20 @@
         IBOutlet UILabel        *copyrightLabel;
         IBOutlet UIView         *footerView;
         
-        id <SettingsDelegate> __unsafe_unretained delegate;
+        
         NSArray *settingsArray;
         NSArray *settingsIconsArray;
         NSMutableArray *settingsAccountsArray;
         
         BOOL mailToSupport;
         Sharing                 *sharing;
-        
-        NSString *currentLanguage;
-        
+                
     }
 
+@property (nonatomic, unsafe_unretained) id <SettingsDelegate> delegate;
+
+@end
+
+@protocol SettingsDelegate <NSObject>
+- (void)settingsViewController:(SettingsViewController *)settingsViewController didSettings:(BOOL) settings;
 @end

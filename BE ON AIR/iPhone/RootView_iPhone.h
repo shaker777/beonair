@@ -7,7 +7,7 @@
 //
 
 #import <UIKit/UIKit.h>
-#import "SettingsView_iPhone.h"
+#import "SettingsViewController.h"
 #import "FirstView_iPhone.h"
 #import "CellRoot.h"
 #import <QuartzCore/QuartzCore.h>

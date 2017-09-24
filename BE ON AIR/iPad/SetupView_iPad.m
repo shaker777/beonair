@@ -113,7 +113,7 @@
     
     [self initSetup];
     
-    settingsView = [[SettingsView_iPad alloc] init];
+    settingsView = [[SettingsViewController alloc] initWithStyle:UITableViewStyleGrouped];
     settingsView.delegate = self;
     
     UINavigationController *settingsNavbar = [[UINavigationController alloc]  initWithRootViewController:settingsView];

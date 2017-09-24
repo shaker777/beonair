@@ -7,9 +7,12 @@
 //
 
 #import "SettingsViewController.h"
+#import "AdvancedSettingsViewController.h"
+#import "LocalizationSystem.h"
+#import "LanguagesViewController.h"
 
 @interface SettingsViewController ()
-
+@property (nonatomic, strong) NSString *currentLanguage;
 @end
 
 @implementation SettingsViewController
@@ -17,98 +20,155 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
     
-    // Uncomment the following line to preserve selection between presentations.
-    // self.clearsSelectionOnViewWillAppear = NO;
+    self.tableView.backgroundColor = [UIColor colorWithWhite:0.98 alpha:1.0];
+    self.tableView.tintColor = [UIColor colorWithHue:.6 saturation:.9 brightness:.7 alpha:1.0];
+    self.tableView.rowHeight = 60;
     
-    // Uncomment the following line to display an Edit button in the navigation bar for this view controller.
-    // self.navigationItem.rightBarButtonItem = self.editButtonItem;
+    UIBarButtonItem *closeButton = [[UIBarButtonItem alloc] initWithImage:[UIImage imageNamed:@"bar-button-close"] style:UIBarButtonItemStylePlain target:self action:@selector(closeAction)];
+    self.navigationItem.rightBarButtonItem = closeButton;
+    
+    [self setupFooter];
 }
 
-- (void)didReceiveMemoryWarning {
-    [super didReceiveMemoryWarning];
-    // Dispose of any resources that can be recreated.
+- (void) viewWillAppear:(BOOL)animated {
+    NSLocale *currentLocale = [[NSLocale alloc] initWithLocaleIdentifier:LocalizationGetLanguage];
+    NSString *lang = [currentLocale displayNameForKey:NSLocaleLanguageCode value:LocalizationGetLanguage];
+    self.currentLanguage = lang;
+    
+    self.title = SMLocalizedString(@"Settings", nil);
+    [self.tableView reloadData];
+    
+}
+
+- (void) closeAction {
+    [self.delegate settingsViewController:self didSettings:YES];
+}
+
+- (void) setupFooter {
+    UIView *footerView = [[UIView alloc] initWithFrame:CGRectMake(0, 0, self.tableView.frame.size.width, 40)];
+    footerView.backgroundColor = [UIColor clearColor];
+    
+    UILabel *infoLabel = [[UILabel alloc] initWithFrame:CGRectMake(15, 0, self.tableView.frame.size.width-30, 40)];
+    infoLabel.font = [UIFont fontWithName:@"Roboto-Medium" size:13];
+    infoLabel.textColor = [UIColor lightGrayColor];
+    infoLabel.numberOfLines = 2;
+    infoLabel.textAlignment = NSTextAlignmentLeft;
+    NSString * appname = [[NSBundle mainBundle] objectForInfoDictionaryKey: @"CFBundleDisplayName"];
+    NSString * version = [[NSBundle mainBundle] objectForInfoDictionaryKey: @"CFBundleShortVersionString"];
+    NSString * build = [[NSBundle mainBundle] objectForInfoDictionaryKey: @"CFBundleVersion"];
+    NSString * copyright = [NSString stringWithFormat:@"2017 \u00A9 Speakermate"];
+    
+    infoLabel.text = [NSString stringWithFormat:@"%@ %@.%@\n%@", appname,version,build,copyright];
+    
+    
+    
+    [footerView addSubview:infoLabel];
+    
+    self.tableView.tableFooterView =footerView;
 }
 
 #pragma mark - Table view data source
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
-#warning Incomplete implementation, return the number of sections
-    return 0;
+    return 2;
 }
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-#warning Incomplete implementation, return the number of rows
-    return 0;
+    return 3;
 }
 
-/*
+
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
-    UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:<#@"reuseIdentifier"#> forIndexPath:indexPath];
+    static NSString *cellIdentifier = @"Cell";
     
-    // Configure the cell...
+    UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:cellIdentifier];
+    if (cell == nil)
+        cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:cellIdentifier];
+    
+    cell.textLabel.font = [UIFont fontWithName:@"Roboto-Medium" size:17];
+    cell.detailTextLabel.font = [UIFont fontWithName:@"Roboto-Medium" size:14];
+    
+    cell.textLabel.textColor = [UIColor darkTextColor];
+    cell.detailTextLabel.textColor = [UIColor grayColor];
+    
+    cell.selectionStyle = UITableViewCellSelectionStyleGray;
+    cell.accessoryType = UITableViewCellAccessoryNone;
+    if (indexPath.section == 0) {
+        cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
+    }
+    
+    NSString *title = @"";
+    NSString *subTitle = @"";
+    
+    if (indexPath.section == 0) {
+        switch (indexPath.row) {
+            case 0:
+                title = SMLocalizedString(@"Subscription", nil);
+                subTitle = SMLocalizedString(@"No active subscription", nil);
+                break;
+            case 1:
+                title = SMLocalizedString(@"Language", nil);
+                subTitle = self.currentLanguage;
+                break;
+            case 2:
+                title = SMLocalizedString(@"Advanced settings", nil);
+                subTitle = nil;
+                break;
+                
+            default:
+                break;
+        }
+    }
+
+    
+    else if (indexPath.section == 1) {
+        switch (indexPath.row) {
+            case 0:
+                title = SMLocalizedString(@"Do you like the app?", nil);
+                subTitle = SMLocalizedString(@"Share with friends", nil);
+                break;
+            case 1:
+                title = SMLocalizedString(@"Need more info?", nil);
+                subTitle = @"www.facebook.com/Speakermate";
+                break;
+            case 2:
+                title = SMLocalizedString(@"Have any questions?", nil);
+                subTitle = @"support@speakermate.com";
+                break;
+                
+            default:
+                break;
+        }
+    }
+    
+    
+    
+    cell.textLabel.text = title;
+    cell.detailTextLabel.text = subTitle;
     
     return cell;
 }
-*/
 
-/*
-// Override to support conditional editing of the table view.
-- (BOOL)tableView:(UITableView *)tableView canEditRowAtIndexPath:(NSIndexPath *)indexPath {
-    // Return NO if you do not want the specified item to be editable.
-    return YES;
-}
-*/
 
-/*
-// Override to support editing the table view.
-- (void)tableView:(UITableView *)tableView commitEditingStyle:(UITableViewCellEditingStyle)editingStyle forRowAtIndexPath:(NSIndexPath *)indexPath {
-    if (editingStyle == UITableViewCellEditingStyleDelete) {
-        // Delete the row from the data source
-        [tableView deleteRowsAtIndexPaths:@[indexPath] withRowAnimation:UITableViewRowAnimationFade];
-    } else if (editingStyle == UITableViewCellEditingStyleInsert) {
-        // Create a new instance of the appropriate class, insert it into the array, and add a new row to the table view
-    }   
-}
-*/
-
-/*
-// Override to support rearranging the table view.
-- (void)tableView:(UITableView *)tableView moveRowAtIndexPath:(NSIndexPath *)fromIndexPath toIndexPath:(NSIndexPath *)toIndexPath {
-}
-*/
-
-/*
-// Override to support conditional rearranging of the table view.
-- (BOOL)tableView:(UITableView *)tableView canMoveRowAtIndexPath:(NSIndexPath *)indexPath {
-    // Return NO if you do not want the item to be re-orderable.
-    return YES;
-}
-*/
-
-/*
 #pragma mark - Table view delegate
 
-// In a xib-based application, navigation from a table can be handled in -tableView:didSelectRowAtIndexPath:
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
-    // Navigation logic may go here, for example:
-    // Create the next view controller.
-    <#DetailViewController#> *detailViewController = [[<#DetailViewController#> alloc] initWithNibName:<#@"Nib name"#> bundle:nil];
-    
-    // Pass the selected object to the new view controller.
-    
-    // Push the view controller.
-    [self.navigationController pushViewController:detailViewController animated:YES];
+    [self.tableView deselectRowAtIndexPath:[self.tableView indexPathForSelectedRow] animated:YES];
+    if (indexPath.section == 0 ) {
+        if (indexPath.row == 0) {
+            NSLog(@"Subscriptions");
+        }
+        else if (indexPath.row == 1) {
+            LanguagesViewController *languageView_iPhone = [[LanguagesViewController alloc] initWithStyle:UITableViewStylePlain];
+            [self.navigationController pushViewController:languageView_iPhone animated:YES];
+        }
+        else if (indexPath.row == 2) {
+            AdvancedSettingsViewController *v = [[AdvancedSettingsViewController alloc] initWithStyle:UITableViewStyleGrouped];
+            [self.navigationController pushViewController:v animated:YES];
+        }
+    }
 }
-*/
 
-/*
-#pragma mark - Navigation
 
-// In a storyboard-based application, you will often want to do a little preparation before navigation
-- (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender {
-    // Get the new view controller using [segue destinationViewController].
-    // Pass the selected object to the new view controller.
-}
-*/
 
 @end
