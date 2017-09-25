@@ -123,7 +123,7 @@ enum InAppErrors: Swift.Error {
     
     weak var delegate: InAppManagerDelegate?
     
-    var products: [SKProduct] = []
+    public var products: [SKProduct] = []
     
     var isTrialPurchased: Bool?
     var expirationDate: Date?
@@ -165,9 +165,14 @@ enum InAppErrors: Swift.Error {
         if (response.products.count > 0) {
             print("PRODUCTS LIST RECIEVED:")
             self.products = response.products
+            self.products.sort {
+                return Float($0.price) > Float($1.price)
+            }
+            
+            
             NotificationCenter.default.post(name: NSNotification.Name(rawValue: IAPRecieved), object:nil)
-             for product in response.products {
-                 print("\(product.localizedTitle)")
+             for product in self.products {
+                print("\(product.localizedTitle) - price: \(product.price)")
             }
         }
     }

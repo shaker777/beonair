@@ -63,13 +63,12 @@
         actionTable.tableFooterView = footerView;}
 
 
-    
+    /*
     if (([[UIDevice currentDevice].systemVersion floatValue] >= 9.0)) {
-        
         if (![[NSUserDefaults standardUserDefaults] boolForKey:@"showWifiAssistWarning"])
         [self showWifiAssistWarning];
     }
-
+     */
     
 }
 

@@ -15,6 +15,9 @@
 #define SHARE_DATA_FRIEND 3
 #define SHARE_DATA_SUPPORT 4
 
+#define BLUE_COLOR [UIColor colorWithRed:0 green:.55 blue:1 alpha:1]
+
+
 @interface Sharing : NSObject 
 {    
     NSString                    *broadcastTitleString;

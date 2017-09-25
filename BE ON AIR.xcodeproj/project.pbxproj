@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		5A52D8EF1F78ECA000329607 /* SubscriptionsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 5A52D8EE1F78ECA000329607 /* SubscriptionsViewController.m */; };
 		5A76BEEC1F0CC2E60066F011 /* Launch Screen.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9528C1C71B5B74AA0072C898 /* Launch Screen.xib */; };
 		5A76BEED1F0CC2E60066F011 /* Launch Screen.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9528C1C71B5B74AA0072C898 /* Launch Screen.xib */; };
 		5A76BEEE1F0CC2E70066F011 /* Launch Screen.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9528C1C71B5B74AA0072C898 /* Launch Screen.xib */; };
@@ -1587,6 +1588,8 @@
 
 /* Begin PBXFileReference section */
 		5A4823EB1CF8229000B4C81B /* ReadMe.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = ReadMe.txt; sourceTree = SOURCE_ROOT; };
+		5A52D8ED1F78ECA000329607 /* SubscriptionsViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = SubscriptionsViewController.h; path = "BE ON AIR/v3/SubscriptionsViewController.h"; sourceTree = SOURCE_ROOT; };
+		5A52D8EE1F78ECA000329607 /* SubscriptionsViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = SubscriptionsViewController.m; path = "BE ON AIR/v3/SubscriptionsViewController.m"; sourceTree = SOURCE_ROOT; };
 		5A84957E1DA3D71200EC0ECB /* BE ON AIR LISTENER-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "BE ON AIR LISTENER-Info.plist"; sourceTree = SOURCE_ROOT; };
 		5A84957F1DA3D71200EC0ECB /* BE ON AIR CORPORATE-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "BE ON AIR CORPORATE-Info.plist"; sourceTree = SOURCE_ROOT; };
 		950635F21F78460400E213DD /* LanguagesViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = LanguagesViewController.h; path = "BE ON AIR/v3/LanguagesViewController.h"; sourceTree = SOURCE_ROOT; };
@@ -2564,6 +2567,8 @@
 				95510CCD1F422E4D0042C460 /* SettingsViewController.m */,
 				950635F21F78460400E213DD /* LanguagesViewController.h */,
 				950635F31F78460400E213DD /* LanguagesViewController.m */,
+				5A52D8ED1F78ECA000329607 /* SubscriptionsViewController.h */,
+				5A52D8EE1F78ECA000329607 /* SubscriptionsViewController.m */,
 			);
 			name = V3;
 			sourceTree = "<group>";
@@ -4169,6 +4174,7 @@
 				95A5A11D1F0C30F40013DF3F /* CellStore.m in Sources */,
 				95A5A11E1F0C30F40013DF3F /* CellVote.m in Sources */,
 				95A5A11F1F0C30F40013DF3F /* CellVoteDetails.m in Sources */,
+				5A52D8EF1F78ECA000329607 /* SubscriptionsViewController.m in Sources */,
 				95A5A1201F0C30F40013DF3F /* CellVoteResult.m in Sources */,
 				95A5A1211F0C30F40013DF3F /* CircularBuffer.m in Sources */,
 				95A5A1221F0C30F40013DF3F /* GCDAsyncSocket.m in Sources */,

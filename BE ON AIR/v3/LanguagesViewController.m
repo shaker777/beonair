@@ -8,8 +8,8 @@
 
 #import "LanguagesViewController.h"
 #import "LocalizationSystem.h"
+#import "Sharing.h"
 
-#define BLUE_COLOR [UIColor colorWithRed:0 green:.55 blue:1 alpha:1]
 
 
 @interface LanguagesViewController ()

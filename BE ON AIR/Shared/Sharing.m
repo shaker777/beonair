@@ -32,16 +32,16 @@
 {
     NSString *subjectString = @"";
     if (sharingType == SHARE_DATA_AUDIO) {
-        subjectString = SMLocalizedString(@"Audio recording from Be On Air",nil);
+        subjectString = SMLocalizedString(@"Audio recording from BeONAIR",nil);
     }
     else if (sharingType == SHARE_DATA_VOTING) {
         subjectString = SMLocalizedString(@"Be On Air voting results",nil);
     }
     else if (sharingType == SHARE_DATA_FRIEND) {
-        subjectString = @"Be On Air App";
+        subjectString = @"BeONAIR App";
     }
     else if (sharingType == SHARE_DATA_SUPPORT) {
-        subjectString = @"Be On Air support";
+        subjectString = @"BeONAIR support";
     }
     return subjectString;
 }
@@ -62,7 +62,7 @@
         [dateFormatter setDateStyle:NSDateFormatterFullStyle];
         [dateFormatter setTimeStyle:NSDateFormatterShortStyle];
         
-        NSString *title = SMLocalizedString(@"Audio recording from Be On Air",nil);
+        NSString *title = SMLocalizedString(@"Audio recording from BeONAIR",nil);
         NSString *recordingName = SMLocalizedString(@"Title",nil);
         NSString *recordingDate = SMLocalizedString(@"Date",nil);
         NSString *recordingDuration = SMLocalizedString(@"Duration",nil);
@@ -93,7 +93,7 @@
     else if (sharingType == SHARE_DATA_FRIEND) {
         
         // Setup strings
-        NSString *appName = @"Be On Air";
+        NSString *appName = @"BeONAIR";
         NSString *appDescription = SMLocalizedString(@"Voice streaming app for iOS",nil);
         NSString *appStoreLink = SMLocalizedString(@"View in App Store",nil);
         NSString *appFacebookLink = SMLocalizedString(@"Visit Facebook page",nil);
@@ -103,7 +103,7 @@
         
         [emailBody appendString:[NSString stringWithFormat:@"<h3><b><font face=helvetica neue>%@</font></b></h3>", appName]];
         [emailBody appendString:[NSString stringWithFormat:@"<b>%@</b><br>", appDescription]];
-        [emailBody appendString:[NSString stringWithFormat:@"<a href='http://www.appstore.com/Beonair' target=''>%@</a><br>", appStoreLink]];
+        [emailBody appendString:[NSString stringWithFormat:@"<a href='https://itunes.apple.com/app/id1255105799?mt=8' target=''>%@</a><br>", appStoreLink]];
         [emailBody appendString:[NSString stringWithFormat:@"<a href='http://www.facebook.com/608144582553138' target=''>%@</a><br>", appFacebookLink]];
         [emailBody appendString:@"</body></html>"];
         bodyString = emailBody;
@@ -122,7 +122,7 @@
 -(void) generateHTML: (NSArray *) inputArray
 {
     // Setup titles
-    NSString *title = SMLocalizedString(@"Be On Air voting results",nil);
+    NSString *title = SMLocalizedString(@"BeONAIR voting results",nil);
     NSString *titleString = SMLocalizedString(@"Title",nil);
     NSString *dateString = SMLocalizedString(@"Date",nil);
     NSString *questionString = SMLocalizedString(@"Question",nil);
