@@ -181,17 +181,7 @@ enum InAppErrors: Swift.Error {
     func canMakePurchases() -> Bool {
         return SKPaymentQueue.canMakePayments()
     }
-    /*
-    func purchaseMyProduct(product: SKProduct) {
-        if self.canMakePurchases() {
-            let payment = SKPayment(product: product)
-            SKPaymentQueue.default().add(self)
-            SKPaymentQueue.default().add(payment)
-        } else {
-            print("Purchases are disabled in your device!")
-        }
-    }
-    */
+    
     func purchaseProduct(productType: ProductType) {
         if self.canMakePurchases() {
             guard let product = self.products.filter({$0.productIdentifier == productType.rawValue}).first else {

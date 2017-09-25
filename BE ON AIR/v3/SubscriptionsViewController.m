@@ -29,35 +29,83 @@
 #pragma mark - Table view data source
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
-    return 1;
+    return 3;
 }
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-    return self.subscriptionsArray.count;
+    if (section == 1) {
+        return self.subscriptionsArray.count;}
+    return 1;
+}
+
+- (NSString *) tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section {
+    if (section == 1) {
+        return SMLocalizedString(@"Choose subscription plan", nil);
+    }
+    
+    return nil;
+}
+
+- (CGFloat) tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath {
+    if (indexPath.section == 0) {
+        return 80;
+    }
+    return 50;
 }
 
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
     
-    static NSString *cellIdentifier = @"Cell";
+    // Current plan
+    if (indexPath.section == 0) {
+        static NSString *cellIdentifier = @"CellCurrent";
+        UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:cellIdentifier];
+        if (cell == nil)
+            cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:cellIdentifier];
+        
+        cell.textLabel.textColor = [UIColor darkTextColor];
+        cell.textLabel.font = [UIFont fontWithName:@"Roboto-Medium" size:17];
+        
+        cell.selectionStyle = UITableViewCellSelectionStyleNone;
+        cell.accessoryType = UITableViewCellAccessoryNone;
+        cell.textLabel.text = SMLocalizedString(@"No active subscription", nil);
+        return cell;
+        
+    }
+    // Products
+    else if (indexPath.section == 1) {
+        static NSString *cellIdentifier = @"CellProduct";
+        UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:cellIdentifier];
+        if (cell == nil)
+            cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleValue1 reuseIdentifier:cellIdentifier];
+    
+        cell.textLabel.textColor = [UIColor darkTextColor];
+        cell.textLabel.font = [UIFont fontWithName:@"Roboto-Medium" size:17];
+        cell.detailTextLabel.font = [UIFont fontWithName:@"Roboto-Medium" size:17];
+    
+        cell.selectionStyle = UITableViewCellSelectionStyleGray;
+        cell.accessoryType = UITableViewCellAccessoryNone;
+    
+        SKProduct *product = [self.subscriptionsArray objectAtIndex:indexPath.row];
+    
+        cell.textLabel.text = product.localizedTitle;
+        cell.detailTextLabel.text = [NSString stringWithFormat:@"%@", product.price] ;
+        
+        return cell;
+    }
+    
+    // Restore
+    static NSString *cellIdentifier = @"CellRestore";
     UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:cellIdentifier];
     if (cell == nil)
-        cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleValue1 reuseIdentifier:cellIdentifier];
+        cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:cellIdentifier];
     
     cell.textLabel.textColor = [UIColor darkTextColor];
     cell.textLabel.font = [UIFont fontWithName:@"Roboto-Medium" size:17];
-    cell.detailTextLabel.font = [UIFont fontWithName:@"Roboto-Medium" size:17];
     
     cell.selectionStyle = UITableViewCellSelectionStyleGray;
     cell.accessoryType = UITableViewCellAccessoryNone;
-    
-    SKProduct *product = [self.subscriptionsArray objectAtIndex:indexPath.row];
-    
-    cell.textLabel.text = product.localizedTitle;
-    cell.detailTextLabel.text = [NSString stringWithFormat:@"%@", product.price] ;
-    
-    
-    
+    cell.textLabel.text = SMLocalizedString(@"Restore purchases", nil);
     return cell;
 }
 
@@ -66,11 +114,14 @@
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     
     [self.tableView deselectRowAtIndexPath:[self.tableView indexPathForSelectedRow] animated:YES];
-    
-    SKProduct *product = [self.subscriptionsArray objectAtIndex:indexPath.row];
-    NSLog(@"Select product: %@", product.localizedTitle);
-    
-    [self.tableView reloadData];
+    if (indexPath.section == 1) {
+        SKProduct *product = [self.subscriptionsArray objectAtIndex:indexPath.row];
+        NSLog(@"Select product: %@", product.localizedTitle);
+        [self.tableView reloadData];
+    }
+    else if (indexPath.section == 2) {
+        NSLog(@"Restore");
+    }
     
 }
 
