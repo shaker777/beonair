@@ -158,6 +158,9 @@ enum InAppErrors: Swift.Error {
     
     // MARK: - RECIEVE AVAILABLE IAP PRODUCTS
     public func productsRequest (_ request:SKProductsRequest, didReceive response:SKProductsResponse) {
+        
+        updateSubscriptionStatus()
+        
         if self.products.count > 0 {
             return
         }
@@ -230,7 +233,7 @@ enum InAppErrors: Swift.Error {
          */
     }
  
-    var isSubscriptionAvailable: Bool = true
+    var isSubscriptionAvailable: Bool = false
     {
         didSet(value) {
             print("isSubscriptionAvailable: \(value)")
@@ -249,6 +252,39 @@ enum InAppErrors: Swift.Error {
     
     public func paymentQueue(_ queue: SKPaymentQueue, restoreCompletedTransactionsFailedWithError error: Swift.Error) {
         self.delegate?.inAppLoadingFailed(error: error)
+    }
+    
+    func updateSubscriptionStatus() {
+        self.checkSubscriptionAvailability({ [weak self] (isSubscribed) in
+            self?.isSubscriptionAvailable = isSubscribed
+        })
+    }
+    
+    func checkSubscriptionAvailability(_ completionHandler: @escaping (Bool) -> Void) {
+        guard let receiptUrl = Bundle.main.appStoreReceiptURL,
+            let receipt = try? Data(contentsOf: receiptUrl).base64EncodedString() as AnyObject else {
+                completionHandler(false)
+                return
+        }
+        
+        print("receipt: \(receipt)")
+        completionHandler(false)
+        
+        /*
+        let _ = Router.User.sendReceipt(receipt: receipt).request(baseUrl: "https:sandbox.itunes.apple.com").responseObject { (response: DataResponse<RTSubscriptionResponse>) in
+            switch response.result {
+            case .success(let value):
+                guard let expirationDate = value.expirationDate,
+                    let productId = value.productId else {completionHandler(false); return}
+                self.expirationDate = expirationDate
+                self.isTrialPurchased = value.isTrial
+                self.purchasedProduct = ProductType(rawValue: productId)
+                completionHandler(Date().timeIntervalSince1970 < expirationDate.timeIntervalSince1970)
+            case .failure(let error):
+                completionHandler(false)
+            }
+        }
+         */
     }
 
 
