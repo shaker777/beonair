@@ -67,8 +67,8 @@ class RTSubscriptionResponse: Mappable {
     }
 }
 */
-let IAPRecieved = "IAPRecieved"
 
+/*
 enum ProductType: String {
     case week = "com.speakermate.beonair.conferencesystem.oneweek"
     case onemonth = "com.speakermate.beonair.conferencesystem.onemonth"
@@ -82,11 +82,33 @@ enum ProductType: String {
         return [.week, .onemonth, .twomonths, .threemonths, .sixmonths, .oneyear, .permanent]
     }
 }
+*/
 
+let IAP_ProductsRecieved = "IAP_ProductsRecieved"
 
-protocol InAppManagerDelegate: class {
+let IAP_PurchaseBegin = "IAP_PurchaseBegin"
+let IAP_PurchaseCompeted = "IAP_PurchaseCompeted"
+let IAP_PurchaseFailed = "IAP_PurchaseFailed"
+
+let IAP_RestoreBegin = "IAP_RestoreBegin"
+let IAP_RestoreCompeted = "IAP_RestoreCompeted"
+let IAP_RestoreFailed = "IAP_RestoreFailed"
+
+let IAP_SubscriptionStatusUpdated = "IAP_SubscriptionStatusUpdated"
+
+let inAppProductsIds:[String] = [
+    "com.speakermate.beonair.conferencesystem.permanent",
+    "com.speakermate.beonair.conferencesystem.oneyear",
+    "com.speakermate.beonair.conferencesystem.sixmonths",
+    "com.speakermate.beonair.conferencesystem.threemonths",
+    "com.speakermate.beonair.conferencesystem.twomonths",
+    "com.speakermate.beonair.conferencesystem.onemonth",
+    "com.speakermate.beonair.conferencesystem.oneweek"]
+
+/*
+@objc protocol InAppManagerDelegate: class {
     func inAppLoadingStarted()
-    func inAppLoadingSucceded(productType: ProductType)
+    func inAppLoadingSucceded(productType: NSString)
     func inAppLoadingFailed(error: Swift.Error?)
     func subscriptionStatusUpdated(value: Bool)
 }
@@ -104,6 +126,7 @@ enum InAppErrors: Swift.Error {
         }
     }
 }
+*/
 
 @objc public class AppStoreManager: NSObject, SKProductsRequestDelegate,SKPaymentTransactionObserver
 {
@@ -119,15 +142,10 @@ enum InAppErrors: Swift.Error {
         self.setup()
     }
     
-    
-    
-    weak var delegate: InAppManagerDelegate?
-    
     public var products: [SKProduct] = []
     
-    var isTrialPurchased: Bool?
-    var expirationDate: Date?
-    var purchasedProduct: ProductType?
+//    var expirationDate: Date?
+    //var purchasedProduct: ProductType?
     
     // MARK: - SETUP
     func setup () {
@@ -147,11 +165,10 @@ enum InAppErrors: Swift.Error {
     
     // MARK: - FETCH AVAILABLE IAP PRODUCTS
     func fetchAvailableProducts()  {
-        let productIdentifiers = Set<String>(ProductType.all.map({$0.rawValue}))
-
+        let productIdentifiers = NSSet.init(array: inAppProductsIds)
         //print("fetchAvailableProducts: \(productIdentifiers)")
         
-        let productsRequest = SKProductsRequest(productIdentifiers: productIdentifiers)
+        let productsRequest = SKProductsRequest(productIdentifiers: productIdentifiers as! Set<String>)
         productsRequest.delegate = self
         productsRequest.start()
     }
@@ -172,8 +189,7 @@ enum InAppErrors: Swift.Error {
                 return Float($0.price) > Float($1.price)
             }
             
-            
-            NotificationCenter.default.post(name: NSNotification.Name(rawValue: IAPRecieved), object:nil)
+            NotificationCenter.default.post(name: NSNotification.Name(rawValue: IAP_ProductsRecieved), object:nil)
              for product in self.products {
                 print("\(product.localizedTitle) - price: \(product.price)")
             }
@@ -206,6 +222,7 @@ enum InAppErrors: Swift.Error {
         
         for transaction in transactions {
             guard let productType = ProductType(rawValue: transaction.payment.productIdentifier) else {fatalError()}
+            
             switch transaction.transactionState {
             case .purchasing:
                 self.delegate?.inAppLoadingStarted()
