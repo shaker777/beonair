@@ -185,12 +185,13 @@ enum InAppErrors: Swift.Error {
         return SKPaymentQueue.canMakePayments()
     }
     
-    func purchaseProduct(productType: ProductType) {
+    public func purchaseProduct(productId: NSString) {
         if self.canMakePurchases() {
-            guard let product = self.products.filter({$0.productIdentifier == productType.rawValue}).first else {
+            guard let product = self.products.filter({$0.productIdentifier == productId as String}).first else {
                 print("noProductsAvailable!")
                 return
             }
+            print("Want buy product: \(product.localizedTitle)");
             let payment = SKMutablePayment(product: product)
             SKPaymentQueue.default().add(payment)
         }
@@ -202,7 +203,7 @@ enum InAppErrors: Swift.Error {
     
     // MARK:- IAP PAYMENT QUEUE
     public func paymentQueue(_ queue: SKPaymentQueue, updatedTransactions transactions: [SKPaymentTransaction]) {
-        /*
+        
         for transaction in transactions {
             guard let productType = ProductType(rawValue: transaction.payment.productIdentifier) else {fatalError()}
             switch transaction.transactionState {
@@ -230,7 +231,7 @@ enum InAppErrors: Swift.Error {
                 self.delegate?.inAppLoadingSucceded(productType: productType)
             }
         }
-         */
+        
     }
  
     var isSubscriptionAvailable: Bool = false

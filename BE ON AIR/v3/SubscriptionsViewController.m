@@ -117,10 +117,12 @@
     if (indexPath.section == 1) {
         SKProduct *product = [self.subscriptionsArray objectAtIndex:indexPath.row];
         NSLog(@"Select product: %@", product.localizedTitle);
+        [[AppStoreManager sharedInstance] purchaseProductWithProductId:product.productIdentifier];
         [self.tableView reloadData];
     }
     else if (indexPath.section == 2) {
         NSLog(@"Restore");
+        [[AppStoreManager sharedInstance] restoreSubscription];
     }
     
 }
