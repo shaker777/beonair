@@ -179,9 +179,8 @@ enum InAppErrors: Swift.Error {
         updateSubscriptionStatus()
         
         if self.products.count > 0 {
-            return
-        }
-        //print("BANANA: \(response)")
+            return}
+        
         if (response.products.count > 0) {
             print("PRODUCTS LIST RECIEVED:")
             self.products = response.products
@@ -190,6 +189,7 @@ enum InAppErrors: Swift.Error {
             }
             
             NotificationCenter.default.post(name: NSNotification.Name(rawValue: IAP_ProductsRecieved), object:nil)
+            
              for product in self.products {
                 print("\(product.localizedTitle) - price: \(product.price)")
             }
@@ -208,6 +208,8 @@ enum InAppErrors: Swift.Error {
                 return
             }
             print("Want buy product: \(product.localizedTitle)");
+            
+            NotificationCenter.default.post(name: NSNotification.Name(rawValue: IAP_PurchaseBegin), object:nil)
             let payment = SKMutablePayment(product: product)
             SKPaymentQueue.default().add(payment)
         }
@@ -221,31 +223,28 @@ enum InAppErrors: Swift.Error {
     public func paymentQueue(_ queue: SKPaymentQueue, updatedTransactions transactions: [SKPaymentTransaction]) {
         
         for transaction in transactions {
-            guard let productType = ProductType(rawValue: transaction.payment.productIdentifier) else {fatalError()}
+            //guard let productType = ProductType(rawValue: transaction.payment.productIdentifier) else {fatalError()}
             
             switch transaction.transactionState {
             case .purchasing:
-                self.delegate?.inAppLoadingStarted()
+                print("paymentQueue - purchasing - \(transaction.payment.productIdentifier)")
             case .purchased:
+                print("paymentQueue - purchased - \(transaction.payment.productIdentifier)")
                 SKPaymentQueue.default().finishTransaction(transaction)
                 self.updateSubscriptionStatus()
-                self.isSubscriptionAvailable = true
-                self.delegate?.inAppLoadingSucceded(productType: productType)
             case .failed:
                 if let transactionError = transaction.error as NSError?,
                     transactionError.code != SKError.paymentCancelled.rawValue {
-                    self.delegate?.inAppLoadingFailed(error: transaction.error)
+                    print("paymentQueue - failed - \(transaction.payment.productIdentifier) - Error:\(String(describing: transaction.error?.localizedDescription))")
                 } else {
-                    self.delegate?.inAppLoadingFailed(error: InAppErrors.noSubscriptionPurchased)
-                }
+                    print("paymentQueue - canceled - \(transaction.payment.productIdentifier)")                }
                 SKPaymentQueue.default().finishTransaction(transaction)
             case .restored:
+                print("paymentQueue - restored - \(transaction.payment.productIdentifier)")
                 SKPaymentQueue.default().finishTransaction(transaction)
                 self.updateSubscriptionStatus()
-                self.isSubscriptionAvailable = true
-                self.delegate?.inAppLoadingSucceded(productType: productType)
             case .deferred:
-                self.delegate?.inAppLoadingSucceded(productType: productType)
+                print("paymentQueue - deferred - \(transaction.payment.productIdentifier)")
             }
         }
         
@@ -255,7 +254,8 @@ enum InAppErrors: Swift.Error {
     {
         didSet(value) {
             print("isSubscriptionAvailable: \(value)")
-            self.delegate?.subscriptionStatusUpdated(value: value)
+            NotificationCenter.default.post(name: NSNotification.Name(rawValue: IAP_SubscriptionStatusUpdated), object:nil)
+
         }
     }
     
@@ -265,11 +265,12 @@ enum InAppErrors: Swift.Error {
     
     func restoreSubscription() {
         SKPaymentQueue.default().restoreCompletedTransactions()
-        self.delegate?.inAppLoadingStarted()
+        NotificationCenter.default.post(name: NSNotification.Name(rawValue: IAP_RestoreBegin), object:nil)
     }
     
     public func paymentQueue(_ queue: SKPaymentQueue, restoreCompletedTransactionsFailedWithError error: Swift.Error) {
-        self.delegate?.inAppLoadingFailed(error: error)
+        print("paymentQueue - restoreCompletedTransactionsFailedWithError:\(String(describing: error.localizedDescription))")
+        NotificationCenter.default.post(name: NSNotification.Name(rawValue: IAP_RestoreFailed), object:nil)
     }
     
     func updateSubscriptionStatus() {

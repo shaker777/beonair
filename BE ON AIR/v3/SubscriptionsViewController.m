@@ -11,7 +11,7 @@
 #import "BeONAIR-Swift.h"
 #import "Sharing.h"
 
-@interface SubscriptionsViewController () <InAppManagerDelegate>
+@interface SubscriptionsViewController ()
 @property (nonatomic, strong) NSArray *subscriptionsArray;
 @end
 
