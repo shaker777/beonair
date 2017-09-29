@@ -211,6 +211,7 @@ enum InAppErrors: Swift.Error {
             
             NotificationCenter.default.post(name: NSNotification.Name(rawValue: IAP_PurchaseBegin), object:nil)
             let payment = SKMutablePayment(product: product)
+            SKPaymentQueue.default().add(self)
             SKPaymentQueue.default().add(payment)
         }
         else {
@@ -264,6 +265,7 @@ enum InAppErrors: Swift.Error {
     }
     
     func restoreSubscription() {
+        SKPaymentQueue.default().add(self)
         SKPaymentQueue.default().restoreCompletedTransactions()
         NotificationCenter.default.post(name: NSNotification.Name(rawValue: IAP_RestoreBegin), object:nil)
     }
