@@ -282,6 +282,67 @@ enum InAppErrors: Swift.Error {
     }
     
     func checkSubscriptionAvailability(_ completionHandler: @escaping (Bool) -> Void) {
+        if let appStoreReceiptURL = Bundle.main.appStoreReceiptURL,
+            FileManager.default.fileExists(atPath: appStoreReceiptURL.path) {
+            
+            do {
+                let receiptData = try Data(contentsOf: appStoreReceiptURL, options: .alwaysMapped)
+                
+                let receiptString = receiptData.base64EncodedString(options: [])
+                
+                print("receiptString: \(receiptString)")
+                completionHandler(true)
+                
+                let dict = ["receipt-data" : receiptString, "password" : "2eca9c910ecb4483a99f25457c6bcbfc"] as [String : Any]
+                
+                do {
+                    let jsonData = try JSONSerialization.data(withJSONObject: dict, options: .prettyPrinted)
+                    
+                    if let sandboxURL = Foundation.URL(string:"https://sandbox.itunes.apple.com/verifyReceipt") {
+                        var request = URLRequest(url: sandboxURL)
+                        request.httpMethod = "POST"
+                        request.httpBody = jsonData
+                        let session = URLSession(configuration: URLSessionConfiguration.default)
+                        let task = session.dataTask(with: request) { data, response, error in
+                            
+                            print("response: \(response), data: \(data)")
+                            if let receivedData = data,
+                                let httpResponse = response as? HTTPURLResponse,
+                                error == nil,
+                                httpResponse.statusCode == 200 {
+                                do {
+                                    
+                                    if let jsonResponse = try JSONSerialization.jsonObject(with: receivedData, options: JSONSerialization.ReadingOptions.mutableContainers) as? Dictionary<String, AnyObject> {
+                                        
+                                        // parse and verify the required informatin in the jsonResponse
+                                        
+                                        print("json Response: \(jsonResponse)")
+                                        completionHandler(true)
+                                        
+                                    } else { print("Failed to cast serialized JSON to Dictionary<String, AnyObject>") }
+                                }
+                                catch { print("Couldn't serialize JSON with error: " + error.localizedDescription)
+                                    completionHandler(false)
+                                }
+                            }
+                        }
+                        task.resume()
+                    } else { print("Couldn't convert string into URL. Check for special characters.")
+                        completionHandler(false)
+                    }
+                }
+ 
+                catch { print("Couldn't create JSON with error: " + error.localizedDescription)
+                    completionHandler(false)
+                }
+                
+            }
+            catch { print("Couldn't read receipt data with error: " + error.localizedDescription)
+                completionHandler(false)
+            }
+        }
+        
+        /*
         guard let receiptUrl = Bundle.main.appStoreReceiptURL,
             let receipt = try? Data(contentsOf: receiptUrl).base64EncodedString() as AnyObject else {
                 completionHandler(false)
@@ -289,8 +350,8 @@ enum InAppErrors: Swift.Error {
         }
         
         print("receipt: \(receipt)")
-        completionHandler(false)
-        
+        completionHandler(true)
+        */
         /*
         let _ = Router.User.sendReceipt(receipt: receipt).request(baseUrl: "https:sandbox.itunes.apple.com").responseObject { (response: DataResponse<RTSubscriptionResponse>) in
             switch response.result {
