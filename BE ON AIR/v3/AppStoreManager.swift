@@ -176,10 +176,12 @@ enum InAppErrors: Swift.Error {
     // MARK: - RECIEVE AVAILABLE IAP PRODUCTS
     public func productsRequest (_ request:SKProductsRequest, didReceive response:SKProductsResponse) {
         
-        updateSubscriptionStatus()
+        
         
         if self.products.count > 0 {
             return}
+        
+        updateSubscriptionStatus()
         
         if (response.products.count > 0) {
             print("PRODUCTS LIST RECIEVED:")
@@ -290,7 +292,7 @@ enum InAppErrors: Swift.Error {
                 
                 let receiptString = receiptData.base64EncodedString(options: [])
                 
-                print("receiptString: \(receiptString)")
+                //print("receiptString: \(receiptString)")
                 completionHandler(true)
                 
                 let dict = ["receipt-data" : receiptString, "password" : "2eca9c910ecb4483a99f25457c6bcbfc"] as [String : Any]
@@ -305,7 +307,7 @@ enum InAppErrors: Swift.Error {
                         let session = URLSession(configuration: URLSessionConfiguration.default)
                         let task = session.dataTask(with: request) { data, response, error in
                             
-                            print("response: \(response), data: \(data)")
+                            //print("response: \(response), data: \(data)")
                             if let receivedData = data,
                                 let httpResponse = response as? HTTPURLResponse,
                                 error == nil,
@@ -317,6 +319,8 @@ enum InAppErrors: Swift.Error {
                                         // parse and verify the required informatin in the jsonResponse
                                         
                                         print("json Response: \(jsonResponse)")
+                                        //_ = jsonResponse["pending_renewal_info"]
+                                        //print("json info: \(String(describing: inf))")
                                         completionHandler(true)
                                         
                                     } else { print("Failed to cast serialized JSON to Dictionary<String, AnyObject>") }
