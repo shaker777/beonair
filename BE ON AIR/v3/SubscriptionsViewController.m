@@ -10,6 +10,8 @@
 #import "LocalizationSystem.h"
 #import "BeONAIR-Swift.h"
 #import "Sharing.h"
+#import "MBProgressHUD.h"
+
 
 @interface SubscriptionsViewController ()
 @property (nonatomic, strong) NSArray *subscriptionsArray;
@@ -29,6 +31,7 @@
 
 - (void) refresh {
     dispatch_async(dispatch_get_main_queue(), ^(void) {
+        [MBProgressHUD hideHUDForView:self.view animated:YES];
         [self.tableView reloadData];
     });
 }
@@ -135,6 +138,7 @@
     }
     else if (indexPath.section == 2) {
         NSLog(@"Restore");
+        [MBProgressHUD showHUDAddedTo:self.view animated:YES];
         [[AppStoreManager sharedInstance] restoreSubscription];
     }
     

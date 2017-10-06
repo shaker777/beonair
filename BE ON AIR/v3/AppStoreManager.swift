@@ -335,7 +335,7 @@ enum InAppErrors: Swift.Error {
                                             if productId == self.inAppProductsIds.first {
                                                 print("Permanent license purchased. Unlock subscription")
                                                 //completionHandler(true)
-                                                //break
+                                                break
                                             }
                                             
                                             if let expiresDate = inApp["expires_date"] {
@@ -360,7 +360,9 @@ enum InAppErrors: Swift.Error {
                                         
                                         completionHandler(result)
                                         
-                                    } else { print("Failed to cast serialized JSON to Dictionary<String, AnyObject>") }
+                                    } else { print("Failed to cast serialized JSON to Dictionary<String, AnyObject>")
+                                        completionHandler(false)
+                                    }
                                 }
                                 catch { print("Couldn't serialize JSON with error: " + error.localizedDescription)
                                     completionHandler(false)
