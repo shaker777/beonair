@@ -131,10 +131,11 @@
     
     [self.tableView deselectRowAtIndexPath:[self.tableView indexPathForSelectedRow] animated:YES];
     if (indexPath.section == 1) {
+        [MBProgressHUD showHUDAddedTo:self.view animated:YES];
         SKProduct *product = [self.subscriptionsArray objectAtIndex:indexPath.row];
         NSLog(@"Select product: %@", product.localizedTitle);
         [[AppStoreManager sharedInstance] purchaseProductWithProductId:product.productIdentifier];
-        [self.tableView reloadData];
+        //[self.tableView reloadData];
     }
     else if (indexPath.section == 2) {
         NSLog(@"Restore");
