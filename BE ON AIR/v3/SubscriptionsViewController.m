@@ -23,6 +23,14 @@
     self.subscriptionsArray = AppStoreManager.sharedInstance.products;
     self.tableView.tintColor = BLUE_COLOR;
     self.title = SMLocalizedString(@"Subscription", nil);
+    
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(refresh) name:AppStoreManager.sharedInstance.IAP_SubscriptionStatusUpdated object:nil];
+}
+
+- (void) refresh {
+    dispatch_async(dispatch_get_main_queue(), ^(void) {
+        [self.tableView reloadData];
+    });
 }
 
 
@@ -69,6 +77,9 @@
         cell.selectionStyle = UITableViewCellSelectionStyleNone;
         cell.accessoryType = UITableViewCellAccessoryNone;
         cell.textLabel.text = SMLocalizedString(@"No active subscription", nil);
+        if ([[NSUserDefaults standardUserDefaults] boolForKey:@"active"]) {
+            cell.textLabel.text = SMLocalizedString(@"Active subscription", nil);
+        }
         return cell;
         
     }
@@ -87,7 +98,9 @@
         cell.accessoryType = UITableViewCellAccessoryNone;
     
         SKProduct *product = [self.subscriptionsArray objectAtIndex:indexPath.row];
-    
+        //if ([product.productIdentifier isEqualToString:AppStoreManager.sharedInstance.purchas]) {
+        //    cell.accessoryType = UITableViewCellAccessoryCheckmark;
+        //}
         cell.textLabel.text = product.localizedTitle;
         cell.detailTextLabel.text = [NSString stringWithFormat:@"%@", product.price] ;
         

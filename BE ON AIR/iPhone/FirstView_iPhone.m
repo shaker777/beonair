@@ -824,6 +824,22 @@
     if (![self checkMicPermission]) {
         return;
     }
+    
+    BOOL active = [[NSUserDefaults standardUserDefaults] boolForKey:@"active"];
+    NSLog(@"ACTIVE SUBSCRIPTION: %i", active);
+    if (!active) {
+        UIAlertView *alert = [[UIAlertView alloc] initWithTitle:SMLocalizedString(@"Subscription", nil)
+                                                              message:SMLocalizedString(@"No active subscription", nil)
+                                                             delegate:nil
+                                                    cancelButtonTitle:@"Ok"
+                                                    otherButtonTitles:nil];
+        alert.tag = 9999;
+        [alert show];
+        
+        return;
+    }
+    
+    
     // ============ FOR SPEAK MODE ======================
     
     if ([mode isEqualToString:@"SPEAK"]) {

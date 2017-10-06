@@ -146,7 +146,7 @@
     //AppStoreManager *appStoreManager = [[AppStoreManager alloc] init];
     //AppStoreManager.sharedInstance()
     
-    id test = AppStoreManager.sharedInstance;
+    [AppStoreManager sharedInstance];
     
     if (![[NSUserDefaults standardUserDefaults] objectForKey:@"broadcastHost"]) {
         [[NSUserDefaults standardUserDefaults] setObject:@"228.227.226.225" forKey:@"broadcastHost"];
@@ -300,7 +300,7 @@
 
 - (void)applicationDidBecomeActive:(UIApplication *)application
 {
-    
+    [AppStoreManager.sharedInstance updateSubscriptionStatus];
     // Restart any tasks that were paused (or not yet started) while the application was inactive. If the application was previously in the background, optionally refresh the user interface.
 }
 

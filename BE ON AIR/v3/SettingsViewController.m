@@ -32,8 +32,9 @@
     
     [self setupFooter];
     
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(refresh) name:AppStoreManager.sharedInstance.IAP_SubscriptionStatusUpdated object:nil];
     
-    NSLog(@"SUBSCRIPTIONS: %@", AppStoreManager.sharedInstance.products);
+    //NSLog(@"SUBSCRIPTIONS: %@", AppStoreManager.sharedInstance.products);
 }
 
 - (void) viewWillAppear:(BOOL)animated {
@@ -44,6 +45,12 @@
     self.title = SMLocalizedString(@"Settings", nil);
     [self.tableView reloadData];
     
+}
+
+- (void) refresh {
+    dispatch_async(dispatch_get_main_queue(), ^(void) {
+        [self.tableView reloadData];
+    });
 }
 
 - (void) closeAction {
@@ -111,6 +118,9 @@
             case 0:
                 title = SMLocalizedString(@"Subscription", nil);
                 subTitle = SMLocalizedString(@"No active subscription", nil);
+                if ([[NSUserDefaults standardUserDefaults] boolForKey:@"active"]) {
+                    subTitle = SMLocalizedString(@"Active subscription", nil);
+                }
                 break;
             case 1:
                 title = SMLocalizedString(@"Language", nil);

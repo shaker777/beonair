@@ -84,26 +84,7 @@ enum ProductType: String {
 }
 */
 
-let IAP_ProductsRecieved = "IAP_ProductsRecieved"
 
-let IAP_PurchaseBegin = "IAP_PurchaseBegin"
-let IAP_PurchaseCompeted = "IAP_PurchaseCompeted"
-let IAP_PurchaseFailed = "IAP_PurchaseFailed"
-
-let IAP_RestoreBegin = "IAP_RestoreBegin"
-let IAP_RestoreCompeted = "IAP_RestoreCompeted"
-let IAP_RestoreFailed = "IAP_RestoreFailed"
-
-let IAP_SubscriptionStatusUpdated = "IAP_SubscriptionStatusUpdated"
-
-let inAppProductsIds:[String] = [
-    "com.speakermate.beonair.conferencesystem.permanent",
-    "com.speakermate.beonair.conferencesystem.oneyear",
-    "com.speakermate.beonair.conferencesystem.sixmonths",
-    "com.speakermate.beonair.conferencesystem.threemonths",
-    "com.speakermate.beonair.conferencesystem.twomonths",
-    "com.speakermate.beonair.conferencesystem.onemonth",
-    "com.speakermate.beonair.conferencesystem.oneweek"]
 
 /*
 @objc protocol InAppManagerDelegate: class {
@@ -142,10 +123,31 @@ enum InAppErrors: Swift.Error {
         self.setup()
     }
     
+    let IAP_ProductsRecieved = "IAP_ProductsRecieved"
+    
+    let IAP_PurchaseBegin = "IAP_PurchaseBegin"
+    let IAP_PurchaseCompeted = "IAP_PurchaseCompeted"
+    let IAP_PurchaseFailed = "IAP_PurchaseFailed"
+    
+    let IAP_RestoreBegin = "IAP_RestoreBegin"
+    let IAP_RestoreCompeted = "IAP_RestoreCompeted"
+    let IAP_RestoreFailed = "IAP_RestoreFailed"
+    
+    let IAP_SubscriptionStatusUpdated = "IAP_SubscriptionStatusUpdated"
+    
+    let inAppProductsIds:[String] = [
+        "com.speakermate.beonair.conferencesystem.permanent",
+        "com.speakermate.beonair.conferencesystem.oneyear",
+        "com.speakermate.beonair.conferencesystem.sixmonths",
+        "com.speakermate.beonair.conferencesystem.threemonths",
+        "com.speakermate.beonair.conferencesystem.twomonths",
+        "com.speakermate.beonair.conferencesystem.onemonth",
+        "com.speakermate.beonair.conferencesystem.oneweek"]
+    
     public var products: [SKProduct] = []
     
-//    var expirationDate: Date?
-    //var purchasedProduct: ProductType?
+    public var expirationDate: Date?
+    public var purchasedProduct = ""
     
     // MARK: - SETUP
     func setup () {
@@ -235,6 +237,7 @@ enum InAppErrors: Swift.Error {
                 print("paymentQueue - purchased - \(transaction.payment.productIdentifier)")
                 SKPaymentQueue.default().finishTransaction(transaction)
                 self.updateSubscriptionStatus()
+                NotificationCenter.default.post(name: NSNotification.Name(rawValue: IAP_PurchaseCompeted), object:nil)
             case .failed:
                 if let transactionError = transaction.error as NSError?,
                     transactionError.code != SKError.paymentCancelled.rawValue {
@@ -242,10 +245,12 @@ enum InAppErrors: Swift.Error {
                 } else {
                     print("paymentQueue - canceled - \(transaction.payment.productIdentifier)")                }
                 SKPaymentQueue.default().finishTransaction(transaction)
+                NotificationCenter.default.post(name: NSNotification.Name(rawValue: IAP_PurchaseFailed), object:nil)
             case .restored:
                 print("paymentQueue - restored - \(transaction.payment.productIdentifier)")
                 SKPaymentQueue.default().finishTransaction(transaction)
                 self.updateSubscriptionStatus()
+                NotificationCenter.default.post(name: NSNotification.Name(rawValue: IAP_RestoreCompeted), object:nil)
             case .deferred:
                 print("paymentQueue - deferred - \(transaction.payment.productIdentifier)")
             }
@@ -279,6 +284,8 @@ enum InAppErrors: Swift.Error {
     
     func updateSubscriptionStatus() {
         self.checkSubscriptionAvailability({ [weak self] (isSubscribed) in
+            UserDefaults.standard.set(isSubscribed, forKey: "active")
+            UserDefaults.standard.synchronize()
             self?.isSubscriptionAvailable = isSubscribed
         })
     }
@@ -293,7 +300,7 @@ enum InAppErrors: Swift.Error {
                 let receiptString = receiptData.base64EncodedString(options: [])
                 
                 //print("receiptString: \(receiptString)")
-                completionHandler(true)
+                //completionHandler(true)
                 
                 let dict = ["receipt-data" : receiptString, "password" : "2eca9c910ecb4483a99f25457c6bcbfc"] as [String : Any]
                 
@@ -316,12 +323,42 @@ enum InAppErrors: Swift.Error {
                                     
                                     if let jsonResponse = try JSONSerialization.jsonObject(with: receivedData, options: JSONSerialization.ReadingOptions.mutableContainers) as? Dictionary<String, AnyObject> {
                                         
-                                        // parse and verify the required informatin in the jsonResponse
-                                        
                                         print("json Response: \(jsonResponse)")
-                                        //_ = jsonResponse["pending_renewal_info"]
-                                        //print("json info: \(String(describing: inf))")
-                                        completionHandler(true)
+                                        let inf = jsonResponse["receipt"] as! Dictionary<String, AnyObject>
+                                        
+                                        let inAppsArray:[Dictionary<String, AnyObject>] = inf["in_app"] as! [Dictionary<String, AnyObject>]
+                                        var result = false
+                                        for inApp in inAppsArray {
+                                            let productId = inApp["product_id"] as! String
+                                            print("PURCHASED PRODUCT: \(productId)")
+                                            
+                                            if productId == self.inAppProductsIds.first {
+                                                print("Permanent license purchased. Unlock subscription")
+                                                //completionHandler(true)
+                                                //break
+                                            }
+                                            
+                                            if let expiresDate = inApp["expires_date"] {
+                                                let expDate = self.convertDate(expiresDate as! String)
+                                                self.expirationDate = expDate
+                                                print("Expires Date: \(expDate)")
+                                                
+                                                if Date().timeIntervalSince1970 < expDate.timeIntervalSince1970 {
+                                                    print("Actual!")
+                                                    self.purchasedProduct = productId
+                                                    result = true
+                                                    break
+                                                }
+                                                else {
+                                                    print("Expired!")
+                                                    
+                                                }
+                                            }
+                                            
+                                        }
+                                        
+                                        
+                                        completionHandler(result)
                                         
                                     } else { print("Failed to cast serialized JSON to Dictionary<String, AnyObject>") }
                                 }
@@ -371,6 +408,19 @@ enum InAppErrors: Swift.Error {
             }
         }
          */
+    }
+    
+    func convertDate(_ dateString:String) -> Date {
+        let receiptDateFormat = "yyyy-MM-dd HH:mm:ss VV"
+        //let theDateFormat = DateFormatter.Style.medium
+        //let theTimeFormat = DateFormatter.Style.medium
+        let dateFormatter = DateFormatter()
+        dateFormatter.dateFormat = receiptDateFormat
+        let firstDate = dateFormatter.date(from: dateString)
+        //dateFormatter.dateStyle = theDateFormat
+        //dateFormatter.timeStyle = theTimeFormat
+        //let result = dateFormatter.string(from: firstDate!)
+        return firstDate!
     }
 
 
