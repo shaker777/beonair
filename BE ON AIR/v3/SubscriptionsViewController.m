@@ -15,6 +15,7 @@
 
 @interface SubscriptionsViewController ()
 @property (nonatomic, strong) NSArray *subscriptionsArray;
+@property (nonatomic, strong) NSNumberFormatter *formatter;
 @end
 
 @implementation SubscriptionsViewController
@@ -26,7 +27,17 @@
     self.tableView.tintColor = BLUE_COLOR;
     self.title = SMLocalizedString(@"Subscription", nil);
     
+    self.formatter = [NSNumberFormatter new];
+    self.formatter.formatterBehavior = NSDateFormatterBehavior10_4;
+    self.formatter.numberStyle = kCFNumberFormatterCurrencyStyle;
+    
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(refresh) name:AppStoreManager.sharedInstance.IAP_SubscriptionStatusUpdated object:nil];
+    
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(refresh) name:AppStoreManager.sharedInstance.IAP_PurchaseFailed object:nil];
+    
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(refresh) name:AppStoreManager.sharedInstance.IAP_PurchaseCompeted object:nil];
+    
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(refresh) name:AppStoreManager.sharedInstance.IAP_RestoreCompeted object:nil];
 }
 
 - (void) refresh {
@@ -34,6 +45,10 @@
         [MBProgressHUD hideHUDForView:self.view animated:YES];
         [self.tableView reloadData];
     });
+}
+
+-(void) viewDidDisappear:(BOOL)animated {
+    [[NSNotificationCenter defaultCenter] removeObserver:self];
 }
 
 
@@ -58,9 +73,8 @@
 }
 
 - (CGFloat) tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath {
-    if (indexPath.section == 0) {
-        return 80;
-    }
+    //if (indexPath.section == 0) {
+    //    return 80;}
     return 50;
 }
 
@@ -105,7 +119,10 @@
         //    cell.accessoryType = UITableViewCellAccessoryCheckmark;
         //}
         cell.textLabel.text = product.localizedTitle;
-        cell.detailTextLabel.text = [NSString stringWithFormat:@"%@", product.price] ;
+        
+        self.formatter.locale = product.priceLocale;
+        
+        cell.detailTextLabel.text = [NSString stringWithFormat:@"%@", [self.formatter stringFromNumber:product.price]];
         
         return cell;
     }
