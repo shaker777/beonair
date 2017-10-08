@@ -8,6 +8,8 @@
 
 #import "SetupView_iPad.h"
 #import "RootView_iPad.h"
+#import "SubscriptionsViewController.h"
+
 
 #define IS_IOS7_AND_UP ([[UIDevice currentDevice].systemVersion floatValue] >= 7.0)
 #define IS_NOT_IOS7 ([[UIDevice currentDevice].systemVersion floatValue] < 7.0)
@@ -146,6 +148,11 @@
     [setupTable reloadData];
     [super viewWillAppear: animated];
     
+}
+
+- (void)settingsViewController:(SettingsViewController *)settingsViewController didSettings:(BOOL) settings
+{
+    [self dismissViewControllerAnimated:YES completion:nil];
 }
 
 #pragma mark -
@@ -799,6 +806,27 @@
             [[UIApplication sharedApplication] openURL:[NSURL URLWithString:UIApplicationOpenSettingsURLString]];
         }
     }
+    
+    else if (alertView.tag == 9999) {
+        if (buttonIndex == 1) {
+            NSLog(@"Go to Subscriptions");
+            [self openSubscriptionsView];
+        }
+    }
+}
+
+#pragma mark - SUBSCRIPTIONS
+- (void) openSubscriptionsView {
+    SubscriptionsViewController *vc = [[SubscriptionsViewController alloc] initWithStyle:UITableViewStyleGrouped];
+    UINavigationController *navigationController = [[UINavigationController alloc] initWithRootViewController:vc];
+    if (IS_IOS7_AND_UP) {
+        navigationController.navigationBar.tintColor = BLUE_COLOR;
+        navigationController.navigationBar.barStyle = UIStatusBarStyleDefault;
+    }
+    navigationController.modalPresentationStyle = UIModalPresentationFormSheet;
+    
+    [self presentViewController:navigationController animated:YES completion:nil];
+    
 }
 
 
@@ -859,6 +887,21 @@
 - (IBAction) start:(id)sender
 {
     if (![self checkMicPermission]) {
+        return;
+    }
+    
+    BOOL active = [[NSUserDefaults standardUserDefaults] boolForKey:@"active"];
+    NSLog(@"ACTIVE SUBSCRIPTION: %i", active);
+    if (!active) {
+        UIAlertView *alert = [[UIAlertView alloc] initWithTitle:SMLocalizedString(@"Subscription", nil)
+                                                        message:SMLocalizedString(@"No active subscription", nil)
+                                                       delegate:nil
+                                              cancelButtonTitle:@"Cancel"
+                                              otherButtonTitles:SMLocalizedString(@"Subscribe", nil), nil];
+        alert.tag = 9999;
+        alert.delegate = self;
+        [alert show];
+        
         return;
     }
     

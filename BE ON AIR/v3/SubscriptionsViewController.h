@@ -9,5 +9,5 @@
 #import <UIKit/UIKit.h>
 
 @interface SubscriptionsViewController : UITableViewController
-
+@property(nonatomic) BOOL modal;
 @end

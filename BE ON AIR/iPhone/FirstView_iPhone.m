@@ -7,6 +7,8 @@
 //
 
 #import "FirstView_iPhone.h"
+#import "SubscriptionsViewController.h"
+
 
 @interface FirstView_iPhone ()
 
@@ -731,10 +733,7 @@
         [newAnswerObject setObject:[NSNumber numberWithInt:(int)buttonIndex] forKey:@"answer"];
         [connection sendVotingAnswer:newAnswerObject];
     }
-    
-    
-    
-    
+
     else if (alertView.tag == 3) {
         if (buttonIndex == 1) {
             /*
@@ -758,6 +757,27 @@
             [[UIApplication sharedApplication] openURL:[NSURL URLWithString:UIApplicationOpenSettingsURLString]];
         }
     }
+    
+    else if (alertView.tag == 9999) {
+        if (buttonIndex == 1) {
+            NSLog(@"Go to Subscriptions");
+            [self openSubscriptionsView];
+        }
+    }
+}
+
+#pragma mark - SUBSCRIPTIONS
+- (void) openSubscriptionsView {
+    SubscriptionsViewController *vc = [[SubscriptionsViewController alloc] initWithStyle:UITableViewStyleGrouped];
+    vc.modal = YES;
+    UINavigationController *navigationController = [[UINavigationController alloc] initWithRootViewController:vc];
+    if (IS_IOS7_AND_UP) {
+        navigationController.navigationBar.tintColor = BLUE_COLOR;
+        navigationController.navigationBar.barStyle = UIStatusBarStyleDefault;
+    }
+    
+    [self presentViewController:navigationController animated:YES completion:nil];
+    
 }
 
 #pragma mark - APP STORE
@@ -831,9 +851,10 @@
         UIAlertView *alert = [[UIAlertView alloc] initWithTitle:SMLocalizedString(@"Subscription", nil)
                                                               message:SMLocalizedString(@"No active subscription", nil)
                                                              delegate:nil
-                                                    cancelButtonTitle:@"Ok"
-                                                    otherButtonTitles:nil];
+                                                    cancelButtonTitle:@"Cancel"
+                                                    otherButtonTitles:SMLocalizedString(@"Subscribe", nil), nil];
         alert.tag = 9999;
+        alert.delegate = self;
         [alert show];
         
         return;

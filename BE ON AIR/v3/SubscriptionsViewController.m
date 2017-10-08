@@ -27,6 +27,11 @@
     self.tableView.tintColor = BLUE_COLOR;
     self.title = SMLocalizedString(@"Subscription", nil);
     
+    if (self.modal) {
+        UIBarButtonItem *closeButton = [[UIBarButtonItem alloc] initWithImage:[UIImage imageNamed:@"bar-button-close"] style:UIBarButtonItemStylePlain target:self action:@selector(closeAction)];
+        self.navigationItem.rightBarButtonItem = closeButton;
+    }
+    
     self.formatter = [NSNumberFormatter new];
     self.formatter.formatterBehavior = NSDateFormatterBehavior10_4;
     self.formatter.numberStyle = kCFNumberFormatterCurrencyStyle;
@@ -38,6 +43,10 @@
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(refresh) name:AppStoreManager.sharedInstance.IAP_PurchaseCompeted object:nil];
     
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(refresh) name:AppStoreManager.sharedInstance.IAP_RestoreCompeted object:nil];
+}
+
+- (void) closeAction {
+    [self dismissViewControllerAnimated:YES completion:nil];
 }
 
 - (void) refresh {
