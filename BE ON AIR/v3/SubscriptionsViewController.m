@@ -43,6 +43,13 @@
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(refresh) name:AppStoreManager.sharedInstance.IAP_PurchaseCompeted object:nil];
     
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(refresh) name:AppStoreManager.sharedInstance.IAP_RestoreCompeted object:nil];
+    
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(refresh) name:AppStoreManager.sharedInstance.IAP_ProductsRecieved object:nil];
+    
+    if (self.subscriptionsArray.count == 0) {
+        [MBProgressHUD showHUDAddedTo:self.view animated:YES];
+    }
+    
 }
 
 - (void) closeAction {
@@ -51,7 +58,11 @@
 
 - (void) refresh {
     dispatch_async(dispatch_get_main_queue(), ^(void) {
+
         [MBProgressHUD hideHUDForView:self.view animated:YES];
+        if (self.subscriptionsArray.count == 0) {
+            self.subscriptionsArray = AppStoreManager.sharedInstance.products;
+        }
         [self.tableView reloadData];
     });
 }
@@ -64,6 +75,9 @@
 #pragma mark - Table view data source
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
+    if (self.subscriptionsArray.count == 0) {
+        return 0;
+    }
     return 3;
 }
 
