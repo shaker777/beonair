@@ -118,7 +118,7 @@
             case 0:
                 title = SMLocalizedString(@"Subscription", nil);
                 subTitle = SMLocalizedString(@"No active subscription", nil);
-                if ([[NSUserDefaults standardUserDefaults] boolForKey:@"active"]) {
+                if ([AppStoreManager.sharedInstance stateFromKeychain]) {
                     subTitle = SMLocalizedString(@"Active subscription", nil);
                 }
                 break;

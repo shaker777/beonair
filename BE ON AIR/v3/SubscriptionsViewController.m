@@ -8,7 +8,6 @@
 
 #import "SubscriptionsViewController.h"
 #import "LocalizationSystem.h"
-#import "BeONAIR-Swift.h"
 #import "Sharing.h"
 #import "MBProgressHUD.h"
 
@@ -117,7 +116,7 @@
         cell.selectionStyle = UITableViewCellSelectionStyleNone;
         cell.accessoryType = UITableViewCellAccessoryNone;
         cell.textLabel.text = SMLocalizedString(@"No active subscription", nil);
-        if ([[NSUserDefaults standardUserDefaults] boolForKey:@"active"]) {
+        if ([AppStoreManager.sharedInstance stateFromKeychain]) {
             cell.textLabel.text = SMLocalizedString(@"Active subscription", nil);
         }
         return cell;

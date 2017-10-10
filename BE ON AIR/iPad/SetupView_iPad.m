@@ -890,7 +890,7 @@
         return;
     }
     
-    BOOL active = [[NSUserDefaults standardUserDefaults] boolForKey:@"active"];
+    BOOL active = [AppStoreManager.sharedInstance stateFromKeychain];
     NSLog(@"ACTIVE SUBSCRIPTION: %i", active);
     if (!active) {
         UIAlertView *alert = [[UIAlertView alloc] initWithTitle:SMLocalizedString(@"Subscription", nil)

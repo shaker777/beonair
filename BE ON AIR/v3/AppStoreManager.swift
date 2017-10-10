@@ -109,6 +109,59 @@ enum InAppErrors: Swift.Error {
 }
 */
 
+
+class KeyChain {
+    class func save(key: String, data: Data) -> OSStatus {
+        let query = [
+            kSecClass as String       : kSecClassGenericPassword as String,
+            kSecAttrAccount as String : key,
+            kSecValueData as String   : data ] as [String : Any]
+        
+        SecItemDelete(query as CFDictionary)
+        
+        return SecItemAdd(query as CFDictionary, nil)
+    }
+    
+    class func load(key: String) -> Data? {
+        let query = [
+            kSecClass as String       : kSecClassGenericPassword,
+            kSecAttrAccount as String : key,
+            kSecReturnData as String  : kCFBooleanTrue,
+            kSecMatchLimit as String  : kSecMatchLimitOne ] as [String : Any]
+        
+        var dataTypeRef: AnyObject? = nil
+        
+        let status: OSStatus = SecItemCopyMatching(query as CFDictionary, &dataTypeRef)
+        
+        if status == noErr {
+            return dataTypeRef as! Data?
+        } else {
+            return nil
+        }
+    }
+    
+    class func createUniqueID() -> String {
+        let uuid: CFUUID = CFUUIDCreate(nil)
+        let cfStr: CFString = CFUUIDCreateString(nil, uuid)
+        
+        let swiftString: String = cfStr as String
+        return swiftString
+    }
+}
+
+extension Data {
+    
+    init<T>(from value: T) {
+        var value = value
+        self.init(buffer: UnsafeBufferPointer(start: &value, count: 1))
+    }
+    
+    func to<T>(type: T.Type) -> T {
+        return self.withUnsafeBytes { $0.pointee }
+    }
+}
+
+
 @objc public class AppStoreManager: NSObject, SKProductsRequestDelegate,SKPaymentTransactionObserver
 {
     // MARK: - Shared Instance
@@ -147,7 +200,22 @@ enum InAppErrors: Swift.Error {
     public var products: [SKProduct] = []
     
     public var expirationDate: Date?
-    public var purchasedProduct = ""
+    public var purchasedProduct:String!
+    
+    // MARK:- Keychain
+    
+    func saveStateToKeychain (value:Bool) {
+        let data = Data(from: value)
+        _ = KeyChain.save(key: "active", data: data)
+    }
+    
+    public func stateFromKeychain () -> Bool {
+        if let receivedData = KeyChain.load(key: "active") {
+            let result = receivedData.to(type: Bool.self)
+            return result
+        }
+        return false
+    }
     
     // MARK: - SETUP
     func setup () {
@@ -177,14 +245,10 @@ enum InAppErrors: Swift.Error {
     
     // MARK: - RECIEVE AVAILABLE IAP PRODUCTS
     public func productsRequest (_ request:SKProductsRequest, didReceive response:SKProductsResponse) {
-        
-        
-        
+
         if self.products.count > 0 {
             return}
-        
-        updateSubscriptionStatus()
-        
+
         if (response.products.count > 0) {
             print("PRODUCTS LIST RECIEVED:")
             self.products = response.products
@@ -198,6 +262,8 @@ enum InAppErrors: Swift.Error {
                 print("\(product.localizedTitle) - price: \(product.price)")
             }
         }
+        
+        updateSubscriptionStatus()
     }
     
     // MARK: - MAKE PURCHASE OF A PRODUCT
@@ -258,14 +324,7 @@ enum InAppErrors: Swift.Error {
         
     }
  
-    var isSubscriptionAvailable: Bool = false
-    {
-        didSet(value) {
-            print("isSubscriptionAvailable: \(value)")
-            NotificationCenter.default.post(name: NSNotification.Name(rawValue: IAP_SubscriptionStatusUpdated), object:nil)
-
-        }
-    }
+    
     
     func stopMonitoring() {
         SKPaymentQueue.default().remove(self)
@@ -284,9 +343,8 @@ enum InAppErrors: Swift.Error {
     
     func updateSubscriptionStatus() {
         self.checkSubscriptionAvailability({ [weak self] (isSubscribed) in
-            UserDefaults.standard.set(isSubscribed, forKey: "active")
-            UserDefaults.standard.synchronize()
-            self?.isSubscriptionAvailable = isSubscribed
+            self?.saveStateToKeychain (value:isSubscribed)
+            NotificationCenter.default.post(name: NSNotification.Name(rawValue: (self?.IAP_SubscriptionStatusUpdated)!), object:nil)
         })
     }
     
@@ -296,11 +354,7 @@ enum InAppErrors: Swift.Error {
             
             do {
                 let receiptData = try Data(contentsOf: appStoreReceiptURL, options: .alwaysMapped)
-                
                 let receiptString = receiptData.base64EncodedString(options: [])
-                
-                //print("receiptString: \(receiptString)")
-                //completionHandler(true)
                 
                 let dict = ["receipt-data" : receiptString, "password" : "2eca9c910ecb4483a99f25457c6bcbfc"] as [String : Any]
                 
@@ -320,7 +374,6 @@ enum InAppErrors: Swift.Error {
                                 error == nil,
                                 httpResponse.statusCode == 200 {
                                 do {
-                                    
                                     if let jsonResponse = try JSONSerialization.jsonObject(with: receivedData, options: JSONSerialization.ReadingOptions.mutableContainers) as? Dictionary<String, AnyObject> {
                                         
                                         print("json Response: \(jsonResponse)")
@@ -334,7 +387,8 @@ enum InAppErrors: Swift.Error {
                                             
                                             if productId == self.inAppProductsIds.first {
                                                 print("Permanent license purchased. Unlock subscription")
-                                                //completionHandler(true)
+                                                result = true
+                                                self.purchasedProduct = productId
                                                 break
                                             }
                                             
@@ -356,7 +410,6 @@ enum InAppErrors: Swift.Error {
                                             }
                                             
                                         }
-                                        
                                         
                                         completionHandler(result)
                                         
@@ -385,31 +438,7 @@ enum InAppErrors: Swift.Error {
             }
         }
         
-        /*
-        guard let receiptUrl = Bundle.main.appStoreReceiptURL,
-            let receipt = try? Data(contentsOf: receiptUrl).base64EncodedString() as AnyObject else {
-                completionHandler(false)
-                return
-        }
-        
-        print("receipt: \(receipt)")
-        completionHandler(true)
-        */
-        /*
-        let _ = Router.User.sendReceipt(receipt: receipt).request(baseUrl: "https:sandbox.itunes.apple.com").responseObject { (response: DataResponse<RTSubscriptionResponse>) in
-            switch response.result {
-            case .success(let value):
-                guard let expirationDate = value.expirationDate,
-                    let productId = value.productId else {completionHandler(false); return}
-                self.expirationDate = expirationDate
-                self.isTrialPurchased = value.isTrial
-                self.purchasedProduct = ProductType(rawValue: productId)
-                completionHandler(Date().timeIntervalSince1970 < expirationDate.timeIntervalSince1970)
-            case .failure(let error):
-                completionHandler(false)
-            }
-        }
-         */
+       
     }
     
     func convertDate(_ dateString:String) -> Date {
