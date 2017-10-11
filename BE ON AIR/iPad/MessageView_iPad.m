@@ -147,7 +147,7 @@
     if (filterEnable == NO) {
         self.navigationItem.rightBarButtonItem.image = [UIImage imageNamed:@"bar-button-star.png"];
         if (IS_IOS7_AND_UP) {
-            self.navigationItem.rightBarButtonItem.tintColor = [UIColor whiteColor];
+            //self.navigationItem.rightBarButtonItem.tintColor = [UIColor whiteColor];
         }
     }
     [messagesTable reloadData];

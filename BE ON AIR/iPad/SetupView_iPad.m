@@ -818,6 +818,7 @@
 #pragma mark - SUBSCRIPTIONS
 - (void) openSubscriptionsView {
     SubscriptionsViewController *vc = [[SubscriptionsViewController alloc] initWithStyle:UITableViewStyleGrouped];
+    vc.modal = YES;
     UINavigationController *navigationController = [[UINavigationController alloc] initWithRootViewController:vc];
     if (IS_IOS7_AND_UP) {
         navigationController.navigationBar.tintColor = BLUE_COLOR;

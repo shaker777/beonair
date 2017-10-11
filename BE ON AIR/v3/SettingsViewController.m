@@ -302,7 +302,7 @@
         else if (buttonIndex == 1) {
             // launch itunes to get the Facebook application installed/upgraded
             [[UIApplication sharedApplication]
-             openURL:[NSURL URLWithString:@"href='https://www.facebook.com"]];
+             openURL:[NSURL URLWithString:@"https://www.facebook.com"]];
             
         }
     }

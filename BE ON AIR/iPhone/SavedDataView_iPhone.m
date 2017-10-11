@@ -257,8 +257,8 @@
     
     UINavigationController *navigationController = [[UINavigationController alloc] initWithRootViewController:secondViewController];
         if (IS_IOS7_AND_UP) {
-            navigationController.navigationBar.tintColor = BLUE_COLOR;
-            navigationController.navigationBar.barStyle = UIStatusBarStyleLightContent;
+            //navigationController.navigationBar.tintColor = BLUE_COLOR;
+            //navigationController.navigationBar.barStyle = UIStatusBarStyleLightContent;
         }
       
     [self presentViewController:navigationController animated:YES completion:nil];

@@ -186,7 +186,7 @@
     MFMailComposeViewController *picker = [[MFMailComposeViewController alloc] init];
     picker.mailComposeDelegate = self;
     picker.modalPresentationStyle = UIModalPresentationFormSheet;
-    picker.navigationBar.barStyle = UIBarStyleBlack;
+    //picker.navigationBar.barStyle = UIBarStyleBlack;
     
 
     

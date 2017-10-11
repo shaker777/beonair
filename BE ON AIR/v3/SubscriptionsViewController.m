@@ -100,7 +100,7 @@
 - (CGFloat) tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath {
     //if (indexPath.section == 0) {
     //    return 80;}
-    return 50;
+    return 42;
 }
 
 
@@ -114,7 +114,7 @@
             cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:cellIdentifier];
         
         cell.textLabel.textColor = [UIColor darkTextColor];
-        cell.textLabel.font = [UIFont fontWithName:@"Roboto-Medium" size:17];
+        cell.textLabel.font = [UIFont fontWithName:@"Roboto-Medium" size:15];
         
         cell.selectionStyle = UITableViewCellSelectionStyleNone;
         cell.accessoryType = UITableViewCellAccessoryNone;
@@ -133,8 +133,8 @@
             cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleValue1 reuseIdentifier:cellIdentifier];
     
         cell.textLabel.textColor = [UIColor darkTextColor];
-        cell.textLabel.font = [UIFont fontWithName:@"Roboto-Medium" size:17];
-        cell.detailTextLabel.font = [UIFont fontWithName:@"Roboto-Medium" size:17];
+        cell.textLabel.font = [UIFont fontWithName:@"Roboto-Medium" size:15];
+        cell.detailTextLabel.font = [UIFont fontWithName:@"Roboto-Medium" size:15];
     
         cell.selectionStyle = UITableViewCellSelectionStyleGray;
         cell.accessoryType = UITableViewCellAccessoryNone;
@@ -157,8 +157,8 @@
             cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleValue1 reuseIdentifier:cellIdentifier];
         
         cell.textLabel.textColor = [UIColor darkTextColor];
-        cell.textLabel.font = [UIFont fontWithName:@"Roboto-Medium" size:17];
-        cell.detailTextLabel.font = [UIFont fontWithName:@"Roboto-Medium" size:17];
+        cell.textLabel.font = [UIFont fontWithName:@"Roboto-Medium" size:15];
+        cell.detailTextLabel.font = [UIFont fontWithName:@"Roboto-Medium" size:15];
         
         cell.selectionStyle = UITableViewCellSelectionStyleGray;
         cell.accessoryType = UITableViewCellAccessoryNone;

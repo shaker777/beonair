@@ -823,11 +823,11 @@
 #pragma mark sharing methods
 - (void) share
 {
-    
+    /*
     if ([[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.listenerpack"] == YES ||
         [[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.speakerpack"] == YES ||
         [[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.fullversion"] == YES) {
-      
+  */
     sharing = [[Sharing alloc]  init];
     sharing.broadcastTitleString = streamNameString;
     sharing.soundFilePath = soundFilePath;
@@ -837,12 +837,15 @@
                                                     cancelButtonTitle:SMLocalizedString(@"Cancel", nil)
                                                destructiveButtonTitle:nil
                                                     otherButtonTitles:SMLocalizedString(@"Send by mail",nil),
-                                                                      SMLocalizedString(@"Upload to Dropbox",nil), nil];
+                                                                      //SMLocalizedString(@"Upload to Dropbox",nil),
+                                  nil];
 	[actionSheet showInView:self.view];
+     /*
     }
     else {
         [self showStoreAlert:SMLocalizedString(@"Export audio", nil)];
     }
+    */
 }
 
 - (void)actionSheet:(UIActionSheet *)actionSheet clickedButtonAtIndex:(NSInteger)buttonIndex
@@ -875,11 +878,11 @@
 {
     MFMailComposeViewController *picker = [[MFMailComposeViewController alloc] init];
     picker.mailComposeDelegate = self;
-    picker.navigationBar.barStyle = UIBarStyleBlack;
+    //picker.navigationBar.barStyle = UIBarStyleBlack;
     
     if (IS_IOS7_AND_UP) {
-        picker.navigationBar.tintColor = [UIColor whiteColor];
-        picker.navigationBar.barStyle = UIStatusBarStyleLightContent;
+        //picker.navigationBar.tintColor = [UIColor whiteColor];
+        //picker.navigationBar.barStyle = UIStatusBarStyleLightContent;
     }
     
     // Set up recipients
@@ -900,8 +903,8 @@
     [picker setMessageBody:[sharing setMailBody:SHARE_DATA_AUDIO withAttachmentFileSize:fileSize] isHTML:YES];
     
     if (IS_IOS7_AND_UP) {
-        picker.navigationBar.tintColor = BLUE_COLOR;
-        picker.navigationBar.barStyle = UIStatusBarStyleDefault;
+        //picker.navigationBar.tintColor = BLUE_COLOR;
+       // picker.navigationBar.barStyle = UIStatusBarStyleDefault;
     }
 
     [self presentViewController:picker animated:YES completion:nil];

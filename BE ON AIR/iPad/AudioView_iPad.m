@@ -896,11 +896,11 @@
     MFMailComposeViewController *picker = [[MFMailComposeViewController alloc] init];
     picker.mailComposeDelegate = self;
     picker.modalPresentationStyle = UIModalPresentationFormSheet;
-    picker.navigationBar.barStyle = UIBarStyleBlack;
+    //picker.navigationBar.barStyle = UIBarStyleBlack;
     
     if (IS_IOS7_AND_UP) {
-        picker.navigationBar.tintColor = [UIColor whiteColor];
-        picker.navigationBar.barStyle = UIStatusBarStyleLightContent;
+        //picker.navigationBar.tintColor = [UIColor whiteColor];
+        //picker.navigationBar.barStyle = UIStatusBarStyleLightContent;
     }
     
     // Set up recipients
@@ -921,8 +921,8 @@
     [picker setMessageBody:[sharing setMailBody:SHARE_DATA_AUDIO withAttachmentFileSize:fileSize] isHTML:YES];
     
     if (IS_IOS7_AND_UP) {
-        picker.navigationBar.tintColor = BLUE_COLOR;
-        picker.navigationBar.barStyle = UIStatusBarStyleDefault;
+       // picker.navigationBar.tintColor = BLUE_COLOR;
+       // picker.navigationBar.barStyle = UIStatusBarStyleDefault;
     }
     
     [self presentViewController:picker animated:YES completion:nil];

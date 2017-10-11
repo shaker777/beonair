@@ -207,7 +207,7 @@
 {
     MFMailComposeViewController *picker = [[MFMailComposeViewController alloc] init];
     picker.mailComposeDelegate = self;
-    picker.navigationBar.barStyle = UIBarStyleBlack;
+    //picker.navigationBar.barStyle = UIBarStyleBlack;
     
     // Set up recipients
     [picker setToRecipients:nil];
@@ -221,8 +221,8 @@
     [picker setMessageBody:[sharing setMailBody:SHARE_DATA_VOTING withAttachmentFileSize:0] isHTML:YES];
 	
     if (IS_IOS7_AND_UP) {
-        picker.navigationBar.tintColor = BLUE_COLOR;
-        picker.navigationBar.barStyle = UIStatusBarStyleDefault;
+       // picker.navigationBar.tintColor = BLUE_COLOR;
+       // picker.navigationBar.barStyle = UIStatusBarStyleDefault;
     }
    
     [self presentViewController:picker animated:YES completion:nil];
