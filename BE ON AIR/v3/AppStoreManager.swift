@@ -217,9 +217,21 @@ extension Data {
         return false
     }
     
+    func isKeyPresentInUserDefaults(key: String) -> Bool {
+        return UserDefaults.standard.object(forKey: key) != nil
+    }
+    
     // MARK: - SETUP
     func setup () {
         print("AppStoreManager setup")
+        
+        // Cleanup keychain
+        if isKeyPresentInUserDefaults(key: "firstSetup") == false {
+            saveStateToKeychain(value: false)
+            UserDefaults.standard.set(true, forKey: "firstSetup")
+            UserDefaults.standard.synchronize()
+        }
+        
         
         // Fetch IAP Products available
         fetchAvailableProducts()
@@ -376,7 +388,7 @@ extension Data {
                                 do {
                                     if let jsonResponse = try JSONSerialization.jsonObject(with: receivedData, options: JSONSerialization.ReadingOptions.mutableContainers) as? Dictionary<String, AnyObject> {
                                         
-                                        print("json Response: \(jsonResponse)")
+                                        //print("json Response: \(jsonResponse)")
                                         let inf = jsonResponse["receipt"] as! Dictionary<String, AnyObject>
                                         
                                         let inAppsArray:[Dictionary<String, AnyObject>] = inf["in_app"] as! [Dictionary<String, AnyObject>]

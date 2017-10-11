@@ -77,18 +77,21 @@
     if (self.subscriptionsArray.count == 0) {
         return 0;
     }
-    return 3;
+    return 4;
 }
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-    if (section == 1) {
-        return self.subscriptionsArray.count;}
+    if (section == 2) {
+        return self.subscriptionsArray.count-1;}
     return 1;
 }
 
 - (NSString *) tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section {
     if (section == 1) {
-        return SMLocalizedString(@"Choose subscription plan", nil);
+        return SMLocalizedString(@"One-time purchase", nil);
+    }
+    else if (section == 2) {
+        return SMLocalizedString(@"Subscription plan", nil);
     }
     
     return nil;
@@ -137,9 +140,31 @@
         cell.accessoryType = UITableViewCellAccessoryNone;
     
         SKProduct *product = [self.subscriptionsArray objectAtIndex:indexPath.row];
-        //if ([product.productIdentifier isEqualToString:AppStoreManager.sharedInstance.purchas]) {
-        //    cell.accessoryType = UITableViewCellAccessoryCheckmark;
-        //}
+        
+        cell.textLabel.text = product.localizedTitle;
+        
+        self.formatter.locale = product.priceLocale;
+        
+        cell.detailTextLabel.text = [NSString stringWithFormat:@"%@", [self.formatter stringFromNumber:product.price]];
+        
+        return cell;
+    }
+    
+    else if (indexPath.section == 2) {
+        static NSString *cellIdentifier = @"CellProduct";
+        UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:cellIdentifier];
+        if (cell == nil)
+            cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleValue1 reuseIdentifier:cellIdentifier];
+        
+        cell.textLabel.textColor = [UIColor darkTextColor];
+        cell.textLabel.font = [UIFont fontWithName:@"Roboto-Medium" size:17];
+        cell.detailTextLabel.font = [UIFont fontWithName:@"Roboto-Medium" size:17];
+        
+        cell.selectionStyle = UITableViewCellSelectionStyleGray;
+        cell.accessoryType = UITableViewCellAccessoryNone;
+        
+        SKProduct *product = [self.subscriptionsArray objectAtIndex:indexPath.row+1];
+        
         cell.textLabel.text = product.localizedTitle;
         
         self.formatter.locale = product.priceLocale;
@@ -169,14 +194,19 @@
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     
     [self.tableView deselectRowAtIndexPath:[self.tableView indexPathForSelectedRow] animated:YES];
-    if (indexPath.section == 1) {
+    if (indexPath.section == 1 ) {
         [MBProgressHUD showHUDAddedTo:self.view animated:YES];
         SKProduct *product = [self.subscriptionsArray objectAtIndex:indexPath.row];
         NSLog(@"Select product: %@", product.localizedTitle);
         [[AppStoreManager sharedInstance] purchaseProductWithProductId:product.productIdentifier];
-        //[self.tableView reloadData];
     }
-    else if (indexPath.section == 2) {
+    else if (indexPath.section == 2 ) {
+        [MBProgressHUD showHUDAddedTo:self.view animated:YES];
+        SKProduct *product = [self.subscriptionsArray objectAtIndex:indexPath.row+1];
+        NSLog(@"Select product: %@", product.localizedTitle);
+        [[AppStoreManager sharedInstance] purchaseProductWithProductId:product.productIdentifier];
+    }
+    else if (indexPath.section == 3) {
         NSLog(@"Restore");
         [MBProgressHUD showHUDAddedTo:self.view animated:YES];
         [[AppStoreManager sharedInstance] restoreSubscription];
