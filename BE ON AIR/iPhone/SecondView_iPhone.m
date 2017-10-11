@@ -878,6 +878,7 @@
 {
     MFMailComposeViewController *picker = [[MFMailComposeViewController alloc] init];
     picker.mailComposeDelegate = self;
+    picker.navigationBar.tintColor = BLUE_COLOR;
     //picker.navigationBar.barStyle = UIBarStyleBlack;
     
     if (IS_IOS7_AND_UP) {
