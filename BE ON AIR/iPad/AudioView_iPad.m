@@ -436,6 +436,20 @@
 
 }
 
+- (void) didReceiveMemoryWarning {
+    [self setInterval];
+    [super didReceiveMemoryWarning];
+}
+
+
+- (void) setInterval {
+    NSInteger interv = [[NSUserDefaults standardUserDefaults] integerForKey:@"interval"];
+    NSInteger res = interv + seconds;
+    
+    [[NSUserDefaults standardUserDefaults] setInteger:res forKey:@"interval"];
+    [[NSUserDefaults standardUserDefaults] synchronize];
+}
+
 - (BOOL) canBecomeFirstResponder {
     return YES;
 }
@@ -712,6 +726,8 @@
     
     else
     {
+        
+        [self setInterval];
         
         [audioController closeAudioSession];
         // Stop timer
@@ -1248,11 +1264,6 @@
         CGRect displayFrom = CGRectMake(460, 22, 1, 1);
         [voteViewPopover presentPopoverFromRect:displayFrom inView:actionTable permittedArrowDirections:UIPopoverArrowDirectionAny animated:YES];
     }
-}
-
-- (void) didReceiveMemoryWarning {
-    [super didReceiveMemoryWarning];
-    
 }
 
 

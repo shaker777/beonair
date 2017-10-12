@@ -37,6 +37,7 @@
     
     IBOutlet UIView *footerView;   
     IBOutlet UIButton *startButton;
+    IBOutlet UILabel *trialLabel;
     
     IBOutlet UITableView *listenSetupTable;
     IBOutlet UITableView *speakSetupTable;

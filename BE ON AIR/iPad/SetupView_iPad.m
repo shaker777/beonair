@@ -150,6 +150,12 @@
     
 }
 
+- (void) viewDidAppear: (BOOL) animated
+{
+    [self setupTrialLabel];
+    
+}
+
 - (void)settingsViewController:(SettingsViewController *)settingsViewController didSettings:(BOOL) settings
 {
     [self dismissViewControllerAnimated:YES completion:nil];
@@ -157,6 +163,22 @@
 
 #pragma mark -
 #pragma mark METHODS
+
+-(void) setupTrialLabel {
+    trialLabel.hidden = YES;
+    BOOL subscribed = [AppStoreManager.sharedInstance stateFromKeychain];
+    if (!subscribed) {
+        NSInteger interval = [[NSUserDefaults standardUserDefaults] integerForKey:@"interval"];
+        NSInteger sec = AppStoreManager.sharedInstance.maxTime - interval;
+        if (sec > 0) {
+            NSInteger m = (sec / 60) % 60;
+            trialLabel.text = [NSString stringWithFormat:@"%@ %li %@", SMLocalizedString(@"Available", nil),
+                           m,
+                           SMLocalizedString(@"minutes of the trial period", nil)];
+            trialLabel.hidden = NO;
+        }
+    }
+}
 
 
 -(void) waitTimerAction {
@@ -891,7 +913,7 @@
         return;
     }
     
-    BOOL active = [AppStoreManager.sharedInstance stateFromKeychain];
+    BOOL active = [AppStoreManager.sharedInstance status];
     NSLog(@"ACTIVE SUBSCRIPTION: %i", active);
     if (!active) {
         UIAlertView *alert = [[UIAlertView alloc] initWithTitle:SMLocalizedString(@"Subscription", nil)
@@ -1280,6 +1302,7 @@
         [connection closeByUser];
         [setupTable reloadData];
         //[self dismissViewControllerAnimated:YES completion:nil];
+        [self setupTrialLabel];
         
     }
     
@@ -1291,6 +1314,7 @@
         streamNameString = [self savedStreamName];
         [setupTable reloadData];
         //[self dismissViewControllerAnimated:YES completion:nil];
+        [self setupTrialLabel];
         
     }
     if ([mode isEqualToString:@"VOICE_RECORDER"]) {

@@ -30,6 +30,7 @@
     
     IBOutlet UIButton *startButton;
     IBOutlet UIView *footerView;
+    IBOutlet UILabel *trialLabel;
     
     IBOutlet UIView *speakSetupHeaderView;
     IBOutlet UISegmentedControl *speakSetupSegmentedControl;

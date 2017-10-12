@@ -221,7 +221,7 @@ extension Data {
     
     // MARK:- Check allow session
     
-    let maxTime = 60//*5
+    let maxTime = 60*5
     
     public func status () -> Bool {
         let currentInterval = UserDefaults.standard.integer(forKey: "interval")

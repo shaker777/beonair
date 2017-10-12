@@ -200,6 +200,7 @@
 
 - (void) viewDidAppear: (BOOL) animated
 {
+    [self setupTrialLabel];
     [connection refreshBrowser];
     [connection updateInterfaceWithReachability:connection.wifiReachability];
     wifiname =[connection currentWifiName];
@@ -214,6 +215,22 @@
 
 #pragma mark -
 #pragma mark METHODS
+
+-(void) setupTrialLabel {
+    trialLabel.hidden = YES;
+    BOOL subscribed = [AppStoreManager.sharedInstance stateFromKeychain];
+    if (!subscribed) {
+        NSInteger interval = [[NSUserDefaults standardUserDefaults] integerForKey:@"interval"];
+        NSInteger sec = AppStoreManager.sharedInstance.maxTime - interval;
+        if (sec > 0) {
+            NSInteger m = (sec / 60) % 60;
+            trialLabel.text = [NSString stringWithFormat:@"%@ %li %@", SMLocalizedString(@"Available", nil),
+                               m,
+                               SMLocalizedString(@"minutes of the trial period", nil)];
+            trialLabel.hidden = NO;
+        }
+    }
+}
 
 
 
@@ -844,6 +861,7 @@
     if (![self checkMicPermission]) {
         return;
     }
+    
     
     BOOL active = [AppStoreManager.sharedInstance status];
     NSLog(@"ALLOW ACTIVE SESSION: %i", active);

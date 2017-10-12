@@ -368,9 +368,7 @@
 - (void) setInterval {
     NSInteger interv = [[NSUserDefaults standardUserDefaults] integerForKey:@"interval"];
     NSInteger res = interv + seconds;
-    
-    NSLog(@"FROM SAVED: %li\nCURRENT: %li\nSAVE NEW INTERVAL: %li",interv, seconds, res);
-    
+        
     [[NSUserDefaults standardUserDefaults] setInteger:res forKey:@"interval"];
     [[NSUserDefaults standardUserDefaults] synchronize];
 }
