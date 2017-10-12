@@ -224,6 +224,8 @@
         NSInteger sec = AppStoreManager.sharedInstance.maxTime - interval;
         if (sec > 0) {
             NSInteger m = (sec / 60) % 60;
+            if (m == 0) {m = 1;}
+            
             trialLabel.text = [NSString stringWithFormat:@"%@ %li %@", SMLocalizedString(@"Available", nil),
                                m,
                                SMLocalizedString(@"minutes of the trial period", nil)];
