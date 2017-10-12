@@ -845,8 +845,8 @@
         return;
     }
     
-    BOOL active = [AppStoreManager.sharedInstance stateFromKeychain];
-    NSLog(@"ACTIVE SUBSCRIPTION: %i", active);
+    BOOL active = [AppStoreManager.sharedInstance status];
+    NSLog(@"ALLOW ACTIVE SESSION: %i", active);
     if (!active) {
         UIAlertView *alert = [[UIAlertView alloc] initWithTitle:SMLocalizedString(@"Subscription", nil)
                                                               message:SMLocalizedString(@"No active subscription", nil)

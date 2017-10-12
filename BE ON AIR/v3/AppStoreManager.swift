@@ -150,7 +150,6 @@ class KeyChain {
 }
 
 extension Data {
-    
     init<T>(from value: T) {
         var value = value
         self.init(buffer: UnsafeBufferPointer(start: &value, count: 1))
@@ -203,7 +202,6 @@ extension Data {
     public var purchasedProduct:String!
     
     // MARK:- Keychain
-    
     func saveStateToKeychain (value:Bool) {
         let data = Data(from: value)
         _ = KeyChain.save(key: "active", data: data)
@@ -220,6 +218,23 @@ extension Data {
     func isKeyPresentInUserDefaults(key: String) -> Bool {
         return UserDefaults.standard.object(forKey: key) != nil
     }
+    
+    // MARK:- Check allow session
+    
+    let maxTime = 60//*5
+    
+    public func status () -> Bool {
+        let currentInterval = UserDefaults.standard.integer(forKey: "interval")
+        
+        print("currentInterval: \(currentInterval)")
+        if currentInterval < maxTime {
+            return true
+        }
+        return stateFromKeychain ()
+    }
+    
+    
+    
     
     // MARK: - SETUP
     func setup () {

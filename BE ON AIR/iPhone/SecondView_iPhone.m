@@ -360,6 +360,22 @@
 }
 
 
+- (void) didReceiveMemoryWarning {
+    [self setInterval];
+    [super didReceiveMemoryWarning];
+}
+
+- (void) setInterval {
+    NSInteger interv = [[NSUserDefaults standardUserDefaults] integerForKey:@"interval"];
+    NSInteger res = interv + seconds;
+    
+    NSLog(@"FROM SAVED: %li\nCURRENT: %li\nSAVE NEW INTERVAL: %li",interv, seconds, res);
+    
+    [[NSUserDefaults standardUserDefaults] setInteger:res forKey:@"interval"];
+    [[NSUserDefaults standardUserDefaults] synchronize];
+}
+
+
 
 
 
@@ -589,6 +605,8 @@
 {
     seconds = seconds + 1;
     timerLabel.text = [self formatTime:seconds];
+    
+    
 }
 
 -(void) updateLevelMeter
@@ -691,6 +709,7 @@
     
     else
     {
+        [self setInterval];
         
         [audioController closeAudioSession];
         // Stop timer
@@ -1153,11 +1172,6 @@
 #pragma mark -
 #pragma mark OTHER
 
-- (void) didReceiveMemoryWarning {
-    // Releases the view if it doesn't have a superview.
-    [super didReceiveMemoryWarning];
-    
-}
 
 
 - (void) viewWillDisppear: (BOOL) animated {
