@@ -1136,6 +1136,9 @@
     [actionTable deselectRowAtIndexPath:[actionTable indexPathForSelectedRow] animated:YES];
     
     if ([mode isEqualToString:@"LISTEN_LIVE"]) {
+        messageViewController.mode = mode;
+        [self.navigationController pushViewController:messageViewController animated:YES];
+        /*
         if ([[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.listenerpack"] == YES ||
             [[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.fullversion"] == YES) {
             messageViewController.mode = mode;
@@ -1143,7 +1146,8 @@
         }
         else {
             [self showStoreAlert:SMLocalizedString(@"Messages", nil)];
-        } 
+        }
+         */
     }
     
     if ([mode isEqualToString:@"SPEAK"])
@@ -1153,6 +1157,9 @@
             [self.navigationController pushViewController:messageViewController animated:YES];
         }
         if (indexPath.row == 1) {
+            voteViewController.broadcastTitleString = streamNameString;
+            [self.navigationController pushViewController:voteViewController animated:YES];
+            /*
             if ([[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.speakerpack"] == YES ||
                 [[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.fullversion"] == YES) {
                 voteViewController.broadcastTitleString = streamNameString;
@@ -1161,6 +1168,7 @@
             else {
                 [self showStoreAlert: SMLocalizedString(@"Voting", nil)];
             }
+             */
         }
     }
 }
