@@ -168,15 +168,14 @@
     trialLabel.hidden = YES;
     BOOL subscribed = [AppStoreManager.sharedInstance stateFromKeychain];
     if (!subscribed) {
-        NSInteger interval = [[NSUserDefaults standardUserDefaults] integerForKey:@"interval"];
-        NSInteger sec = AppStoreManager.sharedInstance.maxTime - interval;
-        if (sec > 0) {
-            NSInteger m = (sec / 60) % 60;
+        int trialAvailable = [AppStoreManager.sharedInstance availableTrial];
+        if (trialAvailable > 0) {
+            NSInteger m = (trialAvailable / 60) % 60;
             if (m == 0) {m = 1;}
             
             trialLabel.text = [NSString stringWithFormat:@"%@ %li %@", SMLocalizedString(@"Available", nil),
-                           m,
-                           SMLocalizedString(@"minutes of the trial period", nil)];
+                               (long)m,
+                               SMLocalizedString(@"minutes of the trial period", nil)];
             trialLabel.hidden = NO;
         }
     }

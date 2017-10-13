@@ -7,6 +7,7 @@
 //
 
 #import "AudioView_iPad.h"
+#import "BeONAIR-Swift.h"
 
 #define IS_IOS7_AND_UP ([[UIDevice currentDevice].systemVersion floatValue] >= 7.0)
 #define IS_NOT_IOS7 ([[UIDevice currentDevice].systemVersion floatValue] < 7.0)
@@ -443,11 +444,7 @@
 
 
 - (void) setInterval {
-    NSInteger interv = [[NSUserDefaults standardUserDefaults] integerForKey:@"interval"];
-    NSInteger res = interv + seconds;
-    
-    [[NSUserDefaults standardUserDefaults] setInteger:res forKey:@"interval"];
-    [[NSUserDefaults standardUserDefaults] synchronize];
+    [AppStoreManager.sharedInstance saveTrialIntervalWithSeconds:seconds];
 }
 
 - (BOOL) canBecomeFirstResponder {

@@ -118,7 +118,7 @@ class KeyChain {
             kSecValueData as String   : data ] as [String : Any]
         
         SecItemDelete(query as CFDictionary)
-        
+        print("save data: \(query)")
         return SecItemAdd(query as CFDictionary, nil)
     }
     
@@ -133,7 +133,10 @@ class KeyChain {
         
         let status: OSStatus = SecItemCopyMatching(query as CFDictionary, &dataTypeRef)
         
+        print("BANANA load data: \(String(describing: dataTypeRef))")
+        
         if status == noErr {
+            print("load data: \(String(describing: dataTypeRef))")
             return dataTypeRef as! Data?
         } else {
             return nil
@@ -210,6 +213,9 @@ extension Data {
     public func stateFromKeychain () -> Bool {
         if let receivedData = KeyChain.load(key: "active") {
             let result = receivedData.to(type: Bool.self)
+            
+            print("   state From Keychain: \(stateFromKeychain)")
+            
             return result
         }
         return false
@@ -221,16 +227,49 @@ extension Data {
     
     // MARK:- Check allow session
     
-    let maxTime = 60*5
+    let maxTime = 60*30
     
     public func status () -> Bool {
-        let currentInterval = UserDefaults.standard.integer(forKey: "interval")
+        var currentInterval = 0
+        if let receivedData = KeyChain.load(key: "interval") {
+            let result = receivedData.to(type: Int.self)
+            currentInterval = result
+        }
         
         print("currentInterval: \(currentInterval)")
         if currentInterval < maxTime {
             return true
         }
         return stateFromKeychain ()
+    }
+    
+    public func saveTrialInterval (seconds:Int) {
+        var currentInterval = 0
+        if let receivedData = KeyChain.load(key: "interval") {
+            let result = receivedData.to(type: Int.self)
+            currentInterval = result
+        }
+        
+        let res = currentInterval + seconds
+        
+        let data = Data(from: res)
+        
+        print("saveTrialInterval: \(data)")
+        
+        _ = KeyChain.save(key: "interval", data: data)
+    }
+    
+    public func availableTrial () -> Int {
+        var currentInterval = 0
+        if let receivedData = KeyChain.load(key: "interval") {
+            let result = receivedData.to(type: Int.self)
+            currentInterval = result
+        }
+        let diff = maxTime - currentInterval
+        
+        print("availableTrial: \(diff)")
+        
+        return diff
     }
     
     
