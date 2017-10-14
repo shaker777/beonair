@@ -855,26 +855,18 @@
 
 - (void) share
 {    
-    if ([[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.listenerpack"] == YES ||
-        [[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.speakerpack"] == YES ||
-        [[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.fullversion"] == YES) {
-        sharing = [[Sharing alloc]  init];
-        sharing.broadcastTitleString = streamNameString;
-        sharing.soundFilePath = soundFilePath;
+    sharing = [[Sharing alloc]  init];
+    sharing.broadcastTitleString = streamNameString;
+    sharing.soundFilePath = soundFilePath;
     
-        UIActionSheet *actionSheet = [[UIActionSheet alloc] initWithTitle:SMLocalizedString(@"Export audio", nil)
+    UIActionSheet *actionSheet = [[UIActionSheet alloc] initWithTitle:SMLocalizedString(@"Export audio", nil)
                                                              delegate:self
                                                     cancelButtonTitle:SMLocalizedString(@"Cancel", nil)
                                                destructiveButtonTitle:nil
-                                                    otherButtonTitles:SMLocalizedString(@"Send by mail",nil),
-                                                                      SMLocalizedString(@"Upload to Dropbox",nil), nil];
-        //actionSheet.actionSheetStyle = UIActionSheetStyleBlackTranslucent;
-        CGRect buttonFrame = CGRectMake(25, -10, 1, 1);
-        [actionSheet showFromRect: buttonFrame inView: self.view animated: YES];
-    }
-    else {
-        [self showStoreAlert:SMLocalizedString(@"Export audio", nil)];
-    }
+                                                    otherButtonTitles:SMLocalizedString(@"Send by mail",nil), nil];
+    //actionSheet.actionSheetStyle = UIActionSheetStyleBlackTranslucent;
+    CGRect buttonFrame = CGRectMake(25, -10, 1, 1);
+    [actionSheet showFromRect: buttonFrame inView: self.view animated: YES];
 }
 
 - (void)actionSheet:(UIActionSheet *)actionSheet clickedButtonAtIndex:(NSInteger)buttonIndex

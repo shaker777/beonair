@@ -838,11 +838,7 @@
 #pragma mark sharing methods
 - (void) share
 {
-    /*
-    if ([[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.listenerpack"] == YES ||
-        [[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.speakerpack"] == YES ||
-        [[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.fullversion"] == YES) {
-  */
+    
     sharing = [[Sharing alloc]  init];
     sharing.broadcastTitleString = streamNameString;
     sharing.soundFilePath = soundFilePath;
@@ -855,12 +851,7 @@
                                                                       //SMLocalizedString(@"Upload to Dropbox",nil),
                                   nil];
 	[actionSheet showInView:self.view];
-     /*
-    }
-    else {
-        [self showStoreAlert:SMLocalizedString(@"Export audio", nil)];
-    }
-    */
+    
 }
 
 - (void)actionSheet:(UIActionSheet *)actionSheet clickedButtonAtIndex:(NSInteger)buttonIndex

@@ -1081,92 +1081,52 @@
         case 1:
             // Speak local Recording
         {
-            if (self.fromFile) {
-                [setupTable reloadData];
-            }
-            else {
-            if ([[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.speakerpack"] == YES ||
-                [[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.fullversion"] == YES) {
-
-                myBool = [[setupData objectForKey:@"localRecording"] boolValue];
-                
-                [setupData setObject:[NSString stringWithFormat:@"%i", !myBool] forKey:@"localRecording"];
+            myBool = [[setupData objectForKey:@"localRecording"] boolValue];
             
-            }
-            else {
-                [self showStoreAlert:SMLocalizedString(@"Recording", nil)];
-                [setupData setObject:[NSString stringWithFormat:@"%i", 0] forKey:@"localRecording"];
-                [setupTable reloadData];
-            }
-            }
+            [setupData setObject:[NSString stringWithFormat:@"%i", !myBool] forKey:@"localRecording"];
+            
             break;
         }
         case 2:
             // Speak remote Recording
         {
-            if ([[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.speakerpack"] == YES ||
-                [[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.fullversion"] == YES) {
-                myBool = [[setupData objectForKey:@"allowRec"] boolValue];
-                [setupData setObject:[NSString stringWithFormat:@"%i", !myBool] forKey:@"allowRec"];
-
-            }
-            else {
-                [self showStoreAlert:SMLocalizedString(@"Forbid recording", nil)];
-                [setupData setObject:[NSString stringWithFormat:@"%i", 1] forKey:@"allowRec"];
-                [setupTable reloadData];
-            }
+            myBool = [[setupData objectForKey:@"allowRec"] boolValue];
+            [setupData setObject:[NSString stringWithFormat:@"%i", !myBool] forKey:@"allowRec"];
+            
             break;
         }
       
         case 3:
             // Access by Passcode
         {
-            if ([[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.speakerpack"] == YES ||
-                [[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.fullversion"] == YES) {
-                myBool = [[setupData objectForKey:@"protected"] boolValue];
-                [setupData setObject:[NSString stringWithFormat:@"%i", !myBool] forKey:@"protected"];
-                
-                //NSLog(@"SET NEW VALUE FOR PROTECT: %@", [setupData objectForKey:@"protected"] );
+            myBool = [[setupData objectForKey:@"protected"] boolValue];
+            [setupData setObject:[NSString stringWithFormat:@"%i", !myBool] forKey:@"protected"];
             
-                NSMutableArray *insertIndexPaths = [[NSMutableArray alloc] init];
+            NSMutableArray *insertIndexPaths = [[NSMutableArray alloc] init];
             
-                for (int ind = 1; ind <= 1; ind++) {
-                    NSIndexPath *newPath = [NSIndexPath indexPathForRow:ind inSection:1];
-                    [insertIndexPaths addObject:newPath];
-                }
-            
-                if ([[setupData objectForKey:@"protected"] boolValue])
-                {
-                    [setupTable insertRowsAtIndexPaths:insertIndexPaths withRowAnimation:UITableViewRowAnimationBottom];
-                }
-                else
-                {
-                    [setupTable deleteRowsAtIndexPaths:insertIndexPaths withRowAnimation:UITableViewRowAnimationBottom];
-                    [setupData removeObjectForKey:@"passcode"];
-                }
-            
-                [setupTable reloadData];
+            for (int ind = 1; ind <= 1; ind++) {
+                NSIndexPath *newPath = [NSIndexPath indexPathForRow:ind inSection:1];
+                [insertIndexPaths addObject:newPath];
             }
-            else {
-                [self showStoreAlert:SMLocalizedString(@"Access by passcode", nil)];
-                [setupData setObject:[NSString stringWithFormat:@"%@", @0] forKey:@"protected"];
-                [setupTable reloadData];
+            
+            if ([[setupData objectForKey:@"protected"] boolValue])
+            {
+                [setupTable insertRowsAtIndexPaths:insertIndexPaths withRowAnimation:UITableViewRowAnimationBottom];
             }
+            else
+            {
+                [setupTable deleteRowsAtIndexPaths:insertIndexPaths withRowAnimation:UITableViewRowAnimationBottom];
+                [setupData removeObjectForKey:@"passcode"];
+            }
+            
+            [setupTable reloadData];
             
             break;
         }
         case 4:
             // Listen Live Recording
         {
-            if ([[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.listenerpack"] == YES ||
-                [[NSUserDefaults standardUserDefaults] boolForKey:@"com.speakermate.beonair.fullversion"] == YES) {
-                listenLiveLocalRecording = !listenLiveLocalRecording;
-            }
-            else {
-                [self showStoreAlert:SMLocalizedString(@"Recording", nil)];
-                listenLiveLocalRecording = NO;
-                [setupTable reloadData];
-            }
+            listenLiveLocalRecording = !listenLiveLocalRecording;
             break;
         }
     }
@@ -1386,10 +1346,8 @@
             return 1;
         }
         if (section == 2) {
-#ifdef LISTENER
-            return 2;
-#endif
-            return 2;
+            return 1;
+
         }
     }
     if ([mode isEqualToString:@"SPEAK"]) {
