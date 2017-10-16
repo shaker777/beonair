@@ -901,39 +901,35 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     NSString *recievedIp = message[@"ip"];
     NSString *type = message[@"id"];
     NSString *host = message[@"host"];
+    NSString *localIP = [self localWiFiIPAddress];
+    
+    NSLog(@"BANANAS! recievedIp: %@ , host: %@, localIP: %@",recievedIp, host,localIP );
+    
     
     if ([_mode isEqualToString:@"TRANSLATE"]){
         //NSLog(@"Process listeners to interpreter");
-        if (![recievedIp isEqualToString:[self localWiFiIPAddress]]) {
+        if ([recievedIp isEqualToString:localIP]) {
+            return;}
+        if (![host isEqualToString:localIP]) {
             return;}
     }
     
         // count listeners
         if ([type isEqualToString:@"listener"]) {
+            
             if (![connectedSockets containsObject:recievedIp]) {
                 [connectedSockets addObject:recievedIp];
                 [connectionDelegate numberOfListeners];
-                //NSString *toConsole = [NSString stringWithFormat:@"Подключился слушатель: %@", recievedIp];
-                //[[NSNotificationCenter defaultCenter] postNotificationName: @"consoleNotification" object: toConsole];
             }
         }
-        
-//        // count interpreters
-//        else if ([type isEqualToString:@"interpreter"]) {
-//            NSString *toConsole = [NSString stringWithFormat:@"Подключился переводчик: %@", recievedIp];
-//            [[NSNotificationCenter defaultCenter] postNotificationName: @"consoleNotification" object: toConsole];
-//        }
     
         // bye
         else if ([type isEqualToString:@"bye"]) {
             if ([connectedSockets containsObject:recievedIp]) {
                 [connectedSockets removeObject:recievedIp];
                 [connectionDelegate numberOfListeners];
-                //NSString *toConsole = [NSString stringWithFormat:@"Отключился слушатель: %@", recievedIp];
-                //[[NSNotificationCenter defaultCenter] postNotificationName: @"consoleNotification" object: toConsole];
             }
         }
-    
 }
 
 
