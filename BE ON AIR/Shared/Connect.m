@@ -731,7 +731,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 // for client and server
 - (void) messageReceived:(NSMutableDictionary *) newMessage
 {
-    NSLog(@"messageReceived: %@", newMessage);
+    NSLog(@"!!!! messageReceived: %@", newMessage);
     NSString *idString = [newMessage objectForKey:@"id"];
     //NSLog(@"messageReceived -- ID: %@", idString);
     
@@ -850,7 +850,25 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     
     else if ([idString isEqualToString:@"end"]) {
         if ([_mode isEqualToString:@"LISTEN"] || [_mode isEqualToString:@"TRANSLATE"]) {
+            
+            
+            NSString *ipString = [newMessage objectForKey:@"ip"];
+            NSString *hostString = self.sessionSetupData[@"host"];
+            if (hostString == nil) {
+                    NSData *address = [currentServerService addresses].firstObject;
+                    if (!currentServerService || !address) {
+                        return;
+                    }
+                    struct sockaddr_in *socketAddress = (struct sockaddr_in *) [address bytes];
+                    hostString = [NSString stringWithFormat:@"%s",inet_ntoa(socketAddress->sin_addr)];
+            }
+            if (![ipString isEqualToString:hostString]) {
+                return;
+            }
+            
+            
             if ([_mode isEqualToString:@"TRANSLATE"]) {
+
                 [self stopServer];
                 [self closeByUser];}
             if ([_mode isEqualToString:@"LISTEN"]) {
@@ -886,7 +904,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     
     if ([_mode isEqualToString:@"TRANSLATE"]){
         //NSLog(@"Process listeners to interpreter");
-        if (![host isEqualToString:[self localWiFiIPAddress]]) {
+        if (![recievedIp isEqualToString:[self localWiFiIPAddress]]) {
             return;}
     }
     
@@ -894,8 +912,10 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
         if ([type isEqualToString:@"listener"]) {
             if (![connectedSockets containsObject:recievedIp]) {
                 [connectedSockets addObject:recievedIp];
-                NSString *toConsole = [NSString stringWithFormat:@"Подключился слушатель: %@", recievedIp];
-                [[NSNotificationCenter defaultCenter] postNotificationName: @"consoleNotification" object: toConsole];}
+                [connectionDelegate numberOfListeners];
+                //NSString *toConsole = [NSString stringWithFormat:@"Подключился слушатель: %@", recievedIp];
+                //[[NSNotificationCenter defaultCenter] postNotificationName: @"consoleNotification" object: toConsole];
+            }
         }
         
 //        // count interpreters
@@ -908,11 +928,12 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
         else if ([type isEqualToString:@"bye"]) {
             if ([connectedSockets containsObject:recievedIp]) {
                 [connectedSockets removeObject:recievedIp];
-                NSString *toConsole = [NSString stringWithFormat:@"Отключился слушатель: %@", recievedIp];
-                [[NSNotificationCenter defaultCenter] postNotificationName: @"consoleNotification" object: toConsole];
+                [connectionDelegate numberOfListeners];
+                //NSString *toConsole = [NSString stringWithFormat:@"Отключился слушатель: %@", recievedIp];
+                //[[NSNotificationCenter defaultCenter] postNotificationName: @"consoleNotification" object: toConsole];
             }
         }
-    [connectionDelegate numberOfListeners];
+    
 }
 
 
