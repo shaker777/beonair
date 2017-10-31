@@ -78,7 +78,15 @@
     progressView.hidden = YES;
     // Setup volume view
     
+    //NSLog(@"SCREEN nativeScale: %f, scale: %f", [UIScreen mainScreen].nativeScale, [UIScreen mainScreen].scale);
+    
+    CGFloat mult = 1;
+    if ([UIScreen mainScreen].nativeScale > [UIScreen mainScreen].scale) {
+        mult = 0.85;
+    }
     volumeParentView.backgroundColor = [UIColor clearColor];
+    volumeParentView.frame = CGRectMake(60, 126, self.view.frame.size.width*mult-70, 30);
+    
     MPVolumeView *myVolumeView =
     [[MPVolumeView alloc] initWithFrame: volumeParentView.bounds];
     if (myVolumeView) {

@@ -134,8 +134,9 @@
     
     NSString * appname = [[NSBundle mainBundle] objectForInfoDictionaryKey: @"CFBundleDisplayName"];
     NSString * version = [[NSBundle mainBundle] objectForInfoDictionaryKey: @"CFBundleVersion"];
-    appVersionLabel.text = [NSString stringWithFormat:@"%@ %@",appname,version ];
-    copyrightLabel.text = [NSString stringWithFormat:@"2016 \u00A9 Speakermate"];
+    NSString *shortVersionString = [[NSBundle mainBundle] objectForInfoDictionaryKey: @"CFBundleShortVersionString"];
+    appVersionLabel.text = [NSString stringWithFormat:@"%@ %@.%@",appname,shortVersionString,version ];
+    copyrightLabel.text = [NSString stringWithFormat:@"2017 \u00A9 Speakermate"];
     
     [self.view setNeedsDisplay];
 }
