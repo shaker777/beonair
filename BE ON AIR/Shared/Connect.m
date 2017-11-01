@@ -641,11 +641,11 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 {
 
     
-    if ([_mode isEqualToString:@"LISTEN"] || [_mode isEqualToString:@"TRANSLATE"]) {
+    if ([_mode isEqualToString:@"LISTEN"] ){//}|| [_mode isEqualToString:@"TRANSLATE"]) {
         [self sendMessage:[self pingMessage:@"bye"]];
         [self sendMessage:[self pingMessage:@"bye"]];
         [self sendMessage:[self pingMessage:@"bye"]];
-    
+        
     }
     
     if ([_mode isEqualToString:@"SPEAK"] || [_mode isEqualToString:@"TRANSLATE"]) {
@@ -850,7 +850,21 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     
     else if ([idString isEqualToString:@"end"]) {
         if ([_mode isEqualToString:@"LISTEN"] || [_mode isEqualToString:@"TRANSLATE"]) {
+            //NSString *hostString = [newMessage objectForKey:@"host"];
+            NSString *ipString = [newMessage objectForKey:@"ip"];
             if ([_mode isEqualToString:@"TRANSLATE"]) {
+                
+                NSData *address = [currentServerService addresses].firstObject;
+                if (!currentServerService || !address) {
+                    return;}
+                struct sockaddr_in *socketAddress = (struct sockaddr_in *) [address bytes];
+                NSString *host = [NSString stringWithFormat:@"%s",inet_ntoa(socketAddress->sin_addr)];
+                
+                NSLog(@"BANANA BOOM: %@", host);
+                if (![ipString isEqualToString:host]) {
+                    return;
+                }
+                
                 [self stopServer];
                 [self closeByUser];}
             if ([_mode isEqualToString:@"LISTEN"]) {
@@ -859,7 +873,6 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
                 [udpSocket_client_control closeAfterSending];
                 udpSocket_client_control = nil;
             }
-            
             
             connectStatus = NO;
             [connectionDelegate connectionStatus];
@@ -1249,7 +1262,7 @@ withFilterContext:(id)filterContext
     [newMessageObject setObject:message forKey:@"id"];
     
     NSString *host =nil;
-    if ([_mode isEqualToString:@"LISTEN"] || [_mode isEqualToString:@"TRANSLATE"]) {
+    if ([_mode isEqualToString:@"LISTEN"]) {
         NSData *address = [currentServerService addresses].firstObject;
         if (!currentServerService || !address) {
             return nil;
@@ -1258,6 +1271,15 @@ withFilterContext:(id)filterContext
         host = [NSString stringWithFormat:@"%s",inet_ntoa(socketAddress->sin_addr)];
         if (host) {[newMessageObject setObject:host forKey:@"host"];}
     }
+    else if ([_mode isEqualToString:@"TRANSLATE"]) {
+        host = [self localWiFiIPAddress];
+        if (host == nil) {
+            return nil;
+        }
+        [newMessageObject setObject:host forKey:@"host"];
+    }
+    
+    
     
     return (NSDictionary *) newMessageObject;
 }
