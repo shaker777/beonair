@@ -120,7 +120,7 @@
         cell.accessoryType = UITableViewCellAccessoryNone;
         cell.textLabel.text = SMLocalizedString(@"No active subscription", nil);
         if ([AppStoreManager.sharedInstance stateFromKeychain]) {
-            cell.textLabel.text = SMLocalizedString(@"Active subscription", nil);
+            cell.textLabel.text = SMLocalizedString(@"Subscription is active", nil);
         }
         return cell;
         

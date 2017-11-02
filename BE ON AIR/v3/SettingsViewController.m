@@ -119,7 +119,7 @@
                 title = SMLocalizedString(@"Subscription", nil);
                 subTitle = SMLocalizedString(@"No active subscription", nil);
                 if ([AppStoreManager.sharedInstance stateFromKeychain]) {
-                    subTitle = SMLocalizedString(@"Active subscription", nil);
+                    subTitle = SMLocalizedString(@"Subscription is active", nil);
                 }
                 break;
             case 1:
