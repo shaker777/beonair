@@ -272,12 +272,18 @@ extension Data {
         return diff
     }
     
-    
-    
+    let productionURL = "https://buy.itunes.apple.com/verifyReceipt"
+    let sandboxURL = "https://sandbox.itunes.apple.com/verifyReceipt"
+    var iTunesURL = ""
     
     // MARK: - SETUP
     func setup () {
         print("AppStoreManager setup")
+        
+        // iTunes URL
+        iTunesURL = productionURL
+        
+        
         
         // Cleanup keychain
         if isKeyPresentInUserDefaults(key: "firstSetup") == false {
@@ -426,15 +432,15 @@ extension Data {
                 
                 do {
                     let jsonData = try JSONSerialization.data(withJSONObject: dict, options: .prettyPrinted)
-                    
-                    if let sandboxURL = Foundation.URL(string:"https://sandbox.itunes.apple.com/verifyReceipt") {
-                        var request = URLRequest(url: sandboxURL)
+       
+                    if let myURL = Foundation.URL(string:iTunesURL) {
+                        var request = URLRequest(url: myURL)
                         request.httpMethod = "POST"
                         request.httpBody = jsonData
                         let session = URLSession(configuration: URLSessionConfiguration.default)
                         let task = session.dataTask(with: request) { data, response, error in
                             
-                            //print("response: \(response), data: \(data)")
+                            print("response: \(String(describing: response)), data: \(String(describing: data))")
                             if let receivedData = data,
                                 let httpResponse = response as? HTTPURLResponse,
                                 error == nil,
@@ -442,11 +448,27 @@ extension Data {
                                 do {
                                     if let jsonResponse = try JSONSerialization.jsonObject(with: receivedData, options: JSONSerialization.ReadingOptions.mutableContainers) as? Dictionary<String, AnyObject> {
                                         
-                                        //print("json Response: \(jsonResponse)")
+                                        var result = false
+                                        
+                                        print("json Response: \(jsonResponse)")
+                                        let status = jsonResponse["status"] as! NSNumber
+                                        print("STATUS: \(status)")
+                                        
+                                        if status.intValue == 21007 {
+                                            self.iTunesURL = self.sandboxURL
+                                            self.updateSubscriptionStatus()
+                                            return
+                                        }
+                                        else if status.intValue == 21009 {
+                                            completionHandler(false)
+                                        }
+                                        
+                                        
+                                        
                                         let inf = jsonResponse["receipt"] as! Dictionary<String, AnyObject>
                                         
                                         let inAppsArray:[Dictionary<String, AnyObject>] = inf["in_app"] as! [Dictionary<String, AnyObject>]
-                                        var result = false
+                                        
                                         for inApp in inAppsArray {
                                             let productId = inApp["product_id"] as! String
                                             print("PURCHASED PRODUCT: \(productId)")
@@ -471,11 +493,10 @@ extension Data {
                                                 }
                                                 else {
                                                     print("Expired!")
-                                                    
                                                 }
                                             }
-                                            
                                         }
+                                        
                                         
                                         completionHandler(result)
                                         
