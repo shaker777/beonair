@@ -53,7 +53,7 @@
     
      messagesTable.hidden = YES;
     
-    loginLabel.text = SMLocalizedString(@"To send a message, please login to your Facebook account or enter your name", nil);
+    loginLabel.text = SMLocalizedString(@"To send a message, please enter your name", nil);
     nameField.placeholder = SMLocalizedString(@"YOUR NAME", nil);
     
     if ([mode isEqualToString:@"SPEAK"]) {
@@ -87,6 +87,8 @@
             idCardView.hidden = YES;
             messageView.hidden = NO;
             
+            NSString *name = [UIDevice currentDevice].name;
+            [nameButton setTitle:name forState:UIControlStateNormal];
         
             if ([[NSUserDefaults standardUserDefaults] objectForKey:@"userName"] != nil) {
                 [nameButton setTitle:[[NSUserDefaults standardUserDefaults] objectForKey:@"userName"] forState:UIControlStateNormal];
@@ -161,10 +163,15 @@
 
 - (IBAction)textFieldFinished:(id)sender
 {
+    
+    NSString *name = [UIDevice currentDevice].name;
+    if (nameField.text.length > 0) {
+        name = nameField.text;
+    }
     [nameField resignFirstResponder];
-    [[NSUserDefaults standardUserDefaults] setObject:nameField.text forKey:@"userName"];
+    [[NSUserDefaults standardUserDefaults] setObject:name forKey:@"userName"];
     [[NSUserDefaults standardUserDefaults] synchronize];
-    [nameButton setTitle:nameField.text forState:UIControlStateNormal];
+    [nameButton setTitle:name forState:UIControlStateNormal];
     
     [self performTransition];
     
@@ -239,9 +246,13 @@
     NSMutableDictionary *newMessageObject = [[NSMutableDictionary alloc] init];
     [newMessageObject setObject:@"message" forKey:@"id"];
     
-        [newMessageObject setObject:@"" forKey:@"name"];
     
-        [newMessageObject setObject:[[NSUserDefaults standardUserDefaults] objectForKey:@"userName"] forKey:@"name"];
+    NSString *name = [UIDevice currentDevice].name;
+    if ([[NSUserDefaults standardUserDefaults] objectForKey:@"userName"]) {
+        name = [[NSUserDefaults standardUserDefaults] objectForKey:@"userName"];
+    }
+    
+    [newMessageObject setObject:name forKey:@"name"];
     
     
     [newMessageObject setObject:textView.text forKey:@"message"];
