@@ -15,6 +15,9 @@
 @interface SubscriptionsViewController ()
 @property (nonatomic, strong) NSArray *subscriptionsArray;
 @property (nonatomic, strong) NSNumberFormatter *formatter;
+
+@property (nonatomic, strong) NSString *allAccessString;
+@property (nonatomic, strong) NSString *renewString;
 @end
 
 @implementation SubscriptionsViewController
@@ -25,6 +28,9 @@
     self.subscriptionsArray = AppStoreManager.sharedInstance.products;
     self.tableView.tintColor = BLUE_COLOR;
     self.title = SMLocalizedString(@"Subscription", nil);
+    
+    self.allAccessString = SMLocalizedString(@"You will have access to all the features of the application", nil);
+    self.renewString = SMLocalizedString(@"This subscription is renewed every", nil);
     
     if (self.modal) {
         UIBarButtonItem *closeButton = [[UIBarButtonItem alloc] initWithImage:[UIImage imageNamed:@"bar-button-close"] style:UIBarButtonItemStylePlain target:self action:@selector(closeAction)];
@@ -98,9 +104,11 @@
 }
 
 - (CGFloat) tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath {
-    //if (indexPath.section == 0) {
-    //    return 80;}
-    return 42;
+    if (indexPath.section == 0 || indexPath.section == 3) {
+        return 40;
+    }
+    
+    return 100;
 }
 
 
@@ -114,10 +122,10 @@
             cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:cellIdentifier];
         
         cell.textLabel.textColor = [UIColor darkTextColor];
-        cell.textLabel.font = [UIFont fontWithName:@"Roboto-Medium" size:15];
+        cell.textLabel.font = [UIFont boldSystemFontOfSize:15];
         
         cell.selectionStyle = UITableViewCellSelectionStyleNone;
-        cell.accessoryType = UITableViewCellAccessoryNone;
+        
         cell.textLabel.text = SMLocalizedString(@"No active subscription", nil);
         if ([AppStoreManager.sharedInstance stateFromKeychain]) {
             cell.textLabel.text = SMLocalizedString(@"Subscription is active", nil);
@@ -130,22 +138,40 @@
         static NSString *cellIdentifier = @"CellProduct";
         UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:cellIdentifier];
         if (cell == nil)
-            cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleValue1 reuseIdentifier:cellIdentifier];
+            cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:cellIdentifier];
     
-        cell.textLabel.textColor = [UIColor darkTextColor];
-        cell.textLabel.font = [UIFont fontWithName:@"Roboto-Medium" size:15];
-        cell.detailTextLabel.font = [UIFont fontWithName:@"Roboto-Medium" size:15];
+        //cell.detailTextLabel.font = [UIFont boldSystemFontOfSize:15];
     
         cell.selectionStyle = UITableViewCellSelectionStyleGray;
-        cell.accessoryType = UITableViewCellAccessoryNone;
     
         SKProduct *product = [self.subscriptionsArray objectAtIndex:indexPath.row];
-        
-        cell.textLabel.text = product.localizedTitle;
-        
         self.formatter.locale = product.priceLocale;
         
-        cell.detailTextLabel.text = [NSString stringWithFormat:@"%@", [self.formatter stringFromNumber:product.price]];
+        
+        cell.textLabel.numberOfLines = 0;
+        cell.textLabel.lineBreakMode = kCTLineBreakByWordWrapping;
+        
+        NSAttributedString *titleString = [[NSMutableAttributedString alloc]initWithString:product.localizedTitle attributes:@{ NSFontAttributeName: [UIFont boldSystemFontOfSize:15], NSForegroundColorAttributeName:[UIColor darkTextColor]}];
+        
+        NSAttributedString *breakString = [[NSMutableAttributedString alloc]initWithString:@"\n" attributes:@{ NSFontAttributeName: [UIFont boldSystemFontOfSize:15], NSForegroundColorAttributeName:[UIColor darkTextColor]}];
+        
+        NSAttributedString *subtitleString = [[NSMutableAttributedString alloc]initWithString:self.allAccessString attributes:@{ NSFontAttributeName: [UIFont systemFontOfSize:13], NSForegroundColorAttributeName:[UIColor grayColor]}];
+        
+        NSAttributedString *priceString = [[NSMutableAttributedString alloc]initWithString:[self.formatter stringFromNumber:product.price] attributes:@{ NSFontAttributeName: [UIFont boldSystemFontOfSize:15], NSForegroundColorAttributeName:[UIColor darkTextColor]}];
+        
+        
+        NSMutableAttributedString *combinedTitle = [NSMutableAttributedString new];
+        [combinedTitle appendAttributedString:titleString];
+        [combinedTitle appendAttributedString:breakString];
+        [combinedTitle appendAttributedString:subtitleString];
+        [combinedTitle appendAttributedString:breakString];
+        [combinedTitle appendAttributedString:priceString];
+        
+        cell.textLabel.attributedText = combinedTitle;
+        
+        
+        
+        //cell.detailTextLabel.text = [NSString stringWithFormat:@"%@", [self.formatter stringFromNumber:product.price]];
         
         return cell;
     }
@@ -154,22 +180,41 @@
         static NSString *cellIdentifier = @"CellProduct";
         UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:cellIdentifier];
         if (cell == nil)
-            cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleValue1 reuseIdentifier:cellIdentifier];
+            cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:cellIdentifier];
         
-        cell.textLabel.textColor = [UIColor darkTextColor];
-        cell.textLabel.font = [UIFont fontWithName:@"Roboto-Medium" size:15];
-        cell.detailTextLabel.font = [UIFont fontWithName:@"Roboto-Medium" size:15];
+        //cell.detailTextLabel.font = [UIFont fontWithName:@"Roboto-Medium" size:15];
         
         cell.selectionStyle = UITableViewCellSelectionStyleGray;
-        cell.accessoryType = UITableViewCellAccessoryNone;
         
         SKProduct *product = [self.subscriptionsArray objectAtIndex:indexPath.row+1];
-        
-        cell.textLabel.text = product.localizedTitle;
-        
         self.formatter.locale = product.priceLocale;
         
-        cell.detailTextLabel.text = [NSString stringWithFormat:@"%@", [self.formatter stringFromNumber:product.price]];
+        cell.textLabel.numberOfLines = 0;
+        cell.textLabel.lineBreakMode = kCTLineBreakByWordWrapping;
+        
+        NSAttributedString *titleString = [[NSMutableAttributedString alloc]initWithString:product.localizedTitle attributes:@{ NSFontAttributeName: [UIFont boldSystemFontOfSize:15], NSForegroundColorAttributeName:[UIColor darkTextColor]}];
+        
+        NSAttributedString *breakString = [[NSMutableAttributedString alloc]initWithString:@"\n" attributes:@{ NSFontAttributeName: [UIFont boldSystemFontOfSize:15], NSForegroundColorAttributeName:[UIColor darkTextColor]}];
+        
+        
+        NSString *subTitle = [NSString stringWithFormat:@"%@. %@ %@", self.allAccessString,self.renewString, [self renewIntervalName:product.productIdentifier]];
+        
+        NSAttributedString *subtitleString = [[NSMutableAttributedString alloc]initWithString:subTitle attributes:@{ NSFontAttributeName: [UIFont systemFontOfSize:13], NSForegroundColorAttributeName:[UIColor grayColor]}];
+        
+        NSAttributedString *priceString = [[NSMutableAttributedString alloc]initWithString:[self.formatter stringFromNumber:product.price] attributes:@{ NSFontAttributeName: [UIFont boldSystemFontOfSize:15], NSForegroundColorAttributeName:[UIColor darkTextColor]}];
+        
+        NSMutableAttributedString *combinedTitle = [NSMutableAttributedString new];
+        [combinedTitle appendAttributedString:titleString];
+        [combinedTitle appendAttributedString:breakString];
+        [combinedTitle appendAttributedString:subtitleString];
+        [combinedTitle appendAttributedString:breakString];
+        [combinedTitle appendAttributedString:priceString];
+        
+        cell.textLabel.attributedText = combinedTitle;
+
+    
+        
+        //cell.detailTextLabel.text = [NSString stringWithFormat:@"%@", [self.formatter stringFromNumber:product.price]];
         
         return cell;
     }
@@ -181,7 +226,7 @@
         cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:cellIdentifier];
     
     cell.textLabel.textColor = [UIColor darkTextColor];
-    cell.textLabel.font = [UIFont fontWithName:@"Roboto-Medium" size:17];
+    cell.textLabel.font = [UIFont boldSystemFontOfSize:15];
     
     cell.selectionStyle = UITableViewCellSelectionStyleGray;
     cell.accessoryType = UITableViewCellAccessoryNone;
@@ -212,6 +257,33 @@
         [[AppStoreManager sharedInstance] restoreSubscription];
     }
     
+}
+
+- (NSString *) renewIntervalName: (NSString *) productId {
+    
+    if ([productId isEqualToString:@"com.speakermate.beonair.conferencesystem.oneweek"]) {
+        return [NSString stringWithFormat:@"1 %@", SMLocalizedString(@"week", nil)];
+    }
+    else if ([productId isEqualToString:@"com.speakermate.beonair.conferencesystem.oneyear"]) {
+        return [NSString stringWithFormat:@"1 %@", SMLocalizedString(@"year", nil)];
+    }
+    else if ([productId isEqualToString:@"com.speakermate.beonair.conferencesystem.onemonth"]) {
+        return [NSString stringWithFormat:@"1 %@", SMLocalizedString(@"month", nil)];
+    }
+    
+    else if ([productId isEqualToString:@"com.speakermate.beonair.conferencesystem.twomonths"]) {
+        return [NSString stringWithFormat:@"2 %@", SMLocalizedString(@"months", nil)];
+    }
+    
+    else if ([productId isEqualToString:@"com.speakermate.beonair.conferencesystem.threemonths"]) {
+        return [NSString stringWithFormat:@"3 %@", SMLocalizedString(@"months", nil)];
+    }
+    
+    else if ([productId isEqualToString:@"com.speakermate.beonair.conferencesystem.sixmonths"]) {
+        return [NSString stringWithFormat:@"6 %@", SMLocalizedString(@"months", nil)];
+    }
+    
+    return nil;
 }
 
 @end

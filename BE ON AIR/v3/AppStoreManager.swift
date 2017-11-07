@@ -322,7 +322,7 @@ extension Data {
             return}
 
         if (response.products.count > 0) {
-            print("PRODUCTS LIST RECIEVED:")
+            //print("PRODUCTS LIST RECIEVED:")
             self.products = response.products
             self.products.sort {
                 return Float($0.price) > Float($1.price)
@@ -440,7 +440,7 @@ extension Data {
                         let session = URLSession(configuration: URLSessionConfiguration.default)
                         let task = session.dataTask(with: request) { data, response, error in
                             
-                            print("response: \(String(describing: response)), data: \(String(describing: data))")
+                            //print("response: \(String(describing: response)), data: \(String(describing: data))")
                             if let receivedData = data,
                                 let httpResponse = response as? HTTPURLResponse,
                                 error == nil,
@@ -450,7 +450,7 @@ extension Data {
                                         
                                         var result = false
                                         
-                                        print("json Response: \(jsonResponse)")
+                                        //print("json Response: \(jsonResponse)")
                                         let status = jsonResponse["status"] as! NSNumber
                                         print("STATUS: \(status)")
                                         
