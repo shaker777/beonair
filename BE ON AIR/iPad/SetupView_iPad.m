@@ -917,6 +917,10 @@
     BOOL active = [AppStoreManager.sharedInstance status];
     NSLog(@"ACTIVE SUBSCRIPTION: %i", active);
     if (!active) {
+        [self openSubscriptionsView];
+        return;
+    }
+        /*
         UIAlertView *alert = [[UIAlertView alloc] initWithTitle:SMLocalizedString(@"Subscription", nil)
                                                         message:SMLocalizedString(@"No active subscription", nil)
                                                        delegate:nil
@@ -927,7 +931,7 @@
         [alert show];
         
         return;
-    }
+         */
     
     // ============ FOR SPEAK MODE ======================
     

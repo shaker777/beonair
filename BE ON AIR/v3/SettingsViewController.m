@@ -82,6 +82,13 @@
 
 #pragma mark - Table view data source
 
+- (CGFloat) tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath {
+    if (indexPath.section == 0) {
+        return 44;
+    }
+    return 60;
+}
+
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
     return 2;
 }
@@ -94,9 +101,15 @@
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
     static NSString *cellIdentifier = @"Cell";
     
+    NSInteger style = UITableViewCellStyleSubtitle;
+    if (indexPath.section == 0) {
+        style = UITableViewCellStyleValue1;
+    }
+    
+    
     UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:cellIdentifier];
     if (cell == nil)
-        cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:cellIdentifier];
+        cell = [[UITableViewCell alloc] initWithStyle:style reuseIdentifier:cellIdentifier];
     
     cell.textLabel.font = [UIFont fontWithName:@"Roboto-Medium" size:17];
     cell.detailTextLabel.font = [UIFont fontWithName:@"Roboto-Medium" size:14];
@@ -116,11 +129,13 @@
     if (indexPath.section == 0) {
         switch (indexPath.row) {
             case 0:
-                title = SMLocalizedString(@"Subscription", nil);
+                title = SMLocalizedString(@"Store", nil);
+                /*
                 subTitle = SMLocalizedString(@"No active subscription", nil);
                 if ([AppStoreManager.sharedInstance stateFromKeychain]) {
                     subTitle = SMLocalizedString(@"Subscription is active", nil);
                 }
+                 */
                 break;
             case 1:
                 title = SMLocalizedString(@"Language", nil);
