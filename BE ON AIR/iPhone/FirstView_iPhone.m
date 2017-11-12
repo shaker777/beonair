@@ -786,7 +786,7 @@
 
 #pragma mark - SUBSCRIPTIONS
 - (void) openSubscriptionsView {
-    SubscriptionsViewController *vc = [[SubscriptionsViewController alloc] initWithStyle:UITableViewStyleGrouped];
+    SubscriptionsViewController *vc = [[SubscriptionsViewController alloc] initWithStyle:UITableViewStylePlain];
     vc.modal = YES;
     UINavigationController *navigationController = [[UINavigationController alloc] initWithRootViewController:vc];
     if (IS_IOS7_AND_UP) {

@@ -187,7 +187,7 @@
     [self.tableView deselectRowAtIndexPath:[self.tableView indexPathForSelectedRow] animated:YES];
     if (indexPath.section == 0 ) {
         if (indexPath.row == 0) {            
-            SubscriptionsViewController *vc = [[SubscriptionsViewController alloc] initWithStyle:UITableViewStyleGrouped];
+            SubscriptionsViewController *vc = [[SubscriptionsViewController alloc] initWithStyle:UITableViewStylePlain];
             [self.navigationController pushViewController:vc animated:YES];
         }
         else if (indexPath.row == 1) {

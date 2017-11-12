@@ -10,14 +10,17 @@
 #import "LocalizationSystem.h"
 #import "Sharing.h"
 #import "MBProgressHUD.h"
+#import "ButtonCell.h"
+#import "TextCell.h"
+#import "TitleCell.h"
 
+static NSString *titleCellIdentifier = @"TitleCell";
+static NSString *textCellIdentifier = @"TextCell";
+static NSString *buttonCellIdentifier = @"ButtonCell";
 
 @interface SubscriptionsViewController ()
-@property (nonatomic, strong) NSArray *subscriptionsArray;
 @property (nonatomic, strong) NSNumberFormatter *formatter;
 
-@property (nonatomic, strong) NSString *allAccessString;
-@property (nonatomic, strong) NSString *renewString;
 @end
 
 @implementation SubscriptionsViewController
@@ -25,12 +28,13 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
     
-    self.subscriptionsArray = AppStoreManager.sharedInstance.products;
-    self.tableView.tintColor = BLUE_COLOR;
-    self.title = SMLocalizedString(@"Subscription", nil);
+    self.title = SMLocalizedString(@"Store", nil);
     
-    self.allAccessString = SMLocalizedString(@"You will have access to all the features of the application", nil);
-    self.renewString = SMLocalizedString(@"This subscription is renewed every", nil);
+    self.tableView.tintColor = BLUE_COLOR;
+    self.tableView.separatorStyle = UITableViewCellSeparatorStyleNone;
+    [self.tableView registerClass:[TitleCell class] forCellReuseIdentifier:titleCellIdentifier];
+    [self.tableView registerClass:[TextCell class] forCellReuseIdentifier:textCellIdentifier];
+    [self.tableView registerClass:[ButtonCell class] forCellReuseIdentifier:buttonCellIdentifier];
     
     if (self.modal) {
         UIBarButtonItem *closeButton = [[UIBarButtonItem alloc] initWithImage:[UIImage imageNamed:@"bar-button-close"] style:UIBarButtonItemStylePlain target:self action:@selector(closeAction)];
@@ -51,10 +55,8 @@
     
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(refresh) name:AppStoreManager.sharedInstance.IAP_ProductsRecieved object:nil];
     
-    if (self.subscriptionsArray.count == 0) {
-        [MBProgressHUD showHUDAddedTo:self.view animated:YES];
-    }
     
+    //AppStoreManager.sharedInstance.products
 }
 
 - (void) closeAction {
@@ -63,11 +65,7 @@
 
 - (void) refresh {
     dispatch_async(dispatch_get_main_queue(), ^(void) {
-
         [MBProgressHUD hideHUDForView:self.view animated:YES];
-        if (self.subscriptionsArray.count == 0) {
-            self.subscriptionsArray = AppStoreManager.sharedInstance.products;
-        }
         [self.tableView reloadData];
     });
 }
@@ -80,7 +78,7 @@
 #pragma mark - Table view data source
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
-    if (self.subscriptionsArray.count == 0) {
+    if (AppStoreManager.sharedInstance.products.count == 0) {
         return 0;
     }
     return 4;
@@ -88,7 +86,7 @@
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
     if (section == 2) {
-        return self.subscriptionsArray.count-1;}
+        return AppStoreManager.sharedInstance.products.count-1;}
     return 1;
 }
 
@@ -116,19 +114,16 @@
     
     // Current plan
     if (indexPath.section == 0) {
-        static NSString *cellIdentifier = @"CellCurrent";
-        UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:cellIdentifier];
+        
+        TitleCell *cell = (TitleCell*)[tableView dequeueReusableCellWithIdentifier:titleCellIdentifier];
         if (cell == nil)
-            cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:cellIdentifier];
-        
-        cell.textLabel.textColor = [UIColor darkTextColor];
-        cell.textLabel.font = [UIFont boldSystemFontOfSize:15];
-        
+            cell = [[TitleCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:titleCellIdentifier];
+    
         cell.selectionStyle = UITableViewCellSelectionStyleNone;
         
-        cell.textLabel.text = SMLocalizedString(@"No active subscription", nil);
+        cell.title = SMLocalizedString(@"No active subscription", nil);
         if ([AppStoreManager.sharedInstance stateFromKeychain]) {
-            cell.textLabel.text = SMLocalizedString(@"Subscription is active", nil);
+            cell.title = SMLocalizedString(@"Subscription is active", nil);
         }
         return cell;
         
@@ -144,7 +139,7 @@
     
         cell.selectionStyle = UITableViewCellSelectionStyleGray;
     
-        SKProduct *product = [self.subscriptionsArray objectAtIndex:indexPath.row];
+        SKProduct *product = [AppStoreManager.sharedInstance.products objectAtIndex:indexPath.row];
         self.formatter.locale = product.priceLocale;
         
         
@@ -155,7 +150,7 @@
         
         NSAttributedString *breakString = [[NSMutableAttributedString alloc]initWithString:@"\n" attributes:@{ NSFontAttributeName: [UIFont boldSystemFontOfSize:15], NSForegroundColorAttributeName:[UIColor darkTextColor]}];
         
-        NSAttributedString *subtitleString = [[NSMutableAttributedString alloc]initWithString:self.allAccessString attributes:@{ NSFontAttributeName: [UIFont systemFontOfSize:13], NSForegroundColorAttributeName:[UIColor grayColor]}];
+        NSAttributedString *subtitleString = [[NSMutableAttributedString alloc]initWithString:@"Foo" attributes:@{ NSFontAttributeName: [UIFont systemFontOfSize:13], NSForegroundColorAttributeName:[UIColor grayColor]}];
         
         NSAttributedString *priceString = [[NSMutableAttributedString alloc]initWithString:[self.formatter stringFromNumber:product.price] attributes:@{ NSFontAttributeName: [UIFont boldSystemFontOfSize:15], NSForegroundColorAttributeName:[UIColor darkTextColor]}];
         
@@ -186,7 +181,7 @@
         
         cell.selectionStyle = UITableViewCellSelectionStyleGray;
         
-        SKProduct *product = [self.subscriptionsArray objectAtIndex:indexPath.row+1];
+        SKProduct *product = [AppStoreManager.sharedInstance.products objectAtIndex:indexPath.row+1];
         self.formatter.locale = product.priceLocale;
         
         cell.textLabel.numberOfLines = 0;
@@ -197,7 +192,7 @@
         NSAttributedString *breakString = [[NSMutableAttributedString alloc]initWithString:@"\n" attributes:@{ NSFontAttributeName: [UIFont boldSystemFontOfSize:15], NSForegroundColorAttributeName:[UIColor darkTextColor]}];
         
         
-        NSString *subTitle = [NSString stringWithFormat:@"%@. %@ %@", self.allAccessString,self.renewString, [self renewIntervalName:product.productIdentifier]];
+        NSString *subTitle = [NSString stringWithFormat:@"%@. %@ %@", @"Foo",@"Foo", [self renewIntervalName:product.productIdentifier]];
         
         NSAttributedString *subtitleString = [[NSMutableAttributedString alloc]initWithString:subTitle attributes:@{ NSFontAttributeName: [UIFont systemFontOfSize:13], NSForegroundColorAttributeName:[UIColor grayColor]}];
         
@@ -220,17 +215,13 @@
     }
     
     // Restore
-    static NSString *cellIdentifier = @"CellRestore";
-    UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:cellIdentifier];
+    TitleCell *cell = (TitleCell*)[tableView dequeueReusableCellWithIdentifier:titleCellIdentifier];
     if (cell == nil)
-        cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:cellIdentifier];
-    
-    cell.textLabel.textColor = [UIColor darkTextColor];
-    cell.textLabel.font = [UIFont boldSystemFontOfSize:15];
-    
+        cell = [[TitleCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:titleCellIdentifier];
+
     cell.selectionStyle = UITableViewCellSelectionStyleGray;
     cell.accessoryType = UITableViewCellAccessoryNone;
-    cell.textLabel.text = SMLocalizedString(@"Restore purchases", nil);
+    cell.title = SMLocalizedString(@"Restore purchases", nil);
     return cell;
 }
 
@@ -241,13 +232,13 @@
     [self.tableView deselectRowAtIndexPath:[self.tableView indexPathForSelectedRow] animated:YES];
     if (indexPath.section == 1 ) {
         [MBProgressHUD showHUDAddedTo:self.view animated:YES];
-        SKProduct *product = [self.subscriptionsArray objectAtIndex:indexPath.row];
+        SKProduct *product = [AppStoreManager.sharedInstance.products objectAtIndex:indexPath.row];
         NSLog(@"Select product: %@", product.localizedTitle);
         [[AppStoreManager sharedInstance] purchaseProductWithProductId:product.productIdentifier];
     }
     else if (indexPath.section == 2 ) {
         [MBProgressHUD showHUDAddedTo:self.view animated:YES];
-        SKProduct *product = [self.subscriptionsArray objectAtIndex:indexPath.row+1];
+        SKProduct *product = [AppStoreManager.sharedInstance.products objectAtIndex:indexPath.row+1];
         NSLog(@"Select product: %@", product.localizedTitle);
         [[AppStoreManager sharedInstance] purchaseProductWithProductId:product.productIdentifier];
     }

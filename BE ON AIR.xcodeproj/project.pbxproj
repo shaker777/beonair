@@ -526,6 +526,9 @@
 		9534646E15E6E06A002112BA /* Accelerate.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9534646D15E6E06A002112BA /* Accelerate.framework */; };
 		9537DF9615AC92D300C655F4 /* Security.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9537DF9515AC92D300C655F4 /* Security.framework */; settings = {ATTRIBUTES = (Weak, ); }; };
 		9537DF9D15AC968500C655F4 /* CFNetwork.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9537DF9C15AC968500C655F4 /* CFNetwork.framework */; };
+		953AE22C1FB7A3B200C20039 /* TitleCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 953AE22B1FB7A3B200C20039 /* TitleCell.m */; };
+		953AE22F1FB8232900C20039 /* TextCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 953AE22E1FB8232900C20039 /* TextCell.m */; };
+		953AE2321FB8234700C20039 /* ButtonCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 953AE2311FB8234700C20039 /* ButtonCell.m */; };
 		9544ACF61B094562006A8FDC /* FilesView_iPhone.m in Sources */ = {isa = PBXBuildFile; fileRef = 9544ACF41B094562006A8FDC /* FilesView_iPhone.m */; };
 		9544ACF71B094562006A8FDC /* FilesView_iPhone.m in Sources */ = {isa = PBXBuildFile; fileRef = 9544ACF41B094562006A8FDC /* FilesView_iPhone.m */; };
 		9544ACF81B094562006A8FDC /* FilesView_iPhone.m in Sources */ = {isa = PBXBuildFile; fileRef = 9544ACF41B094562006A8FDC /* FilesView_iPhone.m */; };
@@ -1614,6 +1617,12 @@
 		9534646D15E6E06A002112BA /* Accelerate.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Accelerate.framework; path = System/Library/Frameworks/Accelerate.framework; sourceTree = SDKROOT; };
 		9537DF9515AC92D300C655F4 /* Security.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Security.framework; path = System/Library/Frameworks/Security.framework; sourceTree = SDKROOT; };
 		9537DF9C15AC968500C655F4 /* CFNetwork.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CFNetwork.framework; path = System/Library/Frameworks/CFNetwork.framework; sourceTree = SDKROOT; };
+		953AE22A1FB7A3B200C20039 /* TitleCell.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = TitleCell.h; path = "BE ON AIR/v3/TitleCell.h"; sourceTree = SOURCE_ROOT; };
+		953AE22B1FB7A3B200C20039 /* TitleCell.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = TitleCell.m; path = "BE ON AIR/v3/TitleCell.m"; sourceTree = SOURCE_ROOT; };
+		953AE22D1FB8232900C20039 /* TextCell.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = TextCell.h; sourceTree = SOURCE_ROOT; };
+		953AE22E1FB8232900C20039 /* TextCell.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = TextCell.m; sourceTree = SOURCE_ROOT; };
+		953AE2301FB8234700C20039 /* ButtonCell.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ButtonCell.h; sourceTree = SOURCE_ROOT; };
+		953AE2311FB8234700C20039 /* ButtonCell.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ButtonCell.m; sourceTree = SOURCE_ROOT; };
 		9544ACF31B094562006A8FDC /* FilesView_iPhone.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FilesView_iPhone.h; sourceTree = "<group>"; };
 		9544ACF41B094562006A8FDC /* FilesView_iPhone.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FilesView_iPhone.m; sourceTree = "<group>"; };
 		9544ACF51B094562006A8FDC /* FilesView_iPhone.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = FilesView_iPhone.xib; sourceTree = "<group>"; };
@@ -2569,6 +2578,12 @@
 				950635F31F78460400E213DD /* LanguagesViewController.m */,
 				5A52D8ED1F78ECA000329607 /* SubscriptionsViewController.h */,
 				5A52D8EE1F78ECA000329607 /* SubscriptionsViewController.m */,
+				953AE22A1FB7A3B200C20039 /* TitleCell.h */,
+				953AE22B1FB7A3B200C20039 /* TitleCell.m */,
+				953AE22D1FB8232900C20039 /* TextCell.h */,
+				953AE22E1FB8232900C20039 /* TextCell.m */,
+				953AE2301FB8234700C20039 /* ButtonCell.h */,
+				953AE2311FB8234700C20039 /* ButtonCell.m */,
 			);
 			name = V3;
 			sourceTree = "<group>";
@@ -4164,6 +4179,7 @@
 				95A5A1131F0C30F40013DF3F /* FilesView_iPhone.m in Sources */,
 				95A5A1141F0C30F40013DF3F /* AudioPlayer.mm in Sources */,
 				95A5A1161F0C30F40013DF3F /* CellAction.m in Sources */,
+				953AE2321FB8234700C20039 /* ButtonCell.m in Sources */,
 				95A5A1171F0C30F40013DF3F /* CellLanguage.m in Sources */,
 				95E30AC21F308646003A54D6 /* AppStoreManager.swift in Sources */,
 				95A5A1181F0C30F40013DF3F /* CellMessage.m in Sources */,
@@ -4186,6 +4202,7 @@
 				95A5A1281F0C30F40013DF3F /* AdvancedSettingsViewController.m in Sources */,
 				95A5A1291F0C30F40013DF3F /* CustomHeaderMessages.m in Sources */,
 				95A5A12B1F0C30F40013DF3F /* LocalizationSystem.m in Sources */,
+				953AE22F1FB8232900C20039 /* TextCell.m in Sources */,
 				95A5A12C1F0C30F40013DF3F /* MBProgressHUD.m in Sources */,
 				95A5A12D1F0C30F40013DF3F /* NSObject+UINavigationController_KeyboardDismiss.m in Sources */,
 				95A5A12E1F0C30F40013DF3F /* NSString+Crypt.m in Sources */,
@@ -4199,6 +4216,7 @@
 				95A5A1351F0C30F40013DF3F /* RootView_iPad.m in Sources */,
 				95A5A1361F0C30F40013DF3F /* SavedDataView_iPad.m in Sources */,
 				95A5A1381F0C30F40013DF3F /* SetupView_iPad.m in Sources */,
+				953AE22C1FB7A3B200C20039 /* TitleCell.m in Sources */,
 				95A5A1391F0C30F40013DF3F /* SpeakermateAppDelegate_iPad.m in Sources */,
 				95A5A13A1F0C30F40013DF3F /* Base64.m in Sources */,
 				95A5A13B1F0C30F40013DF3F /* VoteDetailsView_iPad.m in Sources */,
