@@ -81,15 +81,16 @@ static NSString *buttonCellIdentifier = @"ButtonCell";
     if (AppStoreManager.sharedInstance.products.count == 0) {
         return 0;
     }
-    return 4;
-}
-
-- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-    if (section == 2) {
-        return AppStoreManager.sharedInstance.products.count-1;}
     return 1;
 }
 
+- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
+    //if (section == 2) {
+    //    return AppStoreManager.sharedInstance.products.count-1;}
+    return 2;
+}
+
+/*
 - (NSString *) tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section {
     if (section == 1) {
         return SMLocalizedString(@"One-time purchase", nil);
@@ -100,18 +101,31 @@ static NSString *buttonCellIdentifier = @"ButtonCell";
     
     return nil;
 }
+*/
 
 - (CGFloat) tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath {
+    /*
     if (indexPath.section == 0 || indexPath.section == 3) {
         return 40;
     }
-    
-    return 100;
+    */
+    return 60;
 }
 
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
     
+    TitleCell *cell = (TitleCell*)[tableView dequeueReusableCellWithIdentifier:titleCellIdentifier];
+    if (cell == nil)
+        cell = [[TitleCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:titleCellIdentifier];
+    
+    cell.selectionStyle = UITableViewCellSelectionStyleNone;
+    
+    cell.title = SMLocalizedString(@"One-time purchase", nil);
+    
+    return cell;
+    
+    /*
     // Current plan
     if (indexPath.section == 0) {
         
@@ -223,6 +237,8 @@ static NSString *buttonCellIdentifier = @"ButtonCell";
     cell.accessoryType = UITableViewCellAccessoryNone;
     cell.title = SMLocalizedString(@"Restore purchases", nil);
     return cell;
+     
+     */
 }
 
 #pragma mark Table view delegate
@@ -230,6 +246,7 @@ static NSString *buttonCellIdentifier = @"ButtonCell";
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     
     [self.tableView deselectRowAtIndexPath:[self.tableView indexPathForSelectedRow] animated:YES];
+    /*
     if (indexPath.section == 1 ) {
         [MBProgressHUD showHUDAddedTo:self.view animated:YES];
         SKProduct *product = [AppStoreManager.sharedInstance.products objectAtIndex:indexPath.row];
@@ -247,7 +264,7 @@ static NSString *buttonCellIdentifier = @"ButtonCell";
         [MBProgressHUD showHUDAddedTo:self.view animated:YES];
         [[AppStoreManager sharedInstance] restoreSubscription];
     }
-    
+    */
 }
 
 - (NSString *) renewIntervalName: (NSString *) productId {

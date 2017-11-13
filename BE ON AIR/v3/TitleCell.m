@@ -21,7 +21,6 @@
 
 - (instancetype) initWithStyle:(UITableViewCellStyle)style reuseIdentifier:(NSString *)reuseIdentifier {
     if (self = [super initWithStyle:style reuseIdentifier:reuseIdentifier]){
-        NSLog(@"BOOOO");
         [self initialize];
     }
     return self;
@@ -32,17 +31,22 @@
 - (void) initialize
 {
     self.backgroundColor = [UIColor clearColor];
-    if (self.titleLabel == nil) {
-        self.titleLabel = [[UILabel alloc] initWithFrame:CGRectMake(15, 0, self.frame.size.width-30, self.frame.size.height)];
-        self.titleLabel.font = [UIFont fontWithName:@"Roboto-Medium" size:15];
-        self.titleLabel.textColor = [UIColor darkTextColor];
-        self.titleLabel.textAlignment = NSTextAlignmentCenter;
-        [self addSubview:self.titleLabel];
-    }
+    
     
     
     self.titleLabel.text = self.title;
     
+}
+- (void) layoutSubviews {
+    NSLog(@"FOO: %f-%f", self.frame.size.width, self.frame.size.height);
+    if (self.titleLabel == nil) {
+        self.titleLabel = [[UILabel alloc] initWithFrame:CGRectMake(15, 0, self.frame.size.width-30, self.frame.size.height)];
+        self.titleLabel.font = [UIFont fontWithName:@"Roboto-Medium" size:15];
+        self.titleLabel.textColor = [UIColor darkTextColor];
+        self.titleLabel.backgroundColor = [UIColor yellowColor];
+        self.titleLabel.textAlignment = NSTextAlignmentCenter;
+        [self addSubview:self.titleLabel];
+    }
 }
 
 -(void) setTitle:(NSString *)title {
