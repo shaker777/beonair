@@ -14,6 +14,7 @@
 #import "TextCell.h"
 #import "TitleCell.h"
 
+
 static NSString *titleCellIdentifier = @"TitleCell";
 static NSString *textCellIdentifier = @"TextCell";
 static NSString *buttonCellIdentifier = @"ButtonCell";
@@ -87,42 +88,95 @@ static NSString *buttonCellIdentifier = @"ButtonCell";
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
     //if (section == 2) {
     //    return AppStoreManager.sharedInstance.products.count-1;}
-    return 2;
+    return AppStoreManager.sharedInstance.products.count+5;
 }
 
-/*
-- (NSString *) tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section {
-    if (section == 1) {
-        return SMLocalizedString(@"One-time purchase", nil);
-    }
-    else if (section == 2) {
-        return SMLocalizedString(@"Subscription plan", nil);
-    }
-    
-    return nil;
-}
-*/
 
 - (CGFloat) tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath {
-    /*
-    if (indexPath.section == 0 || indexPath.section == 3) {
-        return 40;
+    
+    if (indexPath.row == 0 || indexPath.row == 10) {
+        return 150;
     }
-    */
-    return 60;
+    return 44;
 }
+
+
 
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
     
-    TitleCell *cell = (TitleCell*)[tableView dequeueReusableCellWithIdentifier:titleCellIdentifier];
+    // Intro Text
+    if (indexPath.row == 0) {
+        TextCell *cell = (TextCell*)[tableView dequeueReusableCellWithIdentifier:textCellIdentifier];
+        if (cell == nil)
+            cell = [[TextCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:textCellIdentifier];
+        cell.selectionStyle = UITableViewCellSelectionStyleNone;
+        cell.text = SMLocalizedString(@"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.", nil);
+        return cell;
+    }
+    
+    // One-time purchase title
+    else if (indexPath.row == 1) {
+        TitleCell *cell = (TitleCell*)[tableView dequeueReusableCellWithIdentifier:titleCellIdentifier];
+        if (cell == nil)
+            cell = [[TitleCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:titleCellIdentifier];
+        cell.selectionStyle = UITableViewCellSelectionStyleNone;
+        cell.title = SMLocalizedString(@"One-time purchase", nil);
+        return cell;
+    }
+    
+    // One-time purchase button
+    else if (indexPath.row == 2) {
+        ButtonCell *cell = (ButtonCell*)[tableView dequeueReusableCellWithIdentifier:buttonCellIdentifier];
+        if (cell == nil)
+            cell = [[ButtonCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:buttonCellIdentifier];
+        cell.selectionStyle = UITableViewCellSelectionStyleNone;
+        SKProduct *product = [AppStoreManager.sharedInstance.products objectAtIndex:0];
+        self.formatter.locale = product.priceLocale;
+        NSString *combinedTitle = [NSString stringWithFormat:@"%@  %@", SMLocalizedString(@"Permanent license", nil),[self.formatter stringFromNumber:product.price]];
+        cell.title = combinedTitle;
+        return cell;
+    }
+    
+    // Renewable subscription title
+    else if (indexPath.row == 3) {
+        TitleCell *cell = (TitleCell*)[tableView dequeueReusableCellWithIdentifier:titleCellIdentifier];
+        if (cell == nil)
+            cell = [[TitleCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:titleCellIdentifier];
+        cell.selectionStyle = UITableViewCellSelectionStyleNone;
+        cell.title = SMLocalizedString(@"Renewable subscription", nil);
+        return cell;
+    }
+    
+    // Renewable subscription buttons
+    else if (indexPath.row > 3 && indexPath.row < 10) {
+        ButtonCell *cell = (ButtonCell*)[tableView dequeueReusableCellWithIdentifier:buttonCellIdentifier];
+        if (cell == nil)
+            cell = [[ButtonCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:buttonCellIdentifier];
+        cell.selectionStyle = UITableViewCellSelectionStyleNone;
+        SKProduct *product = [AppStoreManager.sharedInstance.products objectAtIndex:indexPath.row-3];
+        self.formatter.locale = product.priceLocale;
+        NSString *combinedTitle = [NSString stringWithFormat:@"%@  %@", product.localizedTitle,[self.formatter stringFromNumber:product.price]];
+        cell.title = combinedTitle;
+        return cell;
+    }
+    
+    // Intro Text
+    if (indexPath.row == 10) {
+        TextCell *cell = (TextCell*)[tableView dequeueReusableCellWithIdentifier:textCellIdentifier];
+        if (cell == nil)
+            cell = [[TextCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:textCellIdentifier];
+        cell.selectionStyle = UITableViewCellSelectionStyleNone;
+        cell.text = SMLocalizedString(@"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.", nil);
+        return cell;
+    }
+    
+    // Restore button
+    ButtonCell *cell = (ButtonCell*)[tableView dequeueReusableCellWithIdentifier:buttonCellIdentifier];
     if (cell == nil)
-        cell = [[TitleCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:titleCellIdentifier];
-    
+        cell = [[ButtonCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:buttonCellIdentifier];
     cell.selectionStyle = UITableViewCellSelectionStyleNone;
-    
-    cell.title = SMLocalizedString(@"One-time purchase", nil);
-    
+    cell.title = SMLocalizedString(@"Restore purchases", nil);
     return cell;
     
     /*

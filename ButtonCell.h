@@ -9,5 +9,6 @@
 #import <UIKit/UIKit.h>
 
 @interface ButtonCell : UITableViewCell
-
+@property (nonatomic, strong) NSString *title;
+@property (nonatomic, strong) NSString *subTitle;
 @end
