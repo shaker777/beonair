@@ -11,4 +11,5 @@
 @interface ButtonCell : UITableViewCell
 @property (nonatomic, strong) NSString *title;
 @property (nonatomic, strong) NSString *subTitle;
+@property (nonatomic) BOOL lightColor;
 @end

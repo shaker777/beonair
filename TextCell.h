@@ -10,4 +10,5 @@
 
 @interface TextCell : UITableViewCell
 @property (nonatomic, strong) NSString *text;
+@property (nonatomic) BOOL centered;
 @end

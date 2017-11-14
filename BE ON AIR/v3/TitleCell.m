@@ -29,8 +29,8 @@
     
     if (self.titleLabel == nil) {
         self.titleLabel = [[UILabel alloc] initWithFrame:CGRectMake(0, 0, self.frame.size.width, self.frame.size.height)];
-        self.titleLabel.font = [UIFont fontWithName:@"Roboto-Medium" size:15];
-        self.titleLabel.textColor = [UIColor darkTextColor];
+        self.titleLabel.font = [UIFont fontWithName:@"Roboto-Regular" size:14];
+        self.titleLabel.textColor = [UIColor grayColor];
         self.titleLabel.backgroundColor = [UIColor clearColor];
         self.titleLabel.textAlignment = NSTextAlignmentCenter;
         [self addSubview:self.titleLabel];

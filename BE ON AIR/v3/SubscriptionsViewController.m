@@ -30,7 +30,7 @@ static NSString *buttonCellIdentifier = @"ButtonCell";
     [super viewDidLoad];
     
     self.title = SMLocalizedString(@"Store", nil);
-    
+    self.tableView.backgroundColor = [UIColor colorWithWhite:0.96 alpha:1.0];
     self.tableView.tintColor = BLUE_COLOR;
     self.tableView.separatorStyle = UITableViewCellSeparatorStyleNone;
     [self.tableView registerClass:[TitleCell class] forCellReuseIdentifier:titleCellIdentifier];
@@ -41,6 +41,8 @@ static NSString *buttonCellIdentifier = @"ButtonCell";
         UIBarButtonItem *closeButton = [[UIBarButtonItem alloc] initWithImage:[UIImage imageNamed:@"bar-button-close"] style:UIBarButtonItemStylePlain target:self action:@selector(closeAction)];
         self.navigationItem.rightBarButtonItem = closeButton;
     }
+    
+    [self setupFooter];
     
     self.formatter = [NSNumberFormatter new];
     self.formatter.formatterBehavior = NSDateFormatterBehavior10_4;
@@ -76,6 +78,52 @@ static NSString *buttonCellIdentifier = @"ButtonCell";
 }
 
 
+-(void) setupHeader {
+    
+}
+
+-(void) setupFooter {
+    UIView *footerView = [[UIView alloc] initWithFrame:CGRectMake(0, 0, self.view.frame.size.width, 90)];
+    footerView.backgroundColor = [UIColor clearColor];
+    
+    UIButton *button1 = [UIButton buttonWithType:UIButtonTypeSystem];
+    button1.frame = CGRectMake(15, 10, self.view.frame.size.width/2-20, 30);
+    button1.titleLabel.font = [UIFont fontWithName:@"Roboto-Light" size:14];
+    [button1 setTitle:SMLocalizedString(@"Privacy policy", nil) forState:UIControlStateNormal];
+    [button1 setTintColor:[UIColor grayColor]];
+    button1.backgroundColor = [UIColor clearColor];
+    [button1 setContentHorizontalAlignment:UIControlContentHorizontalAlignmentLeft];
+    [button1 addTarget:self action:@selector(openPrivacyPolicyLink) forControlEvents:UIControlEventTouchUpInside];
+    [footerView addSubview:button1];
+    
+    UIButton *button2 = [UIButton buttonWithType:UIButtonTypeSystem];
+    button2.frame = CGRectMake(self.view.frame.size.width/2+15, 10, self.view.frame.size.width/2-30, 30);
+    button2.titleLabel.font = [UIFont fontWithName:@"Roboto-Light" size:14];
+    [button2 setTitle:SMLocalizedString(@"Terms of use", nil) forState:UIControlStateNormal];
+    [button2 setTintColor:[UIColor grayColor]];
+    button2.backgroundColor = [UIColor clearColor];
+    [button2 setContentHorizontalAlignment:UIControlContentHorizontalAlignmentRight];
+    [button2 addTarget:self action:@selector(openTermsOfUseLink) forControlEvents:UIControlEventTouchUpInside];
+    [footerView addSubview:button2];
+    
+    self.tableView.tableFooterView = footerView;
+    
+    
+}
+
+-(void) openManageSubscriptionsLink {
+    [[UIApplication sharedApplication] openURL:[NSURL URLWithString:@"https://buy.itunes.apple.com/WebObjects/MZFinance.woa/wa/manageSubscriptions"]];
+}
+
+-(void) openPrivacyPolicyLink{
+    [[UIApplication sharedApplication] openURL:[NSURL URLWithString:@"http://beonairapp.com/privacy.html"]];
+}
+
+-(void) openTermsOfUseLink{
+    [[UIApplication sharedApplication] openURL:[NSURL URLWithString:@"http://beonairapp.com/termsofuse.html"]];
+}
+
+
 #pragma mark - Table view data source
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
@@ -94,8 +142,11 @@ static NSString *buttonCellIdentifier = @"ButtonCell";
 
 - (CGFloat) tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath {
     
-    if (indexPath.row == 0 || indexPath.row == 10) {
-        return 150;
+    if (indexPath.row == 0) {
+        return 110;
+    }
+    else if (indexPath.row == 10) {
+        return 280;
     }
     return 44;
 }
@@ -111,7 +162,8 @@ static NSString *buttonCellIdentifier = @"ButtonCell";
         if (cell == nil)
             cell = [[TextCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:textCellIdentifier];
         cell.selectionStyle = UITableViewCellSelectionStyleNone;
-        cell.text = SMLocalizedString(@"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.", nil);
+        cell.text = SMLocalizedString(@"Unlock all features of the app! You will be able to create Speak sessions and connect to others for simultaneous interpreting. Choose purchase options that fits your needs.", nil);
+        cell.centered = YES;
         return cell;
     }
     
@@ -135,6 +187,7 @@ static NSString *buttonCellIdentifier = @"ButtonCell";
         self.formatter.locale = product.priceLocale;
         NSString *combinedTitle = [NSString stringWithFormat:@"%@  %@", SMLocalizedString(@"Permanent license", nil),[self.formatter stringFromNumber:product.price]];
         cell.title = combinedTitle;
+        cell.lightColor = YES;
         return cell;
     }
     
@@ -156,18 +209,19 @@ static NSString *buttonCellIdentifier = @"ButtonCell";
         cell.selectionStyle = UITableViewCellSelectionStyleNone;
         SKProduct *product = [AppStoreManager.sharedInstance.products objectAtIndex:indexPath.row-3];
         self.formatter.locale = product.priceLocale;
-        NSString *combinedTitle = [NSString stringWithFormat:@"%@  %@", product.localizedTitle,[self.formatter stringFromNumber:product.price]];
+        NSString *combinedTitle = [NSString stringWithFormat:@"%@ / %@",[self.formatter stringFromNumber:product.price], [self renewIntervalName:product.productIdentifier]];
         cell.title = combinedTitle;
+        cell.lightColor = YES;
         return cell;
     }
     
-    // Intro Text
+    // About subscriptions Text
     if (indexPath.row == 10) {
         TextCell *cell = (TextCell*)[tableView dequeueReusableCellWithIdentifier:textCellIdentifier];
         if (cell == nil)
             cell = [[TextCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:textCellIdentifier];
         cell.selectionStyle = UITableViewCellSelectionStyleNone;
-        cell.text = SMLocalizedString(@"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.", nil);
+        cell.text = SMLocalizedString(@"Please read about the auto-renewable nature of the subscription before buy it.\n• Payment will be charged to iTunes Account at confirmation of purchase.\n• Subscription automatically renews unless auto-renew is turned off at least 24-hours before the end of the current period.\n• Account will be charged for renewal within 24-hours prior to the end of the current period, and identify the cost of the renewal.\n• Subscriptions may be managed by the user and auto-renewal may be turned off by going to the user's Account Settings after purchase.\n• Any unused portion of a free trial period, if offered, will be forfeited when the user purchases a subscription to that publication, where applicable.", nil);
         return cell;
     }
     
@@ -177,6 +231,7 @@ static NSString *buttonCellIdentifier = @"ButtonCell";
         cell = [[ButtonCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:buttonCellIdentifier];
     cell.selectionStyle = UITableViewCellSelectionStyleNone;
     cell.title = SMLocalizedString(@"Restore purchases", nil);
+    cell.lightColor = YES;
     return cell;
     
     /*
@@ -324,13 +379,13 @@ static NSString *buttonCellIdentifier = @"ButtonCell";
 - (NSString *) renewIntervalName: (NSString *) productId {
     
     if ([productId isEqualToString:@"com.speakermate.beonair.conferencesystem.oneweek"]) {
-        return [NSString stringWithFormat:@"1 %@", SMLocalizedString(@"week", nil)];
+        return [NSString stringWithFormat:@"%@", SMLocalizedString(@"week", nil)];
     }
     else if ([productId isEqualToString:@"com.speakermate.beonair.conferencesystem.oneyear"]) {
-        return [NSString stringWithFormat:@"1 %@", SMLocalizedString(@"year", nil)];
+        return [NSString stringWithFormat:@"%@", SMLocalizedString(@"year", nil)];
     }
     else if ([productId isEqualToString:@"com.speakermate.beonair.conferencesystem.onemonth"]) {
-        return [NSString stringWithFormat:@"1 %@", SMLocalizedString(@"month", nil)];
+        return [NSString stringWithFormat:@"%@", SMLocalizedString(@"month", nil)];
     }
     
     else if ([productId isEqualToString:@"com.speakermate.beonair.conferencesystem.twomonths"]) {

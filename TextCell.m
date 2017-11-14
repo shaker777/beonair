@@ -29,7 +29,7 @@
     
     if (self.textView == nil) {
         self.textView = [[UITextView alloc] initWithFrame:CGRectMake(0, 0, self.frame.size.width, self.frame.size.height)];
-        self.textView.font = [UIFont fontWithName:@"Roboto-Light" size:15];
+        self.textView.font = [UIFont fontWithName:@"Roboto-Light" size:13];
         self.textView.textColor = [UIColor darkTextColor];
         self.textView.backgroundColor = [UIColor clearColor];
         self.textView.userInteractionEnabled = NO;
@@ -45,6 +45,13 @@
 
 -(void) setText:(NSString *)text {
     self.textView.text = text;
+}
+
+-(void) setCentered:(BOOL)centered {
+    if (centered) {
+        self.textView.textAlignment = NSTextAlignmentCenter;
+        self.textView.font = [UIFont fontWithName:@"Roboto-Medium" size:17];
+    }
 }
 
 @end
