@@ -59,7 +59,9 @@ static NSString *buttonCellIdentifier = @"ButtonCell";
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(refresh) name:AppStoreManager.sharedInstance.IAP_ProductsRecieved object:nil];
     
     
-    //AppStoreManager.sharedInstance.products
+    if (AppStoreManager.sharedInstance.products.count == 0) {
+        [AppStoreManager.sharedInstance fetchAvailableProducts];
+    }
 }
 
 - (void) closeAction {
@@ -87,22 +89,22 @@ static NSString *buttonCellIdentifier = @"ButtonCell";
     footerView.backgroundColor = [UIColor clearColor];
     
     UIButton *button1 = [UIButton buttonWithType:UIButtonTypeSystem];
-    button1.frame = CGRectMake(15, 10, self.view.frame.size.width/2-20, 30);
+    button1.frame = CGRectMake(15, 5, self.view.frame.size.width-30, 30);
     button1.titleLabel.font = [UIFont fontWithName:@"Roboto-Light" size:14];
     [button1 setTitle:SMLocalizedString(@"Privacy policy", nil) forState:UIControlStateNormal];
     [button1 setTintColor:BLUE_COLOR];
     button1.backgroundColor = [UIColor clearColor];
-    [button1 setContentHorizontalAlignment:UIControlContentHorizontalAlignmentLeft];
+    //[button1 setContentHorizontalAlignment:UIControlContentHorizontalAlignmentLeft];
     [button1 addTarget:self action:@selector(openPrivacyPolicyLink) forControlEvents:UIControlEventTouchUpInside];
     [footerView addSubview:button1];
     
     UIButton *button2 = [UIButton buttonWithType:UIButtonTypeSystem];
-    button2.frame = CGRectMake(self.view.frame.size.width/2+15, 10, self.view.frame.size.width/2-30, 30);
+    button2.frame = CGRectMake(15, 40, self.view.frame.size.width-30, 30);
     button2.titleLabel.font = [UIFont fontWithName:@"Roboto-Light" size:14];
     [button2 setTitle:SMLocalizedString(@"Terms of use", nil) forState:UIControlStateNormal];
     [button2 setTintColor:BLUE_COLOR];
     button2.backgroundColor = [UIColor clearColor];
-    [button2 setContentHorizontalAlignment:UIControlContentHorizontalAlignmentRight];
+    //[button2 setContentHorizontalAlignment:UIControlContentHorizontalAlignmentRight];
     [button2 addTarget:self action:@selector(openTermsOfUseLink) forControlEvents:UIControlEventTouchUpInside];
     [footerView addSubview:button2];
     
@@ -121,6 +123,10 @@ static NSString *buttonCellIdentifier = @"ButtonCell";
 
 -(void) openTermsOfUseLink{
     [[UIApplication sharedApplication] openURL:[NSURL URLWithString:@"http://beonairapp.com/termsofuse.html"]];
+}
+
+-(void) purchaseAction:(UIButton *) sender{
+    NSLog(@"purchaseAction: %li", sender.tag);
 }
 
 
@@ -143,7 +149,7 @@ static NSString *buttonCellIdentifier = @"ButtonCell";
 - (CGFloat) tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath {
     
     if (indexPath.row == 0) {
-        return 110;
+        return 100;
     }
     else if (indexPath.row == 10) {
         return 280;

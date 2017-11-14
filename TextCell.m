@@ -50,7 +50,7 @@
 -(void) setCentered:(BOOL)centered {
     if (centered) {
         self.textView.textAlignment = NSTextAlignmentCenter;
-        self.textView.font = [UIFont fontWithName:@"Roboto-Medium" size:17];
+        self.textView.font = [UIFont fontWithName:@"Roboto-Medium" size:15];
     }
 }
 
