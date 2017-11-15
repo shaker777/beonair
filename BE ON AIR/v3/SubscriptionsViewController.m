@@ -72,6 +72,8 @@ static NSString *buttonCellIdentifier = @"ButtonCell";
 - (void) refresh {
     dispatch_async(dispatch_get_main_queue(), ^(void) {
         [MBProgressHUD hideHUDForView:self.view animated:YES];
+        [self setupHeader];
+        [self setupFooter];
         [self.tableView reloadData];
     });
 }
@@ -82,44 +84,69 @@ static NSString *buttonCellIdentifier = @"ButtonCell";
 
 
 -(void) setupHeader {
-    UIView *headerView = [[UIView alloc] initWithFrame:CGRectMake(0, 0, self.view.frame.size.width, 100)];
-    headerView.backgroundColor = [UIColor clearColor];
+    if ([AppStoreManager.sharedInstance stateFromKeychain]) {
+        UIView *headerView = [[UIView alloc] initWithFrame:CGRectMake(0, 0, self.view.frame.size.width, 100)];
+        headerView.backgroundColor = [UIColor clearColor];
+        
+        UILabel *label = [[UILabel alloc] initWithFrame:CGRectMake(15, 10, self.view.frame.size.width-30, 40)];
+        label.font = [UIFont fontWithName:@"Roboto-Regular" size:15];
+        label.textColor = [UIColor darkTextColor];
+        label.backgroundColor = [UIColor clearColor];
+        label.textAlignment = NSTextAlignmentCenter;
+        label.numberOfLines = 0;
+        label.lineBreakMode = NSLineBreakByWordWrapping;
+        [headerView addSubview:label];
     
-    UIButton *button1 = [UIButton buttonWithType:UIButtonTypeSystem];
-    button1.frame = CGRectMake(15, 10, self.view.frame.size.width-30, 30);
-    button1.titleLabel.font = [UIFont fontWithName:@"Roboto-Light" size:14];
-    [button1 setTitle:SMLocalizedString(@"Manage subscription", nil) forState:UIControlStateNormal];
-    [button1 setTintColor:BLUE_COLOR];
-    button1.backgroundColor = [UIColor clearColor];
-    [button1 addTarget:self action:@selector(openManageSubscriptionsLink) forControlEvents:UIControlEventTouchUpInside];
-    [headerView addSubview:button1];
+        if (AppStoreManager.sharedInstance.purchasedProduct && [AppStoreManager.sharedInstance.purchasedProduct isEqualToString:@"com.speakermate.beonair.conferencesystem.permanent"]) {
+            label.text = SMLocalizedString(@"You have access to all the functions of the application!", nil);
+        }
+        else {
+            label.text = SMLocalizedString(@"Subscription is active and may be managed in user's Account Settings", nil);
     
-    self.tableView.tableHeaderView = headerView;
+            UIButton *button1 = [UIButton buttonWithType:UIButtonTypeSystem];
+            button1.frame = CGRectMake(15, 60, self.view.frame.size.width-30, 30);
+            button1.titleLabel.font = [UIFont fontWithName:@"Roboto-Light" size:14];
+            [button1 setTitle:SMLocalizedString(@"Manage subscription", nil) forState:UIControlStateNormal];
+            [button1 setTintColor:BLUE_COLOR];
+            button1.backgroundColor = [UIColor clearColor];
+            [button1 addTarget:self action:@selector(openManageSubscriptionsLink) forControlEvents:UIControlEventTouchUpInside];
+            [headerView addSubview:button1];
+        }
+        self.tableView.tableHeaderView = headerView;
+    }
+    else {
+        self.tableView.tableHeaderView = nil;
+    }
 }
 
 -(void) setupFooter {
-    UIView *footerView = [[UIView alloc] initWithFrame:CGRectMake(0, 0, self.view.frame.size.width, 90)];
-    footerView.backgroundColor = [UIColor clearColor];
+    if (![AppStoreManager.sharedInstance stateFromKeychain]) {
+        UIView *footerView = [[UIView alloc] initWithFrame:CGRectMake(0, 0, self.view.frame.size.width, 90)];
+        footerView.backgroundColor = [UIColor clearColor];
     
-    UIButton *button1 = [UIButton buttonWithType:UIButtonTypeSystem];
-    button1.frame = CGRectMake(15, 10, self.view.frame.size.width-30, 30);
-    button1.titleLabel.font = [UIFont fontWithName:@"Roboto-Light" size:14];
-    [button1 setTitle:SMLocalizedString(@"Privacy policy", nil) forState:UIControlStateNormal];
-    [button1 setTintColor:BLUE_COLOR];
-    button1.backgroundColor = [UIColor clearColor];
-    [button1 addTarget:self action:@selector(openPrivacyPolicyLink) forControlEvents:UIControlEventTouchUpInside];
-    [footerView addSubview:button1];
+        UIButton *button1 = [UIButton buttonWithType:UIButtonTypeSystem];
+        button1.frame = CGRectMake(15, 10, self.view.frame.size.width-30, 30);
+        button1.titleLabel.font = [UIFont fontWithName:@"Roboto-Light" size:14];
+        [button1 setTitle:SMLocalizedString(@"Privacy policy", nil) forState:UIControlStateNormal];
+        [button1 setTintColor:BLUE_COLOR];
+        button1.backgroundColor = [UIColor clearColor];
+        [button1 addTarget:self action:@selector(openPrivacyPolicyLink) forControlEvents:UIControlEventTouchUpInside];
+        [footerView addSubview:button1];
     
-    UIButton *button2 = [UIButton buttonWithType:UIButtonTypeSystem];
-    button2.frame = CGRectMake(15, 40, self.view.frame.size.width-30, 30);
-    button2.titleLabel.font = [UIFont fontWithName:@"Roboto-Light" size:14];
-    [button2 setTitle:SMLocalizedString(@"Terms of use", nil) forState:UIControlStateNormal];
-    [button2 setTintColor:BLUE_COLOR];
-    button2.backgroundColor = [UIColor clearColor];
-    [button2 addTarget:self action:@selector(openTermsOfUseLink) forControlEvents:UIControlEventTouchUpInside];
-    [footerView addSubview:button2];
+        UIButton *button2 = [UIButton buttonWithType:UIButtonTypeSystem];
+        button2.frame = CGRectMake(15, 40, self.view.frame.size.width-30, 30);
+        button2.titleLabel.font = [UIFont fontWithName:@"Roboto-Light" size:14];
+        [button2 setTitle:SMLocalizedString(@"Terms of use", nil) forState:UIControlStateNormal];
+        [button2 setTintColor:BLUE_COLOR];
+        button2.backgroundColor = [UIColor clearColor];
+        [button2 addTarget:self action:@selector(openTermsOfUseLink) forControlEvents:UIControlEventTouchUpInside];
+        [footerView addSubview:button2];
     
-    self.tableView.tableFooterView = footerView;
+        self.tableView.tableFooterView = footerView;
+    }
+    else {
+        self.tableView.tableFooterView = nil;
+    }
     
     
 }
@@ -137,27 +164,29 @@ static NSString *buttonCellIdentifier = @"ButtonCell";
 }
 
 -(void) purchaseAction:(UIButton *) sender{
+    [MBProgressHUD showHUDAddedTo:self.view animated:YES];
     SKProduct *product = AppStoreManager.sharedInstance.products[sender.tag];
     NSLog(@"purchaseAction for product: %@", product.localizedTitle);
+    [[AppStoreManager sharedInstance] purchaseProductWithProductId:product.productIdentifier];
 }
 
 -(void) restoreAction {
     NSLog(@"restoreAction");
+    [MBProgressHUD showHUDAddedTo:self.view animated:YES];
+    [[AppStoreManager sharedInstance] restoreSubscription];
 }
 
 
 #pragma mark - Table view data source
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
-    if (AppStoreManager.sharedInstance.products.count == 0) {
+    if (AppStoreManager.sharedInstance.products.count == 0 || [AppStoreManager.sharedInstance stateFromKeychain]) {
         return 0;
     }
     return 1;
 }
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-    //if (section == 2) {
-    //    return AppStoreManager.sharedInstance.products.count-1;}
     return AppStoreManager.sharedInstance.products.count+5;
 }
 
@@ -207,7 +236,7 @@ static NSString *buttonCellIdentifier = @"ButtonCell";
         cell.selectionStyle = UITableViewCellSelectionStyleNone;
         SKProduct *product = [AppStoreManager.sharedInstance.products objectAtIndex:0];
         self.formatter.locale = product.priceLocale;
-        NSString *combinedTitle = [NSString stringWithFormat:@"%@  %@", SMLocalizedString(@"Permanent license", nil),[self.formatter stringFromNumber:product.price]];
+        NSString *combinedTitle = [NSString stringWithFormat:@"%@  %@", SMLocalizedString(@"All access", nil),[self.formatter stringFromNumber:product.price]];
         cell.title = combinedTitle;
         cell.lightColor = YES;
         cell.button.tag = indexPath.row-2;
@@ -261,120 +290,6 @@ static NSString *buttonCellIdentifier = @"ButtonCell";
     [cell.button addTarget:self action:@selector(restoreAction) forControlEvents:UIControlEventTouchUpInside];
     return cell;
     
-    /*
-    // Current plan
-    if (indexPath.section == 0) {
-        
-        TitleCell *cell = (TitleCell*)[tableView dequeueReusableCellWithIdentifier:titleCellIdentifier];
-        if (cell == nil)
-            cell = [[TitleCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:titleCellIdentifier];
-    
-        cell.selectionStyle = UITableViewCellSelectionStyleNone;
-        
-        cell.title = SMLocalizedString(@"No active subscription", nil);
-        if ([AppStoreManager.sharedInstance stateFromKeychain]) {
-            cell.title = SMLocalizedString(@"Subscription is active", nil);
-        }
-        return cell;
-        
-    }
-    // Products
-    else if (indexPath.section == 1) {
-        static NSString *cellIdentifier = @"CellProduct";
-        UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:cellIdentifier];
-        if (cell == nil)
-            cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:cellIdentifier];
-    
-        //cell.detailTextLabel.font = [UIFont boldSystemFontOfSize:15];
-    
-        cell.selectionStyle = UITableViewCellSelectionStyleGray;
-    
-        SKProduct *product = [AppStoreManager.sharedInstance.products objectAtIndex:indexPath.row];
-        self.formatter.locale = product.priceLocale;
-        
-        
-        cell.textLabel.numberOfLines = 0;
-        cell.textLabel.lineBreakMode = kCTLineBreakByWordWrapping;
-        
-        NSAttributedString *titleString = [[NSMutableAttributedString alloc]initWithString:product.localizedTitle attributes:@{ NSFontAttributeName: [UIFont boldSystemFontOfSize:15], NSForegroundColorAttributeName:[UIColor darkTextColor]}];
-        
-        NSAttributedString *breakString = [[NSMutableAttributedString alloc]initWithString:@"\n" attributes:@{ NSFontAttributeName: [UIFont boldSystemFontOfSize:15], NSForegroundColorAttributeName:[UIColor darkTextColor]}];
-        
-        NSAttributedString *subtitleString = [[NSMutableAttributedString alloc]initWithString:@"Foo" attributes:@{ NSFontAttributeName: [UIFont systemFontOfSize:13], NSForegroundColorAttributeName:[UIColor grayColor]}];
-        
-        NSAttributedString *priceString = [[NSMutableAttributedString alloc]initWithString:[self.formatter stringFromNumber:product.price] attributes:@{ NSFontAttributeName: [UIFont boldSystemFontOfSize:15], NSForegroundColorAttributeName:[UIColor darkTextColor]}];
-        
-        
-        NSMutableAttributedString *combinedTitle = [NSMutableAttributedString new];
-        [combinedTitle appendAttributedString:titleString];
-        [combinedTitle appendAttributedString:breakString];
-        [combinedTitle appendAttributedString:subtitleString];
-        [combinedTitle appendAttributedString:breakString];
-        [combinedTitle appendAttributedString:priceString];
-        
-        cell.textLabel.attributedText = combinedTitle;
-        
-        
-        
-        //cell.detailTextLabel.text = [NSString stringWithFormat:@"%@", [self.formatter stringFromNumber:product.price]];
-        
-        return cell;
-    }
-    
-    else if (indexPath.section == 2) {
-        static NSString *cellIdentifier = @"CellProduct";
-        UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:cellIdentifier];
-        if (cell == nil)
-            cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:cellIdentifier];
-        
-        //cell.detailTextLabel.font = [UIFont fontWithName:@"Roboto-Medium" size:15];
-        
-        cell.selectionStyle = UITableViewCellSelectionStyleGray;
-        
-        SKProduct *product = [AppStoreManager.sharedInstance.products objectAtIndex:indexPath.row+1];
-        self.formatter.locale = product.priceLocale;
-        
-        cell.textLabel.numberOfLines = 0;
-        cell.textLabel.lineBreakMode = kCTLineBreakByWordWrapping;
-        
-        NSAttributedString *titleString = [[NSMutableAttributedString alloc]initWithString:product.localizedTitle attributes:@{ NSFontAttributeName: [UIFont boldSystemFontOfSize:15], NSForegroundColorAttributeName:[UIColor darkTextColor]}];
-        
-        NSAttributedString *breakString = [[NSMutableAttributedString alloc]initWithString:@"\n" attributes:@{ NSFontAttributeName: [UIFont boldSystemFontOfSize:15], NSForegroundColorAttributeName:[UIColor darkTextColor]}];
-        
-        
-        NSString *subTitle = [NSString stringWithFormat:@"%@. %@ %@", @"Foo",@"Foo", [self renewIntervalName:product.productIdentifier]];
-        
-        NSAttributedString *subtitleString = [[NSMutableAttributedString alloc]initWithString:subTitle attributes:@{ NSFontAttributeName: [UIFont systemFontOfSize:13], NSForegroundColorAttributeName:[UIColor grayColor]}];
-        
-        NSAttributedString *priceString = [[NSMutableAttributedString alloc]initWithString:[self.formatter stringFromNumber:product.price] attributes:@{ NSFontAttributeName: [UIFont boldSystemFontOfSize:15], NSForegroundColorAttributeName:[UIColor darkTextColor]}];
-        
-        NSMutableAttributedString *combinedTitle = [NSMutableAttributedString new];
-        [combinedTitle appendAttributedString:titleString];
-        [combinedTitle appendAttributedString:breakString];
-        [combinedTitle appendAttributedString:subtitleString];
-        [combinedTitle appendAttributedString:breakString];
-        [combinedTitle appendAttributedString:priceString];
-        
-        cell.textLabel.attributedText = combinedTitle;
-
-    
-        
-        //cell.detailTextLabel.text = [NSString stringWithFormat:@"%@", [self.formatter stringFromNumber:product.price]];
-        
-        return cell;
-    }
-    
-    // Restore
-    TitleCell *cell = (TitleCell*)[tableView dequeueReusableCellWithIdentifier:titleCellIdentifier];
-    if (cell == nil)
-        cell = [[TitleCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:titleCellIdentifier];
-
-    cell.selectionStyle = UITableViewCellSelectionStyleGray;
-    cell.accessoryType = UITableViewCellAccessoryNone;
-    cell.title = SMLocalizedString(@"Restore purchases", nil);
-    return cell;
-     
-     */
 }
 
 #pragma mark Table view delegate
@@ -395,11 +310,7 @@ static NSString *buttonCellIdentifier = @"ButtonCell";
         NSLog(@"Select product: %@", product.localizedTitle);
         [[AppStoreManager sharedInstance] purchaseProductWithProductId:product.productIdentifier];
     }
-    else if (indexPath.section == 3) {
-        NSLog(@"Restore");
-        [MBProgressHUD showHUDAddedTo:self.view animated:YES];
-        [[AppStoreManager sharedInstance] restoreSubscription];
-    }
+    
     */
 }
 
