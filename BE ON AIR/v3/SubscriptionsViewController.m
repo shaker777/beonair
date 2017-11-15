@@ -160,7 +160,7 @@ static NSString *buttonCellIdentifier = @"ButtonCell";
 }
 
 -(void) openTermsOfUseLink{
-    [[UIApplication sharedApplication] openURL:[NSURL URLWithString:@"http://beonairapp.com/termsofuse.html"]];
+    [[UIApplication sharedApplication] openURL:[NSURL URLWithString:@"http://beonairapp.com/terms.html"]];
 }
 
 -(void) purchaseAction:(UIButton *) sender{
