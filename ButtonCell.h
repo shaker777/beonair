@@ -12,4 +12,5 @@
 @property (nonatomic, strong) NSString *title;
 @property (nonatomic, strong) NSString *subTitle;
 @property (nonatomic) BOOL lightColor;
+@property (nonatomic, strong) UIButton *button;
 @end

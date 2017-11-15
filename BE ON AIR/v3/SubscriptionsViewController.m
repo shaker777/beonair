@@ -42,6 +42,7 @@ static NSString *buttonCellIdentifier = @"ButtonCell";
         self.navigationItem.rightBarButtonItem = closeButton;
     }
     
+    [self setupHeader];
     [self setupFooter];
     
     self.formatter = [NSNumberFormatter new];
@@ -81,7 +82,19 @@ static NSString *buttonCellIdentifier = @"ButtonCell";
 
 
 -(void) setupHeader {
+    UIView *headerView = [[UIView alloc] initWithFrame:CGRectMake(0, 0, self.view.frame.size.width, 100)];
+    headerView.backgroundColor = [UIColor clearColor];
     
+    UIButton *button1 = [UIButton buttonWithType:UIButtonTypeSystem];
+    button1.frame = CGRectMake(15, 10, self.view.frame.size.width-30, 30);
+    button1.titleLabel.font = [UIFont fontWithName:@"Roboto-Light" size:14];
+    [button1 setTitle:SMLocalizedString(@"Manage subscription", nil) forState:UIControlStateNormal];
+    [button1 setTintColor:BLUE_COLOR];
+    button1.backgroundColor = [UIColor clearColor];
+    [button1 addTarget:self action:@selector(openManageSubscriptionsLink) forControlEvents:UIControlEventTouchUpInside];
+    [headerView addSubview:button1];
+    
+    self.tableView.tableHeaderView = headerView;
 }
 
 -(void) setupFooter {
@@ -94,7 +107,6 @@ static NSString *buttonCellIdentifier = @"ButtonCell";
     [button1 setTitle:SMLocalizedString(@"Privacy policy", nil) forState:UIControlStateNormal];
     [button1 setTintColor:BLUE_COLOR];
     button1.backgroundColor = [UIColor clearColor];
-    //[button1 setContentHorizontalAlignment:UIControlContentHorizontalAlignmentLeft];
     [button1 addTarget:self action:@selector(openPrivacyPolicyLink) forControlEvents:UIControlEventTouchUpInside];
     [footerView addSubview:button1];
     
@@ -104,7 +116,6 @@ static NSString *buttonCellIdentifier = @"ButtonCell";
     [button2 setTitle:SMLocalizedString(@"Terms of use", nil) forState:UIControlStateNormal];
     [button2 setTintColor:BLUE_COLOR];
     button2.backgroundColor = [UIColor clearColor];
-    //[button2 setContentHorizontalAlignment:UIControlContentHorizontalAlignmentRight];
     [button2 addTarget:self action:@selector(openTermsOfUseLink) forControlEvents:UIControlEventTouchUpInside];
     [footerView addSubview:button2];
     
@@ -114,7 +125,7 @@ static NSString *buttonCellIdentifier = @"ButtonCell";
 }
 
 -(void) openManageSubscriptionsLink {
-    [[UIApplication sharedApplication] openURL:[NSURL URLWithString:@"https://buy.itunes.apple.com/WebObjects/MZFinance.woa/wa/manageSubscriptions"]];
+    [[UIApplication sharedApplication] openURL:[NSURL URLWithString:@"itmss://buy.itunes.apple.com/WebObjects/MZFinance.woa/wa/manageSubscriptions"]];
 }
 
 -(void) openPrivacyPolicyLink{
@@ -126,7 +137,12 @@ static NSString *buttonCellIdentifier = @"ButtonCell";
 }
 
 -(void) purchaseAction:(UIButton *) sender{
-    NSLog(@"purchaseAction: %li", sender.tag);
+    SKProduct *product = AppStoreManager.sharedInstance.products[sender.tag];
+    NSLog(@"purchaseAction for product: %@", product.localizedTitle);
+}
+
+-(void) restoreAction {
+    NSLog(@"restoreAction");
 }
 
 
@@ -194,6 +210,8 @@ static NSString *buttonCellIdentifier = @"ButtonCell";
         NSString *combinedTitle = [NSString stringWithFormat:@"%@  %@", SMLocalizedString(@"Permanent license", nil),[self.formatter stringFromNumber:product.price]];
         cell.title = combinedTitle;
         cell.lightColor = YES;
+        cell.button.tag = indexPath.row-2;
+        [cell.button addTarget:self action:@selector(purchaseAction:) forControlEvents:UIControlEventTouchUpInside];
         return cell;
     }
     
@@ -218,6 +236,8 @@ static NSString *buttonCellIdentifier = @"ButtonCell";
         NSString *combinedTitle = [NSString stringWithFormat:@"%@ / %@",[self.formatter stringFromNumber:product.price], [self renewIntervalName:product.productIdentifier]];
         cell.title = combinedTitle;
         cell.lightColor = YES;
+        cell.button.tag = indexPath.row-3;
+        [cell.button addTarget:self action:@selector(purchaseAction:) forControlEvents:UIControlEventTouchUpInside];
         return cell;
     }
     
@@ -238,6 +258,7 @@ static NSString *buttonCellIdentifier = @"ButtonCell";
     cell.selectionStyle = UITableViewCellSelectionStyleNone;
     cell.title = SMLocalizedString(@"Restore purchases", nil);
     cell.lightColor = YES;
+    [cell.button addTarget:self action:@selector(restoreAction) forControlEvents:UIControlEventTouchUpInside];
     return cell;
     
     /*

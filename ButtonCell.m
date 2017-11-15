@@ -9,9 +9,6 @@
 #import "ButtonCell.h"
 #define BLUE_COLOR [UIColor colorWithRed:0 green:.55 blue:1 alpha:1]
 
-@interface ButtonCell ()
-@property (nonatomic, strong) UIButton *button;
-@end
 
 @implementation ButtonCell
 
