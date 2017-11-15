@@ -89,7 +89,7 @@ static NSString *buttonCellIdentifier = @"ButtonCell";
     footerView.backgroundColor = [UIColor clearColor];
     
     UIButton *button1 = [UIButton buttonWithType:UIButtonTypeSystem];
-    button1.frame = CGRectMake(15, 5, self.view.frame.size.width-30, 30);
+    button1.frame = CGRectMake(15, 10, self.view.frame.size.width-30, 30);
     button1.titleLabel.font = [UIFont fontWithName:@"Roboto-Light" size:14];
     [button1 setTitle:SMLocalizedString(@"Privacy policy", nil) forState:UIControlStateNormal];
     [button1 setTintColor:BLUE_COLOR];
@@ -168,7 +168,7 @@ static NSString *buttonCellIdentifier = @"ButtonCell";
         if (cell == nil)
             cell = [[TextCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:textCellIdentifier];
         cell.selectionStyle = UITableViewCellSelectionStyleNone;
-        cell.text = SMLocalizedString(@"Unlock all features of the app! You will be able to create Speak sessions and connect to others for simultaneous interpreting. Choose purchase options that fits your needs.", nil);
+        cell.text = SMLocalizedString(@"Unlock Speaker and Interpreter modes!\nYou will be able to create sessions and connect to others for simultaneous interpreting. Choose purchase options that fits your needs.", nil);
         cell.centered = YES;
         return cell;
     }
