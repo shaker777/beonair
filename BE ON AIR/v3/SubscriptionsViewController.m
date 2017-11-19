@@ -42,8 +42,8 @@ static NSString *buttonCellIdentifier = @"ButtonCell";
         self.navigationItem.rightBarButtonItem = closeButton;
     }
     
-    [self setupHeader];
-    [self setupFooter];
+    //[self setupHeader];
+    //[self setupFooter];
     
     self.formatter = [NSNumberFormatter new];
     self.formatter.formatterBehavior = NSDateFormatterBehavior10_4;
@@ -73,9 +73,14 @@ static NSString *buttonCellIdentifier = @"ButtonCell";
     dispatch_async(dispatch_get_main_queue(), ^(void) {
         [MBProgressHUD hideHUDForView:self.view animated:YES];
         [self setupHeader];
-        [self setupFooter];
+        //[self setupFooter];
         [self.tableView reloadData];
     });
+}
+
+-(void)viewDidAppear:(BOOL)animated {
+    [self setupHeader];
+    [self setupFooter];
 }
 
 -(void) viewDidDisappear:(BOOL)animated {
@@ -120,12 +125,13 @@ static NSString *buttonCellIdentifier = @"ButtonCell";
 }
 
 -(void) setupFooter {
-    if (![AppStoreManager.sharedInstance stateFromKeychain]) {
-        UIView *footerView = [[UIView alloc] initWithFrame:CGRectMake(0, 0, self.view.frame.size.width, 90)];
+    
+    //if (![AppStoreManager.sharedInstance stateFromKeychain]) {
+        UIView *footerView = [[UIView alloc] initWithFrame:CGRectMake(0, 0, self.tableView.frame.size.width, 90)];
         footerView.backgroundColor = [UIColor clearColor];
     
         UIButton *button1 = [UIButton buttonWithType:UIButtonTypeSystem];
-        button1.frame = CGRectMake(15, 10, self.view.frame.size.width-30, 30);
+        button1.frame = CGRectMake(15, 10, self.tableView.frame.size.width-30, 30);
         button1.titleLabel.font = [UIFont fontWithName:@"Roboto-Light" size:14];
         [button1 setTitle:SMLocalizedString(@"Privacy policy", nil) forState:UIControlStateNormal];
         [button1 setTintColor:BLUE_COLOR];
@@ -134,7 +140,7 @@ static NSString *buttonCellIdentifier = @"ButtonCell";
         [footerView addSubview:button1];
     
         UIButton *button2 = [UIButton buttonWithType:UIButtonTypeSystem];
-        button2.frame = CGRectMake(15, 40, self.view.frame.size.width-30, 30);
+        button2.frame = CGRectMake(15, 40, self.tableView.frame.size.width-30, 30);
         button2.titleLabel.font = [UIFont fontWithName:@"Roboto-Light" size:14];
         [button2 setTitle:SMLocalizedString(@"Terms of use", nil) forState:UIControlStateNormal];
         [button2 setTintColor:BLUE_COLOR];
@@ -143,11 +149,12 @@ static NSString *buttonCellIdentifier = @"ButtonCell";
         [footerView addSubview:button2];
     
         self.tableView.tableFooterView = footerView;
+    /*
     }
     else {
         self.tableView.tableFooterView = nil;
     }
-    
+    */
     
 }
 
