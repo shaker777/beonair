@@ -870,20 +870,7 @@
         [self openSubscriptionsView];
         return;
     }
-    /*
-    if (!active) {
-        UIAlertView *alert = [[UIAlertView alloc] initWithTitle:SMLocalizedString(@"Subscription", nil)
-                                                              message:SMLocalizedString(@"No active subscription", nil)
-                                                             delegate:nil
-                                                    cancelButtonTitle:@"Cancel"
-                                                    otherButtonTitles:SMLocalizedString(@"Subscribe", nil), nil];
-        alert.tag = 9999;
-        alert.delegate = self;
-        [alert show];
-        
-        return;
-    }
-    */
+   
     
     // ============ FOR SPEAK MODE ======================
     
