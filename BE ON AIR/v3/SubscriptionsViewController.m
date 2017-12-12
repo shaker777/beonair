@@ -231,7 +231,7 @@ static NSString *buttonCellIdentifier = @"ButtonCell";
         if (cell == nil)
             cell = [[TitleCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:titleCellIdentifier];
         cell.selectionStyle = UITableViewCellSelectionStyleNone;
-        cell.title = SMLocalizedString(@"One-time purchase", nil);
+        cell.title = SMLocalizedString(@"Permanent license", nil);
         return cell;
     }
     

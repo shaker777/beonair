@@ -168,7 +168,7 @@
     trialLabel.hidden = YES;
     BOOL subscribed = [AppStoreManager.sharedInstance stateFromKeychain];
     if (!subscribed) {
-        int trialAvailable = [AppStoreManager.sharedInstance availableTrial];
+        int trialAvailable = (int)[AppStoreManager.sharedInstance availableTrial];
         if (trialAvailable > 0) {
             NSInteger m = (trialAvailable / 60) % 60;
             if (m == 0) {m = 1;}
@@ -462,25 +462,6 @@
 {
     
     [self.hud hide:YES afterDelay:0];
-    
-#ifdef LISTENER
-    BOOL corporate = [[connection.sessionSetupData objectForKey:@"corp"] boolValue];
-    if (!corporate) {
-        [self updateServerList];
-        needsActivityIndicator = NO;
-        [setupTable reloadData];
-        
-        CustomAlertView *myAlert = [[CustomAlertView alloc] initWithTitle:nil
-                                                                  message:SMLocalizedString(@"This app can only connect to the stream created by BeOnAir Corporate",nil)
-                                                                 delegate:self
-                                                        cancelButtonTitle:SMLocalizedString(@"Ok",nil)
-                                                        otherButtonTitles:nil];
-        myAlert.tag = 9999;
-        [myAlert show];
-        return;
-    }
-    
-#endif
     
     sessionSetupData = connection.sessionSetupData;
     [sessionSetupData setObject:[NSString stringWithFormat:@"%i", listenLiveLocalRecording] forKey:@"localRecording"];
