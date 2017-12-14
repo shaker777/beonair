@@ -189,7 +189,14 @@
     [setupData setObject:[NSString stringWithFormat:@"%@", @1] forKey:@"allowRec"];
     [setupData setObject:[NSString stringWithFormat:@"%@", @0] forKey:@"protected"];
     [setupData setObject:[NSString stringWithFormat:@"%@", @0] forKey:@"subStream"];
+    [setupData setObject:[NSString stringWithFormat:@"%@", @0] forKey:@"corp"];
+    
+#ifdef CORPORATE
     [setupData setObject:[NSString stringWithFormat:@"%@", @1] forKey:@"corp"];
+#endif
+#ifdef BeONAIR
+    [setupData setObject:[NSString stringWithFormat:@"%@", @1] forKey:@"corp"];
+#endif
      
 
     votingID = 0;

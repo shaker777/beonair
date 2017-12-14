@@ -359,7 +359,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     NSString* encryptedString = [jsonString encryptWithKey:KEY];
     NSDictionary *info = @{@"setup": encryptedString};
     
-    //NSLog(@"Session info: %@", info);
+    NSLog(@"Session info: %@", info);
     
     NSData *txtRecordData = [NSNetService dataFromTXTRecordDictionary:info];
     if (!txtRecordData) {

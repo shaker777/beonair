@@ -412,7 +412,9 @@
 #ifdef CORPORATE
     [setupData setObject:[NSString stringWithFormat:@"%@", @1] forKey:@"corp"];
 #endif
-    
+#ifdef BeONAIR
+    [setupData setObject:[NSString stringWithFormat:@"%@", @1] forKey:@"corp"];
+#endif
     if ([self savedStreamName]) {
         streamNameString = [self savedStreamName];}
 
