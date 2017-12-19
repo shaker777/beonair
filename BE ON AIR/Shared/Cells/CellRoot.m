@@ -13,7 +13,7 @@
 - (void)setIcon:(NSString *)newIcon
 {
     _cellImage.image = [UIImage imageNamed:(newIcon)];
-    _cellImage.highlightedImage = [UIImage imageNamed:(newIcon)];
+    //_cellImage.highlightedImage = [UIImage imageNamed:(newIcon)];
 }
 
 - (void)setSelectedIcon:(NSString *)newIcon

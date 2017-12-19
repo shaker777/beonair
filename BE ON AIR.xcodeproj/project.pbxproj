@@ -11,6 +11,23 @@
 		5A76BEEC1F0CC2E60066F011 /* Launch Screen.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9528C1C71B5B74AA0072C898 /* Launch Screen.xib */; };
 		5A76BEED1F0CC2E60066F011 /* Launch Screen.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9528C1C71B5B74AA0072C898 /* Launch Screen.xib */; };
 		5A76BEEE1F0CC2E70066F011 /* Launch Screen.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9528C1C71B5B74AA0072C898 /* Launch Screen.xib */; };
+		5ABBA9AE1FE8FED5000AFB20 /* ic-speak.png in Resources */ = {isa = PBXBuildFile; fileRef = 5ABBA99D1FE8FED1000AFB20 /* ic-speak.png */; };
+		5ABBA9AF1FE8FED5000AFB20 /* ic-listen.png in Resources */ = {isa = PBXBuildFile; fileRef = 5ABBA99E1FE8FED2000AFB20 /* ic-listen.png */; };
+		5ABBA9B01FE8FED5000AFB20 /* ic-listen@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 5ABBA99F1FE8FED2000AFB20 /* ic-listen@2x.png */; };
+		5ABBA9B11FE8FED5000AFB20 /* advanced@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 5ABBA9A01FE8FED2000AFB20 /* advanced@2x.png */; };
+		5ABBA9B21FE8FED5000AFB20 /* ic-mic@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 5ABBA9A11FE8FED2000AFB20 /* ic-mic@2x.png */; };
+		5ABBA9B31FE8FED5000AFB20 /* wifi.png in Resources */ = {isa = PBXBuildFile; fileRef = 5ABBA9A21FE8FED3000AFB20 /* wifi.png */; };
+		5ABBA9B41FE8FED5000AFB20 /* advanced@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = 5ABBA9A31FE8FED3000AFB20 /* advanced@3x.png */; };
+		5ABBA9B51FE8FED5000AFB20 /* ic-mic.png in Resources */ = {isa = PBXBuildFile; fileRef = 5ABBA9A41FE8FED3000AFB20 /* ic-mic.png */; };
+		5ABBA9B61FE8FED5000AFB20 /* ic-translate@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = 5ABBA9A51FE8FED3000AFB20 /* ic-translate@3x.png */; };
+		5ABBA9B71FE8FED5000AFB20 /* ic-mic@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = 5ABBA9A61FE8FED3000AFB20 /* ic-mic@3x.png */; };
+		5ABBA9B81FE8FED5000AFB20 /* ic-listen@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = 5ABBA9A71FE8FED4000AFB20 /* ic-listen@3x.png */; };
+		5ABBA9B91FE8FED5000AFB20 /* advanced.png in Resources */ = {isa = PBXBuildFile; fileRef = 5ABBA9A81FE8FED4000AFB20 /* advanced.png */; };
+		5ABBA9BA1FE8FED5000AFB20 /* ic-speak@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 5ABBA9A91FE8FED4000AFB20 /* ic-speak@2x.png */; };
+		5ABBA9BB1FE8FED5000AFB20 /* ic-translate.png in Resources */ = {isa = PBXBuildFile; fileRef = 5ABBA9AA1FE8FED4000AFB20 /* ic-translate.png */; };
+		5ABBA9BC1FE8FED5000AFB20 /* wifi@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 5ABBA9AB1FE8FED4000AFB20 /* wifi@2x.png */; };
+		5ABBA9BD1FE8FED5000AFB20 /* ic-translate@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 5ABBA9AC1FE8FED5000AFB20 /* ic-translate@2x.png */; };
+		5ABBA9BE1FE8FED5000AFB20 /* ic-speak@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = 5ABBA9AD1FE8FED5000AFB20 /* ic-speak@3x.png */; };
 		950635F41F78460400E213DD /* LanguagesViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 950635F31F78460400E213DD /* LanguagesViewController.m */; };
 		950AA7D21890DF0B00F8BA2D /* big_button.png in Resources */ = {isa = PBXBuildFile; fileRef = 950AA7D01890DF0B00F8BA2D /* big_button.png */; };
 		950AA7D31890DF0B00F8BA2D /* big_button@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 950AA7D11890DF0B00F8BA2D /* big_button@2x.png */; };
@@ -1595,6 +1612,23 @@
 		5A52D8EE1F78ECA000329607 /* SubscriptionsViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = SubscriptionsViewController.m; path = "BE ON AIR/v3/SubscriptionsViewController.m"; sourceTree = SOURCE_ROOT; };
 		5A84957E1DA3D71200EC0ECB /* BE ON AIR LISTENER-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "BE ON AIR LISTENER-Info.plist"; sourceTree = SOURCE_ROOT; };
 		5A84957F1DA3D71200EC0ECB /* BE ON AIR CORPORATE-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "BE ON AIR CORPORATE-Info.plist"; sourceTree = SOURCE_ROOT; };
+		5ABBA99D1FE8FED1000AFB20 /* ic-speak.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "ic-speak.png"; sourceTree = "<group>"; };
+		5ABBA99E1FE8FED2000AFB20 /* ic-listen.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "ic-listen.png"; sourceTree = "<group>"; };
+		5ABBA99F1FE8FED2000AFB20 /* ic-listen@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "ic-listen@2x.png"; sourceTree = "<group>"; };
+		5ABBA9A01FE8FED2000AFB20 /* advanced@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "advanced@2x.png"; sourceTree = "<group>"; };
+		5ABBA9A11FE8FED2000AFB20 /* ic-mic@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "ic-mic@2x.png"; sourceTree = "<group>"; };
+		5ABBA9A21FE8FED3000AFB20 /* wifi.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = wifi.png; sourceTree = "<group>"; };
+		5ABBA9A31FE8FED3000AFB20 /* advanced@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "advanced@3x.png"; sourceTree = "<group>"; };
+		5ABBA9A41FE8FED3000AFB20 /* ic-mic.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "ic-mic.png"; sourceTree = "<group>"; };
+		5ABBA9A51FE8FED3000AFB20 /* ic-translate@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "ic-translate@3x.png"; sourceTree = "<group>"; };
+		5ABBA9A61FE8FED3000AFB20 /* ic-mic@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "ic-mic@3x.png"; sourceTree = "<group>"; };
+		5ABBA9A71FE8FED4000AFB20 /* ic-listen@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "ic-listen@3x.png"; sourceTree = "<group>"; };
+		5ABBA9A81FE8FED4000AFB20 /* advanced.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = advanced.png; sourceTree = "<group>"; };
+		5ABBA9A91FE8FED4000AFB20 /* ic-speak@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "ic-speak@2x.png"; sourceTree = "<group>"; };
+		5ABBA9AA1FE8FED4000AFB20 /* ic-translate.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "ic-translate.png"; sourceTree = "<group>"; };
+		5ABBA9AB1FE8FED4000AFB20 /* wifi@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "wifi@2x.png"; sourceTree = "<group>"; };
+		5ABBA9AC1FE8FED5000AFB20 /* ic-translate@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "ic-translate@2x.png"; sourceTree = "<group>"; };
+		5ABBA9AD1FE8FED5000AFB20 /* ic-speak@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "ic-speak@3x.png"; sourceTree = "<group>"; };
 		950635F21F78460400E213DD /* LanguagesViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = LanguagesViewController.h; path = "BE ON AIR/v3/LanguagesViewController.h"; sourceTree = SOURCE_ROOT; };
 		950635F31F78460400E213DD /* LanguagesViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = LanguagesViewController.m; path = "BE ON AIR/v3/LanguagesViewController.m"; sourceTree = SOURCE_ROOT; };
 		950AA7D01890DF0B00F8BA2D /* big_button.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = big_button.png; sourceTree = "<group>"; };
@@ -2325,6 +2359,23 @@
 		958A576317C1EA1A00B71456 /* images */ = {
 			isa = PBXGroup;
 			children = (
+				5ABBA9A81FE8FED4000AFB20 /* advanced.png */,
+				5ABBA9A01FE8FED2000AFB20 /* advanced@2x.png */,
+				5ABBA9A31FE8FED3000AFB20 /* advanced@3x.png */,
+				5ABBA99E1FE8FED2000AFB20 /* ic-listen.png */,
+				5ABBA99F1FE8FED2000AFB20 /* ic-listen@2x.png */,
+				5ABBA9A71FE8FED4000AFB20 /* ic-listen@3x.png */,
+				5ABBA9A41FE8FED3000AFB20 /* ic-mic.png */,
+				5ABBA9A11FE8FED2000AFB20 /* ic-mic@2x.png */,
+				5ABBA9A61FE8FED3000AFB20 /* ic-mic@3x.png */,
+				5ABBA99D1FE8FED1000AFB20 /* ic-speak.png */,
+				5ABBA9A91FE8FED4000AFB20 /* ic-speak@2x.png */,
+				5ABBA9AD1FE8FED5000AFB20 /* ic-speak@3x.png */,
+				5ABBA9AA1FE8FED4000AFB20 /* ic-translate.png */,
+				5ABBA9AC1FE8FED5000AFB20 /* ic-translate@2x.png */,
+				5ABBA9A51FE8FED3000AFB20 /* ic-translate@3x.png */,
+				5ABBA9A21FE8FED3000AFB20 /* wifi.png */,
+				5ABBA9AB1FE8FED4000AFB20 /* wifi@2x.png */,
 				950AA7D01890DF0B00F8BA2D /* big_button.png */,
 				950AA7D11890DF0B00F8BA2D /* big_button@2x.png */,
 				9532BECD189014A400AC00F1 /* bar-button-star.png */,
@@ -3216,6 +3267,7 @@
 				958A574717C1EA0900B71456 /* CellSettings.xib in Resources */,
 				958A574917C1EA0900B71456 /* CellSetup.xib in Resources */,
 				958A574B17C1EA0900B71456 /* CellStore.xib in Resources */,
+				5ABBA9BA1FE8FED5000AFB20 /* ic-speak@2x.png in Resources */,
 				95E7C81B17EB0F2A0018D9A8 /* navbar_7@2x.png in Resources */,
 				958A574D17C1EA0900B71456 /* CellVote.xib in Resources */,
 				958A574F17C1EA0900B71456 /* CellVoteDetails.xib in Resources */,
@@ -3224,6 +3276,7 @@
 				958A57FF17C1EA1A00B71456 /* bar-button-arrow@2x.png in Resources */,
 				958A580017C1EA1A00B71456 /* bar-button-bg-left.png in Resources */,
 				958A580117C1EA1A00B71456 /* bar-button-bg-left@2x.png in Resources */,
+				5ABBA9B81FE8FED5000AFB20 /* ic-listen@3x.png in Resources */,
 				95743FE01B8B1D5200B819DD /* Roboto-Regular.ttf in Resources */,
 				958A580217C1EA1A00B71456 /* bar-button-bg-right.png in Resources */,
 				958A580317C1EA1A00B71456 /* bar-button-bg-right@2x.png in Resources */,
@@ -3240,7 +3293,9 @@
 				958A581017C1EA1A00B71456 /* bar-button-star-yellow.png in Resources */,
 				958A581117C1EA1A00B71456 /* bar-button-star-yellow@2x.png in Resources */,
 				958A581217C1EA1A00B71456 /* bg_action_cell.png in Resources */,
+				5ABBA9B11FE8FED5000AFB20 /* advanced@2x.png in Resources */,
 				958A581317C1EA1A00B71456 /* bg_action_cell@2x.png in Resources */,
+				5ABBA9B91FE8FED5000AFB20 /* advanced.png in Resources */,
 				958A581417C1EA1A00B71456 /* bg_slider.png in Resources */,
 				958A581517C1EA1A00B71456 /* bg_slider@2x.png in Resources */,
 				958A581617C1EA1A00B71456 /* button-start.png in Resources */,
@@ -3257,9 +3312,11 @@
 				958A582A17C1EA1A00B71456 /* button_small_fwd.png in Resources */,
 				958A582B17C1EA1A00B71456 /* button_small_fwd@2x.png in Resources */,
 				958A582E17C1EA1A00B71456 /* button_small_rewind.png in Resources */,
+				5ABBA9B41FE8FED5000AFB20 /* advanced@3x.png in Resources */,
 				958A582F17C1EA1A00B71456 /* button_small_rewind@2x.png in Resources */,
 				958A583217C1EA1A00B71456 /* cell60_plain.png in Resources */,
 				9544ACF91B094562006A8FDC /* FilesView_iPhone.xib in Resources */,
+				5ABBA9BE1FE8FED5000AFB20 /* ic-speak@3x.png in Resources */,
 				958A583317C1EA1A00B71456 /* cell60_plain@2x.png in Resources */,
 				958A583417C1EA1A00B71456 /* cells60_single.png in Resources */,
 				958A583517C1EA1A00B71456 /* cells60_single@2x.png in Resources */,
@@ -3300,16 +3357,19 @@
 				958A585817C1EA1A00B71456 /* icon_pause@2x.png in Resources */,
 				958A585917C1EA1A00B71456 /* icon_play.png in Resources */,
 				958A585A17C1EA1A00B71456 /* icon_play@2x.png in Resources */,
+				5ABBA9AE1FE8FED5000AFB20 /* ic-speak.png in Resources */,
 				958A585B17C1EA1A00B71456 /* icon_rew.png in Resources */,
 				958A585C17C1EA1A00B71456 /* icon_rew@2x.png in Resources */,
 				958A585D17C1EA1A00B71456 /* icon_speak.png in Resources */,
 				958A585E17C1EA1A00B71456 /* icon_speak@2x.png in Resources */,
 				958A585F17C1EA1A00B71456 /* icon_store.png in Resources */,
+				5ABBA9BC1FE8FED5000AFB20 /* wifi@2x.png in Resources */,
 				950AA7D21890DF0B00F8BA2D /* big_button.png in Resources */,
 				958A586017C1EA1A00B71456 /* icon_store@2x.png in Resources */,
 				958A586117C1EA1A00B71456 /* icon_stream.png in Resources */,
 				958A586217C1EA1A00B71456 /* icon_stream@2x.png in Resources */,
 				958A586317C1EA1A00B71456 /* LevelMeter-blue.png in Resources */,
+				5ABBA9B71FE8FED5000AFB20 /* ic-mic@3x.png in Resources */,
 				958A586417C1EA1A00B71456 /* LevelMeter-blue@2x.png in Resources */,
 				958A586517C1EA1A00B71456 /* LevelMeter-gray.png in Resources */,
 				958A586617C1EA1A00B71456 /* LevelMeter-gray@2x.png in Resources */,
@@ -3327,6 +3387,7 @@
 				958A587017C1EA1A00B71456 /* navbar@2x.png in Resources */,
 				958A587117C1EA1A00B71456 /* progress_end.png in Resources */,
 				958A587217C1EA1A00B71456 /* progress_end@2x.png in Resources */,
+				5ABBA9AF1FE8FED5000AFB20 /* ic-listen.png in Resources */,
 				958A587317C1EA1A00B71456 /* progress_start.png in Resources */,
 				958A587417C1EA1A00B71456 /* progress_start@2x.png in Resources */,
 				9532BECF189014A400AC00F1 /* bar-button-star.png in Resources */,
@@ -3349,8 +3410,11 @@
 				958A588517C1EA1A00B71456 /* star_yellow@2x.png in Resources */,
 				958A588617C1EA1A00B71456 /* thumb.png in Resources */,
 				958A588717C1EA1A00B71456 /* thumb@2x.png in Resources */,
+				5ABBA9B21FE8FED5000AFB20 /* ic-mic@2x.png in Resources */,
+				5ABBA9BB1FE8FED5000AFB20 /* ic-translate.png in Resources */,
 				958A588A17C1EA1A00B71456 /* volume_off.png in Resources */,
 				958A588B17C1EA1A00B71456 /* volume_off@2x.png in Resources */,
+				5ABBA9B01FE8FED5000AFB20 /* ic-listen@2x.png in Resources */,
 				958A588C17C1EA1A00B71456 /* volume_on.png in Resources */,
 				9516F71D17EC3CF700275073 /* Default-Landscape-Full.png in Resources */,
 				958A588D17C1EA1A00B71456 /* volume_on@2x.png in Resources */,
@@ -3376,6 +3440,8 @@
 				958A58D017C1EA2900B71456 /* SetupView_iPad.xib in Resources */,
 				958A58D517C1EA2900B71456 /* VoteDetailsView_iPad.xib in Resources */,
 				958A58D717C1EA2900B71456 /* VoteResultView_iPad.xib in Resources */,
+				5ABBA9B61FE8FED5000AFB20 /* ic-translate@3x.png in Resources */,
+				5ABBA9BD1FE8FED5000AFB20 /* ic-translate@2x.png in Resources */,
 				958A58D917C1EA2900B71456 /* VoteView_iPad.xib in Resources */,
 				958A590017C1EA3600B71456 /* FirstView_iPhone.xib in Resources */,
 				958A590217C1EA3600B71456 /* LanguageView_iPhone.xib in Resources */,
@@ -3387,8 +3453,10 @@
 				958A590D17C1EA3600B71456 /* SettingsView_iPhone.xib in Resources */,
 				95743FDB1B8B1D5200B819DD /* Roboto-Medium.ttf in Resources */,
 				958A591217C1EA3600B71456 /* VoteDetailsView_iPhone.xib in Resources */,
+				5ABBA9B51FE8FED5000AFB20 /* ic-mic.png in Resources */,
 				958A591417C1EA3600B71456 /* VoteResultView_iPhone.xib in Resources */,
 				958A591617C1EA3600B71456 /* VoteView_iPhone.xib in Resources */,
+				5ABBA9B31FE8FED5000AFB20 /* wifi.png in Resources */,
 				950AA7D31890DF0B00F8BA2D /* big_button@2x.png in Resources */,
 				954B186317E98357005A3B35 /* button_big_rec_off.png in Resources */,
 				954B186417E98357005A3B35 /* button_big_rec_off@2x.png in Resources */,

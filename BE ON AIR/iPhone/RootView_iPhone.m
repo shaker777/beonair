@@ -30,14 +30,9 @@
     [super viewDidLoad];
 
     LocalizationSetLanguage(LocalizationGetLanguage);
-    
-
-    
+ 
     self.navigationItem.title = @"BeONAIR";
     
-#ifdef TESTER
-    self.navigationItem.title = @"SpeakEasy";
-#endif
     
     UIBarButtonItem *settingsButtonItem = [[UIBarButtonItem alloc]initWithImage:[UIImage imageNamed:@"bar-button-settings.png"]
         style:UIBarButtonItemStylePlain target:self action:@selector(settings)];
@@ -54,21 +49,18 @@
     
     [self setupView];
 
-    
+    /*
     CGRect frame = [[UIScreen mainScreen] bounds];
+    
+    NSLog(@"SCREEN FRAME: %f", frame.size.height);
     if (frame.size.height == 480) {
         actionTable.tableFooterView = nil;
     }
     else {
         actionTable.tableFooterView = footerView;}
+    */
 
-
-    /*
-    if (([[UIDevice currentDevice].systemVersion floatValue] >= 9.0)) {
-        if (![[NSUserDefaults standardUserDefaults] boolForKey:@"showWifiAssistWarning"])
-        [self showWifiAssistWarning];
-    }
-     */
+    actionTable.tableFooterView = footerView;
     
 }
 
