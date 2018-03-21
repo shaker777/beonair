@@ -263,7 +263,9 @@ extension Data {
         var currentInterval = 0
         if let receivedData = KeyChain.load(key: "interval") {
             let result = receivedData.to(type: Int.self)
-            currentInterval = result
+            if (result > 0 ) {
+                currentInterval = result
+            }
         }
         let diff = maxTime - currentInterval
         
