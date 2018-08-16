@@ -227,22 +227,25 @@ extension Data {
     
     // MARK:- Check allow session
     
-    let maxTime = 60*30
+    //let maxTime = 60*30
     
     public func status () -> Bool {
+        /*
         var currentInterval = 0
+        
         if let receivedData = KeyChain.load(key: "interval") {
             let result = receivedData.to(type: Int.self)
             currentInterval = result
         }
-        
         print("currentInterval: \(currentInterval)")
         if currentInterval < maxTime {
             return true
         }
+        */
         return stateFromKeychain ()
     }
     
+    /*
     public func saveTrialInterval (seconds:Int) {
         var currentInterval = 0
         if let receivedData = KeyChain.load(key: "interval") {
@@ -273,6 +276,7 @@ extension Data {
         
         return diff
     }
+    */
     
     let productionURL = "https://buy.itunes.apple.com/verifyReceipt"
     let sandboxURL = "https://sandbox.itunes.apple.com/verifyReceipt"

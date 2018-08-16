@@ -225,6 +225,7 @@
 
 -(void) setupTrialLabel {
     trialLabel.hidden = YES;
+    /*
     BOOL subscribed = [AppStoreManager.sharedInstance stateFromKeychain];
     if (!subscribed) {
         int trialAvailable = [AppStoreManager.sharedInstance availableTrial];
@@ -238,6 +239,7 @@
             trialLabel.hidden = NO;
         }
     }
+     */
 }
 
 
