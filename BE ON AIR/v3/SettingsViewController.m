@@ -130,12 +130,6 @@
         switch (indexPath.row) {
             case 0:
                 title = SMLocalizedString(@"Store", nil);
-                /*
-                subTitle = SMLocalizedString(@"No active subscription", nil);
-                if ([AppStoreManager.sharedInstance stateFromKeychain]) {
-                    subTitle = SMLocalizedString(@"Subscription is active", nil);
-                }
-                 */
                 break;
             case 1:
                 title = SMLocalizedString(@"Language", nil);

@@ -118,7 +118,6 @@ class KeyChain {
             kSecValueData as String   : data ] as [String : Any]
         
         SecItemDelete(query as CFDictionary)
-        print("save data: \(query)")
         return SecItemAdd(query as CFDictionary, nil)
     }
     
@@ -133,10 +132,7 @@ class KeyChain {
         
         let status: OSStatus = SecItemCopyMatching(query as CFDictionary, &dataTypeRef)
         
-        print("BANANA load data: \(String(describing: dataTypeRef))")
-        
         if status == noErr {
-            print("load data: \(String(describing: dataTypeRef))")
             return dataTypeRef as! Data?
         } else {
             return nil
@@ -213,13 +209,26 @@ extension Data {
     public func stateFromKeychain () -> Bool {
         if let receivedData = KeyChain.load(key: "active") {
             let result = receivedData.to(type: Bool.self)
-            
-            print("   state From Keychain: \(stateFromKeychain)")
-            
+            print("State From Keychain: \(result)")
             return result
         }
         return false
     }
+    
+    func firstStartDateFromKeychain () -> Date? {
+        if let receivedData = KeyChain.load(key: "firstStart") {
+            let result = receivedData.to(type: Date.self)
+            return result
+        }
+        return nil
+    }
+    
+    func firstStartDateToKeychain (value:Date) {
+        let data = Data(from: value)
+        _ = KeyChain.save(key: "firstStart", data: data)
+    }
+    
+    
     
     func isKeyPresentInUserDefaults(key: String) -> Bool {
         return UserDefaults.standard.object(forKey: key) != nil
@@ -227,22 +236,28 @@ extension Data {
     
     // MARK:- Check allow session
     
-    //let maxTime = 60*30
-    
     public func status () -> Bool {
-        /*
-        var currentInterval = 0
         
-        if let receivedData = KeyChain.load(key: "interval") {
-            let result = receivedData.to(type: Int.self)
-            currentInterval = result
+        let active = stateFromKeychain ()
+        
+        if active == false {
+            // Первый старт записан, проверяем
+            if let firstStartDate = firstStartDateFromKeychain () {
+                print("firstStart From Keychain: \(firstStartDate)")
+                
+                
+                
+            }
+            // Подписка не активна, записываем текущую дату, как первый старт и разрешаем запуск
+            else {
+                let now = Date()
+                print("Set first Start: \(now)")
+                self.firstStartDateToKeychain(value: now)
+                return true
+            }
+            
         }
-        print("currentInterval: \(currentInterval)")
-        if currentInterval < maxTime {
-            return true
-        }
-        */
-        return stateFromKeychain ()
+        return active
     }
     
     /*

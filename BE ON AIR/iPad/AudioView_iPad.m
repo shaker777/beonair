@@ -444,7 +444,7 @@
 
 
 - (void) setInterval {
-    [AppStoreManager.sharedInstance saveTrialIntervalWithSeconds:seconds];
+    //[AppStoreManager.sharedInstance saveTrialIntervalWithSeconds:seconds];
 }
 
 - (BOOL) canBecomeFirstResponder {
