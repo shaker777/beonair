@@ -245,7 +245,18 @@ extension Data {
             if let firstStartDate = firstStartDateFromKeychain () {
                 print("firstStart From Keychain: \(firstStartDate)")
                 
+                let minute:TimeInterval = 60.0
+                let hour:TimeInterval = 60.0 * minute
+                let day:TimeInterval = 24 * hour
                 
+                let dayEndDate = Date(timeInterval: day, since: firstStartDate)
+                print("dayEndDate: \(dayEndDate)")
+                
+                let now = Date()
+                print("now: \(now)")
+                if now < dayEndDate {
+                    return true
+                }
                 
             }
             // Подписка не активна, записываем текущую дату, как первый старт и разрешаем запуск
