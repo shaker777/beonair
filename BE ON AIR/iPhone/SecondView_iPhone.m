@@ -81,15 +81,16 @@
     //NSLog(@"SCREEN nativeScale: %f, scale: %f", [UIScreen mainScreen].nativeScale, [UIScreen mainScreen].scale);
     
     CGFloat mult = 1;
+    //CGRect frame = [[UIScreen mainScreen] bounds];
     if ([UIScreen mainScreen].nativeScale > [UIScreen mainScreen].scale) {
         mult = 0.85;
     }
     
-    CGRect frame = [[UIScreen mainScreen] bounds];
+    /*
     if (frame.size.width == 320) {
         mult = 0.85;
     }
-    
+    */
     volumeParentView.backgroundColor = [UIColor clearColor];
     volumeParentView.frame = CGRectMake(60, 126, self.view.frame.size.width*mult-70, 30);
     

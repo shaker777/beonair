@@ -69,7 +69,7 @@
     NSString * appname = [[NSBundle mainBundle] objectForInfoDictionaryKey: @"CFBundleDisplayName"];
     NSString * version = [[NSBundle mainBundle] objectForInfoDictionaryKey: @"CFBundleShortVersionString"];
     NSString * build = [[NSBundle mainBundle] objectForInfoDictionaryKey: @"CFBundleVersion"];
-    NSString * copyright = [NSString stringWithFormat:@"2017 \u00A9 Speakermate"];
+    NSString * copyright = [NSString stringWithFormat:@"2018 \u00A9 Speakermate"];
     
     infoLabel.text = [NSString stringWithFormat:@"%@ %@.%@\n%@", appname,version,build,copyright];
     

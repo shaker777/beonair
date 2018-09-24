@@ -239,7 +239,7 @@ extension Data {
     public func status () -> Bool {
         
         let active = stateFromKeychain ()
-        
+        /*
         if active == false {
             // Первый старт записан, проверяем
             if let firstStartDate = firstStartDateFromKeychain () {
@@ -268,6 +268,7 @@ extension Data {
             }
             
         }
+        */
         return active
     }
     
