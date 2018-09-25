@@ -9,9 +9,12 @@
 #import "RootView_iPhone.h"
 #import "CustomHeader.h"
 #import <QuartzCore/QuartzCore.h>
+#import <StoreKit/StoreKit.h>
 
 #define IS_IOS7_AND_UP ([[UIDevice currentDevice].systemVersion floatValue] >= 7.0)
 #define IS_NOT_IOS7 ([[UIDevice currentDevice].systemVersion floatValue] < 7.0)
+
+#define IS_IOS10_AND_UP ([[UIDevice currentDevice].systemVersion floatValue] >= 10.3)
 
 #define BLUE_COLOR [UIColor colorWithRed:0 green:.55 blue:1 alpha:1]
 
@@ -217,8 +220,38 @@
 
 - (void)firstViewController:(FirstView_iPhone *)firstViewController didFirst:(BOOL) first
 {
-    [self dismissViewControllerAnimated:YES completion:nil];
+    [self dismissViewControllerAnimated:YES completion:
+    ^{
+        if IS_IOS10_AND_UP {
+            [self requestRating];
+        }
+    }];
     [[UIApplication sharedApplication] setIdleTimerDisabled:NO];
+}
+
+#pragma mark -
+#pragma mark RATING REQUEST
+
+- (void) requestRating {
+    NSInteger count = [[NSUserDefaults standardUserDefaults] integerForKey:@"processCompletedCount"];
+    count += 1;
+    [[NSUserDefaults standardUserDefaults] setInteger:count forKey:@"processCompletedCount"];
+    
+    NSLog(@"Process completed time(s): %li", (long)count);
+    
+    NSString * currentVersion = [[NSBundle mainBundle] objectForInfoDictionaryKey: @"CFBundleShortVersionString"];
+    
+    NSString *lastVersionPromptedForReview = [[NSUserDefaults standardUserDefaults] objectForKey:@"lastVersionPromptedForReview"];
+    
+    if (count > 2 && ![currentVersion isEqualToString:lastVersionPromptedForReview]) {
+        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 2 * NSEC_PER_SEC), dispatch_get_main_queue(), ^{
+            // Do you work over here
+            NSLog(@"Show review alert");
+            [SKStoreReviewController requestReview];
+            [[NSUserDefaults standardUserDefaults] setObject:currentVersion forKey:@"lastVersionPromptedForReview"];
+            [[NSUserDefaults standardUserDefaults] synchronize];
+        });
+    }
 }
 
 

@@ -9,6 +9,7 @@
 #import "RootView_iPad.h"
 #import "SetupView_iPad.h"
 
+
 #define IS_IOS7_AND_UP ([[UIDevice currentDevice].systemVersion floatValue] >= 7.0)
 #define IS_NOT_IOS7 ([[UIDevice currentDevice].systemVersion floatValue] < 7.0)
 
