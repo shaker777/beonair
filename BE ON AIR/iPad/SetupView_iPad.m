@@ -140,7 +140,7 @@
     listenLiveLocalRecording = NO;
 
     
-    wifiname =[connection currentWifiName];
+    wifiname = @"";//[connection currentWifiName];
 
 }
 
@@ -581,7 +581,7 @@
     if ([mode isEqualToString:@"LISTEN"] || [mode isEqualToString:@"TRANSLATE"]) {
         [connection refreshBrowser];}
     
-    wifiname =[connection currentWifiName];
+    wifiname = @"";//[connection currentWifiName];
     
     
     if ([mode isEqualToString:@"SPEAK"]) {
@@ -1413,7 +1413,7 @@
     NSString *headerString;
     if ([mode isEqualToString:@"LISTEN"]) {
         if (section == 0) {
-            if (wifiname) {
+            if (wifiname.length > 0) {
                 headerString = [NSString stringWithFormat:@"%@ (wifi: %@)",SMLocalizedString(@"Streams On Air",nil), wifiname ];}
             else {
                 headerString = SMLocalizedString(@"Streams On Air",nil);}
@@ -1428,7 +1428,7 @@
     }
     if ([mode isEqualToString:@"TRANSLATE"]) {
         if (section == 0) {
-            if (wifiname) {
+            if (wifiname.length > 0) {
                 headerString = [NSString stringWithFormat:@"%@ (wifi: %@)",SMLocalizedString(@"Streams On Air",nil), wifiname ];}
             else {
                 headerString = SMLocalizedString(@"Streams On Air",nil);}

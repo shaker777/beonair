@@ -164,7 +164,7 @@ extension Data {
 {
     // MARK: - Shared Instance
     
-    public static let sharedInstance: AppStoreManager = {
+    @objc public static let sharedInstance: AppStoreManager = {
         let instance = AppStoreManager()
         return instance
     }()
@@ -236,7 +236,7 @@ extension Data {
     
     // MARK:- Check allow session
     
-    public func status () -> Bool {
+    @objc public func status () -> Bool {
         
         let active = stateFromKeychain ()
         /*
@@ -332,7 +332,7 @@ extension Data {
         NotificationCenter.default.addObserver(self, selector: #selector(AppStoreManager.goToForeground), name: NSNotification.Name.UIApplicationDidBecomeActive, object: nil)
     }
     
-    func goToForeground () {
+    @objc func goToForeground () {
         if self.products.count == 0 {
             fetchAvailableProducts()
         }

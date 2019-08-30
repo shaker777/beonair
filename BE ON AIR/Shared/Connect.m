@@ -193,6 +193,8 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 #pragma mark - Check IP
 
 - (NSString *)currentWifiName {
+    return @"";
+    /*
     // Does not work on the simulator.
     NSString *ssid = nil;
     NSArray *ifs = (__bridge_transfer id)CNCopySupportedInterfaces();
@@ -204,6 +206,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
         }
     }
     return ssid;
+     */
 }
 
 - (NSString *) localWiFiIPAddress

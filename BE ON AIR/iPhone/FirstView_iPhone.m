@@ -200,7 +200,7 @@
      
 
     votingID = 0;
-    wifiname = [connection currentWifiName];
+    wifiname = @"";//[connection currentWifiName];
     
     
 }
@@ -210,7 +210,7 @@
     [self setupTrialLabel];
     [connection refreshBrowser];
     [connection updateInterfaceWithReachability:connection.wifiReachability];
-    wifiname =[connection currentWifiName];
+    wifiname = @"";//[connection currentWifiName];
     [listenSetupTable reloadData];
     [super viewDidAppear: animated];
     
@@ -1257,7 +1257,7 @@
     NSString *headerString;
     if ([mode isEqualToString:@"LISTEN"]) {
         if (section == 0) {
-            if (wifiname) {
+            if (wifiname.length > 0) {
                 headerString = [NSString stringWithFormat:@"%@ (wifi: %@)",SMLocalizedString(@"Streams On Air",nil), wifiname ];}
             else {
                 headerString = SMLocalizedString(@"Streams On Air",nil);}
@@ -1271,7 +1271,7 @@
     }
     if ([mode isEqualToString:@"TRANSLATE"]) {
     if (section == 0) {
-        if (wifiname) {
+        if (wifiname.length > 0) {
             headerString = [NSString stringWithFormat:@"%@ (wifi: %@)",SMLocalizedString(@"Streams On Air",nil), wifiname ];}
         else {
             headerString = SMLocalizedString(@"Streams On Air",nil);}
