@@ -174,17 +174,17 @@ extension Data {
         self.setup()
     }
     
-    let IAP_ProductsRecieved = "IAP_ProductsRecieved"
+    @objc let IAP_ProductsRecieved = "IAP_ProductsRecieved"
     
-    let IAP_PurchaseBegin = "IAP_PurchaseBegin"
-    let IAP_PurchaseCompeted = "IAP_PurchaseCompeted"
-    let IAP_PurchaseFailed = "IAP_PurchaseFailed"
+    @objc let IAP_PurchaseBegin = "IAP_PurchaseBegin"
+    @objc let IAP_PurchaseCompeted = "IAP_PurchaseCompeted"
+    @objc let IAP_PurchaseFailed = "IAP_PurchaseFailed"
     
-    let IAP_RestoreBegin = "IAP_RestoreBegin"
-    let IAP_RestoreCompeted = "IAP_RestoreCompeted"
-    let IAP_RestoreFailed = "IAP_RestoreFailed"
+    @objc let IAP_RestoreBegin = "IAP_RestoreBegin"
+    @objc let IAP_RestoreCompeted = "IAP_RestoreCompeted"
+    @objc let IAP_RestoreFailed = "IAP_RestoreFailed"
     
-    let IAP_SubscriptionStatusUpdated = "IAP_SubscriptionStatusUpdated"
+    @objc let IAP_SubscriptionStatusUpdated = "IAP_SubscriptionStatusUpdated"
     
     let inAppProductsIds:[String] = [
         "com.speakermate.beonair.conferencesystem.permanent",
@@ -195,7 +195,7 @@ extension Data {
         "com.speakermate.beonair.conferencesystem.onemonth",
         "com.speakermate.beonair.conferencesystem.oneweek"]
     
-    public var products: [SKProduct] = []
+    @objc public var products: [SKProduct] = []
     
     public var expirationDate: Date?
     public var purchasedProduct:String!
@@ -206,7 +206,7 @@ extension Data {
         _ = KeyChain.save(key: "active", data: data)
     }
     
-    public func stateFromKeychain () -> Bool {
+    @objc public func stateFromKeychain () -> Bool {
         if let receivedData = KeyChain.load(key: "active") {
             let result = receivedData.to(type: Bool.self)
             print("State From Keychain: \(result)")
@@ -446,7 +446,7 @@ extension Data {
         NotificationCenter.default.post(name: NSNotification.Name(rawValue: IAP_RestoreFailed), object:nil)
     }
     
-    func updateSubscriptionStatus() {
+    @objc func updateSubscriptionStatus() {
         self.checkSubscriptionAvailability({ [weak self] (isSubscribed) in
             self?.saveStateToKeychain (value:isSubscribed)
             NotificationCenter.default.post(name: NSNotification.Name(rawValue: (self?.IAP_SubscriptionStatusUpdated)!), object:nil)
