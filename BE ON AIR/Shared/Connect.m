@@ -92,6 +92,123 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
  NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRp77";
  
 
+
+@interface RTPPacket : NSData {
+    NSData *packet;
+    NSData *header;
+    NSData *body;
+    UInt8 version;
+    BOOL paddingFlag;
+    BOOL extensionFlag;
+    UInt8 csrcCount;
+    BOOL markerFlag;
+    UInt8 payloadType;
+    UInt16 sequenceNumber;
+    UInt32 timestamp;
+    UInt32 ssrcIdentifier;
+}
+
+    @property (nonatomic) NSData *packet;
+    @property (nonatomic) NSData *body;
+
+    @property (nonatomic) UInt8 version;
+    @property (nonatomic) BOOL paddingFlag;
+    @property (nonatomic) BOOL extensionFlag;
+    @property (nonatomic) BOOL markerFlag;
+    @property (nonatomic) UInt8 csrcCount;
+    @property (nonatomic) UInt8 payloadType;
+    @property (nonatomic) UInt16 sequenceNumber;
+    @property (nonatomic) UInt32 timestamp;
+    @property (nonatomic) UInt32 ssrcIdentifier;
+
+- (instancetype)initWithAudio:(NSData *)data sequenceNumber:(UInt16) sNum timestamp:(UInt32) tStamp;
+
+@end
+
+
+@implementation RTPPacket 
+    @synthesize packet,body,version,paddingFlag,extensionFlag,csrcCount,markerFlag,payloadType,sequenceNumber,timestamp,ssrcIdentifier;
+
+- (instancetype) initWithAudio:(NSData *)data sequenceNumber:(UInt16) sNum timestamp:(UInt32) tStamp
+{
+    self = [super init];
+    if (self) {
+        self.body = data;
+        self.sequenceNumber = sNum;
+        self.timestamp = tStamp;
+        
+        self.version = 2;
+        self.paddingFlag = NO;
+        self.extensionFlag = NO;
+        self.csrcCount = 0;
+        self.markerFlag = NO;
+        self.payloadType = 8;
+        self.ssrcIdentifier = 0;//arc4random()%1000;
+        
+        
+        NSMutableData *packetData = [NSMutableData dataWithBytes: &version length: sizeof(version)];
+        NSMutableData *paddingFlagData = [NSMutableData dataWithBytes: &paddingFlag length: sizeof(paddingFlag)];
+        NSMutableData *extensionFlagData = [NSMutableData dataWithBytes: &extensionFlag length: sizeof(extensionFlag)];
+        NSMutableData *csrcCountData = [NSMutableData dataWithBytes: &csrcCount length: sizeof(csrcCount)];
+        NSMutableData *markerFlagData = [NSMutableData dataWithBytes: &markerFlag length: sizeof(markerFlag)];
+        NSMutableData *payloadTypeData = [NSMutableData dataWithBytes: &payloadType length: sizeof(payloadType)];
+        
+        NSMutableData *sequenceNumberData = [NSMutableData dataWithBytes: &sequenceNumber length: sizeof(sequenceNumber)];
+        NSMutableData *timestampData = [NSMutableData dataWithBytes: &timestamp length: sizeof(timestamp)];
+        //NSMutableData *ssrcIdentifierData = [NSMutableData dataWithBytes: &ssrcIdentifier length: sizeof(ssrcIdentifier)];
+        
+        [packetData appendData:paddingFlagData];
+        [packetData appendData:extensionFlagData];
+        [packetData appendData:csrcCountData];
+        [packetData appendData:markerFlagData];
+        [packetData appendData:payloadTypeData];
+        [packetData appendData:sequenceNumberData];
+        [packetData appendData:timestampData];
+       // [packetData appendData:ssrcIdentifierData];
+        
+        printf("RTPPacket header length: %lu\n", (unsigned long)packetData.length);
+        
+        // audio data
+        [packetData appendData:self.body];
+        
+        self.packet = packetData;
+        
+       // [self printDebugInfo];
+    }
+    return self;
+}
+
+- (void) printDebugInfo {
+    
+    
+    printf("RTPPacket packet.length: %lu\n", (unsigned long)self.packet.length);
+    printf("RTPPacket sequenceNumber: %i, timestamp: %i\n", self.sequenceNumber, self.timestamp);
+}
+
+/*
+- (NSData *) generateHeader {
+    
+    payloadType = 8;
+    
+    return nil;
+}
+
+- (NSData *) extractAudioData:(NSData *) rtpPacket {
+    
+    //NSData *headerData = [rtpPacket subdataWithRange:NSMakeRange(0, 12)];
+    
+    NSMutableData *aData = [NSMutableData dataWithData:rtpPacket];
+    [aData replaceBytesInRange:NSMakeRange(0, 12) withBytes:NULL length:0];
+    return aData;
+}
+*/
+
+@end
+
+
+
+
+
 @implementation Connect
 @synthesize _mode, selectedStream, connectionDelegate, serverList, connectedSockets, connectStatus, receivedMessage, streamName, sessionSetupData, sendedPackets, recievedPackets, restoreConnection, reconnectTimer, personalHotspotMode, receivedVotingData, onAir, localIP;
 
@@ -434,45 +551,43 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     NSData *packetToSend = [self packetWithAudioData:audioData];
     
     //printf("packetToSend size: %lu\n", (unsigned long)packetToSend.length);
-    /*
-    NSNumber *mult = @1;
-    if ([[NSUserDefaults standardUserDefaults] objectForKey:@"mult"]) {
-        mult = [[NSUserDefaults standardUserDefaults] objectForKey:@"mult"];
-    }
-    
-    for (int i=0; i<mult.integerValue; i++) {
-        [udpSocket_server_audio sendData:packetToSend toHost:kBroadcastHost port:[udpSocket_server_audio localPort] withTimeout:-1 tag:1];
-    }
-    */
-    
+  
     [udpSocket_server_audio sendData:packetToSend toHost:kBroadcastHost port:[udpSocket_server_audio localPort] withTimeout:-1 tag:1];
-    
-    
-    //[udpSocket_server_audio sendData:packetToSend withTimeout:-1 tag:1];
 }
 
 
 -(NSData *) packetWithAudioData:(NSData *) audio {
-
-    // packet count
+    
+    // Sequence number
     self.sendedPackets = self.sendedPackets+1;
-    int counter = self.sendedPackets;
-    NSMutableData *packetsData = [NSMutableData dataWithBytes: &counter length: sizeof(counter)];
+    UInt16 counter = self.sendedPackets;
+    //NSMutableData *packetsData = [NSMutableData dataWithBytes: &counter length: sizeof(counter)];
     //printf("packetsData = %i size: %lu\n", counter, (unsigned long)packetsData.length);
     
-    // timestamp
-    struct timeval time;
-    gettimeofday(&time, NULL);
-    double myTimeStamp = (time.tv_sec * 1000) + (time.tv_usec / 1000);
-    //printf("perciseTimeStamp: %f\n", myTimeStamp);
+    // Timestamp
+    //struct timeval time;
+    //gettimeofday(&time, NULL);
+   // double myTimeStamp = (time.tv_sec * 1000) + (time.tv_usec / 1000);
     
-    NSMutableData *timestampData = [NSMutableData dataWithBytes: &myTimeStamp length: sizeof(myTimeStamp)];
+    NSDate*           measureTime = [NSDate date];
+    uint32_t timestamp = [measureTime timeIntervalSince1970];
+    
+    //printf("perciseTimeStamp: %i\n", timestamp);
+    
+    //int myInt = (int)myTimeStamp;
+    
+   // NSMutableData *timestampData = [NSMutableData dataWithBytes: &myTimeStamp length: sizeof(myTimeStamp)];
     //printf("packetsData = %i timestampData = %f\n", counter,perciseTimeStamp);
 
-    [packetsData appendData:timestampData];
-    [packetsData appendData:audio];
+    //[packetsData appendData:timestampData];
+    
+    //printf("=== packetsData size: %lu\n", (unsigned long)packetsData.length);
+    
+    //[packetsData appendData:audio];
+    
+    RTPPacket *rtp_packet = [[RTPPacket alloc] initWithAudio:audio sequenceNumber:counter timestamp:timestamp];
 
-    return packetsData;
+    return rtp_packet.packet;
 }
 
 #pragma mark Net Service delegate for server
@@ -996,16 +1111,16 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     //NSLog(@"recieveUdpAudioData: %li", audioData.length);
     
     // process header
-    NSData *headerData = [audioData subdataWithRange:NSMakeRange(0, 12)];
-    BOOL res = [self processPacketHeader:headerData];
-    if (res) {
+   // NSData *headerData = [audioData subdataWithRange:NSMakeRange(0, 12)];
+   // BOOL res = [self processPacketHeader:headerData];
+   // if (res) {
         //Removing from the beginning
         NSMutableData *aData = [NSMutableData dataWithData:audioData];
         [aData replaceBytesInRange:NSMakeRange(0, 12) withBytes:NULL length:0];
         
-        //NSLog(@"DATA RECIEVED: %lu\n", (unsigned long)aData.length);
+        NSLog(@"DATA RECIEVED: %lu\n", (unsigned long)aData.length);
         [connectionDelegate recieveUdpAudioData:aData];
-    }
+    //}
 }
 
 -(BOOL) processPacketHeader:(NSData *) headerData {
@@ -1312,3 +1427,5 @@ withFilterContext:(id)filterContext
 }
 
 @end
+
+

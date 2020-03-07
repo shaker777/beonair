@@ -872,14 +872,14 @@
         return;
     }
     
-    
+    /*
     BOOL active = [AppStoreManager.sharedInstance status];
     NSLog(@"ALLOW ACTIVE SESSION: %i", active);
     if (!active) {
         [self openSubscriptionsView];
         return;
     }
-   
+   */
     
     // ============ FOR SPEAK MODE ======================
     

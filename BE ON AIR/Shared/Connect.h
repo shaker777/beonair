@@ -53,7 +53,7 @@
     
     NSDictionary *receivedVotingData;
 
-    int sendedPackets;
+    UInt16 sendedPackets;
     int recievedPackets;
     
     NSTimer *reconnectTimer;
@@ -77,7 +77,7 @@
 @property(nonatomic,readonly) NSMutableDictionary *receivedMessage;
 @property(nonatomic,strong) NSMutableDictionary *sessionSetupData;
 @property(nonatomic,readonly) NSDictionary *receivedVotingData;
-@property (nonatomic) int sendedPackets;
+@property (nonatomic) UInt16 sendedPackets;
 @property (nonatomic) int recievedPackets;
 @property (nonatomic) BOOL restoreConnection;
 @property (nonatomic) NSTimer *reconnectTimer;
@@ -138,6 +138,8 @@
 -(void) updateWiFiStatus:(BOOL) connected withName:(NSString*) name;
 
 @end
+
+
 
 
 

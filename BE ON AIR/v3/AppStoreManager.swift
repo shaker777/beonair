@@ -339,7 +339,7 @@ extension Data {
     }
     
     // MARK: - FETCH AVAILABLE IAP PRODUCTS
-    func fetchAvailableProducts()  {
+    @objc func fetchAvailableProducts()  {
         let productIdentifiers = NSSet.init(array: inAppProductsIds)
         //print("fetchAvailableProducts: \(productIdentifiers)")
         
