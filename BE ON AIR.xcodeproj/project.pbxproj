@@ -8,6 +8,36 @@
 
 /* Begin PBXBuildFile section */
 		5A52D8EF1F78ECA000329607 /* SubscriptionsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 5A52D8EE1F78ECA000329607 /* SubscriptionsViewController.m */; };
+		5A6AA1C6241781EF001AA335 /* BinaryError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A6AA1C1241781EF001AA335 /* BinaryError.swift */; };
+		5A6AA1C7241781EF001AA335 /* BinaryError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A6AA1C1241781EF001AA335 /* BinaryError.swift */; };
+		5A6AA1C8241781EF001AA335 /* BinaryError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A6AA1C1241781EF001AA335 /* BinaryError.swift */; };
+		5A6AA1C9241781EF001AA335 /* BinaryError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A6AA1C1241781EF001AA335 /* BinaryError.swift */; };
+		5A6AA1CA241781EF001AA335 /* BinaryError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A6AA1C1241781EF001AA335 /* BinaryError.swift */; };
+		5A6AA1CB241781EF001AA335 /* BinaryError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A6AA1C1241781EF001AA335 /* BinaryError.swift */; };
+		5A6AA1CC241781EF001AA335 /* FixedWidthIntegerExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A6AA1C2241781EF001AA335 /* FixedWidthIntegerExtensions.swift */; };
+		5A6AA1CD241781EF001AA335 /* FixedWidthIntegerExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A6AA1C2241781EF001AA335 /* FixedWidthIntegerExtensions.swift */; };
+		5A6AA1CE241781EF001AA335 /* FixedWidthIntegerExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A6AA1C2241781EF001AA335 /* FixedWidthIntegerExtensions.swift */; };
+		5A6AA1CF241781EF001AA335 /* FixedWidthIntegerExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A6AA1C2241781EF001AA335 /* FixedWidthIntegerExtensions.swift */; };
+		5A6AA1D0241781EF001AA335 /* FixedWidthIntegerExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A6AA1C2241781EF001AA335 /* FixedWidthIntegerExtensions.swift */; };
+		5A6AA1D1241781EF001AA335 /* FixedWidthIntegerExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A6AA1C2241781EF001AA335 /* FixedWidthIntegerExtensions.swift */; };
+		5A6AA1D2241781EF001AA335 /* StringExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A6AA1C3241781EF001AA335 /* StringExtensions.swift */; };
+		5A6AA1D3241781EF001AA335 /* StringExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A6AA1C3241781EF001AA335 /* StringExtensions.swift */; };
+		5A6AA1D4241781EF001AA335 /* StringExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A6AA1C3241781EF001AA335 /* StringExtensions.swift */; };
+		5A6AA1D5241781EF001AA335 /* StringExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A6AA1C3241781EF001AA335 /* StringExtensions.swift */; };
+		5A6AA1D6241781EF001AA335 /* StringExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A6AA1C3241781EF001AA335 /* StringExtensions.swift */; };
+		5A6AA1D7241781EF001AA335 /* StringExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A6AA1C3241781EF001AA335 /* StringExtensions.swift */; };
+		5A6AA1D8241781EF001AA335 /* UIntExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A6AA1C4241781EF001AA335 /* UIntExtensions.swift */; };
+		5A6AA1D9241781EF001AA335 /* UIntExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A6AA1C4241781EF001AA335 /* UIntExtensions.swift */; };
+		5A6AA1DA241781EF001AA335 /* UIntExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A6AA1C4241781EF001AA335 /* UIntExtensions.swift */; };
+		5A6AA1DB241781EF001AA335 /* UIntExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A6AA1C4241781EF001AA335 /* UIntExtensions.swift */; };
+		5A6AA1DC241781EF001AA335 /* UIntExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A6AA1C4241781EF001AA335 /* UIntExtensions.swift */; };
+		5A6AA1DD241781EF001AA335 /* UIntExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A6AA1C4241781EF001AA335 /* UIntExtensions.swift */; };
+		5A6AA1DE241781EF001AA335 /* Binary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A6AA1C5241781EF001AA335 /* Binary.swift */; };
+		5A6AA1DF241781EF001AA335 /* Binary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A6AA1C5241781EF001AA335 /* Binary.swift */; };
+		5A6AA1E0241781EF001AA335 /* Binary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A6AA1C5241781EF001AA335 /* Binary.swift */; };
+		5A6AA1E1241781EF001AA335 /* Binary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A6AA1C5241781EF001AA335 /* Binary.swift */; };
+		5A6AA1E2241781EF001AA335 /* Binary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A6AA1C5241781EF001AA335 /* Binary.swift */; };
+		5A6AA1E3241781EF001AA335 /* Binary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A6AA1C5241781EF001AA335 /* Binary.swift */; };
 		5A76BEEC1F0CC2E60066F011 /* Launch Screen.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9528C1C71B5B74AA0072C898 /* Launch Screen.xib */; };
 		5A76BEED1F0CC2E60066F011 /* Launch Screen.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9528C1C71B5B74AA0072C898 /* Launch Screen.xib */; };
 		5A76BEEE1F0CC2E70066F011 /* Launch Screen.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9528C1C71B5B74AA0072C898 /* Launch Screen.xib */; };
@@ -1695,6 +1725,11 @@
 		5A4823EB1CF8229000B4C81B /* ReadMe.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = ReadMe.txt; sourceTree = SOURCE_ROOT; };
 		5A52D8ED1F78ECA000329607 /* SubscriptionsViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = SubscriptionsViewController.h; path = "BE ON AIR/v3/SubscriptionsViewController.h"; sourceTree = SOURCE_ROOT; };
 		5A52D8EE1F78ECA000329607 /* SubscriptionsViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = SubscriptionsViewController.m; path = "BE ON AIR/v3/SubscriptionsViewController.m"; sourceTree = SOURCE_ROOT; };
+		5A6AA1C1241781EF001AA335 /* BinaryError.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = BinaryError.swift; sourceTree = "<group>"; };
+		5A6AA1C2241781EF001AA335 /* FixedWidthIntegerExtensions.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FixedWidthIntegerExtensions.swift; sourceTree = "<group>"; };
+		5A6AA1C3241781EF001AA335 /* StringExtensions.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StringExtensions.swift; sourceTree = "<group>"; };
+		5A6AA1C4241781EF001AA335 /* UIntExtensions.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = UIntExtensions.swift; sourceTree = "<group>"; };
+		5A6AA1C5241781EF001AA335 /* Binary.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Binary.swift; sourceTree = "<group>"; };
 		5A84957E1DA3D71200EC0ECB /* BE ON AIR LISTENER-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "BE ON AIR LISTENER-Info.plist"; sourceTree = SOURCE_ROOT; };
 		5A84957F1DA3D71200EC0ECB /* BE ON AIR CORPORATE-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "BE ON AIR CORPORATE-Info.plist"; sourceTree = SOURCE_ROOT; };
 		5ABBA99D1FE8FED1000AFB20 /* ic-speak.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "ic-speak.png"; sourceTree = "<group>"; };
@@ -2240,6 +2275,19 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		5A6AA1C0241781EF001AA335 /* BinaryKit */ = {
+			isa = PBXGroup;
+			children = (
+				5A6AA1C1241781EF001AA335 /* BinaryError.swift */,
+				5A6AA1C2241781EF001AA335 /* FixedWidthIntegerExtensions.swift */,
+				5A6AA1C3241781EF001AA335 /* StringExtensions.swift */,
+				5A6AA1C4241781EF001AA335 /* UIntExtensions.swift */,
+				5A6AA1C5241781EF001AA335 /* Binary.swift */,
+			);
+			name = BinaryKit;
+			path = "BE ON AIR/BinaryKit";
+			sourceTree = SOURCE_ROOT;
+		};
 		9528C1C61B5B74AA0072C898 /* Beonair */ = {
 			isa = PBXGroup;
 			children = (
@@ -2303,6 +2351,7 @@
 		9567886B1580D7E1003BF279 /* BE ON AIR */ = {
 			isa = PBXGroup;
 			children = (
+				5A6AA1C0241781EF001AA335 /* BinaryKit */,
 				95E30ABF1F3085C7003A54D6 /* V3 */,
 				5A4823EB1CF8229000B4C81B /* ReadMe.txt */,
 				9528C1C61B5B74AA0072C898 /* Beonair */,
@@ -4235,16 +4284,19 @@
 				950F35DF180FF69E00F7BEE2 /* CellLanguage.m in Sources */,
 				950F35E0180FF69E00F7BEE2 /* CellMessage.m in Sources */,
 				950F35E1180FF69E00F7BEE2 /* CellRecords.m in Sources */,
+				5A6AA1D9241781EF001AA335 /* UIntExtensions.swift in Sources */,
 				950F35E2180FF69E00F7BEE2 /* CellRoot.m in Sources */,
 				950F35E3180FF69E00F7BEE2 /* CellSettings.m in Sources */,
 				950F35E4180FF69E00F7BEE2 /* CellSetup.m in Sources */,
 				950F35E5180FF69E00F7BEE2 /* CellStore.m in Sources */,
 				950F35E6180FF69E00F7BEE2 /* CellVote.m in Sources */,
 				950F35E7180FF69E00F7BEE2 /* CellVoteDetails.m in Sources */,
+				5A6AA1D3241781EF001AA335 /* StringExtensions.swift in Sources */,
 				950F35E8180FF69E00F7BEE2 /* CellVoteResult.m in Sources */,
 				950F35E9180FF69E00F7BEE2 /* CircularBuffer.m in Sources */,
 				950F35EA180FF69E00F7BEE2 /* GCDAsyncSocket.m in Sources */,
 				950F35EB180FF69E00F7BEE2 /* NSData+MKBase64.m in Sources */,
+				5A6AA1CD241781EF001AA335 /* FixedWidthIntegerExtensions.swift in Sources */,
 				950F35EC180FF69E00F7BEE2 /* GCDAsyncUdpSocket.m in Sources */,
 				950F35ED180FF69E00F7BEE2 /* Connect.m in Sources */,
 				950F35EE180FF69E00F7BEE2 /* CustomAlertView.m in Sources */,
@@ -4252,8 +4304,10 @@
 				959CE8B11CB6AC9800380D6D /* AdvancedSettingsViewController.m in Sources */,
 				950F35F0180FF69E00F7BEE2 /* CustomHeaderMessages.m in Sources */,
 				950F35F3180FF69E00F7BEE2 /* LocalizationSystem.m in Sources */,
+				5A6AA1DF241781EF001AA335 /* Binary.swift in Sources */,
 				950F35F4180FF69E00F7BEE2 /* MBProgressHUD.m in Sources */,
 				950F35F5180FF69E00F7BEE2 /* NSObject+UINavigationController_KeyboardDismiss.m in Sources */,
+				5A6AA1C7241781EF001AA335 /* BinaryError.swift in Sources */,
 				950F35F6180FF69E00F7BEE2 /* NSString+Crypt.m in Sources */,
 				950F35F7180FF69E00F7BEE2 /* Reachability.m in Sources */,
 				950F35F8180FF69E00F7BEE2 /* Sharing.m in Sources */,
@@ -4297,16 +4351,19 @@
 				9531FA1D17DEF3CD00941A5B /* CellLanguage.m in Sources */,
 				9531FA1E17DEF3CD00941A5B /* CellMessage.m in Sources */,
 				9531FA1F17DEF3CD00941A5B /* CellRecords.m in Sources */,
+				5A6AA1DC241781EF001AA335 /* UIntExtensions.swift in Sources */,
 				9531FA2017DEF3CD00941A5B /* CellRoot.m in Sources */,
 				9531FA2117DEF3CD00941A5B /* CellSettings.m in Sources */,
 				9531FA2217DEF3CD00941A5B /* CellSetup.m in Sources */,
 				9531FA2317DEF3CD00941A5B /* CellStore.m in Sources */,
 				9531FA2417DEF3CD00941A5B /* CellVote.m in Sources */,
 				9531FA2517DEF3CD00941A5B /* CellVoteDetails.m in Sources */,
+				5A6AA1D6241781EF001AA335 /* StringExtensions.swift in Sources */,
 				9531FA2617DEF3CD00941A5B /* CellVoteResult.m in Sources */,
 				9531FA2717DEF3CD00941A5B /* CircularBuffer.m in Sources */,
 				9531FA2817DEF3CD00941A5B /* GCDAsyncSocket.m in Sources */,
 				952B51431810734E009E56D4 /* NSData+MKBase64.m in Sources */,
+				5A6AA1D0241781EF001AA335 /* FixedWidthIntegerExtensions.swift in Sources */,
 				9531FA2917DEF3CD00941A5B /* GCDAsyncUdpSocket.m in Sources */,
 				9531FA2A17DEF3CD00941A5B /* Connect.m in Sources */,
 				9531FA2B17DEF3CD00941A5B /* CustomAlertView.m in Sources */,
@@ -4314,8 +4371,10 @@
 				9531FA2D17DEF3CD00941A5B /* CustomHeaderMessages.m in Sources */,
 				9531FA3017DEF3CD00941A5B /* LocalizationSystem.m in Sources */,
 				959CE8B01CB6AC9800380D6D /* AdvancedSettingsViewController.m in Sources */,
+				5A6AA1E2241781EF001AA335 /* Binary.swift in Sources */,
 				9531FA3117DEF3CD00941A5B /* MBProgressHUD.m in Sources */,
 				9531FA3217DEF3CD00941A5B /* NSObject+UINavigationController_KeyboardDismiss.m in Sources */,
+				5A6AA1CA241781EF001AA335 /* BinaryError.swift in Sources */,
 				9531FA3317DEF3CD00941A5B /* NSString+Crypt.m in Sources */,
 				9531FA3417DEF3CD00941A5B /* Reachability.m in Sources */,
 				9531FA3517DEF3CD00941A5B /* Sharing.m in Sources */,
@@ -4359,16 +4418,19 @@
 				958A573E17C1EA0900B71456 /* CellLanguage.m in Sources */,
 				958A574017C1EA0900B71456 /* CellMessage.m in Sources */,
 				958A574217C1EA0900B71456 /* CellRecords.m in Sources */,
+				5A6AA1D8241781EF001AA335 /* UIntExtensions.swift in Sources */,
 				958A574417C1EA0900B71456 /* CellRoot.m in Sources */,
 				958A574617C1EA0900B71456 /* CellSettings.m in Sources */,
 				958A574817C1EA0900B71456 /* CellSetup.m in Sources */,
 				958A574A17C1EA0900B71456 /* CellStore.m in Sources */,
 				958A574C17C1EA0900B71456 /* CellVote.m in Sources */,
 				958A574E17C1EA0900B71456 /* CellVoteDetails.m in Sources */,
+				5A6AA1D2241781EF001AA335 /* StringExtensions.swift in Sources */,
 				958A575017C1EA0900B71456 /* CellVoteResult.m in Sources */,
 				958A575217C1EA0900B71456 /* CircularBuffer.m in Sources */,
 				958A575317C1EA0900B71456 /* GCDAsyncSocket.m in Sources */,
 				95FCA7C518082964009617DA /* NSData+MKBase64.m in Sources */,
+				5A6AA1CC241781EF001AA335 /* FixedWidthIntegerExtensions.swift in Sources */,
 				958A575417C1EA0900B71456 /* GCDAsyncUdpSocket.m in Sources */,
 				958A575517C1EA0900B71456 /* Connect.m in Sources */,
 				958A575617C1EA0900B71456 /* CustomAlertView.m in Sources */,
@@ -4376,8 +4438,10 @@
 				958A575817C1EA0900B71456 /* CustomHeaderMessages.m in Sources */,
 				958A575C17C1EA0900B71456 /* LocalizationSystem.m in Sources */,
 				959CE8AF1CB6AC9800380D6D /* AdvancedSettingsViewController.m in Sources */,
+				5A6AA1DE241781EF001AA335 /* Binary.swift in Sources */,
 				958A575D17C1EA0900B71456 /* MBProgressHUD.m in Sources */,
 				958A575F17C1EA0900B71456 /* NSObject+UINavigationController_KeyboardDismiss.m in Sources */,
+				5A6AA1C6241781EF001AA335 /* BinaryError.swift in Sources */,
 				958A576017C1EA0900B71456 /* NSString+Crypt.m in Sources */,
 				958A576117C1EA0900B71456 /* Reachability.m in Sources */,
 				958A576217C1EA0900B71456 /* Sharing.m in Sources */,
@@ -4414,6 +4478,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				95A5A1111F0C30F40013DF3F /* main.m in Sources */,
+				5A6AA1E3241781EF001AA335 /* Binary.swift in Sources */,
 				95A5A1121F0C30F40013DF3F /* AudioController.m in Sources */,
 				95A5A1131F0C30F40013DF3F /* FilesView_iPhone.m in Sources */,
 				95A5A1141F0C30F40013DF3F /* AudioPlayer.mm in Sources */,
@@ -4434,6 +4499,8 @@
 				95A5A1211F0C30F40013DF3F /* CircularBuffer.m in Sources */,
 				95A5A1221F0C30F40013DF3F /* GCDAsyncSocket.m in Sources */,
 				95A5A1231F0C30F40013DF3F /* NSData+MKBase64.m in Sources */,
+				5A6AA1CB241781EF001AA335 /* BinaryError.swift in Sources */,
+				5A6AA1D7241781EF001AA335 /* StringExtensions.swift in Sources */,
 				95A5A1241F0C30F40013DF3F /* GCDAsyncUdpSocket.m in Sources */,
 				95A5A1251F0C30F40013DF3F /* Connect.m in Sources */,
 				95A5A1261F0C30F40013DF3F /* CustomAlertView.m in Sources */,
@@ -4444,6 +4511,7 @@
 				953AE22F1FB8232900C20039 /* TextCell.m in Sources */,
 				95A5A12C1F0C30F40013DF3F /* MBProgressHUD.m in Sources */,
 				95A5A12D1F0C30F40013DF3F /* NSObject+UINavigationController_KeyboardDismiss.m in Sources */,
+				5A6AA1DD241781EF001AA335 /* UIntExtensions.swift in Sources */,
 				95A5A12E1F0C30F40013DF3F /* NSString+Crypt.m in Sources */,
 				95A5A12F1F0C30F40013DF3F /* Reachability.m in Sources */,
 				95510CCF1F422E4D0042C460 /* SettingsViewController.m in Sources */,
@@ -4466,6 +4534,7 @@
 				95A5A1411F0C30F40013DF3F /* MessageView_iPhone.m in Sources */,
 				95A5A1421F0C30F40013DF3F /* RootView_iPhone.m in Sources */,
 				95A5A1431F0C30F40013DF3F /* SavedDataView_iPhone.m in Sources */,
+				5A6AA1D1241781EF001AA335 /* FixedWidthIntegerExtensions.swift in Sources */,
 				95A5A1441F0C30F40013DF3F /* SecondView_iPhone.m in Sources */,
 				95A5A1461F0C30F40013DF3F /* SpeakermateAppDelegate_iPhone.m in Sources */,
 				95A5A1471F0C30F40013DF3F /* VoteDetailsView_iPhone.m in Sources */,
@@ -4486,16 +4555,19 @@
 				95F9DD751B5CF00F00DA6E35 /* CellLanguage.m in Sources */,
 				95F9DD761B5CF00F00DA6E35 /* CellMessage.m in Sources */,
 				95F9DD771B5CF00F00DA6E35 /* CellRecords.m in Sources */,
+				5A6AA1DA241781EF001AA335 /* UIntExtensions.swift in Sources */,
 				95F9DD781B5CF00F00DA6E35 /* CellRoot.m in Sources */,
 				95F9DD791B5CF00F00DA6E35 /* CellSettings.m in Sources */,
 				95F9DD7A1B5CF00F00DA6E35 /* CellSetup.m in Sources */,
 				95F9DD7B1B5CF00F00DA6E35 /* CellStore.m in Sources */,
 				95F9DD7C1B5CF00F00DA6E35 /* CellVote.m in Sources */,
 				95F9DD7D1B5CF00F00DA6E35 /* CellVoteDetails.m in Sources */,
+				5A6AA1D4241781EF001AA335 /* StringExtensions.swift in Sources */,
 				95F9DD7E1B5CF00F00DA6E35 /* CellVoteResult.m in Sources */,
 				95F9DD7F1B5CF00F00DA6E35 /* CircularBuffer.m in Sources */,
 				95F9DD801B5CF00F00DA6E35 /* GCDAsyncSocket.m in Sources */,
 				95F9DD811B5CF00F00DA6E35 /* NSData+MKBase64.m in Sources */,
+				5A6AA1CE241781EF001AA335 /* FixedWidthIntegerExtensions.swift in Sources */,
 				95F9DD821B5CF00F00DA6E35 /* GCDAsyncUdpSocket.m in Sources */,
 				95F9DD831B5CF00F00DA6E35 /* Connect.m in Sources */,
 				95F9DD841B5CF00F00DA6E35 /* CustomAlertView.m in Sources */,
@@ -4503,8 +4575,10 @@
 				959CE8B21CB6AC9800380D6D /* AdvancedSettingsViewController.m in Sources */,
 				95F9DD861B5CF00F00DA6E35 /* CustomHeaderMessages.m in Sources */,
 				95F9DD881B5CF00F00DA6E35 /* LocalizationSystem.m in Sources */,
+				5A6AA1E0241781EF001AA335 /* Binary.swift in Sources */,
 				95F9DD891B5CF00F00DA6E35 /* MBProgressHUD.m in Sources */,
 				95F9DD8A1B5CF00F00DA6E35 /* NSObject+UINavigationController_KeyboardDismiss.m in Sources */,
+				5A6AA1C8241781EF001AA335 /* BinaryError.swift in Sources */,
 				95F9DD8B1B5CF00F00DA6E35 /* NSString+Crypt.m in Sources */,
 				95F9DD8C1B5CF00F00DA6E35 /* Reachability.m in Sources */,
 				95F9DD8D1B5CF00F00DA6E35 /* Sharing.m in Sources */,
@@ -4548,16 +4622,19 @@
 				95F9DE941B5D0A4800DA6E35 /* CellLanguage.m in Sources */,
 				95F9DE951B5D0A4800DA6E35 /* CellMessage.m in Sources */,
 				95F9DE961B5D0A4800DA6E35 /* CellRecords.m in Sources */,
+				5A6AA1DB241781EF001AA335 /* UIntExtensions.swift in Sources */,
 				95F9DE971B5D0A4800DA6E35 /* CellRoot.m in Sources */,
 				95F9DE981B5D0A4800DA6E35 /* CellSettings.m in Sources */,
 				95F9DE991B5D0A4800DA6E35 /* CellSetup.m in Sources */,
 				95F9DE9A1B5D0A4800DA6E35 /* CellStore.m in Sources */,
 				95F9DE9B1B5D0A4800DA6E35 /* CellVote.m in Sources */,
 				95F9DE9C1B5D0A4800DA6E35 /* CellVoteDetails.m in Sources */,
+				5A6AA1D5241781EF001AA335 /* StringExtensions.swift in Sources */,
 				95F9DE9D1B5D0A4800DA6E35 /* CellVoteResult.m in Sources */,
 				95F9DE9E1B5D0A4800DA6E35 /* CircularBuffer.m in Sources */,
 				95F9DE9F1B5D0A4800DA6E35 /* GCDAsyncSocket.m in Sources */,
 				95F9DEA01B5D0A4800DA6E35 /* NSData+MKBase64.m in Sources */,
+				5A6AA1CF241781EF001AA335 /* FixedWidthIntegerExtensions.swift in Sources */,
 				95F9DEA11B5D0A4800DA6E35 /* GCDAsyncUdpSocket.m in Sources */,
 				95F9DEA21B5D0A4800DA6E35 /* Connect.m in Sources */,
 				95F9DEA31B5D0A4800DA6E35 /* CustomAlertView.m in Sources */,
@@ -4565,8 +4642,10 @@
 				959CE8B31CB6AC9800380D6D /* AdvancedSettingsViewController.m in Sources */,
 				95F9DEA51B5D0A4800DA6E35 /* CustomHeaderMessages.m in Sources */,
 				95F9DEA71B5D0A4800DA6E35 /* LocalizationSystem.m in Sources */,
+				5A6AA1E1241781EF001AA335 /* Binary.swift in Sources */,
 				95F9DEA81B5D0A4800DA6E35 /* MBProgressHUD.m in Sources */,
 				95F9DEA91B5D0A4800DA6E35 /* NSObject+UINavigationController_KeyboardDismiss.m in Sources */,
+				5A6AA1C9241781EF001AA335 /* BinaryError.swift in Sources */,
 				95F9DEAA1B5D0A4800DA6E35 /* NSString+Crypt.m in Sources */,
 				95F9DEAB1B5D0A4800DA6E35 /* Reachability.m in Sources */,
 				95F9DEAC1B5D0A4800DA6E35 /* Sharing.m in Sources */,
