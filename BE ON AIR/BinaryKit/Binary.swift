@@ -1,24 +1,44 @@
 import Foundation
 
 @objc class BinaryConverter: NSObject {
-    var binary:Binary!
-    
-    
+    //public var binary:Binary!
+    var bytesStore: Data!
+    var writer:MsbBitWriter!
     override init() {
         super.init()
-        binary = Binary()
-    }
-
-    @objc public func testFunc() {
-        print("banana")
+        self.bytesStore = Data()
+        self.writer = MsbBitWriter.init()
+       // debugInfo ()
     }
     
-    @objc public func writeInt(value: UInt8) {
-        print("bytesStore size before: \(binary.bytesStore.count)")
+    @objc public func writeInt(value: UInt, start:Int, lenght:Int) {
+
+        let bites = value.bites
+        print("Value: \(value), bytes: \(bites), start: \(start), lenght: \(lenght)")
+        writer.write(number: Int(value), bitsCount: start)
+       // for (_,bite) in value.bites.enumerated() {
+       //     writer.append(byte: bite)}
+
+
+        print("WRITER DATA: \(writer.data.count)")
+        /*
+        let data = withUnsafeBytes(of: value) { Data($0) }
+
+        print(data as NSData)
+        */
         
-        binary.writeBit(bit: value)
-        
-        print("bytesStore size: \(binary.bytesStore.count)")
+
+       // bytesStore.append(data)//replaceSubrange(Range<Int8>(0...2), with: value.bites)
+       // debugInfo ()
+    }
+    
+    @objc func getData () -> Data {
+        debugInfo ()
+        return bytesStore
+    }
+    
+    func debugInfo () {
+        print("bytesStore: \(bytesStore)")
     }
     
 }
@@ -347,4 +367,21 @@ public struct Binary {
     public mutating func writeInt<T: FixedWidthInteger>(_ int: T) {
         bytesStore.append(contentsOf: int.bytes)
     }
+    
+    public mutating func writeInteger<T: FixedWidthInteger>(value int: T, count:Int) {
+        
+        print("BANANA: \(int), writeBitCursor: \(writeBitCursor) ")
+        /*
+        let bytes = [UInt8](int.bytes)
+        print("BIKA: \(bytes.count)")
+        for ind in 0...count{
+            let bite = bytes[ind]
+            bytesStore.append(bite)
+        }
+        */
+        // if writeBitCursor > 0 {
+            writeBitCursor = writeBitCursor + count
+       // }
+    }
+    
 }

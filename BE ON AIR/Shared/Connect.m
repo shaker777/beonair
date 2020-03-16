@@ -106,14 +106,14 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     @property (nonatomic) uint8_t version;
     @property (nonatomic) uint8_t paddingFlag;
     @property (nonatomic) uint8_t extensionFlag;
-    @property (nonatomic) uint8_t markerFlag;
     @property (nonatomic) uint8_t csrcCount;
+    @property (nonatomic) uint8_t markerFlag;
     @property (nonatomic) uint8_t payloadType;
     @property (nonatomic) uint16_t sequenceNumber;
     @property (nonatomic) uint32_t timestamp;
     @property (nonatomic) uint32_t ssrcIdentifier;
 
-- (instancetype)initWithAudio:(NSData *)data sequenceNumber:(UInt16) sNum timestamp:(UInt32) tStamp;
+- (instancetype)initWithAudio:(NSData *)data sequenceNumber:(UInt16) sNum timestamp:(UInt32) tStamp ssrc:(UInt32) ssrcId;
 
 @end
 
@@ -121,96 +121,59 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 @implementation RTPPacket 
     @synthesize packet,body,version,paddingFlag,extensionFlag,csrcCount,markerFlag,payloadType,sequenceNumber,timestamp,ssrcIdentifier;
 
-- (instancetype) initWithAudio:(NSData *)data sequenceNumber:(UInt16) sNum timestamp:(UInt32) tStamp
+- (instancetype) initWithAudio:(NSData *)data sequenceNumber:(UInt16) sNum timestamp:(UInt32) tStamp ssrc:(UInt32) ssrcId
 {
     self = [super init];
     if (self) {
         self.body = data;
-        self.sequenceNumber = sNum;
-        self.timestamp = tStamp;
         
+        //1
         self.version = 2;
         self.paddingFlag = 0;
         self.extensionFlag = 0;
         self.csrcCount = 0;
+        //1
         self.markerFlag = 0;
         self.payloadType = 8;
-        self.ssrcIdentifier = 0;//arc4random()%1000;
         
+        //2
+        self.sequenceNumber = sNum;
         
-        UInt8 val = 2;
-        BinaryConverter *bi = [[BinaryConverter alloc] init];
-        [bi writeInt:val];
+        //4
+        self.timestamp = tStamp;
         
-        char* charArr = malloc(12);
-        NSMutableData *packetData = [NSMutableData dataWithBytes:charArr length:sizeof(charArr)];
+        //4
+        self.ssrcIdentifier = ssrcId;
         
+        NSMutableData *packetData = [NSMutableData data];
+        char firstByte [8];
+      
+        firstByte[0] = version << 6 | paddingFlag << 5 | extensionFlag << 4 | csrcCount;
+        [packetData appendBytes:firstByte length:1];
         
-        /*
-        //char* charArr = malloc(12);
+        char secondByte [8];
+        secondByte[0] = markerFlag << 7 | (payloadType & 0x000000FF);
+        [packetData appendBytes:secondByte length:1];
         
-        int val = 2;
-        char* bytes = (char*) &val;
-        int len = sizeof(int);
+        uint16_t sequence_Number = CFSwapInt16HostToBig(sequenceNumber);
+        [packetData appendBytes:&sequence_Number length:2];
         
-        NSData *dt = [NSData dataWithBytes:bytes length:sizeof(int)];
-        */
-        /*
-        char buffer[12];
-        int  size = sizeof(buffer);
+        uint32_t time_stamp = CFSwapInt16HostToBig(timestamp);
+        [packetData appendBytes:&time_stamp length:4];
         
-        
-        int val = 2;
-        buffer[0] = val;
-        
-        
-        NSMutableData *data=[[NSMutableData alloc] init];
-        [data appendBytes:buffer length:size];
-        
-        printf("\n == BANANA length: %lu\n", (unsigned long)data.length);
-        */
-        [packetData replaceBytesInRange:NSMakeRange(0, 1) withBytes:&version];
-        [packetData replaceBytesInRange:NSMakeRange(2, 2) withBytes:&paddingFlag];
-        [packetData replaceBytesInRange:NSMakeRange(3,3) withBytes:&extensionFlag];
-        [packetData replaceBytesInRange:NSMakeRange(4,7) withBytes:&csrcCount];
-        [packetData replaceBytesInRange:NSMakeRange(8,8) withBytes:&markerFlag];
-        [packetData replaceBytesInRange:NSMakeRange(9,15) withBytes:&payloadType];
-        [packetData replaceBytesInRange:NSMakeRange(16,31) withBytes:&sequenceNumber];
-        [packetData replaceBytesInRange:NSMakeRange(32,63) withBytes:&timestamp];
-        [packetData replaceBytesInRange:NSMakeRange(64,95) withBytes:&ssrcIdentifier];
-        
-        //NSMutableData *paddingFlagData = [NSMutableData dataWithBytes: &paddingFlag length: sizeof(paddingFlag)];
-        //NSMutableData *extensionFlagData = [NSMutableData dataWithBytes: &extensionFlag length: sizeof(extensionFlag)];
-       // NSMutableData *csrcCountData = [NSMutableData dataWithBytes: &csrcCount length: sizeof(csrcCount)];
-      //  NSMutableData *markerFlagData = [NSMutableData dataWithBytes: &markerFlag length: sizeof(markerFlag)];
-      //  NSMutableData *payloadTypeData = [NSMutableData dataWithBytes: &payloadType length: sizeof(payloadType)];
-        
-       // NSMutableData *sequenceNumberData = [NSMutableData dataWithBytes: &sequenceNumber length: sizeof(sequenceNumber)];
-       // NSMutableData *timestampData = [NSMutableData dataWithBytes: &timestamp length: sizeof(timestamp)];
-       // NSMutableData *ssrcIdentifierData = [NSMutableData dataWithBytes: &ssrcIdentifier length: sizeof(ssrcIdentifier)];
-        
-        //[packetData appendData:paddingFlagData];
-        //[packetData appendData:extensionFlagData];
-        //[packetData appendData:csrcCountData];
-       // [packetData appendData:markerFlagData];
-       // [packetData appendData:payloadTypeData];
-      //  [packetData appendData:sequenceNumberData];
-      //  [packetData appendData:timestampData];
-      //  [packetData appendData:ssrcIdentifierData];
-        
-        printf("\n == RTPPacket header length: %lu\n", (unsigned long)packetData.length);
-        
-        //[self verifyHeader:packetData];
-        //[self printDebugInfo];
+        uint32_t ssrc_Identifier = CFSwapInt32HostToBig(ssrcIdentifier);
+        [packetData appendBytes:&ssrc_Identifier length:4];
+       
+        //printf("\n == RTPPacket header: %d, count: %lu\n", packetData, (unsigned long)packetData.length);
         
         // audio data
         [packetData appendData:self.body];
         self.packet = packetData;
-        
-        
     }
     return self;
 }
+
+
 
 - (void) verifyHeader: (NSData *) headerData {
     
@@ -628,37 +591,27 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 
 
 -(NSData *) packetWithAudioData:(NSData *) audio {
-    
     // Sequence number
     self.sendedPackets = self.sendedPackets+1;
     UInt16 counter = self.sendedPackets;
-    //NSMutableData *packetsData = [NSMutableData dataWithBytes: &counter length: sizeof(counter)];
-    //printf("packetsData = %i size: %lu\n", counter, (unsigned long)packetsData.length);
-    
+
     // Timestamp
-    //struct timeval time;
-    //gettimeofday(&time, NULL);
-   // double myTimeStamp = (time.tv_sec * 1000) + (time.tv_usec / 1000);
-    
-    NSDate*           measureTime = [NSDate date];
+    NSDate* measureTime = [NSDate date];
     uint32_t timestamp = [measureTime timeIntervalSince1970];
     
+    // SSRC identifier
+    UInt32 ssrc = arc4random()%1000;
+    
+    RTPPacket *rtp_packet = [[RTPPacket alloc] initWithAudio:audio sequenceNumber:counter timestamp:timestamp ssrc:ssrc];
+    return rtp_packet.packet;
+    
     //printf("/n preciseTimeStamp: %i\n", timestamp);
-    
     //int myInt = (int)myTimeStamp;
-    
    // NSMutableData *timestampData = [NSMutableData dataWithBytes: &myTimeStamp length: sizeof(myTimeStamp)];
     //printf("packetsData = %i timestampData = %f\n", counter,perciseTimeStamp);
-
     //[packetsData appendData:timestampData];
-    
     //printf("=== packetsData size: %lu\n", (unsigned long)packetsData.length);
-    
     //[packetsData appendData:audio];
-    
-    RTPPacket *rtp_packet = [[RTPPacket alloc] initWithAudio:audio sequenceNumber:counter timestamp:timestamp];
-
-    return rtp_packet.packet;
 }
 
 #pragma mark Net Service delegate for server

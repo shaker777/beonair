@@ -11,4 +11,15 @@ extension FixedWidthInteger {
             UInt8(truncatingIfNeeded: self >> ($0 * UInt8.bitWidth))
         }.reversed()
     }
+    
+    var bites: [UInt8] {
+        var _endian = littleEndian
+        let bytePtr = withUnsafePointer(to: &_endian) {
+            $0.withMemoryRebound(to: UInt8.self, capacity: MemoryLayout<Self>.size) {
+                UnsafeBufferPointer(start: $0, count: MemoryLayout<Self>.size)
+            }
+        }
+        return [UInt8](bytePtr)
+    }
+    
 }
