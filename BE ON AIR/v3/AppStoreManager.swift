@@ -376,7 +376,7 @@ extension Data {
         return SKPaymentQueue.canMakePayments()
     }
     
-    public func purchaseProduct(productId: NSString) {
+    @objc public func purchaseProduct(productId: NSString) {
         if self.canMakePurchases() {
             guard let product = self.products.filter({$0.productIdentifier == productId as String}).first else {
                 print("noProductsAvailable!")
@@ -435,7 +435,7 @@ extension Data {
         SKPaymentQueue.default().remove(self)
     }
     
-    func restoreSubscription() {
+    @objc func restoreSubscription() {
         SKPaymentQueue.default().add(self)
         SKPaymentQueue.default().restoreCompletedTransactions()
         NotificationCenter.default.post(name: NSNotification.Name(rawValue: IAP_RestoreBegin), object:nil)

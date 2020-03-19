@@ -901,14 +901,14 @@
         return;
     }
     
-    /*
+    
     BOOL active = [AppStoreManager.sharedInstance status];
     NSLog(@"ACTIVE SUBSCRIPTION: %i", active);
     if (!active) {
         [self openSubscriptionsView];
         return;
     }
-    */
+    
     // ============ FOR SPEAK MODE ======================
     
     if ([mode isEqualToString:@"SPEAK"]) {

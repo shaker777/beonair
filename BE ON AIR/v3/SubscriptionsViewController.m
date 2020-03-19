@@ -194,7 +194,7 @@ static NSString *buttonCellIdentifier = @"ButtonCell";
 }
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-    return AppStoreManager.sharedInstance.products.count+5;
+    return AppStoreManager.sharedInstance.products.count+3;
 }
 
 
@@ -203,7 +203,7 @@ static NSString *buttonCellIdentifier = @"ButtonCell";
     if (indexPath.row == 0) {
         return 100;
     }
-    else if (indexPath.row == 10) {
+    else if (indexPath.row == 8) {
         return 280;
     }
     return 44;
@@ -225,6 +225,7 @@ static NSString *buttonCellIdentifier = @"ButtonCell";
         return cell;
     }
     
+    /*
     // One-time purchase title
     else if (indexPath.row == 1) {
         TitleCell *cell = (TitleCell*)[tableView dequeueReusableCellWithIdentifier:titleCellIdentifier];
@@ -250,9 +251,9 @@ static NSString *buttonCellIdentifier = @"ButtonCell";
         [cell.button addTarget:self action:@selector(purchaseAction:) forControlEvents:UIControlEventTouchUpInside];
         return cell;
     }
-    
+    */
     // Renewable subscription title
-    else if (indexPath.row == 3) {
+    else if (indexPath.row == 1) {
         TitleCell *cell = (TitleCell*)[tableView dequeueReusableCellWithIdentifier:titleCellIdentifier];
         if (cell == nil)
             cell = [[TitleCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:titleCellIdentifier];
@@ -262,23 +263,23 @@ static NSString *buttonCellIdentifier = @"ButtonCell";
     }
     
     // Renewable subscription buttons
-    else if (indexPath.row > 3 && indexPath.row < 10) {
+    else if (indexPath.row > 1 && indexPath.row < 8) {
         ButtonCell *cell = (ButtonCell*)[tableView dequeueReusableCellWithIdentifier:buttonCellIdentifier];
         if (cell == nil)
             cell = [[ButtonCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:buttonCellIdentifier];
         cell.selectionStyle = UITableViewCellSelectionStyleNone;
-        SKProduct *product = [AppStoreManager.sharedInstance.products objectAtIndex:indexPath.row-3];
+        SKProduct *product = [AppStoreManager.sharedInstance.products objectAtIndex:indexPath.row-1];
         self.formatter.locale = product.priceLocale;
         NSString *combinedTitle = [NSString stringWithFormat:@"%@ / %@",[self.formatter stringFromNumber:product.price], [self renewIntervalName:product.productIdentifier]];
         cell.title = combinedTitle;
         cell.lightColor = YES;
-        cell.button.tag = indexPath.row-3;
+        cell.button.tag = indexPath.row-1;
         [cell.button addTarget:self action:@selector(purchaseAction:) forControlEvents:UIControlEventTouchUpInside];
         return cell;
     }
     
     // About subscriptions Text
-    if (indexPath.row == 10) {
+    if (indexPath.row == 8) {
         TextCell *cell = (TextCell*)[tableView dequeueReusableCellWithIdentifier:textCellIdentifier];
         if (cell == nil)
             cell = [[TextCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:textCellIdentifier];
