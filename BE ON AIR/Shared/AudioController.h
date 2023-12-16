@@ -32,7 +32,7 @@
 @protocol AudioControllerDelegate;
 
 #pragma mark Interface
-@interface AudioController : NSObject <AVAudioSessionDelegate>
+@interface AudioController : NSObject// <AVAudioSessionDelegate>
 {
     id<AudioControllerDelegate>     audioControllerDelegate;
     AVAudioSession                  *mySession;

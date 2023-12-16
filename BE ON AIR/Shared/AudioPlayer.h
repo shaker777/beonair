@@ -12,7 +12,7 @@
 #import <AudioToolbox/AudioToolbox.h>
 
 @protocol AudioPlayerDelegate;
-@interface AudioPlayer : NSObject <AVAudioRecorderDelegate, AVAudioPlayerDelegate, AVAudioSessionDelegate>
+@interface AudioPlayer : NSObject <AVAudioRecorderDelegate, AVAudioPlayerDelegate> //, AVAudioSessionDelegate>
 {
     id<AudioPlayerDelegate> audioPlayerDelegate;
     AVAudioPlayer                       *player;

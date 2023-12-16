@@ -28,8 +28,11 @@
     self.tableView.tintColor = [UIColor colorWithHue:.6 saturation:.9 brightness:.7 alpha:1.0];
     self.tableView.rowHeight = 50;
     self.tableView.keyboardDismissMode = UIScrollViewKeyboardDismissModeInteractive;
+}
+
+-(void)viewWillAppear:(BOOL)animated {
+    [super viewWillAppear:animated];
     [self setupResetButton];
-    
 }
 
 -(void) setupResetButton {
@@ -98,7 +101,7 @@
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView
 {
-    return 4;
+    return 5;
 }
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
@@ -213,7 +216,7 @@
     
     else if (indexPath.section == 4) {
         
-        UITextField *txtField = [[UITextField alloc] initWithFrame:CGRectMake(0, 0, 280, 30)];
+        UITextField *txtField = [[UITextField alloc] initWithFrame:CGRectMake(0, 0, 300, 30)];
         txtField.tag = 3;
         txtField.textAlignment = NSTextAlignmentCenter;
         txtField.clearButtonMode = UITextFieldViewModeWhileEditing;

@@ -198,7 +198,7 @@ extension Data {
     @objc public var products: [SKProduct] = []
     
     public var expirationDate: Date?
-    public var purchasedProduct:String!
+    @objc public var purchasedProduct:String!
     
     // MARK:- Keychain
     func saveStateToKeychain (value:Bool) {
@@ -358,7 +358,7 @@ extension Data {
             //print("PRODUCTS LIST RECIEVED:")
             self.products = response.products
             self.products.sort {
-                return Float($0.price) > Float($1.price)
+                return Float(truncating: $0.price) > Float(truncating: $1.price)
             }
             
             NotificationCenter.default.post(name: NSNotification.Name(rawValue: IAP_ProductsRecieved), object:nil)

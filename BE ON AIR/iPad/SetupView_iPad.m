@@ -905,7 +905,7 @@
     BOOL active = [AppStoreManager.sharedInstance status];
     NSLog(@"ACTIVE SUBSCRIPTION: %i", active);
     if (!active) {
-        [self openSubscriptionsView];
+        //[self openSubscriptionsView];
         return;
     }
     

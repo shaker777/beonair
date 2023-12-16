@@ -267,7 +267,7 @@
 
 
 // INTERRUPTION FOR PLAYER
-
+/*
 -(void)audioPlayerBeginInterruption:(AVAudioPlayer *)p
 {
     if (inBackground)
@@ -285,7 +285,7 @@
 {
     [self play];
 }
-
+*/
 
 
 #pragma mark background notifications

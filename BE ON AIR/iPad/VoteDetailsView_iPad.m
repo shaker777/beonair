@@ -204,21 +204,6 @@
 }
 
 
-#pragma mark Table view delegate
-
-
-
-
-
-#pragma mark -
-#pragma mark OTHER
-
-- (void)viewDidUnload
-{
-    [super viewDidUnload];
-    // Release any retained subviews of the main view.
-    // e.g. self.myOutlet = nil;
-}
 
 @end
 

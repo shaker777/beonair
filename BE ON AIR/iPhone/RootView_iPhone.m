@@ -198,7 +198,7 @@
     UINavigationController *navigationController = [[UINavigationController alloc] initWithRootViewController:settingsView];
     if (IS_IOS7_AND_UP) {
         navigationController.navigationBar.tintColor = BLUE_COLOR;
-        navigationController.navigationBar.barStyle = UIStatusBarStyleDefault;
+       // navigationController.navigationBar.barStyle = UIStatusBarStyleDefault;
     }
     [self presentViewController:navigationController animated:YES completion:nil];
 }
@@ -385,7 +385,7 @@
         UINavigationController *navigationController = [[UINavigationController alloc] initWithRootViewController:self.firstViewController];
         if (IS_IOS7_AND_UP) {
             navigationController.navigationBar.tintColor = BLUE_COLOR;
-            navigationController.navigationBar.barStyle = UIStatusBarStyleDefault;
+            //navigationController.navigationBar.barStyle = UIStatusBarStyleDefault;
         }
         
         
@@ -397,17 +397,6 @@
     
     
 }
-
-
-
-#pragma mark -
-#pragma mark OTHER
-
-- (void)viewDidUnload
-{
-    [super viewDidUnload];
-}
-
 
 
 

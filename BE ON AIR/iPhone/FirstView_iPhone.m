@@ -451,7 +451,7 @@
         UINavigationController *navigationController = [[UINavigationController alloc] initWithRootViewController:secondViewController];
         if (IS_IOS7_AND_UP) {
             navigationController.navigationBar.tintColor = BLUE_COLOR;
-            navigationController.navigationBar.barStyle = UIStatusBarStyleDefault;
+          //  navigationController.navigationBar.barStyle = UIStatusBarStyleDefault;
         }
         
         [self presentViewController:navigationController animated:YES completion:nil];
@@ -495,7 +495,8 @@
         UINavigationController *navigationController = [[UINavigationController alloc] initWithRootViewController:secondViewController];
             if (IS_IOS7_AND_UP) {
                 navigationController.navigationBar.tintColor = BLUE_COLOR;
-                navigationController.navigationBar.barStyle = UIStatusBarStyleDefault;}
+              //  navigationController.navigationBar.barStyle = UIStatusBarStyleDefault;
+            }
             
         [self presentViewController:navigationController animated:YES completion:nil];
         }
@@ -800,7 +801,7 @@
     UINavigationController *navigationController = [[UINavigationController alloc] initWithRootViewController:vc];
     if (IS_IOS7_AND_UP) {
         navigationController.navigationBar.tintColor = BLUE_COLOR;
-        navigationController.navigationBar.barStyle = UIStatusBarStyleDefault;
+        //navigationController.navigationBar.barStyle = UIStatusBarStyleDefault;
     }
     
     [self presentViewController:navigationController animated:YES completion:nil];
@@ -876,8 +877,8 @@
     BOOL active = [AppStoreManager.sharedInstance status];
     NSLog(@"ALLOW ACTIVE SESSION: %i", active);
     if (!active) {
-        [self openSubscriptionsView];
-        return;
+     //   [self openSubscriptionsView];
+     //   return;
     }
    
     
@@ -974,7 +975,7 @@
         UINavigationController *navigationController = [[UINavigationController alloc] initWithRootViewController:secondViewController];
         if (IS_IOS7_AND_UP) {
             navigationController.navigationBar.tintColor = BLUE_COLOR;
-            navigationController.navigationBar.barStyle = UIStatusBarStyleDefault;
+          //  navigationController.navigationBar.barStyle = UIStatusBarStyleDefault;
         }
         
         [self presentViewController:navigationController animated:YES completion:nil];

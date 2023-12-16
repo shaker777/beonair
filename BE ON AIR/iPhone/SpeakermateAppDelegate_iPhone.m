@@ -83,15 +83,15 @@
                                     forBarMetrics:UIBarMetricsDefault];
     }
     if (IS_IOS7_AND_UP) {
-        [[UIApplication sharedApplication] setStatusBarStyle:UIStatusBarStyleDefault
-                                                animated:NO];
+        //[[UIApplication sharedApplication] setStatusBarStyle:UIStatusBarStyleDefault
+       //                                         animated:NO];
         
-        UIImage *navBarImage = [UIImage imageNamed:@"navbar_7.png"];
-        [[UINavigationBar appearance] setBackgroundImage:navBarImage
-                                           forBarMetrics:UIBarMetricsDefault];
+        //UIImage *navBarImage = [UIImage imageNamed:@"navbar_7.png"];
+        //[[UINavigationBar appearance] setBackgroundImage:navBarImage
+        //                                   forBarMetrics:UIBarMetricsDefault];
         
-        navigationController.navigationBar.barStyle = UIStatusBarStyleDefault;
-        navigationController.navigationBar.tintColor = BLUE_COLOR;
+        //navigationController.navigationBar.barStyle = UIStatusBarStyleDefault;
+       // navigationController.navigationBar.tintColor = BLUE_COLOR;
     }
     
     if (IS_NOT_IOS7){
