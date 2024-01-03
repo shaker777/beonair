@@ -26,7 +26,7 @@
                             </imageView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <color key="backgroundColor" systemColor="tableBackgroundColor"/>
                         <constraints>
                             <constraint firstItem="JpE-JA-ZSu" firstAttribute="centerY" secondItem="Ze5-6b-2t3" secondAttribute="centerY" id="DGh-9m-NZw"/>
                             <constraint firstItem="JpE-JA-ZSu" firstAttribute="centerX" secondItem="Ze5-6b-2t3" secondAttribute="centerX" id="OwD-is-cyk"/>
@@ -40,7 +40,7 @@
     </scenes>
     <resources>
         <image name="boa_logo" width="512" height="512"/>
-        <systemColor name="systemBackgroundColor">
+        <systemColor name="tableBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>
     </resources>

@@ -36,17 +36,79 @@
                     <navigationItem key="navigationItem" title="Settings" id="GiW-oY-Y3b">
                         <barButtonItem key="rightBarButtonItem" id="Tki-8W-Rhw">
                             <imageReference key="image" image="xmark" catalog="system" symbolScale="large" renderingMode="template"/>
-                            <color key="tintColor" white="0.030974911970000001" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <color key="tintColor" systemColor="labelColor"/>
                             <connections>
                                 <action selector="closeView" destination="4hM-rP-Hvq" id="WYL-Lp-9nK"/>
                             </connections>
                         </barButtonItem>
                     </navigationItem>
                     <simulatedNavigationBarMetrics key="simulatedTopBarMetrics" prompted="NO"/>
+                    <connections>
+                        <segue destination="eRD-OR-7u3" kind="show" identifier="subscription" id="xiA-4g-qfi"/>
+                        <segue destination="mXU-yJ-YaY" kind="show" identifier="advanced" id="Wcj-Vf-1LS"/>
+                    </connections>
                 </tableViewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="mRe-BK-SS2" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="2819" y="-961"/>
+        </scene>
+        <!--Subscription View Controller-->
+        <scene sceneID="3tT-f4-gy3">
+            <objects>
+                <tableViewController id="eRD-OR-7u3" customClass="SubscriptionViewController" customModule="Beonair4" customModuleProvider="target" sceneMemberID="viewController">
+                    <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" id="bdM-Rc-ngh">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="842"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <prototypes>
+                            <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="SubscriptionTableViewCell" id="HcS-4R-vs4">
+                                <rect key="frame" x="0.0" y="50" width="393" height="43.666667938232422"/>
+                                <autoresizingMask key="autoresizingMask"/>
+                                <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="HcS-4R-vs4" id="o1m-cC-nZk">
+                                    <rect key="frame" x="0.0" y="0.0" width="393" height="43.666667938232422"/>
+                                    <autoresizingMask key="autoresizingMask"/>
+                                </tableViewCellContentView>
+                            </tableViewCell>
+                        </prototypes>
+                        <connections>
+                            <outlet property="dataSource" destination="eRD-OR-7u3" id="SNC-AA-LiQ"/>
+                            <outlet property="delegate" destination="eRD-OR-7u3" id="OkJ-tI-gbf"/>
+                        </connections>
+                    </tableView>
+                    <navigationItem key="navigationItem" id="V4C-CS-KIp"/>
+                </tableViewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="gbU-Ar-wXJ" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="3917" y="-961"/>
+        </scene>
+        <!--Advanced Settings View Controller-->
+        <scene sceneID="HI2-Tw-fmJ">
+            <objects>
+                <tableViewController id="mXU-yJ-YaY" customClass="AdvancedSettingsViewController" customModule="Beonair4" customModuleProvider="target" sceneMemberID="viewController">
+                    <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" id="lma-Py-hhy">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="842"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <prototypes>
+                            <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="AdvancedSettingsTableViewCell" id="Bcq-WX-2QK">
+                                <rect key="frame" x="0.0" y="50" width="393" height="43.666667938232422"/>
+                                <autoresizingMask key="autoresizingMask"/>
+                                <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="Bcq-WX-2QK" id="jZQ-pF-L3Y">
+                                    <rect key="frame" x="0.0" y="0.0" width="393" height="43.666667938232422"/>
+                                    <autoresizingMask key="autoresizingMask"/>
+                                </tableViewCellContentView>
+                            </tableViewCell>
+                        </prototypes>
+                        <connections>
+                            <outlet property="dataSource" destination="mXU-yJ-YaY" id="Gnt-ZF-6Ih"/>
+                            <outlet property="delegate" destination="mXU-yJ-YaY" id="NH9-Ff-gsR"/>
+                        </connections>
+                    </tableView>
+                    <navigationItem key="navigationItem" id="kRU-xy-mpR"/>
+                </tableViewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="qRc-uW-6B9" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="3917" y="-218"/>
         </scene>
         <!--Navigation Controller-->
         <scene sceneID="vE3-ce-ryT">
@@ -82,10 +144,7 @@
                                         <rect key="frame" x="0.0" y="0.0" width="361" height="60"/>
                                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                         <state key="normal" title="Button"/>
-                                        <buttonConfiguration key="configuration" style="plain" title="Listen">
-                                            <fontDescription key="titleFontDescription" type="boldSystem" pointSize="36"/>
-                                            <color key="baseForegroundColor" white="0.030974911970000001" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                        </buttonConfiguration>
+                                        <buttonConfiguration key="configuration" style="plain"/>
                                         <connections>
                                             <segue destination="tZd-ge-OlU" kind="presentation" identifier="listen" id="pYK-it-gOv"/>
                                         </connections>
@@ -94,10 +153,7 @@
                                         <rect key="frame" x="0.0" y="60" width="361" height="60"/>
                                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                         <state key="normal" title="Button"/>
-                                        <buttonConfiguration key="configuration" style="plain" title="Speak">
-                                            <fontDescription key="titleFontDescription" type="boldSystem" pointSize="36"/>
-                                            <color key="baseForegroundColor" white="0.030974911970000001" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                        </buttonConfiguration>
+                                        <buttonConfiguration key="configuration" style="plain"/>
                                         <connections>
                                             <segue destination="tZd-ge-OlU" kind="presentation" identifier="speak" id="1si-UV-i90"/>
                                         </connections>
@@ -105,10 +161,7 @@
                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="bT0-ts-w8k" customClass="PushButton" customModule="Beonair4" customModuleProvider="target">
                                         <rect key="frame" x="0.0" y="120" width="361" height="60"/>
                                         <state key="normal" title="Button"/>
-                                        <buttonConfiguration key="configuration" style="plain" title="Translate">
-                                            <fontDescription key="titleFontDescription" type="boldSystem" pointSize="36"/>
-                                            <color key="baseForegroundColor" white="0.030974911970000001" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                        </buttonConfiguration>
+                                        <buttonConfiguration key="configuration" style="plain"/>
                                         <connections>
                                             <segue destination="tZd-ge-OlU" kind="presentation" identifier="translate" id="rhl-d5-vXi"/>
                                         </connections>
@@ -119,6 +172,7 @@
                                 <rect key="frame" x="96.666666666666686" y="326" width="200" height="200"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="200" id="982-ap-s1y"/>
+                                    <constraint firstAttribute="width" secondItem="4ut-11-2Os" secondAttribute="height" id="Jf8-fP-kER"/>
                                     <constraint firstAttribute="width" secondItem="4ut-11-2Os" secondAttribute="height" id="hUV-1D-f6t"/>
                                 </constraints>
                             </imageView>
@@ -127,7 +181,6 @@
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
                             <constraint firstItem="8e7-5j-is9" firstAttribute="bottom" secondItem="FEn-qH-Cig" secondAttribute="bottom" constant="-50" id="GhW-PT-AY4"/>
-                            <constraint firstItem="4ut-11-2Os" firstAttribute="width" secondItem="4ut-11-2Os" secondAttribute="height" id="Jf8-fP-kER"/>
                             <constraint firstItem="8e7-5j-is9" firstAttribute="leading" secondItem="FEn-qH-Cig" secondAttribute="leading" constant="16" id="PJE-Te-LlY"/>
                             <constraint firstItem="FEn-qH-Cig" firstAttribute="trailing" secondItem="8e7-5j-is9" secondAttribute="trailing" constant="16" id="Q0c-c7-qkG"/>
                             <constraint firstItem="4ut-11-2Os" firstAttribute="centerY" secondItem="l5O-Ea-8df" secondAttribute="centerY" id="kr7-E8-DUw"/>
@@ -143,15 +196,20 @@
                                 <buttonConfiguration key="configuration" style="plain">
                                     <imageReference key="image" image="line.3.horizontal" catalog="system" symbolScale="large" renderingMode="template"/>
                                     <preferredSymbolConfiguration key="preferredSymbolConfigurationForImage" configurationType="pointSize" pointSize="26"/>
-                                    <color key="baseForegroundColor" white="0.030974911970000001" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    <color key="baseForegroundColor" systemColor="labelColor"/>
                                 </buttonConfiguration>
                                 <connections>
                                     <segue destination="qgs-Nu-oQp" kind="presentation" id="0yn-yV-tTA"/>
                                 </connections>
                             </button>
-                            <color key="tintColor" white="0.030974911970000001" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <color key="tintColor" systemColor="labelColor"/>
                         </barButtonItem>
                     </navigationItem>
+                    <connections>
+                        <outlet property="listenButton" destination="rB6-vq-9Vw" id="Jid-Ur-12q"/>
+                        <outlet property="speakButton" destination="p0x-6c-LIb" id="r2x-a9-5sn"/>
+                        <outlet property="translateButton" destination="bT0-ts-w8k" id="erI-vn-dkD"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="X4Y-ed-G0s" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
@@ -184,7 +242,7 @@
                     <navigationItem key="navigationItem" id="44e-sC-oRq">
                         <barButtonItem key="rightBarButtonItem" id="Ru7-It-Yjg">
                             <imageReference key="image" image="xmark" catalog="system" symbolScale="large" renderingMode="template"/>
-                            <color key="tintColor" white="0.030974911970000001" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <color key="tintColor" systemColor="labelColor"/>
                             <connections>
                                 <action selector="closeView" destination="0ki-vX-PZC" id="yyX-pq-b56"/>
                             </connections>
@@ -242,6 +300,9 @@
         <image name="boa_logo" width="512" height="512"/>
         <image name="line.3.horizontal" catalog="system" width="128" height="65"/>
         <image name="xmark" catalog="system" width="128" height="113"/>
+        <systemColor name="labelColor">
+            <color white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>

@@ -30,6 +30,10 @@
 		5A76BEEC1F0CC2E60066F011 /* Launch Screen.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9528C1C71B5B74AA0072C898 /* Launch Screen.xib */; };
 		5A76BEED1F0CC2E60066F011 /* Launch Screen.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9528C1C71B5B74AA0072C898 /* Launch Screen.xib */; };
 		5A76BEEE1F0CC2E70066F011 /* Launch Screen.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9528C1C71B5B74AA0072C898 /* Launch Screen.xib */; };
+		5A8BD75E2B4560BC008F0B45 /* SubscriptionViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A8BD75D2B4560BC008F0B45 /* SubscriptionViewController.swift */; };
+		5A8BD7602B456115008F0B45 /* AdvancedSettingsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A8BD75F2B456115008F0B45 /* AdvancedSettingsViewController.swift */; };
+		5A8BD7622B456261008F0B45 /* AdvancedSettingsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A8BD7612B456261008F0B45 /* AdvancedSettingsViewModel.swift */; };
+		5A8BD7642B45627B008F0B45 /* SubscriptionViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A8BD7632B45627B008F0B45 /* SubscriptionViewModel.swift */; };
 		5A8E66272B1B5CE3002922C4 /* ButtonCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 5A8E66232B1B5CE2002922C4 /* ButtonCell.m */; };
 		5A8E66282B1B5CE3002922C4 /* TextCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 5A8E66262B1B5CE2002922C4 /* TextCell.m */; };
 		5AB0473A2B42D8BD00742791 /* SetupViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AB047392B42D8BD00742791 /* SetupViewModel.swift */; };
@@ -1734,6 +1738,10 @@
 		5A52D8EE1F78ECA000329607 /* SubscriptionsViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = SubscriptionsViewController.m; path = "BE ON AIR/v3/SubscriptionsViewController.m"; sourceTree = SOURCE_ROOT; };
 		5A84957E1DA3D71200EC0ECB /* BE ON AIR LISTENER-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "BE ON AIR LISTENER-Info.plist"; sourceTree = SOURCE_ROOT; };
 		5A84957F1DA3D71200EC0ECB /* BE ON AIR CORPORATE-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "BE ON AIR CORPORATE-Info.plist"; sourceTree = SOURCE_ROOT; };
+		5A8BD75D2B4560BC008F0B45 /* SubscriptionViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubscriptionViewController.swift; sourceTree = "<group>"; };
+		5A8BD75F2B456115008F0B45 /* AdvancedSettingsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdvancedSettingsViewController.swift; sourceTree = "<group>"; };
+		5A8BD7612B456261008F0B45 /* AdvancedSettingsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdvancedSettingsViewModel.swift; sourceTree = "<group>"; };
+		5A8BD7632B45627B008F0B45 /* SubscriptionViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubscriptionViewModel.swift; sourceTree = "<group>"; };
 		5A8E66232B1B5CE2002922C4 /* ButtonCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = ButtonCell.m; path = v3/ButtonCell.m; sourceTree = "<group>"; };
 		5A8E66242B1B5CE2002922C4 /* TextCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = TextCell.h; path = v3/TextCell.h; sourceTree = "<group>"; };
 		5A8E66252B1B5CE2002922C4 /* ButtonCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = ButtonCell.h; path = v3/ButtonCell.h; sourceTree = "<group>"; };
@@ -2309,6 +2317,8 @@
 				5AB047492B44C46900742791 /* Modes.swift */,
 				5AB0474B2B44C4E600742791 /* Colors.swift */,
 				5AB0474D2B44C4FB00742791 /* Extensions.swift */,
+				5A8BD7662B4562FB008F0B45 /* Subscription */,
+				5A8BD7652B4562E0008F0B45 /* AdvancedSettings */,
 			);
 			path = Beonair4;
 			sourceTree = "<group>";
@@ -2330,6 +2340,24 @@
 				5A434FB02B42D662009DC226 /* MenuViewController.swift */,
 			);
 			path = Menu;
+			sourceTree = "<group>";
+		};
+		5A8BD7652B4562E0008F0B45 /* AdvancedSettings */ = {
+			isa = PBXGroup;
+			children = (
+				5A8BD7612B456261008F0B45 /* AdvancedSettingsViewModel.swift */,
+				5A8BD75F2B456115008F0B45 /* AdvancedSettingsViewController.swift */,
+			);
+			path = AdvancedSettings;
+			sourceTree = "<group>";
+		};
+		5A8BD7662B4562FB008F0B45 /* Subscription */ = {
+			isa = PBXGroup;
+			children = (
+				5A8BD7632B45627B008F0B45 /* SubscriptionViewModel.swift */,
+				5A8BD75D2B4560BC008F0B45 /* SubscriptionViewController.swift */,
+			);
+			path = Subscription;
 			sourceTree = "<group>";
 		};
 		5AB0473D2B42D93B00742791 /* Setup */ = {
@@ -4361,6 +4389,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				5A8BD7602B456115008F0B45 /* AdvancedSettingsViewController.swift in Sources */,
+				5A8BD7622B456261008F0B45 /* AdvancedSettingsViewModel.swift in Sources */,
 				5AB0474A2B44C46900742791 /* Modes.swift in Sources */,
 				5AB0474C2B44C4E600742791 /* Colors.swift in Sources */,
 				5A30172F2B3A0A710043B745 /* AppDelegate.swift in Sources */,
@@ -4370,11 +4400,13 @@
 				5AB047442B44421500742791 /* BaseTableViewCell.swift in Sources */,
 				5AB0473C2B42D93300742791 /* SetupViewController.swift in Sources */,
 				5AB047482B444A3600742791 /* PushButton.swift in Sources */,
+				5A8BD7642B45627B008F0B45 /* SubscriptionViewModel.swift in Sources */,
 				5A434FB12B42D662009DC226 /* MenuViewController.swift in Sources */,
 				5AB0474E2B44C4FB00742791 /* Extensions.swift in Sources */,
 				5A434FB92B42D76A009DC226 /* SettingsViewModel.swift in Sources */,
 				5AB0473A2B42D8BD00742791 /* SetupViewModel.swift in Sources */,
 				5AB047422B443F3000742791 /* SettingsFooterView.swift in Sources */,
+				5A8BD75E2B4560BC008F0B45 /* SubscriptionViewController.swift in Sources */,
 				5AB0473E2B4340A300742791 /* LocalizationSystem.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

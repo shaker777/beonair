@@ -13,12 +13,7 @@ class MenuViewModel {
         return Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as! String
     }
     
-    var items: [Any] = {
-        let items: [String] = [
-            NSLocalizedString("Listen", comment: ""),
-            NSLocalizedString("Speak", comment: ""),
-            NSLocalizedString("Translate", comment: "")
-        ]
-        return items
+    var items: [Mode] = {
+        return [.listen, .speak, .translate]
     }()
 }
