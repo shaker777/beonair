@@ -12,6 +12,8 @@ class SetupViewController: UITableViewController {
     
     let vm = SetupViewModel()
     
+    @IBOutlet var startButton:UIButton?
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         
@@ -21,6 +23,30 @@ class SetupViewController: UITableViewController {
         self.tableView.register(BaseTableViewCell.self, forCellReuseIdentifier: vm.cellId)
         
         self.navigationItem.title = vm.mode.displayName
+        
+        setupView()
+    }
+    
+    func setupView() {
+        startButton?.layer.opacity = vm.mode == .listen ? 0 : 1
+        
+        if vm.mode == .listen {return}
+
+        let font = UIFont.systemFont(ofSize: 24, weight: .bold)
+        let attributes: [NSAttributedString.Key: Any] = [
+            .font: font
+        ]
+        
+        startButton?.tintColor = TintColors.blueColor
+
+        startButton?.setAttributedTitle(NSAttributedString(string: vm.startButtonTitle.uppercased(), attributes: attributes), for: .normal)
+        //startButton?.setAttributedTitle(NSAttributedString(string: vm.startButtonTitle.uppercased(), attributes: attributesHighlighted), for: .highlighted)
+        
+    }
+    
+    @IBAction func startAction() {
+        print("startAction")
+        
     }
     
     @IBAction func closeView() {

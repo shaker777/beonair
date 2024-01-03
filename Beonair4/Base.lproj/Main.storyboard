@@ -223,6 +223,34 @@
                         <rect key="frame" x="0.0" y="0.0" width="393" height="842"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <view key="tableFooterView" contentMode="scaleToFill" id="KJD-DH-frS">
+                            <rect key="frame" x="0.0" y="138" width="393" height="90"/>
+                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                            <subviews>
+                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="nd2-4b-NL3" customClass="PushButton" customModule="Beonair4" customModuleProvider="target">
+                                    <rect key="frame" x="20" y="15" width="353" height="60"/>
+                                    <fontDescription key="fontDescription" type="boldSystem" pointSize="24"/>
+                                    <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                    <state key="normal" title="Button">
+                                        <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    </state>
+                                    <buttonConfiguration key="configuration" style="filled" title="Button" cornerStyle="medium" titleAlignment="center">
+                                        <fontDescription key="titleFontDescription" type="boldSystem" pointSize="24"/>
+                                        <color key="baseForegroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    </buttonConfiguration>
+                                    <connections>
+                                        <action selector="startAction" destination="0ki-vX-PZC" eventType="touchUpInside" id="XW7-1b-vJo"/>
+                                    </connections>
+                                </button>
+                            </subviews>
+                            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                            <constraints>
+                                <constraint firstItem="nd2-4b-NL3" firstAttribute="leading" secondItem="KJD-DH-frS" secondAttribute="leading" constant="20" id="0Ck-Iu-iuZ"/>
+                                <constraint firstItem="nd2-4b-NL3" firstAttribute="top" secondItem="KJD-DH-frS" secondAttribute="top" constant="15" id="AH4-h2-FYd"/>
+                                <constraint firstItem="nd2-4b-NL3" firstAttribute="centerX" secondItem="KJD-DH-frS" secondAttribute="centerX" id="PBE-hp-FGI"/>
+                                <constraint firstItem="nd2-4b-NL3" firstAttribute="centerY" secondItem="KJD-DH-frS" secondAttribute="centerY" id="kX2-6M-y8h"/>
+                            </constraints>
+                        </view>
                         <prototypes>
                             <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="SetupTableViewCell" rowHeight="60" id="kSC-kv-938" customClass="BaseTableViewCell" customModule="Beonair4" customModuleProvider="target">
                                 <rect key="frame" x="0.0" y="50" width="393" height="60"/>
@@ -249,10 +277,13 @@
                         </barButtonItem>
                     </navigationItem>
                     <simulatedToolbarMetrics key="simulatedBottomBarMetrics"/>
+                    <connections>
+                        <outlet property="startButton" destination="nd2-4b-NL3" id="anB-Sn-4Zx"/>
+                    </connections>
                 </tableViewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="90y-xF-8Km" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="2793" y="-228"/>
+            <point key="canvasLocation" x="2791.6030534351144" y="-228.16901408450704"/>
         </scene>
         <!--Navigation Controller-->
         <scene sceneID="F68-TP-sWr">

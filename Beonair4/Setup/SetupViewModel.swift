@@ -11,6 +11,7 @@ import Foundation
 class SetupViewModel {
     let cellId = "SetupTableViewCell"
     var mode: Mode = .listen
+    let startButtonTitle = NSLocalizedString("Start", comment: "")
     
     var items: [Any] = {
         let items: [String] = [
