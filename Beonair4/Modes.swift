@@ -11,7 +11,6 @@ import Foundation
 enum Mode:String, CaseIterable,Codable  {
     case listen,speak,translate
     
-    
     var displayName:String {
         switch self {
         case .listen:
@@ -22,5 +21,4 @@ enum Mode:String, CaseIterable,Codable  {
             return NSLocalizedString("Translate", comment: "")
         }
     }
-    
 }

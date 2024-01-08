@@ -16,7 +16,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         
         UIBarButtonItem.appearance().tintColor = UIColor.label
-        UINavigationBar.appearance().backgroundColor = TintColors.tableBGColor
         
         return true
     }

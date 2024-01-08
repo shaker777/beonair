@@ -147,6 +147,11 @@
 		5ABBAA111FE9025A000AFB20 /* ic-translate@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = 5ABBA9A51FE8FED3000AFB20 /* ic-translate@3x.png */; };
 		5ABBAA121FE9025A000AFB20 /* wifi.png in Resources */ = {isa = PBXBuildFile; fileRef = 5ABBA9A21FE8FED3000AFB20 /* wifi.png */; };
 		5ABBAA131FE9025A000AFB20 /* wifi@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 5ABBA9AB1FE8FED4000AFB20 /* wifi@2x.png */; };
+		5ACF749E2B47FDAA0088627C /* SwitchCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5ACF749D2B47FDAA0088627C /* SwitchCell.swift */; };
+		5ACF74A02B47FDE20088627C /* StreamCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5ACF749F2B47FDE20088627C /* StreamCell.swift */; };
+		5ACF74A22B47FE0D0088627C /* FilesCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5ACF74A12B47FE0D0088627C /* FilesCell.swift */; };
+		5ACF74A42B47FE4E0088627C /* TextFieldCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5ACF74A32B47FE4E0088627C /* TextFieldCell.swift */; };
+		5AFB4EE02B4AE3E700A23919 /* WaitCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AFB4EDF2B4AE3E700A23919 /* WaitCell.swift */; };
 		950635F41F78460400E213DD /* LanguagesViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 950635F31F78460400E213DD /* LanguagesViewController.m */; };
 		950AA7D21890DF0B00F8BA2D /* big_button.png in Resources */ = {isa = PBXBuildFile; fileRef = 950AA7D01890DF0B00F8BA2D /* big_button.png */; };
 		950AA7D31890DF0B00F8BA2D /* big_button@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 950AA7D11890DF0B00F8BA2D /* big_button@2x.png */; };
@@ -1772,6 +1777,11 @@
 		5ABBA9AB1FE8FED4000AFB20 /* wifi@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "wifi@2x.png"; sourceTree = "<group>"; };
 		5ABBA9AC1FE8FED5000AFB20 /* ic-translate@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "ic-translate@2x.png"; sourceTree = "<group>"; };
 		5ABBA9AD1FE8FED5000AFB20 /* ic-speak@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "ic-speak@3x.png"; sourceTree = "<group>"; };
+		5ACF749D2B47FDAA0088627C /* SwitchCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwitchCell.swift; sourceTree = "<group>"; };
+		5ACF749F2B47FDE20088627C /* StreamCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreamCell.swift; sourceTree = "<group>"; };
+		5ACF74A12B47FE0D0088627C /* FilesCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilesCell.swift; sourceTree = "<group>"; };
+		5ACF74A32B47FE4E0088627C /* TextFieldCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextFieldCell.swift; sourceTree = "<group>"; };
+		5AFB4EDF2B4AE3E700A23919 /* WaitCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaitCell.swift; sourceTree = "<group>"; };
 		950635F21F78460400E213DD /* LanguagesViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = LanguagesViewController.h; path = "BE ON AIR/v3/LanguagesViewController.h"; sourceTree = SOURCE_ROOT; };
 		950635F31F78460400E213DD /* LanguagesViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = LanguagesViewController.m; path = "BE ON AIR/v3/LanguagesViewController.m"; sourceTree = SOURCE_ROOT; };
 		950AA7D01890DF0B00F8BA2D /* big_button.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = big_button.png; sourceTree = "<group>"; };
@@ -2365,6 +2375,11 @@
 			children = (
 				5AB047392B42D8BD00742791 /* SetupViewModel.swift */,
 				5AB0473B2B42D93300742791 /* SetupViewController.swift */,
+				5ACF749D2B47FDAA0088627C /* SwitchCell.swift */,
+				5ACF749F2B47FDE20088627C /* StreamCell.swift */,
+				5ACF74A12B47FE0D0088627C /* FilesCell.swift */,
+				5ACF74A32B47FE4E0088627C /* TextFieldCell.swift */,
+				5AFB4EDF2B4AE3E700A23919 /* WaitCell.swift */,
 			);
 			path = Setup;
 			sourceTree = "<group>";
@@ -4390,6 +4405,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				5A8BD7602B456115008F0B45 /* AdvancedSettingsViewController.swift in Sources */,
+				5ACF74A02B47FDE20088627C /* StreamCell.swift in Sources */,
 				5A8BD7622B456261008F0B45 /* AdvancedSettingsViewModel.swift in Sources */,
 				5AB0474A2B44C46900742791 /* Modes.swift in Sources */,
 				5AB0474C2B44C4E600742791 /* Colors.swift in Sources */,
@@ -4398,8 +4414,12 @@
 				5A3017462B3B3D970043B745 /* SettingsViewController.swift in Sources */,
 				5A434FB32B42D6C1009DC226 /* MenuViewModel.swift in Sources */,
 				5AB047442B44421500742791 /* BaseTableViewCell.swift in Sources */,
+				5ACF74A42B47FE4E0088627C /* TextFieldCell.swift in Sources */,
+				5ACF749E2B47FDAA0088627C /* SwitchCell.swift in Sources */,
 				5AB0473C2B42D93300742791 /* SetupViewController.swift in Sources */,
 				5AB047482B444A3600742791 /* PushButton.swift in Sources */,
+				5AFB4EE02B4AE3E700A23919 /* WaitCell.swift in Sources */,
+				5ACF74A22B47FE0D0088627C /* FilesCell.swift in Sources */,
 				5A8BD7642B45627B008F0B45 /* SubscriptionViewModel.swift in Sources */,
 				5A434FB12B42D662009DC226 /* MenuViewController.swift in Sources */,
 				5AB0474E2B44C4FB00742791 /* Extensions.swift in Sources */,
@@ -4853,6 +4873,7 @@
 				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
 				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
 				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = dwarf;
@@ -4877,7 +4898,7 @@
 				MARKETING_VERSION = 4.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = com.speakermate.beonair.conferencesystem;
+				PRODUCT_BUNDLE_IDENTIFIER = com.speakermate.beonair.conferencesystem4;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -4902,7 +4923,7 @@
 				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
 				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
 				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
-				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_IDENTITY = "iPhone Distribution";
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 1;
@@ -4929,7 +4950,7 @@
 				MARKETING_VERSION = 4.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = com.speakermate.beonair.conferencesystem;
+				PRODUCT_BUNDLE_IDENTIFIER = com.speakermate.beonair.conferencesystem4;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_EMIT_LOC_STRINGS = YES;

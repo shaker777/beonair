@@ -186,12 +186,22 @@
                             <constraint firstItem="4ut-11-2Os" firstAttribute="centerY" secondItem="l5O-Ea-8df" secondAttribute="centerY" id="kr7-E8-DUw"/>
                             <constraint firstItem="4ut-11-2Os" firstAttribute="centerX" secondItem="l5O-Ea-8df" secondAttribute="centerX" id="pnd-XZ-l7r"/>
                         </constraints>
+                        <variation key="default">
+                            <mask key="subviews">
+                                <exclude reference="4ut-11-2Os"/>
+                            </mask>
+                        </variation>
+                        <variation key="heightClass=regular-widthClass=compact">
+                            <mask key="subviews">
+                                <include reference="4ut-11-2Os"/>
+                            </mask>
+                        </variation>
                     </view>
                     <navigationItem key="navigationItem" title="BEONAIR" id="2vS-OM-6Hl">
-                        <barButtonItem key="rightBarButtonItem" id="qqc-fI-OVn">
+                        <barButtonItem key="rightBarButtonItem" image="line.3.horizontal" catalog="system" id="qqc-fI-OVn">
                             <button key="customView" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" id="Vyg-fm-vpC">
-                                <rect key="frame" x="290" y="0.0" width="87" height="44"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <rect key="frame" x="311" y="0.0" width="66" height="44"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMaxY="YES"/>
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="plain">
                                     <imageReference key="image" image="line.3.horizontal" catalog="system" symbolScale="large" renderingMode="template"/>
@@ -219,12 +229,12 @@
         <scene sceneID="v6D-zg-4LT">
             <objects>
                 <tableViewController id="0ki-vX-PZC" customClass="SetupViewController" customModule="Beonair4" customModuleProvider="target" sceneMemberID="viewController">
-                    <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" id="f8s-Mp-QdG">
+                    <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="grouped" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="18" estimatedSectionHeaderHeight="-1" sectionFooterHeight="18" estimatedSectionFooterHeight="-1" id="f8s-Mp-QdG">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="842"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <view key="tableFooterView" contentMode="scaleToFill" id="KJD-DH-frS">
-                            <rect key="frame" x="0.0" y="138" width="393" height="90"/>
+                            <rect key="frame" x="0.0" y="373.33333015441895" width="393" height="90"/>
                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                             <subviews>
                                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="nd2-4b-NL3" customClass="PushButton" customModule="Beonair4" customModuleProvider="target">
@@ -243,7 +253,7 @@
                                     </connections>
                                 </button>
                             </subviews>
-                            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                             <constraints>
                                 <constraint firstItem="nd2-4b-NL3" firstAttribute="leading" secondItem="KJD-DH-frS" secondAttribute="leading" constant="20" id="0Ck-Iu-iuZ"/>
                                 <constraint firstItem="nd2-4b-NL3" firstAttribute="top" secondItem="KJD-DH-frS" secondAttribute="top" constant="15" id="AH4-h2-FYd"/>
@@ -252,13 +262,108 @@
                             </constraints>
                         </view>
                         <prototypes>
-                            <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="SetupTableViewCell" rowHeight="60" id="kSC-kv-938" customClass="BaseTableViewCell" customModule="Beonair4" customModuleProvider="target">
-                                <rect key="frame" x="0.0" y="50" width="393" height="60"/>
+                            <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="none" indentationWidth="10" reuseIdentifier="SwitchCell" rowHeight="60" id="ZhL-D6-XJi" customClass="SwitchCell" customModule="Beonair4" customModuleProvider="target">
+                                <rect key="frame" x="0.0" y="55.333332061767578" width="393" height="60"/>
+                                <autoresizingMask key="autoresizingMask"/>
+                                <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="ZhL-D6-XJi" id="H6y-g0-4AK">
+                                    <rect key="frame" x="0.0" y="0.0" width="393" height="60"/>
+                                    <autoresizingMask key="autoresizingMask"/>
+                                    <subviews>
+                                        <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="dUG-3g-IYM">
+                                            <rect key="frame" x="324" y="14.666666666666664" width="51" height="31"/>
+                                            <connections>
+                                                <action selector="switchActionWithSender:" destination="0ki-vX-PZC" eventType="valueChanged" id="Nb7-7h-5G8"/>
+                                            </connections>
+                                        </switch>
+                                    </subviews>
+                                    <constraints>
+                                        <constraint firstItem="dUG-3g-IYM" firstAttribute="centerY" secondItem="H6y-g0-4AK" secondAttribute="centerY" id="1bc-2N-7uu"/>
+                                        <constraint firstAttribute="trailingMargin" secondItem="dUG-3g-IYM" secondAttribute="trailing" id="b6Z-PB-6sq"/>
+                                    </constraints>
+                                </tableViewCellContentView>
+                                <connections>
+                                    <outlet property="switcher" destination="dUG-3g-IYM" id="6wc-wx-VnO"/>
+                                </connections>
+                            </tableViewCell>
+                            <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="StreamCell" rowHeight="60" id="kSC-kv-938" customClass="StreamCell" customModule="Beonair4" customModuleProvider="target">
+                                <rect key="frame" x="0.0" y="115.33333206176758" width="393" height="60"/>
                                 <autoresizingMask key="autoresizingMask"/>
                                 <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="kSC-kv-938" id="Wqg-u1-DBe">
                                     <rect key="frame" x="0.0" y="0.0" width="393" height="60"/>
                                     <autoresizingMask key="autoresizingMask"/>
                                 </tableViewCellContentView>
+                            </tableViewCell>
+                            <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" accessoryType="disclosureIndicator" indentationWidth="10" reuseIdentifier="FilesCell" textLabel="diC-yY-RRG" detailTextLabel="wak-Q8-XB6" rowHeight="60" style="IBUITableViewCellStyleValue1" id="vGC-OM-C9B" customClass="FilesCell" customModule="Beonair4" customModuleProvider="target">
+                                <rect key="frame" x="0.0" y="175.33333206176758" width="393" height="60"/>
+                                <autoresizingMask key="autoresizingMask"/>
+                                <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="vGC-OM-C9B" id="lh3-Je-tjQ">
+                                    <rect key="frame" x="0.0" y="0.0" width="362.66666666666669" height="60"/>
+                                    <autoresizingMask key="autoresizingMask"/>
+                                    <subviews>
+                                        <label opaque="NO" multipleTouchEnabled="YES" contentMode="left" insetsLayoutMarginsFromSafeArea="NO" text="Title" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="diC-yY-RRG">
+                                            <rect key="frame" x="20" y="17" width="41" height="26.333333333333332"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <fontDescription key="fontDescription" type="system" pointSize="22"/>
+                                            <nil key="textColor"/>
+                                            <nil key="highlightedColor"/>
+                                        </label>
+                                        <label opaque="NO" multipleTouchEnabled="YES" contentMode="left" insetsLayoutMarginsFromSafeArea="NO" text="Subtitle" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="wak-Q8-XB6">
+                                            <rect key="frame" x="311" y="26.999999999999996" width="43.666666666666664" height="14.333333333333334"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <fontDescription key="fontDescription" type="system" pointSize="0.0"/>
+                                            <nil key="textColor"/>
+                                            <nil key="highlightedColor"/>
+                                        </label>
+                                    </subviews>
+                                </tableViewCellContentView>
+                            </tableViewCell>
+                            <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="none" indentationWidth="10" reuseIdentifier="TextFieldCell" rowHeight="60" id="In7-2e-IQv" customClass="TextFieldCell" customModule="Beonair4" customModuleProvider="target">
+                                <rect key="frame" x="0.0" y="235.33333206176758" width="393" height="60"/>
+                                <autoresizingMask key="autoresizingMask"/>
+                                <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="In7-2e-IQv" id="uKq-1z-sFD">
+                                    <rect key="frame" x="0.0" y="0.0" width="393" height="60"/>
+                                    <autoresizingMask key="autoresizingMask"/>
+                                    <subviews>
+                                        <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" textAlignment="natural" adjustsFontForContentSizeCategory="YES" minimumFontSize="17" clearButtonMode="whileEditing" translatesAutoresizingMaskIntoConstraints="NO" id="8RK-kp-FTS">
+                                            <rect key="frame" x="20" y="11" width="353" height="38"/>
+                                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                            <fontDescription key="fontDescription" type="system" weight="medium" pointSize="22"/>
+                                            <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
+                                            <connections>
+                                                <outlet property="delegate" destination="0ki-vX-PZC" id="vT8-Au-spa"/>
+                                            </connections>
+                                        </textField>
+                                    </subviews>
+                                    <constraints>
+                                        <constraint firstItem="8RK-kp-FTS" firstAttribute="trailing" secondItem="uKq-1z-sFD" secondAttribute="trailingMargin" id="GIh-Kc-qvZ"/>
+                                        <constraint firstAttribute="bottomMargin" secondItem="8RK-kp-FTS" secondAttribute="bottom" id="Iav-nn-N1r"/>
+                                        <constraint firstItem="8RK-kp-FTS" firstAttribute="top" secondItem="uKq-1z-sFD" secondAttribute="topMargin" id="SZe-CT-Vcb"/>
+                                        <constraint firstItem="8RK-kp-FTS" firstAttribute="leading" secondItem="uKq-1z-sFD" secondAttribute="leadingMargin" id="tey-5g-bQO"/>
+                                    </constraints>
+                                </tableViewCellContentView>
+                                <connections>
+                                    <outlet property="textField" destination="8RK-kp-FTS" id="Are-9R-K3e"/>
+                                </connections>
+                            </tableViewCell>
+                            <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="none" indentationWidth="10" reuseIdentifier="WaitCell" rowHeight="60" id="uSl-FV-Sk8" customClass="WaitCell" customModule="Beonair4" customModuleProvider="target">
+                                <rect key="frame" x="0.0" y="295.33333206176758" width="393" height="60"/>
+                                <autoresizingMask key="autoresizingMask"/>
+                                <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="uSl-FV-Sk8" id="WlZ-Sx-Str">
+                                    <rect key="frame" x="0.0" y="0.0" width="393" height="60"/>
+                                    <autoresizingMask key="autoresizingMask"/>
+                                    <subviews>
+                                        <activityIndicatorView opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" animating="YES" style="medium" translatesAutoresizingMaskIntoConstraints="NO" id="KkT-YZ-pWO">
+                                            <rect key="frame" x="186.66666666666666" y="20" width="20" height="20"/>
+                                        </activityIndicatorView>
+                                    </subviews>
+                                    <constraints>
+                                        <constraint firstItem="KkT-YZ-pWO" firstAttribute="centerY" secondItem="WlZ-Sx-Str" secondAttribute="centerY" id="Ddo-NW-28S"/>
+                                        <constraint firstItem="KkT-YZ-pWO" firstAttribute="centerX" secondItem="WlZ-Sx-Str" secondAttribute="centerX" id="VtE-zm-HBP"/>
+                                    </constraints>
+                                </tableViewCellContentView>
+                                <connections>
+                                    <outlet property="activityIndicator" destination="KkT-YZ-pWO" id="pmM-zD-LIq"/>
+                                </connections>
                             </tableViewCell>
                         </prototypes>
                         <connections>

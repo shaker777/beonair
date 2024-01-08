@@ -7,17 +7,35 @@
 //
 
 import Foundation
+import UIKit
 
 class SetupViewModel {
-    let cellId = "SetupTableViewCell"
-    var mode: Mode = .listen
+    let cellId_stream = "StreamCell"
+    let cellId_switch = "SwitchCell"
+    let cellId_files = "FilesCell"
+    let cellId_textfield = "TextFieldCell"
+    let cellId_wait = "WaitCell"
+    
     let startButtonTitle = NSLocalizedString("Start", comment: "")
     
-    var items: [Any] = {
-        let items: [String] = [
-            NSLocalizedString("item 1", comment: ""),
-            NSLocalizedString("item 2", comment: "")
-        ]
+    var mode: Mode = .listen
+    var streamTitle: String? = UIDevice.current.name
+    var passcode: String?
+    var localReccording: Bool = false
+    var forbidRecording: Bool = false
+    var accessByPassccode: Bool = false
+    
+    var streams: [Any] = {
+        let items: [String] = ["Stream 1", "Stream 2"]
         return items
     }()
+    
+    var files: [Any] = {
+        let items: [String] = ["File 1", "File 2", "File 3"]
+        return items
+    }()
+}
+
+enum SwitchType:Int, CaseIterable, Codable  {
+    case localReccording,forbidRecording,accessByPasscode
 }

@@ -19,9 +19,6 @@ class SetupViewController: UITableViewController {
         
         self.navigationController?.navigationBar.shadowImage = UIImage()
         tableView.backgroundColor = TintColors.tableBGColor
-
-        self.tableView.register(BaseTableViewCell.self, forCellReuseIdentifier: vm.cellId)
-        
         self.navigationItem.title = vm.mode.displayName
         
         setupView()
@@ -29,6 +26,7 @@ class SetupViewController: UITableViewController {
     
     func setupView() {
         startButton?.layer.opacity = vm.mode == .listen ? 0 : 1
+        updateStartButton()
         
         if vm.mode == .listen {return}
 
@@ -38,15 +36,60 @@ class SetupViewController: UITableViewController {
         ]
         
         startButton?.tintColor = TintColors.blueColor
-
         startButton?.setAttributedTitle(NSAttributedString(string: vm.startButtonTitle.uppercased(), attributes: attributes), for: .normal)
         //startButton?.setAttributedTitle(NSAttributedString(string: vm.startButtonTitle.uppercased(), attributes: attributesHighlighted), for: .highlighted)
-        
+    }
+    
+    func updateStartButton() {
+        var enabled = false
+        if vm.mode == .speak {
+            if vm.accessByPassccode {
+                enabled = vm.streamTitle != nil && vm.streamTitle!.count > 0 && vm.passcode != nil && vm.passcode!.count > 0
+            }
+            else {
+                enabled = vm.streamTitle != nil && vm.streamTitle!.count > 0
+            }
+        }
+        else if vm.mode == .translate {
+            enabled = vm.streamTitle != nil && vm.streamTitle!.count > 0
+        }
+        startButton?.isEnabled = enabled
+    }
+    
+    func processTextFieldInput(_ textField:UITextField) {
+        switch textField.tag {
+            case 1:
+                vm.streamTitle = textField.text
+            case 2:
+                vm.passcode = textField.text
+            default:
+                return
+        }
+        updateStartButton()
     }
     
     @IBAction func startAction() {
-        print("startAction")
-        
+        let setupData = "local recording: \(vm.localReccording)\nforbid recording: \(vm.forbidRecording)\naccess by passcode: \(vm.accessByPassccode)"
+        print(setupData)
+    }
+    
+    @IBAction func switchAction(sender:UISwitch) {
+        print("switchAction: \(sender.tag)")
+        switch sender.tag {
+            case 0:
+                print("local recording: \(sender.isOn)")
+            vm.localReccording = sender.isOn
+            case 1:
+                print("forbid recording: \(sender.isOn)")
+                vm.forbidRecording = sender.isOn
+            case 2:
+                print("access by passcode: \(sender.isOn)")
+                vm.accessByPassccode = sender.isOn
+                tableView.reloadSections(IndexSet(integer: 1), with: .automatic)
+                updateStartButton()
+            default:
+                return
+        }
     }
     
     @IBAction func closeView() {
@@ -54,35 +97,156 @@ class SetupViewController: UITableViewController {
     }
 
     // MARK: - Table view data source
+    
+    override func tableView(_ tableView: UITableView, titleForHeaderInSection section: Int) -> String? {
+        switch vm.mode {
+            case .listen:
+                return section == 0 ? NSLocalizedString("Streams", comment: "") : nil
+            case .speak:
+                return section == 0 ? nil : NSLocalizedString("For recipients", comment: "")
+            case .translate:
+                return section == 0 ? NSLocalizedString("Streams", comment: "") : NSLocalizedString("For recipients", comment: "")
+        }
+    }
 
     override func numberOfSections(in tableView: UITableView) -> Int {
-        return 1
+        return 2
     }
 
     override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return vm.items.count
+        switch vm.mode {
+            case .listen:
+            return section == 0 ? (vm.streams.count > 0 ? vm.streams.count : 1) : (vm.files.count > 0 ? 2 : 1)
+            case .speak:
+            return section == 0 ? 2 : (vm.accessByPassccode ? 3 : 2)
+            case .translate:
+                return section == 0 ? (vm.streams.count > 0 ? vm.streams.count : 1) : 1
+        }
     }
 
     override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        let cell = tableView.dequeueReusableCell(withIdentifier: vm.cellId, for: indexPath)
-
-        let item = vm.items[indexPath.row] as! String
-        cell.textLabel?.text = item
-        return cell
+        switch vm.mode {
+            case .listen:
+                if indexPath.section == 0 {
+                    if vm.streams.count == 0 {
+                        let cell:WaitCell = tableView.dequeueReusableCell(withIdentifier: vm.cellId_wait, for: indexPath) as! WaitCell
+                        return cell
+                    }
+                    let cell:StreamCell = tableView.dequeueReusableCell(withIdentifier: vm.cellId_stream, for: indexPath) as! StreamCell
+                    let stream = vm.streams[indexPath.row] as! String
+                    cell.textLabel?.text = stream
+                    return cell
+                }
+                if indexPath.row == 0 {
+                    let cell:SwitchCell = tableView.dequeueReusableCell(withIdentifier: vm.cellId_switch, for: indexPath) as! SwitchCell
+                    cell.textLabel?.text = NSLocalizedString("Recording", comment: "")
+                    cell.switcher?.isOn = vm.localReccording
+                    cell.switcher?.tag = SwitchType.localReccording.rawValue
+                    return cell
+                }
+                let cell:FilesCell = tableView.dequeueReusableCell(withIdentifier: vm.cellId_files, for: indexPath) as! FilesCell
+                cell.textLabel?.text = NSLocalizedString("Saved data", comment: "")
+                cell.detailTextLabel?.text = "\(vm.files.count)"
+                return cell
+                    
+            case .speak:
+                if indexPath.section == 0 {
+                    if indexPath.row == 0 {
+                        let cell:TextFieldCell = tableView.dequeueReusableCell(withIdentifier: vm.cellId_textfield, for: indexPath) as! TextFieldCell
+                        cell.textField?.placeholder = NSLocalizedString("Title", comment: "").uppercased()
+                        cell.textField?.text = UIDevice.current.name
+                        cell.textField?.tag = 1
+                        return cell
+                    }
+                    let cell:SwitchCell = tableView.dequeueReusableCell(withIdentifier: vm.cellId_switch, for: indexPath) as! SwitchCell
+                    cell.switcher?.tag = SwitchType.localReccording.rawValue
+                    cell.switcher?.isOn = vm.localReccording
+                    cell.textLabel?.text = NSLocalizedString("Recording", comment: "")
+                    return cell
+                }
+                if indexPath.row < 2 {
+                    let cell:SwitchCell = tableView.dequeueReusableCell(withIdentifier: vm.cellId_switch, for: indexPath) as! SwitchCell
+                    cell.switcher?.tag = indexPath.row == 0 ? SwitchType.forbidRecording.rawValue : SwitchType.accessByPasscode.rawValue
+                    cell.switcher?.onTintColor = TintColors.redColor
+                    cell.switcher?.isOn = indexPath.row == 0 ? vm.forbidRecording : vm.accessByPassccode
+                    cell.textLabel?.text = indexPath.row == 0 ? NSLocalizedString("Forbid recording", comment: "") : NSLocalizedString("Access by passcode", comment: "")
+                    return cell
+                }
+                let cell:TextFieldCell = tableView.dequeueReusableCell(withIdentifier: vm.cellId_textfield, for: indexPath) as! TextFieldCell
+                cell.textField?.placeholder = NSLocalizedString("Password", comment: "").uppercased()
+                cell.textField?.tag = 2
+                return cell
+            case .translate:
+                if indexPath.section == 0 {
+                    if vm.streams.count == 0 {
+                        let cell:WaitCell = tableView.dequeueReusableCell(withIdentifier: vm.cellId_wait, for: indexPath) as! WaitCell
+                        return cell
+                    }
+                    let cell:StreamCell = tableView.dequeueReusableCell(withIdentifier: vm.cellId_stream, for: indexPath) as! StreamCell
+                    let stream = vm.streams[indexPath.row] as! String
+                    cell.textLabel?.text = stream
+                    return cell
+                }
+                let cell:TextFieldCell = tableView.dequeueReusableCell(withIdentifier: vm.cellId_textfield, for: indexPath) as! TextFieldCell
+                cell.textField?.placeholder = NSLocalizedString("Title", comment: "").uppercased()
+                cell.textField?.text = UIDevice.current.name
+                cell.textField?.tag = 1
+                return cell
+        }
     }
 
 
     // MARK: - Navigation
     override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         tableView.deselectRow(at: indexPath, animated: true)
+        switch vm.mode {
+            case .listen:
+            if indexPath.section == 0 {
+                let stream = vm.streams[indexPath.row]
+                print("listen stream tap: \(stream)")
+            }
+            else if indexPath.section == 1 && indexPath.row == 1 {
+                print("listen files tap")
+            }
+            case .speak:
+                return
+            case .translate:
+            if indexPath.section == 0 {
+                let stream = vm.streams[indexPath.row]
+                print("translate stream tap: \(stream)")
+            }
+        }
+    }
+}
+
+extension SetupViewController:UITextFieldDelegate {
+    func textFieldShouldClear(_ textField: UITextField) -> Bool {
+        textField.text = nil
+        processTextFieldInput(textField)
+        return true
     }
     
-    /*
-    // In a storyboard-based application, you will often want to do a little preparation before navigation
-    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        // Get the new view controller using segue.destination.
-        // Pass the selected object to the new view controller.
+    func textFieldShouldReturn(_ textField: UITextField) -> Bool {
+        processTextFieldInput(textField)
+        textField.resignFirstResponder()
+        return true
     }
-    */
-
+    
+    func textFieldShouldEndEditing(_ textField: UITextField) -> Bool {
+        processTextFieldInput(textField)
+        return true
+    }
+    
+    func textFieldDidEndEditing(_ textField: UITextField) {
+        processTextFieldInput(textField)
+    }
+    
+    func textField(
+        _ textField: UITextField,
+        shouldChangeCharactersIn range: NSRange,
+        replacementString string: String
+    ) -> Bool {
+        processTextFieldInput(textField)
+        return true
+    }
 }
