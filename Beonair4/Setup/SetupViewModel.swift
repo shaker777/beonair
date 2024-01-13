@@ -34,6 +34,11 @@ class SetupViewModel {
         let items: [String] = ["File 1", "File 2", "File 3"]
         return items
     }()
+    
+    func validatePassword(_ pass:String) -> Bool {
+        print(pass)
+        return pass == "123"
+    }
 }
 
 enum SwitchType:Int, CaseIterable, Codable  {

@@ -902,7 +902,7 @@
         sessionSetupData = setupData;
         [connection startServer];
         
-        //NSLog(@"SETUP: %@", setupData);
+        NSLog(@"SETUP: %@", setupData);
         
         voteViewController = [[VoteView_iPhone alloc] initWithNibName:@"VoteView_iPhone" bundle:[NSBundle mainBundle]];
         voteViewController.delegate = self;

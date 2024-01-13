@@ -21,6 +21,8 @@ class SetupViewController: UITableViewController {
         tableView.backgroundColor = TintColors.tableBGColor
         self.navigationItem.title = vm.mode.displayName
         
+        self.hideKeyboardWhenTappedAround()
+        
         setupView()
     }
     
@@ -37,7 +39,7 @@ class SetupViewController: UITableViewController {
         
         startButton?.tintColor = TintColors.blueColor
         startButton?.setAttributedTitle(NSAttributedString(string: vm.startButtonTitle.uppercased(), attributes: attributes), for: .normal)
-        //startButton?.setAttributedTitle(NSAttributedString(string: vm.startButtonTitle.uppercased(), attributes: attributesHighlighted), for: .highlighted)
+
     }
     
     func updateStartButton() {
@@ -71,6 +73,7 @@ class SetupViewController: UITableViewController {
     @IBAction func startAction() {
         let setupData = "local recording: \(vm.localReccording)\nforbid recording: \(vm.forbidRecording)\naccess by passcode: \(vm.accessByPassccode)"
         print(setupData)
+        showPasswordAlert() 
     }
     
     @IBAction func switchAction(sender:UISwitch) {
@@ -95,6 +98,29 @@ class SetupViewController: UITableViewController {
     @IBAction func closeView() {
         self.navigationController?.dismiss(animated: true)
     }
+    
+    func showPasswordAlert() {
+        let alert = UIAlertController(title: vm.streamTitle, message: NSLocalizedString("Protected stream", comment: ""), preferredStyle: .alert)
+        alert.addTextField { (textField) in
+            textField.placeholder = NSLocalizedString("Password", comment: "").uppercased()
+            textField.textAlignment = .center
+        }
+
+        let okAction = UIAlertAction(title: "OK", style: .default, handler: { [weak alert] (_) in
+            if let textField = alert?.textFields?[0], let text = textField.text {
+                if !self.vm.validatePassword(text) {
+                    textField.text = nil
+                    alert?.message = NSLocalizedString("Wrong password", comment: "")
+                }
+            }
+        })
+        
+        alert.addAction(okAction)
+        alert.addAction(UIAlertAction(title: NSLocalizedString("Cancel", comment: ""), style: .default, handler: nil))
+        okAction.isEnabled = alert.textFields?[0].text != nil
+        self.present(alert, animated: true, completion: nil)
+    }
+    
 
     // MARK: - Table view data source
     
