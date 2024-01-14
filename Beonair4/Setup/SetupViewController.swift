@@ -8,11 +8,44 @@
 
 import UIKit
 
-class SetupViewController: UITableViewController {
+class SetupViewController: UITableViewController, Loadable {
     
     let vm = SetupViewModel()
-    
+        
     @IBOutlet var startButton:UIButton?
+    
+    lazy var passwordAlert: UIAlertController = {
+        let alert = UIAlertController(title: vm.streamTitle, message: NSLocalizedString("Protected stream", comment: ""), preferredStyle: .alert)
+        alert.addTextField { (textField) in
+            textField.placeholder = NSLocalizedString("Password", comment: "").uppercased()
+            textField.textAlignment = .center
+            textField.clearButtonMode = .whileEditing
+            textField.tag = 3
+            textField.delegate = self
+        }
+
+        let appendAction = self.appendAction
+        let cancelAction = UIAlertAction(title: NSLocalizedString("Cancel", comment: ""), style: .cancel, handler: nil)
+
+        alert.addAction(appendAction)
+        alert.addAction(cancelAction)
+        
+        return alert
+    }()
+
+    lazy var appendAction: UIAlertAction = {
+        let okAction = UIAlertAction(title: "OK", style: .default, handler: {(_) in
+            if self.vm.validatePassword() {
+                print("Password valid")
+                self.showHUD(mode: .done, autoHide: true, text: nil)
+            } else {
+                print("Password not valid!")
+                self.showHUD(mode: .failed, autoHide: true, text: NSLocalizedString("Wrong password", comment: ""))
+            }
+        })
+        okAction.isEnabled = false
+        return okAction
+    }()
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -59,11 +92,20 @@ class SetupViewController: UITableViewController {
     }
     
     func processTextFieldInput(_ textField:UITextField) {
+        // print("text: \(String(describing: textField.text))")
         switch textField.tag {
             case 1:
                 vm.streamTitle = textField.text
             case 2:
                 vm.passcode = textField.text
+            case 3:
+                if self.passwordAlert.textFields?[0].text != nil && (self.passwordAlert.textFields![0].text!.count > 0) {
+                    self.appendAction.isEnabled = true
+                    vm.passcode = textField.text
+                } else {
+                    self.appendAction.isEnabled = false
+                    vm.passcode = nil
+                }
             default:
                 return
         }
@@ -73,7 +115,7 @@ class SetupViewController: UITableViewController {
     @IBAction func startAction() {
         let setupData = "local recording: \(vm.localReccording)\nforbid recording: \(vm.forbidRecording)\naccess by passcode: \(vm.accessByPassccode)"
         print(setupData)
-        showPasswordAlert() 
+        showPasswordAlert()
     }
     
     @IBAction func switchAction(sender:UISwitch) {
@@ -100,25 +142,7 @@ class SetupViewController: UITableViewController {
     }
     
     func showPasswordAlert() {
-        let alert = UIAlertController(title: vm.streamTitle, message: NSLocalizedString("Protected stream", comment: ""), preferredStyle: .alert)
-        alert.addTextField { (textField) in
-            textField.placeholder = NSLocalizedString("Password", comment: "").uppercased()
-            textField.textAlignment = .center
-        }
-
-        let okAction = UIAlertAction(title: "OK", style: .default, handler: { [weak alert] (_) in
-            if let textField = alert?.textFields?[0], let text = textField.text {
-                if !self.vm.validatePassword(text) {
-                    textField.text = nil
-                    alert?.message = NSLocalizedString("Wrong password", comment: "")
-                }
-            }
-        })
-        
-        alert.addAction(okAction)
-        alert.addAction(UIAlertAction(title: NSLocalizedString("Cancel", comment: ""), style: .default, handler: nil))
-        okAction.isEnabled = alert.textFields?[0].text != nil
-        self.present(alert, animated: true, completion: nil)
+        self.present(passwordAlert, animated: true, completion: nil)
     }
     
 

@@ -28,6 +28,8 @@
 		5A434FB92B42D76A009DC226 /* SettingsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A434FB82B42D76A009DC226 /* SettingsViewModel.swift */; };
 		5A4DF8022B4EEDEB00EF32F4 /* SessionOptions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A4DF8012B4EEDEB00EF32F4 /* SessionOptions.swift */; };
 		5A52D8EF1F78ECA000329607 /* SubscriptionsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 5A52D8EE1F78ECA000329607 /* SubscriptionsViewController.m */; };
+		5A5C10AB2B52DA5600D58DD9 /* HudView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A5C10AA2B52DA5600D58DD9 /* HudView.swift */; };
+		5A5C10AD2B53275100D58DD9 /* Protocols.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A5C10AC2B53275100D58DD9 /* Protocols.swift */; };
 		5A76BEEC1F0CC2E60066F011 /* Launch Screen.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9528C1C71B5B74AA0072C898 /* Launch Screen.xib */; };
 		5A76BEED1F0CC2E60066F011 /* Launch Screen.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9528C1C71B5B74AA0072C898 /* Launch Screen.xib */; };
 		5A76BEEE1F0CC2E70066F011 /* Launch Screen.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9528C1C71B5B74AA0072C898 /* Launch Screen.xib */; };
@@ -1745,6 +1747,8 @@
 		5A4DF8012B4EEDEB00EF32F4 /* SessionOptions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionOptions.swift; sourceTree = "<group>"; };
 		5A52D8ED1F78ECA000329607 /* SubscriptionsViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = SubscriptionsViewController.h; path = "BE ON AIR/v3/SubscriptionsViewController.h"; sourceTree = SOURCE_ROOT; };
 		5A52D8EE1F78ECA000329607 /* SubscriptionsViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = SubscriptionsViewController.m; path = "BE ON AIR/v3/SubscriptionsViewController.m"; sourceTree = SOURCE_ROOT; };
+		5A5C10AA2B52DA5600D58DD9 /* HudView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = HudView.swift; sourceTree = "<group>"; };
+		5A5C10AC2B53275100D58DD9 /* Protocols.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Protocols.swift; sourceTree = "<group>"; };
 		5A84957E1DA3D71200EC0ECB /* BE ON AIR LISTENER-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "BE ON AIR LISTENER-Info.plist"; sourceTree = SOURCE_ROOT; };
 		5A84957F1DA3D71200EC0ECB /* BE ON AIR CORPORATE-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "BE ON AIR CORPORATE-Info.plist"; sourceTree = SOURCE_ROOT; };
 		5A8BD75D2B4560BC008F0B45 /* SubscriptionViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubscriptionViewController.swift; sourceTree = "<group>"; };
@@ -2330,12 +2334,14 @@
 				5A434FBA2B42D77D009DC226 /* Settings */,
 				5AB0473D2B42D93B00742791 /* Setup */,
 				5AB047472B444A3600742791 /* PushButton.swift */,
+				5A5C10AA2B52DA5600D58DD9 /* HudView.swift */,
 				5AB047492B44C46900742791 /* Modes.swift */,
 				5AB0474B2B44C4E600742791 /* Colors.swift */,
 				5AB0474D2B44C4FB00742791 /* Extensions.swift */,
 				5A8BD7662B4562FB008F0B45 /* Subscription */,
 				5A8BD7652B4562E0008F0B45 /* AdvancedSettings */,
 				5A4DF8012B4EEDEB00EF32F4 /* SessionOptions.swift */,
+				5A5C10AC2B53275100D58DD9 /* Protocols.swift */,
 			);
 			path = Beonair4;
 			sourceTree = "<group>";
@@ -4433,6 +4439,7 @@
 				5A434FB32B42D6C1009DC226 /* MenuViewModel.swift in Sources */,
 				5A9A22312B505482006CFE55 /* TextFieldWithLabelCell.swift in Sources */,
 				5AB047442B44421500742791 /* BaseTableViewCell.swift in Sources */,
+				5A5C10AB2B52DA5600D58DD9 /* HudView.swift in Sources */,
 				5ACF74A42B47FE4E0088627C /* TextFieldCell.swift in Sources */,
 				5ACF749E2B47FDAA0088627C /* SwitchCell.swift in Sources */,
 				5AB0473C2B42D93300742791 /* SetupViewController.swift in Sources */,
@@ -4444,6 +4451,7 @@
 				5AB0474E2B44C4FB00742791 /* Extensions.swift in Sources */,
 				5A434FB92B42D76A009DC226 /* SettingsViewModel.swift in Sources */,
 				5AB0473A2B42D8BD00742791 /* SetupViewModel.swift in Sources */,
+				5A5C10AD2B53275100D58DD9 /* Protocols.swift in Sources */,
 				5AB047422B443F3000742791 /* SettingsFooterView.swift in Sources */,
 				5A9A222E2B5046A6006CFE55 /* StepperCell.swift in Sources */,
 				5A8BD75E2B4560BC008F0B45 /* SubscriptionViewController.swift in Sources */,

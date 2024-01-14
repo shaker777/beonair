@@ -81,7 +81,7 @@ class AdvancedSettingsViewModel:NSObject {
     }
     
     func saveToSettings(key:String, value:Any?) {
-        print("saveToSettings. key: \(key), value: \(value)")
+        // print("saveToSettings. key: \(key), value: \(value)")
         let settings = UserDefaults.standard
         if let val = value {
             settings.setValue(val, forKey: key)

@@ -79,3 +79,45 @@ extension UIViewController {
         view.endEditing(true)
     }
 }
+
+fileprivate struct Constants {
+    fileprivate static let loadingViewTag = 1234
+}
+
+extension Loadable where Self: UIViewController {
+    
+    func showHUD(mode:HudMode, autoHide:Bool, text: String?) {
+        var presented = false
+        view.subviews.forEach { subview in
+            if subview.tag == Constants.loadingViewTag {
+                presented = true
+            }
+        }
+        if presented {
+            return
+        }
+        
+        let hudView = HUDView()
+        view.addSubview(hudView)
+        
+        let width = text != nil ? 120 : 100
+        
+        hudView.translatesAutoresizingMaskIntoConstraints = false
+        hudView.widthAnchor.constraint(greaterThanOrEqualToConstant: CGFloat(width)).isActive = true
+        hudView.heightAnchor.constraint(greaterThanOrEqualToConstant: CGFloat(width)).isActive = true
+        hudView.centerXAnchor.constraint(equalTo: view.centerXAnchor).isActive = true
+        hudView.centerYAnchor.constraint(equalTo: view.centerYAnchor, constant: -150).isActive = true
+        
+        hudView.tag = Constants.loadingViewTag
+        hudView.show(mode: mode, autoHide: autoHide, text: text)
+    }
+    
+    func hideHUD() {
+        view.subviews.forEach { subview in
+            if subview.tag == Constants.loadingViewTag {
+                if let hud = subview as? HUDView {
+                    hud.hide(delay: 0)}
+            }
+        }
+    }
+}

@@ -35,9 +35,8 @@ class SetupViewModel {
         return items
     }()
     
-    func validatePassword(_ pass:String) -> Bool {
-        print(pass)
-        return pass == "123"
+    func validatePassword() -> Bool {
+        return self.passcode == "123"
     }
 }
 
