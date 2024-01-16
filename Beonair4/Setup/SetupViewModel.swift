@@ -9,7 +9,19 @@
 import Foundation
 import UIKit
 
-class SetupViewModel {
+class SetupViewModel:NSObject {
+    
+    override init () {
+        super.init()
+        /*
+        self.sessionOptions = SessionOptions()
+        if let data = self.sessionOptions?.toDictionary() {
+            let responseData = try! JSONSerialization.data(withJSONObject: data, options: .prettyPrinted)
+            print(responseData.prettyPrintedJSONString)
+        }
+        */
+    }
+    
     let cellId_stream = "StreamCell"
     let cellId_switch = "SwitchCell"
     let cellId_files = "FilesCell"
@@ -19,11 +31,22 @@ class SetupViewModel {
     let startButtonTitle = NSLocalizedString("Start", comment: "")
     
     var mode: Mode = .listen
+    
+    var sessionOptions:SessionOptions?
+    
     var streamTitle: String? = UIDevice.current.name
     var passcode: String?
     var localReccording: Bool = false
     var forbidRecording: Bool = false
     var accessByPassccode: Bool = false
+    
+    func validatePassword() -> Bool {
+        return self.passcode == "123"
+    }
+    
+    
+    
+    // TEMP
     
     var streams: [Any] = {
         let items: [String] = ["Stream 1", "Stream 2"]
@@ -34,10 +57,7 @@ class SetupViewModel {
         let items: [String] = ["File 1", "File 2", "File 3"]
         return items
     }()
-    
-    func validatePassword() -> Bool {
-        return self.passcode == "123"
-    }
+
 }
 
 enum SwitchType:Int, CaseIterable, Codable  {

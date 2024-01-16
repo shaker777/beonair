@@ -21,11 +21,15 @@ class SetupViewController: UITableViewController, Loadable {
             textField.textAlignment = .center
             textField.clearButtonMode = .whileEditing
             textField.tag = 3
+            textField.text = nil
+            textField.isSecureTextEntry = true
             textField.delegate = self
         }
 
         let appendAction = self.appendAction
-        let cancelAction = UIAlertAction(title: NSLocalizedString("Cancel", comment: ""), style: .cancel, handler: nil)
+        let cancelAction = UIAlertAction(title: NSLocalizedString("Cancel", comment: ""), style: .cancel, handler: {(_) in
+                self.vm.passcode = nil
+        })
 
         alert.addAction(appendAction)
         alert.addAction(cancelAction)
@@ -257,6 +261,7 @@ class SetupViewController: UITableViewController, Loadable {
             }
             else if indexPath.section == 1 && indexPath.row == 1 {
                 print("listen files tap")
+                //performSegue(withIdentifier: "files", sender: self)
             }
             case .speak:
                 return

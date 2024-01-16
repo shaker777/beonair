@@ -8,14 +8,18 @@
 
 import Foundation
 
-struct SessionOptions {
+struct SessionOptions:DictionaryConvertor {
     var localRecording:Bool = false
-    var allowRec:Bool = false
+    var allowRec:Bool = true
     var protected:Bool = false
     var corp:Bool = false
     var subStream:Bool = false
     var sampleRate:Int = 16000
     var audio:Int = 0
     var control:Int = 0
-    
+    var password:String?
+    var streamName:String?
+    // var speaker:String?
+    // audio_port
+    // control_port
 }

@@ -23,6 +23,11 @@
 		5A3017382B3A0A740043B745 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5A3017372B3A0A740043B745 /* Assets.xcassets */; };
 		5A30173B2B3A0A740043B745 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 5A3017392B3A0A740043B745 /* LaunchScreen.storyboard */; };
 		5A3017462B3B3D970043B745 /* SettingsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A3017452B3B3D970043B745 /* SettingsViewController.swift */; };
+		5A3F50E72B565D4600E77EFF /* FileCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A3F50E62B565D4600E77EFF /* FileCell.swift */; };
+		5A3F50E92B565D8000E77EFF /* FilesViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A3F50E82B565D8000E77EFF /* FilesViewController.swift */; };
+		5A3F50EB2B565DA400E77EFF /* FilesViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A3F50EA2B565DA400E77EFF /* FilesViewModel.swift */; };
+		5A3F50EE2B5669CD00E77EFF /* FileModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A3F50ED2B5669CD00E77EFF /* FileModel.swift */; };
+		5A3F50F02B56B5C700E77EFF /* SharedFunctions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A3F50EF2B56B5C700E77EFF /* SharedFunctions.swift */; };
 		5A434FB12B42D662009DC226 /* MenuViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A434FB02B42D662009DC226 /* MenuViewController.swift */; };
 		5A434FB32B42D6C1009DC226 /* MenuViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A434FB22B42D6C1009DC226 /* MenuViewModel.swift */; };
 		5A434FB92B42D76A009DC226 /* SettingsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A434FB82B42D76A009DC226 /* SettingsViewModel.swift */; };
@@ -1739,6 +1744,11 @@
 		5A30173A2B3A0A740043B745 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		5A30173C2B3A0A740043B745 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		5A3017452B3B3D970043B745 /* SettingsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsViewController.swift; sourceTree = "<group>"; };
+		5A3F50E62B565D4600E77EFF /* FileCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileCell.swift; sourceTree = "<group>"; };
+		5A3F50E82B565D8000E77EFF /* FilesViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilesViewController.swift; sourceTree = "<group>"; };
+		5A3F50EA2B565DA400E77EFF /* FilesViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilesViewModel.swift; sourceTree = "<group>"; };
+		5A3F50ED2B5669CD00E77EFF /* FileModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileModel.swift; sourceTree = "<group>"; };
+		5A3F50EF2B56B5C700E77EFF /* SharedFunctions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedFunctions.swift; sourceTree = "<group>"; };
 		5A434FB02B42D662009DC226 /* MenuViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuViewController.swift; sourceTree = "<group>"; };
 		5A434FB22B42D6C1009DC226 /* MenuViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuViewModel.swift; sourceTree = "<group>"; };
 		5A434FB82B42D76A009DC226 /* SettingsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsViewModel.swift; sourceTree = "<group>"; };
@@ -2331,19 +2341,31 @@
 				5A3017392B3A0A740043B745 /* LaunchScreen.storyboard */,
 				5A30173C2B3A0A740043B745 /* Info.plist */,
 				5A434FBB2B42D797009DC226 /* Menu */,
-				5A434FBA2B42D77D009DC226 /* Settings */,
 				5AB0473D2B42D93B00742791 /* Setup */,
+				5A3F50EC2B565DB200E77EFF /* Filles */,
+				5A434FBA2B42D77D009DC226 /* Settings */,
+				5A8BD7662B4562FB008F0B45 /* Subscription */,
+				5A8BD7652B4562E0008F0B45 /* AdvancedSettings */,
 				5AB047472B444A3600742791 /* PushButton.swift */,
 				5A5C10AA2B52DA5600D58DD9 /* HudView.swift */,
 				5AB047492B44C46900742791 /* Modes.swift */,
 				5AB0474B2B44C4E600742791 /* Colors.swift */,
 				5AB0474D2B44C4FB00742791 /* Extensions.swift */,
-				5A8BD7662B4562FB008F0B45 /* Subscription */,
-				5A8BD7652B4562E0008F0B45 /* AdvancedSettings */,
 				5A4DF8012B4EEDEB00EF32F4 /* SessionOptions.swift */,
 				5A5C10AC2B53275100D58DD9 /* Protocols.swift */,
+				5A3F50EF2B56B5C700E77EFF /* SharedFunctions.swift */,
 			);
 			path = Beonair4;
+			sourceTree = "<group>";
+		};
+		5A3F50EC2B565DB200E77EFF /* Filles */ = {
+			isa = PBXGroup;
+			children = (
+				5A3F50ED2B5669CD00E77EFF /* FileModel.swift */,
+				5A3F50EA2B565DA400E77EFF /* FilesViewModel.swift */,
+				5A3F50E82B565D8000E77EFF /* FilesViewController.swift */,
+			);
+			path = Filles;
 			sourceTree = "<group>";
 		};
 		5A434FBA2B42D77D009DC226 /* Settings */ = {
@@ -2394,6 +2416,7 @@
 				5A9A22302B505482006CFE55 /* TextFieldWithLabelCell.swift */,
 				5AFB4EDF2B4AE3E700A23919 /* WaitCell.swift */,
 				5A9A222D2B5046A6006CFE55 /* StepperCell.swift */,
+				5A3F50E62B565D4600E77EFF /* FileCell.swift */,
 			);
 			path = Cells;
 			sourceTree = "<group>";
@@ -4430,12 +4453,16 @@
 				5A4DF8022B4EEDEB00EF32F4 /* SessionOptions.swift in Sources */,
 				5A8BD7602B456115008F0B45 /* AdvancedSettingsViewController.swift in Sources */,
 				5ACF74A02B47FDE20088627C /* StreamCell.swift in Sources */,
+				5A3F50E72B565D4600E77EFF /* FileCell.swift in Sources */,
 				5A8BD7622B456261008F0B45 /* AdvancedSettingsViewModel.swift in Sources */,
 				5AB0474A2B44C46900742791 /* Modes.swift in Sources */,
+				5A3F50F02B56B5C700E77EFF /* SharedFunctions.swift in Sources */,
 				5AB0474C2B44C4E600742791 /* Colors.swift in Sources */,
 				5A30172F2B3A0A710043B745 /* AppDelegate.swift in Sources */,
 				5A3017312B3A0A710043B745 /* SceneDelegate.swift in Sources */,
 				5A3017462B3B3D970043B745 /* SettingsViewController.swift in Sources */,
+				5A3F50EE2B5669CD00E77EFF /* FileModel.swift in Sources */,
+				5A3F50E92B565D8000E77EFF /* FilesViewController.swift in Sources */,
 				5A434FB32B42D6C1009DC226 /* MenuViewModel.swift in Sources */,
 				5A9A22312B505482006CFE55 /* TextFieldWithLabelCell.swift in Sources */,
 				5AB047442B44421500742791 /* BaseTableViewCell.swift in Sources */,
@@ -4452,6 +4479,7 @@
 				5A434FB92B42D76A009DC226 /* SettingsViewModel.swift in Sources */,
 				5AB0473A2B42D8BD00742791 /* SetupViewModel.swift in Sources */,
 				5A5C10AD2B53275100D58DD9 /* Protocols.swift in Sources */,
+				5A3F50EB2B565DA400E77EFF /* FilesViewModel.swift in Sources */,
 				5AB047422B443F3000742791 /* SettingsFooterView.swift in Sources */,
 				5A9A222E2B5046A6006CFE55 /* StepperCell.swift in Sources */,
 				5A8BD75E2B4560BC008F0B45 /* SubscriptionViewController.swift in Sources */,

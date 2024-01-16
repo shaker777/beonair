@@ -5,6 +5,7 @@
         <deployment identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22131"/>
         <capability name="Image references" minToolsVersion="12.0"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -172,13 +173,13 @@
                                     <autoresizingMask key="autoresizingMask"/>
                                     <subviews>
                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="4Um-9V-YWK">
-                                            <rect key="frame" x="20.000000000000004" y="19.666666666666668" width="41.333333333333343" height="21.000000000000004"/>
+                                            <rect key="frame" x="19.999999999999996" y="19.666666666666668" width="41.666666666666657" height="21.000000000000004"/>
                                             <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                             <nil key="textColor"/>
                                             <nil key="highlightedColor"/>
                                         </label>
                                         <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" textAlignment="right" adjustsFontForContentSizeCategory="YES" minimumFontSize="17" clearButtonMode="whileEditing" translatesAutoresizingMaskIntoConstraints="NO" id="KuL-s3-bSe">
-                                            <rect key="frame" x="78.333333333333343" y="11" width="294.66666666666663" height="38"/>
+                                            <rect key="frame" x="78.666666666666657" y="11" width="294.33333333333337" height="38"/>
                                             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                             <fontDescription key="fontDescription" type="system" weight="medium" pointSize="22"/>
                                             <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
@@ -215,6 +216,72 @@
                 <placeholder placeholderIdentifier="IBFirstResponder" id="qRc-uW-6B9" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="3916.7938931297708" y="-218.3098591549296"/>
+        </scene>
+        <!--Files View Controller-->
+        <scene sceneID="XpL-98-V5a">
+            <objects>
+                <tableViewController id="nap-4g-f3x" customClass="FilesViewController" customModule="Beonair4" customModuleProvider="target" sceneMemberID="viewController">
+                    <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="70" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" id="2Oo-hL-2rX">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="842"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <prototypes>
+                            <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="FileTableViewCell" rowHeight="70" id="Q9m-Mj-3ja" customClass="FileCell" customModule="Beonair4" customModuleProvider="target">
+                                <rect key="frame" x="0.0" y="50" width="393" height="70"/>
+                                <autoresizingMask key="autoresizingMask"/>
+                                <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="Q9m-Mj-3ja" id="GhB-Vv-Cru">
+                                    <rect key="frame" x="0.0" y="0.0" width="393" height="70"/>
+                                    <autoresizingMask key="autoresizingMask"/>
+                                    <subviews>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="00:00:00" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="2Wc-S0-59k">
+                                            <rect key="frame" x="277" y="23" width="96" height="24"/>
+                                            <constraints>
+                                                <constraint firstAttribute="width" constant="96" id="Vcj-Kl-Ym9"/>
+                                            </constraints>
+                                            <fontDescription key="fontDescription" type="system" weight="medium" pointSize="20"/>
+                                            <color key="textColor" name="AccentColor"/>
+                                            <nil key="highlightedColor"/>
+                                        </label>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Gag-GA-pb8">
+                                            <rect key="frame" x="20" y="11" width="253" height="24"/>
+                                            <fontDescription key="fontDescription" type="system" weight="medium" pointSize="20"/>
+                                            <nil key="textColor"/>
+                                            <nil key="highlightedColor"/>
+                                        </label>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="0LX-lN-J27">
+                                            <rect key="frame" x="19.999999999999996" y="39.666666666666664" width="39.666666666666657" height="19.333333333333336"/>
+                                            <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                            <color key="textColor" systemColor="systemGray2Color"/>
+                                            <nil key="highlightedColor"/>
+                                        </label>
+                                    </subviews>
+                                    <constraints>
+                                        <constraint firstItem="Gag-GA-pb8" firstAttribute="top" secondItem="GhB-Vv-Cru" secondAttribute="topMargin" id="2Sm-Dc-Q86"/>
+                                        <constraint firstItem="2Wc-S0-59k" firstAttribute="leading" secondItem="Gag-GA-pb8" secondAttribute="trailing" constant="4" id="QF5-8D-jFR"/>
+                                        <constraint firstItem="2Wc-S0-59k" firstAttribute="centerY" secondItem="GhB-Vv-Cru" secondAttribute="centerY" id="RSB-oB-PTR"/>
+                                        <constraint firstItem="0LX-lN-J27" firstAttribute="leading" secondItem="GhB-Vv-Cru" secondAttribute="leadingMargin" id="e07-rL-p1I"/>
+                                        <constraint firstItem="Gag-GA-pb8" firstAttribute="leading" secondItem="GhB-Vv-Cru" secondAttribute="leadingMargin" id="ptM-yl-Soh"/>
+                                        <constraint firstItem="2Wc-S0-59k" firstAttribute="trailing" secondItem="GhB-Vv-Cru" secondAttribute="trailingMargin" id="vOM-sZ-ilF"/>
+                                        <constraint firstItem="0LX-lN-J27" firstAttribute="bottom" secondItem="GhB-Vv-Cru" secondAttribute="bottomMargin" id="zJH-a2-gAS"/>
+                                    </constraints>
+                                </tableViewCellContentView>
+                                <connections>
+                                    <outlet property="dateLabel" destination="0LX-lN-J27" id="fwu-R9-6hT"/>
+                                    <outlet property="durationLabel" destination="2Wc-S0-59k" id="0Lo-lE-Sv3"/>
+                                    <outlet property="nameLabel" destination="Gag-GA-pb8" id="y10-Yd-n7I"/>
+                                </connections>
+                            </tableViewCell>
+                        </prototypes>
+                        <connections>
+                            <outlet property="dataSource" destination="nap-4g-f3x" id="EbY-Mn-ife"/>
+                            <outlet property="delegate" destination="nap-4g-f3x" id="w0N-4s-S8t"/>
+                        </connections>
+                    </tableView>
+                    <navigationItem key="navigationItem" id="Pbc-Bp-1li"/>
+                </tableViewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Tza-hH-e9O" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="3916.7938931297708" y="469.71830985915494"/>
         </scene>
         <!--Navigation Controller-->
         <scene sceneID="vE3-ce-ryT">
@@ -422,6 +489,9 @@
                                         </label>
                                     </subviews>
                                 </tableViewCellContentView>
+                                <connections>
+                                    <segue destination="nap-4g-f3x" kind="show" identifier="files" id="P6g-dR-R1b"/>
+                                </connections>
                             </tableViewCell>
                             <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="none" indentationWidth="10" reuseIdentifier="TextFieldCell" rowHeight="60" id="In7-2e-IQv" customClass="TextFieldCell" customModule="Beonair4" customModuleProvider="target">
                                 <rect key="frame" x="0.0" y="235.33333206176758" width="393" height="60"/>
@@ -542,11 +612,17 @@
         <image name="boa_logo" width="512" height="512"/>
         <image name="line.3.horizontal" catalog="system" width="128" height="65"/>
         <image name="xmark" catalog="system" width="128" height="113"/>
+        <namedColor name="AccentColor">
+            <color red="0.0" green="0.46000000000000002" blue="0.89000000000000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
         <systemColor name="labelColor">
             <color white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+        <systemColor name="systemGray2Color">
+            <color red="0.68235294117647061" green="0.68235294117647061" blue="0.69803921568627447" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
     </resources>
 </document>
