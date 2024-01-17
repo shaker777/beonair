@@ -14,7 +14,7 @@ class SwitchCell: BaseTableViewCell {
 
     override func awakeFromNib() {
         super.awakeFromNib()
-        switcher?.onTintColor = TintColors.blueColor
+        switcher?.onTintColor = TintColors.greenColor
     }
 
     override func setSelected(_ selected: Bool, animated: Bool) {

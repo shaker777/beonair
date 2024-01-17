@@ -9,31 +9,17 @@
 import Foundation
 
 struct FileModel {
-    var filePath:URL
-    
-    /*
-    func dateFormatted() -> String {
-        let dateFormatter = DateFormatter()
-        //dateFormatter.dateFormat = "yyyy, MMM d, h:mm"
-        dateFormatter.locale = Locale.autoupdatingCurrent
-        dateFormatter.dateStyle = .long
-        
-        let calendar = Calendar.autoupdatingCurrent
-        let components = calendar.dateComponents([.hour, .minute], from: self.date)
-        return "\(dateFormatter.string(from: self.date)), \(components.hour):\(components.minute)"
-        // return dateFormatter.string(from: self.date)
-    }
-    */
+    var fileURL:URL
     
     func title() -> String {
-        if let name = filePath.lastPathComponent.components(separatedBy: "__").last?.components(separatedBy: "_").first {
+        if let name = fileURL.lastPathComponent.components(separatedBy: "__").last?.components(separatedBy: "_").first {
             return name
         }
         return "File"
     }
     
     func date() -> String {
-        guard let dateString = filePath.lastPathComponent.components(separatedBy: "_").last?.components(separatedBy: "-").first else {
+        guard let dateString = fileURL.lastPathComponent.components(separatedBy: "_").last?.components(separatedBy: "-").first else {
             return ""}
         let inputDateFormatter = DateFormatter()
         inputDateFormatter.dateFormat = "yyyyMMddHHmmss"
@@ -47,7 +33,7 @@ struct FileModel {
     }
     
     func duration() -> String {
-        if let secondsString = filePath.lastPathComponent.components(separatedBy: "-").last?.components(separatedBy: ".").first, let seconds = Int(secondsString) {
+        if let secondsString = fileURL.lastPathComponent.components(separatedBy: "-").last?.components(separatedBy: ".").first, let seconds = Int(secondsString) {
             return secondsToTimecode(seconds)
         }
         return ""

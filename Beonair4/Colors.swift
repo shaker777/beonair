@@ -33,7 +33,7 @@ struct TintColors {
             if UITraitCollection.userInterfaceStyle == .dark {
                 return UIColor.init(white: 0.22, alpha: 1.0)
             } else {
-                return UIColor.init(white: 0.95, alpha: 1.0)
+                return UIColor.init(white: 0.93, alpha: 1.0)
             }
         }
     }()
@@ -54,6 +54,16 @@ struct TintColors {
                 return UIColor.init(white: 0.18, alpha: 1.0)
             } else {
                 return UIColor.init(white: 1.0, alpha: 1.0)
+            }
+        }
+    }()
+    
+    public static var displayColor: UIColor = {
+        return UIColor { (UITraitCollection: UITraitCollection) -> UIColor in
+            if UITraitCollection.userInterfaceStyle == .dark {
+                return UIColor.init(white: 0.12, alpha: 1.0)
+            } else {
+                return UIColor.init(white: 0.94, alpha: 1.0)
             }
         }
     }()

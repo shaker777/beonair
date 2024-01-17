@@ -53,11 +53,19 @@ class FilesViewController: UITableViewController {
         return true
     }
     
-    // Override to support editing the table view.
     override func tableView(_ tableView: UITableView, commit editingStyle: UITableViewCell.EditingStyle, forRowAt indexPath: IndexPath) {
         if editingStyle == .delete {
             vm.deleteFileAtIndex(indexPath.row)
             tableView.reloadSections(IndexSet(integer: 0), with: .automatic)
+        }
+    }
+    
+    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
+        if segue.identifier == "audioPlayer" {
+            let navC = segue.destination
+            if let audioVC = navC.children.first as? AudioViewController {
+                audioVC.vm.isPlayer = true
+            }
         }
     }
 

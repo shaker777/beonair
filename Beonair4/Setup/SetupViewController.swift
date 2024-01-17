@@ -119,7 +119,7 @@ class SetupViewController: UITableViewController, Loadable {
     @IBAction func startAction() {
         let setupData = "local recording: \(vm.localReccording)\nforbid recording: \(vm.forbidRecording)\naccess by passcode: \(vm.accessByPassccode)"
         print(setupData)
-        showPasswordAlert()
+        // showPasswordAlert()
     }
     
     @IBAction func switchAction(sender:UISwitch) {
@@ -258,10 +258,7 @@ class SetupViewController: UITableViewController, Loadable {
             if indexPath.section == 0 {
                 let stream = vm.streams[indexPath.row]
                 print("listen stream tap: \(stream)")
-            }
-            else if indexPath.section == 1 && indexPath.row == 1 {
-                print("listen files tap")
-                //performSegue(withIdentifier: "files", sender: self)
+                performSegue(withIdentifier: "audio", sender: self)
             }
             case .speak:
                 return
@@ -269,6 +266,15 @@ class SetupViewController: UITableViewController, Loadable {
             if indexPath.section == 0 {
                 let stream = vm.streams[indexPath.row]
                 print("translate stream tap: \(stream)")
+            }
+        }
+    }
+    
+    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
+        if segue.identifier == "audio" {
+            let navC = segue.destination
+            if let audioVC = navC.children.first as? AudioViewController {
+                audioVC.vm.mode = self.vm.mode
             }
         }
     }
