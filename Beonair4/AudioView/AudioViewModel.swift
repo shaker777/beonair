@@ -18,6 +18,8 @@ class AudioViewModel:NSObject {
     
     let cellId = "AudioViewCell"
     
+    var streamTitle:String?
+    
     var tableItems: [String] = {
         return [NSLocalizedString("Messages", comment: ""), NSLocalizedString("Voting", comment: "")]
     }()
@@ -48,4 +50,23 @@ class AudioViewModel:NSObject {
             print("set isStreaming: \(isStreaming)")
         }
     }
+        
+    // MOCKUP
+    
+    var messages: [Any] = {
+        let items: [String] = ["Message 1", "Message 2", "Message 3", "Message 4"]
+        return items
+    }()
+    
+    var votings: [Any] = {
+        let items: [String] = ["Voting 1", "Voting 2"]
+        return items
+    }()
+    
+    var listenersCount:Int = {
+        return 25
+    }()
+    
+    var fileToPlay:FileModel?
+
 }

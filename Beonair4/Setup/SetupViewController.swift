@@ -258,6 +258,7 @@ class SetupViewController: UITableViewController, Loadable {
             if indexPath.section == 0 {
                 let stream = vm.streams[indexPath.row]
                 print("listen stream tap: \(stream)")
+                vm.streamTitle = stream
                 performSegue(withIdentifier: "audio", sender: self)
             }
             case .speak:
@@ -274,7 +275,9 @@ class SetupViewController: UITableViewController, Loadable {
         if segue.identifier == "audio" {
             let navC = segue.destination
             if let audioVC = navC.children.first as? AudioViewController {
+                print("prepare stream: \(vm.streamTitle)")
                 audioVC.vm.mode = self.vm.mode
+                audioVC.vm.streamTitle = vm.streamTitle
             }
         }
     }

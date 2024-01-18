@@ -11,6 +11,7 @@ import UIKit
 class FilesViewController: UITableViewController {
 
     let vm = FilesViewModel()
+    var selectedFileIndex = 0
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -47,6 +48,9 @@ class FilesViewController: UITableViewController {
     
     override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         tableView.deselectRow(at: indexPath, animated: true)
+        selectedFileIndex = indexPath.row
+        print("didSelectRowAt selectedFileIndex: \(selectedFileIndex)")
+        performSegue(withIdentifier: "audioPlayer", sender: self)
     }
     
     override func tableView(_ tableView: UITableView, canEditRowAt indexPath: IndexPath) -> Bool {
@@ -65,6 +69,9 @@ class FilesViewController: UITableViewController {
             let navC = segue.destination
             if let audioVC = navC.children.first as? AudioViewController {
                 audioVC.vm.isPlayer = true
+                let file = vm.files[selectedFileIndex]
+                print("prepare fileToPlay: \(file.title())")
+                audioVC.vm.fileToPlay = file
             }
         }
     }

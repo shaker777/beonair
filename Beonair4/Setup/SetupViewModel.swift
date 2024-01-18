@@ -46,9 +46,9 @@ class SetupViewModel:NSObject {
     
     
     
-    // TEMP
+    // MOCKUP
     
-    var streams: [Any] = {
+    var streams: [String] = {
         let items: [String] = ["Stream 1", "Stream 2"]
         return items
     }()

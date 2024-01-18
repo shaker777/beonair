@@ -43,6 +43,15 @@ class AudioViewController: UIViewController {
     }
     
     func setupView() {
+        titleLabel?.text = vm.streamTitle
+        if vm.mode == .speak || vm.mode == .translate {
+            subtitleLabel?.text = "\(NSLocalizedString("Listeners", comment: "")): \(vm.listenersCount)"
+        }
+        if vm.isPlayer {
+            titleLabel?.text = vm.fileToPlay?.title()
+            subtitleLabel?.text = vm.fileToPlay?.duration()
+        }
+        
         volumeControl = MPVolumeView(frame: volumeViewContainer!.bounds)
         volumeControl?.tintColor = TintColors.grayColor
         volumeViewContainer?.addSubview(volumeControl!)
@@ -124,6 +133,9 @@ extension AudioViewController:UITableViewDataSource, UITableViewDelegate {
         let cell = tableView.dequeueReusableCell(withIdentifier: vm.cellId, for: indexPath) as! BaseTableViewCell
         let item = vm.tableItems[indexPath.row]
         cell.textLabel?.text = item
+        if vm.mode == .speak {
+            cell.detailTextLabel?.text = indexPath.row == 0 ? "\(vm.messages.count)" : "\(vm.votings.count)"
+        }
         return cell
     }
     
