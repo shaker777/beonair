@@ -11,7 +11,6 @@ import UIKit
 class FilesViewController: UITableViewController {
 
     let vm = FilesViewModel()
-    var selectedFileIndex = 0
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -21,6 +20,10 @@ class FilesViewController: UITableViewController {
         self.navigationController?.navigationBar.shadowImage = UIImage()
         tableView.backgroundColor = TintColors.tableBGColor
 
+    }
+    
+    func reload() {
+        tableView.reloadData()
     }
 
     // MARK: - Table view data source
@@ -48,8 +51,8 @@ class FilesViewController: UITableViewController {
     
     override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         tableView.deselectRow(at: indexPath, animated: true)
-        selectedFileIndex = indexPath.row
-        print("didSelectRowAt selectedFileIndex: \(selectedFileIndex)")
+        vm.selectedFileIndex = indexPath.row
+        print("didSelectRowAt selectedFileIndex: \(vm.selectedFileIndex)")
         performSegue(withIdentifier: "audioPlayer", sender: self)
     }
     
@@ -68,12 +71,26 @@ class FilesViewController: UITableViewController {
         if segue.identifier == "audioPlayer" {
             let navC = segue.destination
             if let audioVC = navC.children.first as? AudioViewController {
+                audioVC.delegate = self
                 audioVC.vm.isPlayer = true
-                let file = vm.files[selectedFileIndex]
-                print("prepare fileToPlay: \(file.title())")
+                let file = vm.files[vm.selectedFileIndex]
                 audioVC.vm.fileToPlay = file
+                navC.transitioningDelegate = self
             }
         }
     }
 
+}
+
+extension FilesViewController:AudioViewControllerDelegate {
+    func closeAudioView() {
+        self.navigationController?.dismiss(animated: true)
+    }
+}
+
+extension FilesViewController: UIViewControllerTransitioningDelegate {
+    func animationController(forDismissed dismissed: UIViewController) -> UIViewControllerAnimatedTransitioning? {
+        self.reload()
+        return nil
+    }
 }

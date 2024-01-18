@@ -60,7 +60,7 @@ class AudioViewModel:NSObject {
     
     var votings: [Any] = {
         let items: [String] = ["Voting 1", "Voting 2"]
-        return items
+        return []
     }()
     
     var listenersCount:Int = {

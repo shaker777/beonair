@@ -26,7 +26,7 @@ class SetupViewController: UITableViewController, Loadable {
             textField.delegate = self
         }
 
-        let appendAction = self.appendAction
+        let appendAction = self.okAction
         let cancelAction = UIAlertAction(title: NSLocalizedString("Cancel", comment: ""), style: .cancel, handler: {(_) in
                 self.vm.passcode = nil
         })
@@ -37,7 +37,7 @@ class SetupViewController: UITableViewController, Loadable {
         return alert
     }()
 
-    lazy var appendAction: UIAlertAction = {
+    lazy var okAction: UIAlertAction = {
         let okAction = UIAlertAction(title: "OK", style: .default, handler: {(_) in
             if self.vm.validatePassword() {
                 print("Password valid")
@@ -76,7 +76,11 @@ class SetupViewController: UITableViewController, Loadable {
         
         startButton?.tintColor = TintColors.blueColor
         startButton?.setAttributedTitle(NSAttributedString(string: vm.startButtonTitle.uppercased(), attributes: attributes), for: .normal)
-
+    }
+    
+    func reload() {
+        vm.reset()
+        tableView.reloadData()
     }
     
     func updateStartButton() {
@@ -90,7 +94,7 @@ class SetupViewController: UITableViewController, Loadable {
             }
         }
         else if vm.mode == .translate {
-            enabled = vm.streamTitle != nil && vm.streamTitle!.count > 0
+            enabled = vm.streamTitle != nil && vm.streamTitle!.count > 0 && vm.selectedStreamIndex != -1
         }
         startButton?.isEnabled = enabled
     }
@@ -104,10 +108,10 @@ class SetupViewController: UITableViewController, Loadable {
                 vm.passcode = textField.text
             case 3:
                 if self.passwordAlert.textFields?[0].text != nil && (self.passwordAlert.textFields![0].text!.count > 0) {
-                    self.appendAction.isEnabled = true
+                    self.okAction.isEnabled = true
                     vm.passcode = textField.text
                 } else {
-                    self.appendAction.isEnabled = false
+                    self.okAction.isEnabled = false
                     vm.passcode = nil
                 }
             default:
@@ -117,8 +121,13 @@ class SetupViewController: UITableViewController, Loadable {
     }
     
     @IBAction func startAction() {
-        let setupData = "local recording: \(vm.localReccording)\nforbid recording: \(vm.forbidRecording)\naccess by passcode: \(vm.accessByPassccode)"
-        print(setupData)
+        if vm.mode == .translate {
+            if vm.selectedStreamIndex != -1 {
+                
+            }
+        }
+        //let setupData = "local recording: \(vm.localReccording)\nforbid recording: \(vm.forbidRecording)\naccess by passcode: \(vm.accessByPassccode)"
+        //print(setupData)
         // showPasswordAlert()
     }
     
@@ -134,7 +143,7 @@ class SetupViewController: UITableViewController, Loadable {
             case 2:
                 print("access by passcode: \(sender.isOn)")
                 vm.accessByPassccode = sender.isOn
-                tableView.reloadSections(IndexSet(integer: 1), with: .automatic)
+                tableView.reloadSections(IndexSet(integer: 1), with: .none)
                 updateStartButton()
             default:
                 return
@@ -187,7 +196,7 @@ class SetupViewController: UITableViewController, Loadable {
                         return cell
                     }
                     let cell:StreamCell = tableView.dequeueReusableCell(withIdentifier: vm.cellId_stream, for: indexPath) as! StreamCell
-                    let stream = vm.streams[indexPath.row] as! String
+                    let stream = vm.streams[indexPath.row]
                     cell.textLabel?.text = stream
                     return cell
                 }
@@ -237,8 +246,9 @@ class SetupViewController: UITableViewController, Loadable {
                         return cell
                     }
                     let cell:StreamCell = tableView.dequeueReusableCell(withIdentifier: vm.cellId_stream, for: indexPath) as! StreamCell
-                    let stream = vm.streams[indexPath.row] as! String
+                    let stream = vm.streams[indexPath.row]
                     cell.textLabel?.text = stream
+                    cell.accessoryType = vm.selectedStreamIndex == indexPath.row ? .checkmark : .none
                     return cell
                 }
                 let cell:TextFieldCell = tableView.dequeueReusableCell(withIdentifier: vm.cellId_textfield, for: indexPath) as! TextFieldCell
@@ -257,17 +267,17 @@ class SetupViewController: UITableViewController, Loadable {
             case .listen:
             if indexPath.section == 0 {
                 let stream = vm.streams[indexPath.row]
-                print("listen stream tap: \(stream)")
                 vm.streamTitle = stream
                 performSegue(withIdentifier: "audio", sender: self)
             }
             case .speak:
                 return
             case .translate:
-            if indexPath.section == 0 {
-                let stream = vm.streams[indexPath.row]
-                print("translate stream tap: \(stream)")
-            }
+                if indexPath.section == 0 {
+                    vm.selectedStreamIndex = indexPath.row
+                    tableView.reloadSections(IndexSet(integer: 0), with: .none)
+                    updateStartButton()
+                }
         }
     }
     
@@ -275,9 +285,10 @@ class SetupViewController: UITableViewController, Loadable {
         if segue.identifier == "audio" {
             let navC = segue.destination
             if let audioVC = navC.children.first as? AudioViewController {
-                print("prepare stream: \(vm.streamTitle)")
+                audioVC.delegate = self
                 audioVC.vm.mode = self.vm.mode
                 audioVC.vm.streamTitle = vm.streamTitle
+                navC.transitioningDelegate = self
             }
         }
     }
@@ -312,5 +323,18 @@ extension SetupViewController:UITextFieldDelegate {
     ) -> Bool {
         processTextFieldInput(textField)
         return true
+    }
+}
+
+extension SetupViewController:AudioViewControllerDelegate {
+    func closeAudioView() {
+        self.navigationController?.dismiss(animated: true)
+    }
+}
+
+extension SetupViewController: UIViewControllerTransitioningDelegate {
+    func animationController(forDismissed dismissed: UIViewController) -> UIViewControllerAnimatedTransitioning? {
+        self.reload()
+        return nil
     }
 }

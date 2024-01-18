@@ -13,6 +13,8 @@ class AudioViewController: UIViewController {
 
     var vm = AudioViewModel()
     
+    var delegate:AudioViewControllerDelegate?
+    
     @IBOutlet var displayView:UIView?
     @IBOutlet var closeButton:UIButton?
     
@@ -69,7 +71,7 @@ class AudioViewController: UIViewController {
     }
     
     @IBAction func closeView() {
-        self.navigationController?.dismiss(animated: true)
+        self.delegate?.closeAudioView()
     }
     
     @IBAction func muteAction() {
@@ -134,7 +136,7 @@ extension AudioViewController:UITableViewDataSource, UITableViewDelegate {
         let item = vm.tableItems[indexPath.row]
         cell.textLabel?.text = item
         if vm.mode == .speak {
-            cell.detailTextLabel?.text = indexPath.row == 0 ? "\(vm.messages.count)" : "\(vm.votings.count)"
+            cell.detailTextLabel?.text = indexPath.row == 0 ? (vm.messages.count > 0 ? "\(vm.messages.count)" : "") : (vm.votings.count > 0 ? "\(vm.votings.count)" : "")
         }
         return cell
     }

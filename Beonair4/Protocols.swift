@@ -53,3 +53,7 @@ extension DictionaryConvertor {
         return dictionary
     }
 }
+
+protocol AudioViewControllerDelegate {
+    func closeAudioView()
+}

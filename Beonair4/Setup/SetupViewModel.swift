@@ -40,10 +40,19 @@ class SetupViewModel:NSObject {
     var forbidRecording: Bool = false
     var accessByPassccode: Bool = false
     
+    var selectedStreamIndex = -1
+    
     func validatePassword() -> Bool {
         return self.passcode == "123"
     }
     
+    func reset() {
+        passcode = nil
+        localReccording = false
+        forbidRecording = false
+        accessByPassccode = false
+        selectedStreamIndex = -1
+    }
     
     
     // MOCKUP
