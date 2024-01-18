@@ -22,6 +22,30 @@ class AudioViewModel:NSObject {
         return [NSLocalizedString("Messages", comment: ""), NSLocalizedString("Voting", comment: "")]
     }()
     
-    var mute = false
-    var isPlaying = false
+    var isMute:Bool = {
+            let res = false
+            print("get isMute: \(res)")
+            return res}()
+        {didSet {
+            print("set isMute: \(isMute)")
+        }
+    }
+    
+    var isPlaying:Bool = {
+        let res = false
+        print("get isPlaying: \(res)")
+        return res}()
+        {didSet {
+            print("set isPlaying: \(isPlaying)")
+        }
+    }
+    
+    var isStreaming:Bool = {
+        let res = true
+        print("get isStreaming: \(res)")
+        return res}()
+        {didSet {
+            print("set isStreaming: \(isStreaming)")
+        }
+    }
 }

@@ -44,14 +44,19 @@ class AudioViewController: UIViewController {
     
     func setupView() {
         volumeControl = MPVolumeView(frame: volumeViewContainer!.bounds)
+        volumeControl?.tintColor = TintColors.grayColor
         volumeViewContainer?.addSubview(volumeControl!)
+        
+        muteButton?.backgroundColor = vm.isMute ? TintColors.grayColor : TintColors.blueColor
+        muteButton?.layer.cornerRadius = 18
+        
         progressView?.layer.opacity = vm.isPlayer ? 1 : 0
+        progressView?.minimumTrackTintColor = TintColors.grayColor
+        
         bigButton?.layer.opacity = (vm.mode == .listen && !vm.isPlayer) ? 0 : 1
         bigButtonVerticalPosition?.constant = vm.isPlayer ? -50 : 0
-        bigButton?.backgroundColor = vm.isPlayer ? TintColors.blueColor : TintColors.redColor
-        bigButton?.layer.cornerRadius = 90
-        let imgName = vm.isPlayer ? "play.fill" : "mic.fill"
-        bigButton?.setImage(.init(systemName: imgName), for: .normal)
+        bigButton?.layer.cornerRadius = 100
+        updateBigButton()
     }
     
     @IBAction func closeView() {
@@ -59,16 +64,33 @@ class AudioViewController: UIViewController {
     }
     
     @IBAction func muteAction() {
-        vm.mute = !vm.mute
-        let imgName = vm.mute ? "speaker.slash.circle.fill" : "speaker.wave.2.circle.fill"
+        vm.isMute = !vm.isMute
+        let imgName = vm.isMute ? "speaker.slash.fill" : "speaker.fill"
         muteButton?.setImage(.init(systemName: imgName), for: .normal)
-        // speaker.slash.circle.fill
-        // speaker.wave.2.circle.fill
+        muteButton?.backgroundColor = vm.isMute ? TintColors.grayColor : TintColors.blueColor
     }
     
     @IBAction func bigButtonAction() {
-        let imgName = vm.isPlayer ? "pause.fill" : "mic.fill"
+        if vm.isPlayer {
+            vm.isPlaying = !vm.isPlaying
+        } else {
+            vm.isStreaming = !vm.isStreaming
+        }
+        updateBigButton()
+    }
+    
+    func updateBigButton() {
+        var imgName = ""
+        var color:UIColor = .clear
+        if vm.isPlayer {
+            imgName = vm.isPlaying ? "pause.fill" : "play.fill"
+            color = vm.isPlaying ? TintColors.greenColor : TintColors.blueColor
+        } else {
+            imgName = vm.isStreaming ? "mic.fill" : "mic.slash.fill"
+            color = vm.isStreaming ? TintColors.redColor : TintColors.grayColor
+        }
         bigButton?.setImage(.init(systemName: imgName), for: .normal)
+        bigButton?.backgroundColor = color
     }
     
     @IBAction func sliderAction(sender:UISlider) {
