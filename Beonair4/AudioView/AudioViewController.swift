@@ -17,6 +17,7 @@ class AudioViewController: UIViewController {
     
     @IBOutlet var displayView:UIView?
     @IBOutlet var closeButton:UIButton?
+    @IBOutlet var shareButton:UIButton?
     
     @IBOutlet var titleLabel:UILabel?
     @IBOutlet var timecodeLabel:UILabel?
@@ -45,6 +46,7 @@ class AudioViewController: UIViewController {
     }
     
     func setupView() {
+        shareButton?.layer.opacity = vm.isPlayer ? 1 : 0
         titleLabel?.text = vm.streamTitle
         if vm.mode == .speak || vm.mode == .translate {
             subtitleLabel?.text = "\(NSLocalizedString("Listeners", comment: "")): \(vm.listenersCount)"
@@ -58,7 +60,7 @@ class AudioViewController: UIViewController {
         volumeControl?.tintColor = TintColors.grayColor
         volumeViewContainer?.addSubview(volumeControl!)
         
-        muteButton?.backgroundColor = vm.isMute ? TintColors.grayColor : TintColors.blueColor
+        muteButton?.backgroundColor = vm.isMute ? TintColors.lightGrayColor : TintColors.grayColor
         muteButton?.layer.cornerRadius = 18
         
         progressView?.layer.opacity = vm.isPlayer ? 1 : 0
@@ -78,7 +80,7 @@ class AudioViewController: UIViewController {
         vm.isMute = !vm.isMute
         let imgName = vm.isMute ? "speaker.slash.fill" : "speaker.fill"
         muteButton?.setImage(.init(systemName: imgName), for: .normal)
-        muteButton?.backgroundColor = vm.isMute ? TintColors.grayColor : TintColors.blueColor
+        muteButton?.backgroundColor = vm.isMute ? TintColors.lightGrayColor : TintColors.grayColor
     }
     
     @IBAction func bigButtonAction() {
@@ -106,6 +108,24 @@ class AudioViewController: UIViewController {
     
     @IBAction func sliderAction(sender:UISlider) {
         print("sliderAction: \(sender.value)")
+    }
+    
+    @IBAction func shareAction(sender:UIButton) {
+        guard let file = vm.fileToPlay else {return}
+        let text = file.title()
+        let url = file.fileURL
+        let activityItems = [ text, url ] as [Any]
+
+        let controller = UIActivityViewController(activityItems: activityItems, applicationActivities: nil)
+        // controller.excludedActivityTypes = [ UIActivity.ActivityType.airDrop]
+        controller.setValue(NSLocalizedString("Audio recording from BeONAIR", comment: ""), forKey: "Subject")
+        
+        if let popoverPresentationController = controller.popoverPresentationController {
+            popoverPresentationController.sourceRect = sender.frame
+            popoverPresentationController.sourceView = self.view
+        }
+        
+        present(controller, animated: true)
     }
     
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {

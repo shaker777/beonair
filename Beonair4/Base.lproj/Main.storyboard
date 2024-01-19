@@ -304,14 +304,14 @@
                                         <nil key="highlightedColor"/>
                                     </label>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Stream title" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="PI7-6W-91x">
-                                        <rect key="frame" x="15" y="71" width="363" height="31.333333333333329"/>
-                                        <fontDescription key="fontDescription" type="system" weight="medium" pointSize="26"/>
+                                        <rect key="frame" x="15" y="74.333333333333329" width="363" height="28"/>
+                                        <fontDescription key="fontDescription" type="system" weight="medium" pointSize="24"/>
                                         <nil key="textColor"/>
                                         <nil key="highlightedColor"/>
                                     </label>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="L5m-Kq-X8F">
                                         <rect key="frame" x="15" y="208" width="363" height="0.0"/>
-                                        <fontDescription key="fontDescription" type="system" weight="medium" pointSize="20"/>
+                                        <fontDescription key="fontDescription" type="system" weight="medium" pointSize="24"/>
                                         <color key="textColor" systemColor="secondaryLabelColor"/>
                                         <nil key="highlightedColor"/>
                                     </label>
@@ -347,6 +347,26 @@
                                 </buttonConfiguration>
                                 <connections>
                                     <action selector="closeView" destination="o1J-MS-k6U" eventType="touchUpInside" id="BWg-d0-V9w"/>
+                                </connections>
+                            </button>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" pointerInteraction="YES" translatesAutoresizingMaskIntoConstraints="NO" id="fWY-Ds-QaQ">
+                                <rect key="frame" x="15" y="15" width="44" height="44"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="44" id="I5q-PW-6UB"/>
+                                    <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="44" id="VKh-b6-90j"/>
+                                    <constraint firstAttribute="height" constant="44" id="roO-uX-Tla"/>
+                                    <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="44" id="zZl-f5-bBw"/>
+                                </constraints>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="plain">
+                                    <imageReference key="image" image="square.and.arrow.up" catalog="system" renderingMode="template"/>
+                                    <preferredSymbolConfiguration key="preferredSymbolConfigurationForImage" configurationType="font" scale="large">
+                                        <fontDescription key="fontDescription" type="system" weight="medium" pointSize="18"/>
+                                    </preferredSymbolConfiguration>
+                                    <color key="baseForegroundColor" systemColor="labelColor"/>
+                                </buttonConfiguration>
+                                <connections>
+                                    <action selector="shareActionWithSender:" destination="o1J-MS-k6U" eventType="touchUpInside" id="xXa-vv-NKn"/>
                                 </connections>
                             </button>
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="50" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="TDP-6Y-yf0">
@@ -457,12 +477,14 @@
                             <constraint firstItem="mwB-Iq-1Xn" firstAttribute="trailing" secondItem="VR2-lJ-xnK" secondAttribute="trailing" id="5aq-nz-P3R"/>
                             <constraint firstItem="TDP-6Y-yf0" firstAttribute="top" secondItem="hgA-zD-l7z" secondAttribute="bottom" constant="8" id="8xU-nh-gBj"/>
                             <constraint firstItem="TDP-6Y-yf0" firstAttribute="leading" secondItem="VR2-lJ-xnK" secondAttribute="leading" id="9E1-hc-MJn"/>
+                            <constraint firstItem="fWY-Ds-QaQ" firstAttribute="leading" secondItem="VR2-lJ-xnK" secondAttribute="leading" constant="15" id="KBD-er-d7r"/>
                             <constraint firstItem="5Am-Yl-GCJ" firstAttribute="leading" secondItem="VR2-lJ-xnK" secondAttribute="leading" constant="15" id="MZy-QF-fuf"/>
                             <constraint firstItem="0oF-3g-pFq" firstAttribute="top" secondItem="TDP-6Y-yf0" secondAttribute="bottom" id="Nou-Ml-PS4"/>
                             <constraint firstItem="TDP-6Y-yf0" firstAttribute="top" secondItem="5Am-Yl-GCJ" secondAttribute="bottom" constant="7" id="VwU-AP-tD2"/>
                             <constraint firstItem="VR2-lJ-xnK" firstAttribute="trailing" secondItem="gEa-Kv-1J2" secondAttribute="trailing" constant="10" id="WbX-HS-NBz"/>
                             <constraint firstItem="0oF-3g-pFq" firstAttribute="trailing" secondItem="VR2-lJ-xnK" secondAttribute="trailing" id="ZCK-qJ-cfq"/>
                             <constraint firstItem="mwB-Iq-1Xn" firstAttribute="top" secondItem="yo7-w4-M50" secondAttribute="top" id="anP-ph-6Dy"/>
+                            <constraint firstItem="fWY-Ds-QaQ" firstAttribute="top" secondItem="VR2-lJ-xnK" secondAttribute="top" constant="15" id="azc-Qt-FO9"/>
                             <constraint firstItem="VR2-lJ-xnK" firstAttribute="trailing" secondItem="hgA-zD-l7z" secondAttribute="trailing" id="cfc-Ba-PO7"/>
                             <constraint firstItem="0oF-3g-pFq" firstAttribute="leading" secondItem="VR2-lJ-xnK" secondAttribute="leading" id="cn0-xT-07w"/>
                             <constraint firstItem="TDP-6Y-yf0" firstAttribute="trailing" secondItem="VR2-lJ-xnK" secondAttribute="trailing" id="llo-sj-hZz"/>
@@ -481,6 +503,7 @@
                         <outlet property="displayView" destination="mwB-Iq-1Xn" id="2ps-ET-Tlp"/>
                         <outlet property="muteButton" destination="5Am-Yl-GCJ" id="uO7-uH-4Xp"/>
                         <outlet property="progressView" destination="Gah-xS-8iw" id="Ycm-oQ-Gks"/>
+                        <outlet property="shareButton" destination="fWY-Ds-QaQ" id="kC1-te-2fr"/>
                         <outlet property="subtitleLabel" destination="L5m-Kq-X8F" id="ooF-mD-ziF"/>
                         <outlet property="tableHeight" destination="MaO-9t-mKa" id="cLd-yR-XYj"/>
                         <outlet property="tableView" destination="TDP-6Y-yf0" id="2Z8-4C-Wdl"/>
@@ -835,6 +858,7 @@
         <image name="line.3.horizontal" catalog="system" width="128" height="65"/>
         <image name="mic.fill" catalog="system" width="110" height="128"/>
         <image name="speaker.fill" catalog="system" width="128" height="125"/>
+        <image name="square.and.arrow.up" catalog="system" width="108" height="128"/>
         <image name="xmark" catalog="system" width="128" height="113"/>
         <namedColor name="AccentColor">
             <color red="0.0" green="0.46000000000000002" blue="0.89000000000000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>

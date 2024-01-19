@@ -287,7 +287,12 @@ class SetupViewController: UITableViewController, Loadable {
             if let audioVC = navC.children.first as? AudioViewController {
                 audioVC.delegate = self
                 audioVC.vm.mode = self.vm.mode
-                audioVC.vm.streamTitle = vm.streamTitle
+                var title = vm.streamTitle
+                if vm.mode == .translate {
+                    let selectedStream = vm.streams[vm.selectedStreamIndex]
+                    title = "\(vm.streamTitle!) (\(selectedStream))"
+                }
+                audioVC.vm.streamTitle = title
                 navC.transitioningDelegate = self
             }
         }

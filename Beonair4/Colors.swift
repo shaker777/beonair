@@ -16,7 +16,7 @@ struct TintColors {
     static let blueColor = UIColor.systemBlue//UIColor.init(hue: 0.6, saturation: 1.0, brightness: 1.0, alpha: 1.0)
     static let yellowColor = UIColor.systemYellow
     static let grayColor = UIColor.init(white: 0.5, alpha: 1.0)
-    static let lightGrayColor = UIColor.init(white: 0.5, alpha: 0.5)
+    static let lightGrayColor = UIColor.init(white: 0.5, alpha: 0.7)
     
     public static var tableBGColor: UIColor = {
         return UIColor { (UITraitCollection: UITraitCollection) -> UIColor in
