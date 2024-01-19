@@ -63,7 +63,7 @@ class FilesViewController: UITableViewController {
     override func tableView(_ tableView: UITableView, commit editingStyle: UITableViewCell.EditingStyle, forRowAt indexPath: IndexPath) {
         if editingStyle == .delete {
             vm.deleteFileAtIndex(indexPath.row)
-            tableView.reloadSections(IndexSet(integer: 0), with: .automatic)
+            tableView.deleteRows(at: [indexPath], with: .fade)
         }
     }
     

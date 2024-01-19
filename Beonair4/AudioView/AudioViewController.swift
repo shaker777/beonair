@@ -37,12 +37,18 @@ class AudioViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-
+        
+        self.navigationController?.setNavigationBarHidden(true, animated: true)
+        self.navigationItem.title = ""
         view.backgroundColor = TintColors.whiteColor
         displayView?.backgroundColor = TintColors.displayColor
         tableHeight?.constant = vm.mode == .speak ? 100 : (vm.mode == .listen && !vm.isPlayer ? 50 : 0)
 
         setupView()
+    }
+    
+    override func viewDidAppear(_ animated: Bool) {
+        self.navigationController?.setNavigationBarHidden(true, animated: true)
     }
     
     func setupView() {
@@ -129,7 +135,11 @@ class AudioViewController: UIViewController {
     }
     
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        
+        if segue.identifier == "messages" {
+            if let vc = segue.destination as? MessagesViewController {
+                vc.vm.mode = self.vm.mode
+            }
+        }
     }
 
 }
@@ -163,5 +173,10 @@ extension AudioViewController:UITableViewDataSource, UITableViewDelegate {
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         tableView.deselectRow(at: indexPath, animated: true)
+        if indexPath.row == 0 {
+            performSegue(withIdentifier: "messages", sender: self)
+        }
     }
+    
+    
 }

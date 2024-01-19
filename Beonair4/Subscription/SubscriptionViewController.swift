@@ -20,8 +20,6 @@ class SubscriptionViewController: UITableViewController {
         self.navigationController?.navigationBar.shadowImage = UIImage()
         tableView.backgroundColor = TintColors.tableBGColor
 
-        self.tableView.register(BaseTableViewCell.self, forCellReuseIdentifier: vm.cellId)
-
     }
 
     // MARK: - Table view data source
@@ -35,7 +33,7 @@ class SubscriptionViewController: UITableViewController {
     }
 
     override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        let cell = tableView.dequeueReusableCell(withIdentifier: vm.cellId, for: indexPath)
+        let cell = tableView.dequeueReusableCell(withIdentifier: vm.cellId, for: indexPath) as! BaseTableViewCell
 
         let item = vm.items[indexPath.row] as! String
         cell.textLabel?.text = item

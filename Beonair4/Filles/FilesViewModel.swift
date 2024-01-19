@@ -18,10 +18,6 @@ class FilesViewModel {
         self.files.remove(at: index)
     }
     
-    func share() {
-        
-    }
-    
     // MOCKUP
     
     var files: [FileModel] = {
