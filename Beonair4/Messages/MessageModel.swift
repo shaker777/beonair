@@ -11,6 +11,7 @@ import Foundation
 struct MessageModel {
     let id:String = UUID().uuidString
     let timestamp:Double = Date().timeIntervalSince1970
+    var isFavorite:Bool = false
     
     var name:String?
     var message:String?

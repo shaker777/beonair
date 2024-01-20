@@ -15,7 +15,7 @@ class MessagesViewModel:NSObject {
         let settings = UserDefaults.standard
         if let savedUserName = settings.string(forKey: "userName") {
             userName = savedUserName
-        }
+        }        
     }
     
     let title = NSLocalizedString("Messages", comment: "")
@@ -26,6 +26,8 @@ class MessagesViewModel:NSObject {
     let sendButtonTitle = NSLocalizedString("Send", comment: "")
     
     var mode: Mode = .listen
+    
+    var favorites = false
     
     var userName:String? {
         didSet {
@@ -42,18 +44,43 @@ class MessagesViewModel:NSObject {
         print(message)
     }
     
-    func deleteMessageAtIndex(_ index: Int) {
-        self.messages.remove(at: index)
+    func deleteMessage(_ id: String) {
+        let index = indexByMessageId(id)
+        if index != -1 {
+            self.messages.remove(at: index)
+        }
+    }
+    
+    func toggleMessageFavorite(_ id: String) {
+        let index = indexByMessageId(id)
+        if index != -1 {
+            var message = messages[index]
+            message.isFavorite = !message.isFavorite
+            print(message)
+            messages[index] = message
+        }
+    }
+    
+    func indexByMessageId(_ id:String) -> Int{
+        return messages.firstIndex{$0.id == id} ?? -1
     }
     
     // MOCKUP
     
     var messages: [MessageModel] = {
-        let items: [MessageModel] = [
+        var items: [MessageModel] = [
             MessageModel.init(name: "Alex", message: "Message 1"),
             MessageModel.init(name: "Mike", message: "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."),
             MessageModel.init(name: "Maria", message: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.")
         ]
         return items
     }()
+    
+    var filteredMessages: [MessageModel] {
+        if favorites == true {
+            return messages.filter {$0.isFavorite == true}
+        } else {
+            return messages
+        }
+    }
 }

@@ -12,6 +12,7 @@ class MessageCell: BaseTableViewCell {
 
     @IBOutlet var nameLabel:UILabel?
     @IBOutlet var messageLabel:UILabel?
+    @IBOutlet var favoriteButton:PushButton?
     
     override func awakeFromNib() {
         super.awakeFromNib()
@@ -23,6 +24,11 @@ class MessageCell: BaseTableViewCell {
         super.setSelected(selected, animated: animated)
 
         // Configure the view for the selected state
+    }
+    
+    func setupFavoriteButton(_ isFavorite:Bool) {
+        let imgName = isFavorite ? "star.fill" : "star"
+        favoriteButton?.setImage(.init(named: imgName), for: .normal)
     }
 
 }
