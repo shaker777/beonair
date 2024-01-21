@@ -23,7 +23,8 @@ class MessagesViewModel:NSObject {
     let cellId_message_my = "MesssageMyCell"
     let cellId_message = "MesssageCell"
   
-    let sendButtonTitle = NSLocalizedString("Send", comment: "")
+    let sendButtonTitle = NSLocalizedString("SEND", comment: "")
+    let nameTextfieldPlaceholder = NSLocalizedString("YOUR NAME", comment: "")
     
     var mode: Mode = .listen
     
@@ -33,7 +34,11 @@ class MessagesViewModel:NSObject {
         didSet {
             let settings = UserDefaults.standard
             if let val = userName {
-                settings.setValue(val, forKey: "userName")
+                if val.count > 0 {
+                    settings.setValue(val, forKey: "userName")
+                } else {
+                    settings.removeObject(forKey: "userName")
+                }
             }
             settings.synchronize()
         }
@@ -42,6 +47,8 @@ class MessagesViewModel:NSObject {
     
     func sendMessage(_ message:String) {
         print(message)
+        let m = MessageModel.init(name: userName, message: message)
+        messages.insert(m, at: 0)
     }
     
     func deleteMessage(_ id: String) {
@@ -56,7 +63,6 @@ class MessagesViewModel:NSObject {
         if index != -1 {
             var message = messages[index]
             message.isFavorite = !message.isFavorite
-            print(message)
             messages[index] = message
         }
     }
@@ -67,7 +73,9 @@ class MessagesViewModel:NSObject {
     
     // MOCKUP
     
-    var messages: [MessageModel] = {
+    var messages: [MessageModel] = []
+    /*
+     {
         var items: [MessageModel] = [
             MessageModel.init(name: "Alex", message: "Message 1"),
             MessageModel.init(name: "Mike", message: "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."),
@@ -75,6 +83,7 @@ class MessagesViewModel:NSObject {
         ]
         return items
     }()
+     */
     
     var filteredMessages: [MessageModel] {
         if favorites == true {

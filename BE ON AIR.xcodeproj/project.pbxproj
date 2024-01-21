@@ -44,6 +44,7 @@
 		5A76BEEC1F0CC2E60066F011 /* Launch Screen.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9528C1C71B5B74AA0072C898 /* Launch Screen.xib */; };
 		5A76BEED1F0CC2E60066F011 /* Launch Screen.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9528C1C71B5B74AA0072C898 /* Launch Screen.xib */; };
 		5A76BEEE1F0CC2E70066F011 /* Launch Screen.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9528C1C71B5B74AA0072C898 /* Launch Screen.xib */; };
+		5A83BD772B5CFBEA00DE8E24 /* MessageMyCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A83BD762B5CFBEA00DE8E24 /* MessageMyCell.swift */; };
 		5A8BD75E2B4560BC008F0B45 /* SubscriptionViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A8BD75D2B4560BC008F0B45 /* SubscriptionViewController.swift */; };
 		5A8BD7602B456115008F0B45 /* AdvancedSettingsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A8BD75F2B456115008F0B45 /* AdvancedSettingsViewController.swift */; };
 		5A8BD7622B456261008F0B45 /* AdvancedSettingsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A8BD7612B456261008F0B45 /* AdvancedSettingsViewModel.swift */; };
@@ -1771,6 +1772,7 @@
 		5A52D8EE1F78ECA000329607 /* SubscriptionsViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = SubscriptionsViewController.m; path = "BE ON AIR/v3/SubscriptionsViewController.m"; sourceTree = SOURCE_ROOT; };
 		5A5C10AA2B52DA5600D58DD9 /* HudView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = HudView.swift; sourceTree = "<group>"; };
 		5A5C10AC2B53275100D58DD9 /* Protocols.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Protocols.swift; sourceTree = "<group>"; };
+		5A83BD762B5CFBEA00DE8E24 /* MessageMyCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageMyCell.swift; sourceTree = "<group>"; };
 		5A84957E1DA3D71200EC0ECB /* BE ON AIR LISTENER-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "BE ON AIR LISTENER-Info.plist"; sourceTree = SOURCE_ROOT; };
 		5A84957F1DA3D71200EC0ECB /* BE ON AIR CORPORATE-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "BE ON AIR CORPORATE-Info.plist"; sourceTree = SOURCE_ROOT; };
 		5A8BD75D2B4560BC008F0B45 /* SubscriptionViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubscriptionViewController.swift; sourceTree = "<group>"; };
@@ -2451,6 +2453,7 @@
 				5A9A222D2B5046A6006CFE55 /* StepperCell.swift */,
 				5A3F50E62B565D4600E77EFF /* FileCell.swift */,
 				5A278D852B5B000A00CC972F /* MessageCell.swift */,
+				5A83BD762B5CFBEA00DE8E24 /* MessageMyCell.swift */,
 			);
 			path = Cells;
 			sourceTree = "<group>";
@@ -4516,6 +4519,7 @@
 				5A8BD7642B45627B008F0B45 /* SubscriptionViewModel.swift in Sources */,
 				5A434FB12B42D662009DC226 /* MenuViewController.swift in Sources */,
 				5AB0474E2B44C4FB00742791 /* Extensions.swift in Sources */,
+				5A83BD772B5CFBEA00DE8E24 /* MessageMyCell.swift in Sources */,
 				5A434FB92B42D76A009DC226 /* SettingsViewModel.swift in Sources */,
 				5AB0473A2B42D8BD00742791 /* SetupViewModel.swift in Sources */,
 				5A5C10AD2B53275100D58DD9 /* Protocols.swift in Sources */,
