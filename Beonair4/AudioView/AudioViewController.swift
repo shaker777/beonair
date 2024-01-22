@@ -175,6 +175,8 @@ extension AudioViewController:UITableViewDataSource, UITableViewDelegate {
         tableView.deselectRow(at: indexPath, animated: true)
         if indexPath.row == 0 {
             performSegue(withIdentifier: "messages", sender: self)
+        } else {
+            performSegue(withIdentifier: "voting", sender: self)
         }
     }
     

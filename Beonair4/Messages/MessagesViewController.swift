@@ -31,11 +31,6 @@ class MessagesViewController: UITableViewController {
         setupView()
     }
     
-    override func viewDidLayoutSubviews() {
-        super.viewDidLayoutSubviews()
-        
-    }
-    
     func setupView() {
         if vm.mode == .speak {
             let button = PushButton(type: .custom)

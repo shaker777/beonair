@@ -45,6 +45,10 @@
 		5A76BEED1F0CC2E60066F011 /* Launch Screen.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9528C1C71B5B74AA0072C898 /* Launch Screen.xib */; };
 		5A76BEEE1F0CC2E70066F011 /* Launch Screen.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9528C1C71B5B74AA0072C898 /* Launch Screen.xib */; };
 		5A83BD772B5CFBEA00DE8E24 /* MessageMyCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A83BD762B5CFBEA00DE8E24 /* MessageMyCell.swift */; };
+		5A83BD792B5D4CD200DE8E24 /* VotingViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A83BD782B5D4CD200DE8E24 /* VotingViewController.swift */; };
+		5A83BD7B2B5D4D1900DE8E24 /* VotingResultsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A83BD7A2B5D4D1900DE8E24 /* VotingResultsViewController.swift */; };
+		5A83BD7E2B5D50EC00DE8E24 /* VotingViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A83BD7D2B5D50EC00DE8E24 /* VotingViewModel.swift */; };
+		5A83BD802B5D533200DE8E24 /* VotingModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A83BD7F2B5D533200DE8E24 /* VotingModel.swift */; };
 		5A8BD75E2B4560BC008F0B45 /* SubscriptionViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A8BD75D2B4560BC008F0B45 /* SubscriptionViewController.swift */; };
 		5A8BD7602B456115008F0B45 /* AdvancedSettingsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A8BD75F2B456115008F0B45 /* AdvancedSettingsViewController.swift */; };
 		5A8BD7622B456261008F0B45 /* AdvancedSettingsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A8BD7612B456261008F0B45 /* AdvancedSettingsViewModel.swift */; };
@@ -1773,6 +1777,10 @@
 		5A5C10AA2B52DA5600D58DD9 /* HudView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = HudView.swift; sourceTree = "<group>"; };
 		5A5C10AC2B53275100D58DD9 /* Protocols.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Protocols.swift; sourceTree = "<group>"; };
 		5A83BD762B5CFBEA00DE8E24 /* MessageMyCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageMyCell.swift; sourceTree = "<group>"; };
+		5A83BD782B5D4CD200DE8E24 /* VotingViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VotingViewController.swift; sourceTree = "<group>"; };
+		5A83BD7A2B5D4D1900DE8E24 /* VotingResultsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VotingResultsViewController.swift; sourceTree = "<group>"; };
+		5A83BD7D2B5D50EC00DE8E24 /* VotingViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VotingViewModel.swift; sourceTree = "<group>"; };
+		5A83BD7F2B5D533200DE8E24 /* VotingModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VotingModel.swift; sourceTree = "<group>"; };
 		5A84957E1DA3D71200EC0ECB /* BE ON AIR LISTENER-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "BE ON AIR LISTENER-Info.plist"; sourceTree = SOURCE_ROOT; };
 		5A84957F1DA3D71200EC0ECB /* BE ON AIR CORPORATE-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "BE ON AIR CORPORATE-Info.plist"; sourceTree = SOURCE_ROOT; };
 		5A8BD75D2B4560BC008F0B45 /* SubscriptionViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubscriptionViewController.swift; sourceTree = "<group>"; };
@@ -2369,6 +2377,7 @@
 				5A3F50EC2B565DB200E77EFF /* Filles */,
 				5A3F50F52B56E10700E77EFF /* AudioView */,
 				5A278D822B5AD82600CC972F /* Messages */,
+				5A83BD7C2B5D4D4D00DE8E24 /* Voting */,
 				5A434FBA2B42D77D009DC226 /* Settings */,
 				5A8BD7662B4562FB008F0B45 /* Subscription */,
 				5A8BD7652B4562E0008F0B45 /* AdvancedSettings */,
@@ -2420,6 +2429,17 @@
 				5A434FB02B42D662009DC226 /* MenuViewController.swift */,
 			);
 			path = Menu;
+			sourceTree = "<group>";
+		};
+		5A83BD7C2B5D4D4D00DE8E24 /* Voting */ = {
+			isa = PBXGroup;
+			children = (
+				5A83BD7F2B5D533200DE8E24 /* VotingModel.swift */,
+				5A83BD7D2B5D50EC00DE8E24 /* VotingViewModel.swift */,
+				5A83BD782B5D4CD200DE8E24 /* VotingViewController.swift */,
+				5A83BD7A2B5D4D1900DE8E24 /* VotingResultsViewController.swift */,
+			);
+			path = Voting;
 			sourceTree = "<group>";
 		};
 		5A8BD7652B4562E0008F0B45 /* AdvancedSettings */ = {
@@ -4487,11 +4507,13 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				5A83BD7B2B5D4D1900DE8E24 /* VotingResultsViewController.swift in Sources */,
 				5A4DF8022B4EEDEB00EF32F4 /* SessionOptions.swift in Sources */,
 				5A278D862B5B000A00CC972F /* MessageCell.swift in Sources */,
 				5A3F50F42B56E0EC00E77EFF /* AudioViewModel.swift in Sources */,
 				5A8BD7602B456115008F0B45 /* AdvancedSettingsViewController.swift in Sources */,
 				5ACF74A02B47FDE20088627C /* StreamCell.swift in Sources */,
+				5A83BD792B5D4CD200DE8E24 /* VotingViewController.swift in Sources */,
 				5A3F50E72B565D4600E77EFF /* FileCell.swift in Sources */,
 				5A8BD7622B456261008F0B45 /* AdvancedSettingsViewModel.swift in Sources */,
 				5AB0474A2B44C46900742791 /* Modes.swift in Sources */,
@@ -4515,6 +4537,7 @@
 				5AB047482B444A3600742791 /* PushButton.swift in Sources */,
 				5A278D7F2B5AD7F600CC972F /* MessagesViewModel.swift in Sources */,
 				5AFB4EE02B4AE3E700A23919 /* WaitCell.swift in Sources */,
+				5A83BD802B5D533200DE8E24 /* VotingModel.swift in Sources */,
 				5ACF74A22B47FE0D0088627C /* FilesCell.swift in Sources */,
 				5A8BD7642B45627B008F0B45 /* SubscriptionViewModel.swift in Sources */,
 				5A434FB12B42D662009DC226 /* MenuViewController.swift in Sources */,
@@ -4528,6 +4551,7 @@
 				5A9A222E2B5046A6006CFE55 /* StepperCell.swift in Sources */,
 				5A8BD75E2B4560BC008F0B45 /* SubscriptionViewController.swift in Sources */,
 				5AB0473E2B4340A300742791 /* LocalizationSystem.m in Sources */,
+				5A83BD7E2B5D50EC00DE8E24 /* VotingViewModel.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
