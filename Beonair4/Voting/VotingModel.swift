@@ -14,4 +14,5 @@ struct VotingModel {
     var isAnonymous:Bool = false
     var answerType:Bool = false
     var question:String?
+    var isFinished:Bool = false
 }

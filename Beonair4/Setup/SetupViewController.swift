@@ -224,6 +224,7 @@ class SetupViewController: UITableViewController, Loadable {
                     let cell:SwitchCell = tableView.dequeueReusableCell(withIdentifier: vm.cellId_switch, for: indexPath) as! SwitchCell
                     cell.switcher?.tag = SwitchType.localReccording.rawValue
                     cell.switcher?.isOn = vm.localReccording
+                    cell.switcher?.onTintColor = TintColors.greenColor
                     cell.textLabel?.text = NSLocalizedString("Recording", comment: "")
                     return cell
                 }

@@ -47,6 +47,12 @@ class MessagesViewController: UITableViewController {
             messageTextView?.layer.cornerRadius = 4
             messageTextView?.layer.borderWidth = 0.5
             messageTextView?.layer.borderColor = UIColor.lightGray.cgColor
+            
+            let font = UIFont.systemFont(ofSize: 24, weight: .bold)
+            let attributes: [NSAttributedString.Key: Any] = [.font: font]
+            sendButton?.tintColor = TintColors.blueColor
+            sendButton?.setAttributedTitle(NSAttributedString(string: vm.sendButtonTitle.uppercased(), attributes: attributes), for: .normal)
+            
             updateSendButton()
         }
     }
