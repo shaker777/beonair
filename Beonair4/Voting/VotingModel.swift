@@ -15,4 +15,6 @@ struct VotingModel {
     var answerType:Bool = false
     var question:String?
     var isFinished:Bool = false
+    var answers:[VotingAnswerModel] = []
+    var numberOfListeners = 0
 }

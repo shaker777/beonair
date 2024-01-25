@@ -60,19 +60,19 @@ class VotingViewController: UITableViewController {
     }
     
     @IBAction func switchAction(sender:UISwitch) {
-        print("switchAction: \(sender.isOn)")
         vm.voting.isAnonymous = sender.isOn
-        print(vm.voting)
     }
     
     @IBAction func startVotingAction() {
         vm.startVoting()
+        questionTextView?.text = nil
+        startButton?.isEnabled = false
+        performSegue(withIdentifier: "votingResults", sender: self)
     }
     
     func updateStartButton() {
         vm.voting.question = questionTextView?.text
         startButton?.isEnabled = vm.voting.question != nil && vm.voting.question!.count > 0
-        print(vm.voting)
     }
 
     // MARK: - Table view data source
@@ -92,12 +92,11 @@ class VotingViewController: UITableViewController {
     override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
          tableView.deselectRow(at: indexPath, animated: true)
          if indexPath.section == 0 {
-             // performSegue(withIdentifier: "votingResults", sender: self)
+             performSegue(withIdentifier: "votingResults", sender: self)
          } else if indexPath.section == 3 {
              vm.voting.answerType = indexPath.row == 1
              answer1Cell?.accessoryType = indexPath.row == 0 ? .checkmark : .none
              answer2Cell?.accessoryType = indexPath.row == 1 ? .checkmark : .none
-             print(vm.voting)
          }
      }
 

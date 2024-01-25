@@ -856,11 +856,81 @@
                         <outlet property="questionTextView" destination="asU-1X-szd" id="969-Bd-9fu"/>
                         <outlet property="startButton" destination="Ozp-jj-JJb" id="o38-wV-XNv"/>
                         <outlet property="votingResultsLabel" destination="YsV-SW-0ep" id="8tz-3f-W0B"/>
+                        <segue destination="DrS-UK-4ZN" kind="show" identifier="votingResults" id="VaU-wu-fEN"/>
                     </connections>
                 </tableViewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="WGD-RZ-Rhv" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="7322.900763358778" y="1229.5774647887324"/>
+        </scene>
+        <!--Voting Results View Controller-->
+        <scene sceneID="4Hs-mQ-wZa">
+            <objects>
+                <tableViewController id="DrS-UK-4ZN" customClass="VotingResultsViewController" customModule="Beonair4" customModuleProvider="target" sceneMemberID="viewController">
+                    <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="grouped" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="18" estimatedSectionHeaderHeight="-1" sectionFooterHeight="18" estimatedSectionFooterHeight="-1" id="fzx-LD-dGL">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="842"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <prototypes>
+                            <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="VotingResultCell" id="c3c-Kk-aHA" customClass="VotingResultCell" customModule="Beonair4" customModuleProvider="target">
+                                <rect key="frame" x="0.0" y="55.333332061767578" width="393" height="144.33332824707031"/>
+                                <autoresizingMask key="autoresizingMask"/>
+                                <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="c3c-Kk-aHA" id="84l-dB-d4Z">
+                                    <rect key="frame" x="0.0" y="0.0" width="393" height="144.33332824707031"/>
+                                    <autoresizingMask key="autoresizingMask"/>
+                                    <subviews>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="vUj-9n-hpf">
+                                            <rect key="frame" x="20" y="11" width="353" height="24"/>
+                                            <fontDescription key="fontDescription" type="system" weight="medium" pointSize="20"/>
+                                            <nil key="textColor"/>
+                                            <nil key="highlightedColor"/>
+                                        </label>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="fcv-tP-Irl">
+                                            <rect key="frame" x="20" y="115.33333333333333" width="353" height="17.999999999999986"/>
+                                            <fontDescription key="fontDescription" type="system" weight="medium" pointSize="15"/>
+                                            <nil key="textColor"/>
+                                            <nil key="highlightedColor"/>
+                                        </label>
+                                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="fillEqually" spacing="2" translatesAutoresizingMaskIntoConstraints="NO" id="RZ5-WO-L41">
+                                            <rect key="frame" x="20" y="45" width="353" height="60.333333333333343"/>
+                                            <constraints>
+                                                <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="60" id="1DA-S6-hY9"/>
+                                            </constraints>
+                                        </stackView>
+                                    </subviews>
+                                    <constraints>
+                                        <constraint firstItem="vUj-9n-hpf" firstAttribute="leading" secondItem="84l-dB-d4Z" secondAttribute="leadingMargin" id="BBN-k1-HeB"/>
+                                        <constraint firstItem="fcv-tP-Irl" firstAttribute="top" secondItem="RZ5-WO-L41" secondAttribute="bottom" constant="10" id="Cb0-zh-D8A"/>
+                                        <constraint firstItem="RZ5-WO-L41" firstAttribute="trailing" secondItem="84l-dB-d4Z" secondAttribute="trailingMargin" id="HQG-67-FlT"/>
+                                        <constraint firstItem="vUj-9n-hpf" firstAttribute="top" secondItem="84l-dB-d4Z" secondAttribute="topMargin" id="I76-hD-P3b"/>
+                                        <constraint firstItem="vUj-9n-hpf" firstAttribute="trailing" secondItem="84l-dB-d4Z" secondAttribute="trailingMargin" id="QIR-kE-KjT"/>
+                                        <constraint firstItem="RZ5-WO-L41" firstAttribute="trailing" secondItem="84l-dB-d4Z" secondAttribute="trailingMargin" id="dHy-tw-9tk"/>
+                                        <constraint firstItem="RZ5-WO-L41" firstAttribute="leading" secondItem="84l-dB-d4Z" secondAttribute="leadingMargin" id="dTe-Pp-1NC"/>
+                                        <constraint firstItem="fcv-tP-Irl" firstAttribute="trailing" secondItem="84l-dB-d4Z" secondAttribute="trailingMargin" id="fyZ-GG-Nc6"/>
+                                        <constraint firstItem="fcv-tP-Irl" firstAttribute="bottom" secondItem="84l-dB-d4Z" secondAttribute="bottomMargin" id="j7n-aA-erS"/>
+                                        <constraint firstItem="fcv-tP-Irl" firstAttribute="leading" secondItem="84l-dB-d4Z" secondAttribute="leadingMargin" id="n2v-2v-gJs"/>
+                                        <constraint firstItem="RZ5-WO-L41" firstAttribute="leading" secondItem="84l-dB-d4Z" secondAttribute="leadingMargin" id="no7-mI-Sy1"/>
+                                        <constraint firstItem="RZ5-WO-L41" firstAttribute="top" secondItem="vUj-9n-hpf" secondAttribute="bottom" constant="10" id="vf1-Ko-ZP8"/>
+                                    </constraints>
+                                </tableViewCellContentView>
+                                <connections>
+                                    <outlet property="answersHeight" destination="1DA-S6-hY9" id="7u9-am-aWC"/>
+                                    <outlet property="answersView" destination="RZ5-WO-L41" id="h5Z-uI-V4P"/>
+                                    <outlet property="questionLabel" destination="vUj-9n-hpf" id="BPq-oc-8KP"/>
+                                    <outlet property="totalLabel" destination="fcv-tP-Irl" id="Lxi-vh-C94"/>
+                                </connections>
+                            </tableViewCell>
+                        </prototypes>
+                        <connections>
+                            <outlet property="dataSource" destination="DrS-UK-4ZN" id="bDx-U3-aqj"/>
+                            <outlet property="delegate" destination="DrS-UK-4ZN" id="Qtt-6C-2DK"/>
+                        </connections>
+                    </tableView>
+                    <navigationItem key="navigationItem" id="wFv-V4-xaH"/>
+                </tableViewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="inq-Z8-uES" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="8344.2748091603044" y="1251.4084507042255"/>
         </scene>
         <!--Navigation Controller-->
         <scene sceneID="vE3-ce-ryT">
