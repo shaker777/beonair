@@ -33,7 +33,7 @@ struct TintColors {
             if UITraitCollection.userInterfaceStyle == .dark {
                 return UIColor.init(white: 0.22, alpha: 1.0)
             } else {
-                return UIColor.init(white: 0.93, alpha: 1.0)
+                return UIColor.init(white: 0.95, alpha: 1.0)
             }
         }
     }()

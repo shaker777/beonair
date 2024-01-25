@@ -19,17 +19,21 @@ class VotingResultsViewModel:NSObject {
     // MOCKUP
     
     var votings:[VotingModel] = [
-        VotingModel.init(isAnonymous: false, answerType: false, question: "First question. Some long text here about this event.", isFinished: false, answers: [
-            VotingAnswerModel(votingId: 0, answer: 0),
-            VotingAnswerModel(votingId: 0, answer: 1),
-            VotingAnswerModel(votingId: 0, answer: 1),
-            VotingAnswerModel(votingId: 0, answer: 1)], numberOfListeners: 4),
+        VotingModel.init(isAnonymous: false, answerType: true, question: "First question. Some long text here about this event.", isFinished: false, answers: [
+            VotingAnswerModel(votingId: 0, answer: 0, name: "Alex"),
+            VotingAnswerModel(votingId: 0, answer: 0, name: "Vladimir"),
+            VotingAnswerModel(votingId: 0, answer: 0, name: "Bob"),
+            VotingAnswerModel(votingId: 0, answer: 1, name: "Felix"),
+            VotingAnswerModel(votingId: 0, answer: 1, name: "Mike"),
+            VotingAnswerModel(votingId: 0, answer: 1, name: "Maria"),
+            VotingAnswerModel(votingId: 0, answer: 2, name: "Sergei")],
+            numberOfListeners: 7),
         VotingModel.init(isAnonymous: true, answerType: true, question: "Second question. Anonymous voting with abstain option. Long text here for testing user interface", isFinished: false, answers: [
-            VotingAnswerModel(votingId: 1, answer: 0),
-            VotingAnswerModel(votingId: 1, answer: 1),
-            VotingAnswerModel(votingId: 1, answer: 1),
-            VotingAnswerModel(votingId: 1, answer: 0),
-            VotingAnswerModel(votingId: 1, answer: 0),
-            VotingAnswerModel(votingId: 1, answer: 2)],numberOfListeners: 6)
+            VotingAnswerModel(votingId: 1, answer: 0, name: nil),
+            VotingAnswerModel(votingId: 1, answer: 1, name: nil),
+            VotingAnswerModel(votingId: 1, answer: 1, name: nil),
+            VotingAnswerModel(votingId: 1, answer: 0, name: nil),
+            VotingAnswerModel(votingId: 1, answer: 0, name: nil),
+            VotingAnswerModel(votingId: 1, answer: 2, name: nil)],numberOfListeners: 6)
     ]
 }

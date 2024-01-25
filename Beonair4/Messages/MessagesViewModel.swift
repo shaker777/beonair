@@ -73,9 +73,7 @@ class MessagesViewModel:NSObject {
     
     // MOCKUP
     
-    var messages: [MessageModel] = []
-    /*
-     {
+    var messages: [MessageModel] = {
         var items: [MessageModel] = [
             MessageModel.init(name: "Alex", message: "Message 1"),
             MessageModel.init(name: "Mike", message: "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."),
@@ -83,7 +81,6 @@ class MessagesViewModel:NSObject {
         ]
         return items
     }()
-     */
     
     var filteredMessages: [MessageModel] {
         if favorites == true {

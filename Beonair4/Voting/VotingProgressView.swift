@@ -94,7 +94,7 @@ class VotingProgressView: UIView {
             counterLabel.trailingAnchor.constraint(equalTo: self.trailingAnchor, constant: -10)
             ])
         
-        progressView.trackTintColor = .init(white: 0.97, alpha: 1.0)
+        progressView.trackTintColor = TintColors.selectionColor //.init(white: 0.97, alpha: 1.0)
     }
     
     override func layoutSubviews() {

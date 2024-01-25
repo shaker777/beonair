@@ -11,6 +11,7 @@ import UIKit
 class VotingResultsViewController: UITableViewController {
 
     let vm = VotingResultsViewModel()
+    var selectedIndex = -1
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -42,12 +43,21 @@ class VotingResultsViewController: UITableViewController {
     // MARK: - Navigation
     override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         tableView.deselectRow(at: indexPath, animated: true)
+        let item = vm.votings[indexPath.section]
+        if !item.isAnonymous {
+            selectedIndex = indexPath.section
+            performSegue(withIdentifier: "votingDetail", sender: self)
+        }
     }
 
     // In a storyboard-based application, you will often want to do a little preparation before navigation
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        // Get the new view controller using segue.destination.
-        // Pass the selected object to the new view controller.
+        if segue.identifier == "votingDetail" {
+            let item = vm.votings[selectedIndex]
+            if let vc = segue.destination as? VotingDetailsController {
+                vc.vm.voting = item
+            }
+        }
     }
 
 }

@@ -11,4 +11,5 @@ import Foundation
 struct VotingAnswerModel {
     let votingId:Int
     let answer:Int
+    let name:String?
 }
