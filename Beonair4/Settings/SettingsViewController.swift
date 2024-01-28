@@ -96,7 +96,7 @@ class SettingsViewController: UITableViewController {
     }
     
     func shareAction (sender:UITableViewCell) {
-        let text = vm.appName() + ". " + NSLocalizedString("Voice streaming app for iOS", comment: "")
+        let text = vm.appName() + ". " + String(localized: "Voice streaming app for iOS")
         let app_id = vm.appId()
         let url = URL(string: "https://itunes.apple.com/app/id\(app_id)?mt=8")
         let activityItems = [ text, url! ] as [Any]

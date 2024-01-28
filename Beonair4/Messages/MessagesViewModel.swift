@@ -18,13 +18,13 @@ class MessagesViewModel:NSObject {
         }        
     }
     
-    let title = NSLocalizedString("Messages", comment: "")
+    let title = String(localized: "Messages")
     
     let cellId_message_my = "MesssageMyCell"
     let cellId_message = "MesssageCell"
   
-    let sendButtonTitle = NSLocalizedString("SEND", comment: "")
-    let nameTextfieldPlaceholder = NSLocalizedString("YOUR NAME", comment: "")
+    let sendButtonTitle = String(localized: "Send")
+    let nameTextfieldPlaceholder = String(localized: "Your name")
     
     var mode: Mode = .listen
     

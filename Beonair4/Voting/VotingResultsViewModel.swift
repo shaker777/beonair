@@ -13,7 +13,7 @@ class VotingResultsViewModel:NSObject {
         super.init()
     }
     
-    let title = NSLocalizedString("Voting results", comment: "")
+    let title = String(localized: "Voting results")
     let cellId = "VotingResultCell"
     
     // MOCKUP

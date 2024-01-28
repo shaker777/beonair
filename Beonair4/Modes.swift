@@ -14,11 +14,11 @@ enum Mode:String, CaseIterable,Codable  {
     var displayName:String {
         switch self {
         case .listen:
-            return NSLocalizedString("Listen", comment: "")
+            return String(localized: "Listen")
         case .speak:
-            return NSLocalizedString("Speak", comment: "")
+            return String(localized: "Speak")
         case .translate:
-            return NSLocalizedString("Translate", comment: "")
+            return String(localized: "Translate")
         }
     }
 }

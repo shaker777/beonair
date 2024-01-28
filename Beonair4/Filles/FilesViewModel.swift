@@ -10,7 +10,7 @@ import Foundation
 
 class FilesViewModel {
     let cellId = "FileTableViewCell"
-    let title = NSLocalizedString("Saved data", comment: "")
+    let title = String(localized: "Saved data")
 
     var selectedFileIndex = 0
     

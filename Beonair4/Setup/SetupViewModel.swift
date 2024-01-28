@@ -8,6 +8,7 @@
 
 import Foundation
 import UIKit
+import BeonairCore
 
 class SetupViewModel:NSObject {
     
@@ -20,6 +21,9 @@ class SetupViewModel:NSObject {
             print(responseData.prettyPrintedJSONString)
         }
         */
+        BeonairCore.shared.delegate = self
+        let coreVersion = BeonairCore.shared.version()
+        print("coreVersion: \(coreVersion)")
     }
     
     let cellId_stream = "StreamCell"
@@ -28,7 +32,7 @@ class SetupViewModel:NSObject {
     let cellId_textfield = "TextFieldCell"
     let cellId_wait = "WaitCell"
     
-    let startButtonTitle = NSLocalizedString("Start", comment: "")
+    let startButtonTitle = String(localized: "Start")
     
     var mode: Mode = .listen
     
@@ -54,6 +58,13 @@ class SetupViewModel:NSObject {
         selectedStreamIndex = -1
     }
     
+    func start(completion: @escaping (_ allow: Bool) -> Void) {
+        BeonairCore.shared.requestMicrophoneAccess(completionHandler: {granted in
+            print("banana granted: \(granted)")
+            completion(granted)
+        })
+    }
+    
     
     // MOCKUP
     
@@ -71,4 +82,8 @@ class SetupViewModel:NSObject {
 
 enum SwitchType:Int, CaseIterable, Codable  {
     case localReccording,forbidRecording,accessByPasscode
+}
+
+extension SetupViewModel:BeonairCoreDelegate {
+    
 }

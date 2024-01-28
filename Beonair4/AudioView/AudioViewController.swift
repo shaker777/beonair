@@ -55,7 +55,7 @@ class AudioViewController: UIViewController {
         shareButton?.layer.opacity = vm.isPlayer ? 1 : 0
         titleLabel?.text = vm.streamTitle
         if vm.mode == .speak || vm.mode == .translate {
-            subtitleLabel?.text = "\(NSLocalizedString("Listeners", comment: "")): \(vm.listenersCount)"
+            subtitleLabel?.text = "\(String(localized: "Listeners")): \(vm.listenersCount)"
         }
         if vm.isPlayer {
             titleLabel?.text = vm.fileToPlay?.title()
@@ -124,7 +124,7 @@ class AudioViewController: UIViewController {
 
         let controller = UIActivityViewController(activityItems: activityItems, applicationActivities: nil)
         // controller.excludedActivityTypes = [ UIActivity.ActivityType.airDrop]
-        controller.setValue(NSLocalizedString("Audio recording from BeONAIR", comment: ""), forKey: "Subject")
+        controller.setValue(String(localized: "Audio recording from BeONAIR"), forKey: "Subject")
         
         if let popoverPresentationController = controller.popoverPresentationController {
             popoverPresentationController.sourceRect = sender.frame

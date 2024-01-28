@@ -28,7 +28,7 @@ class AdvancedSettingsViewModel:NSObject {
         NSLocalizedString("Increase buffer size in case of weak wifi network to avoid audio glitches. Warning - increasing buffer will increase audio latency. For Listening only.", comment: ""),
         NSLocalizedString("Audio quality", comment: ""),
         NSLocalizedString("Broadcast address. Default 224.0.0.251", comment: ""),
-        NSLocalizedString("Override automatic setting for multicast and control ports. Port numbers should be different from ports on another devices with interpreter or speaker running.", comment: "")
+        NSLocalizedString("Change the automatic port settings. The port numbers must be different from the port numbers on other devices.", comment: "")
     ]
     
     var titles: [String] = [

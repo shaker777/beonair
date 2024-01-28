@@ -15,9 +15,9 @@ class SetupViewController: UITableViewController, Loadable {
     @IBOutlet var startButton:UIButton?
     
     lazy var passwordAlert: UIAlertController = {
-        let alert = UIAlertController(title: vm.streamTitle, message: NSLocalizedString("Protected stream", comment: ""), preferredStyle: .alert)
+        let alert = UIAlertController(title: vm.streamTitle, message: String(localized: "Protected stream"), preferredStyle: .alert)
         alert.addTextField { (textField) in
-            textField.placeholder = NSLocalizedString("Password", comment: "").uppercased()
+            textField.placeholder =  String(localized: "Passcode").uppercased()
             textField.textAlignment = .center
             textField.clearButtonMode = .whileEditing
             textField.tag = 3
@@ -27,7 +27,7 @@ class SetupViewController: UITableViewController, Loadable {
         }
 
         let appendAction = self.okAction
-        let cancelAction = UIAlertAction(title: NSLocalizedString("Cancel", comment: ""), style: .cancel, handler: {(_) in
+        let cancelAction = UIAlertAction(title: String(localized: "Cancel"), style: .cancel, handler: {(_) in
                 self.vm.passcode = nil
         })
 
@@ -44,7 +44,7 @@ class SetupViewController: UITableViewController, Loadable {
                 self.showHUD(mode: .done, autoHide: true, text: nil)
             } else {
                 print("Password not valid!")
-                self.showHUD(mode: .failed, autoHide: true, text: NSLocalizedString("Wrong password", comment: ""))
+                self.showHUD(mode: .failed, autoHide: true, text: String(localized: "Wrong passcode"))
             }
         })
         okAction.isEnabled = false
@@ -121,14 +121,22 @@ class SetupViewController: UITableViewController, Loadable {
     }
     
     @IBAction func startAction() {
+        // showPasswordAlert()
+        
         if vm.mode == .translate {
             if vm.selectedStreamIndex != -1 {
                 
             }
         }
+        vm.start(completion: { allow in
+            if allow {
+                self.performSegue(withIdentifier: "audio", sender: self)
+            }
+        })
+        
         //let setupData = "local recording: \(vm.localReccording)\nforbid recording: \(vm.forbidRecording)\naccess by passcode: \(vm.accessByPassccode)"
         //print(setupData)
-        // showPasswordAlert()
+        
     }
     
     @IBAction func switchAction(sender:UISwitch) {
@@ -164,11 +172,11 @@ class SetupViewController: UITableViewController, Loadable {
     override func tableView(_ tableView: UITableView, titleForHeaderInSection section: Int) -> String? {
         switch vm.mode {
             case .listen:
-                return section == 0 ? NSLocalizedString("Streams", comment: "") : nil
+                return section == 0 ? String(localized: "Streams") : nil
             case .speak:
                 return section == 0 ? nil : NSLocalizedString("For recipients", comment: "")
             case .translate:
-                return section == 0 ? NSLocalizedString("Streams", comment: "") : NSLocalizedString("For recipients", comment: "")
+                return section == 0 ? String(localized: "Streams") : String(localized: "For recipients")
         }
     }
 
@@ -202,13 +210,13 @@ class SetupViewController: UITableViewController, Loadable {
                 }
                 if indexPath.row == 0 {
                     let cell:SwitchCell = tableView.dequeueReusableCell(withIdentifier: vm.cellId_switch, for: indexPath) as! SwitchCell
-                    cell.textLabel?.text = NSLocalizedString("Recording", comment: "")
+                    cell.textLabel?.text = String(localized: "Recording")
                     cell.switcher?.isOn = vm.localReccording
                     cell.switcher?.tag = SwitchType.localReccording.rawValue
                     return cell
                 }
                 let cell:FilesCell = tableView.dequeueReusableCell(withIdentifier: vm.cellId_files, for: indexPath) as! FilesCell
-                cell.textLabel?.text = NSLocalizedString("Saved data", comment: "")
+                cell.textLabel?.text = String(localized: "Saved data")
                 cell.detailTextLabel?.text = "\(vm.files.count)"
                 return cell
                     
@@ -216,7 +224,7 @@ class SetupViewController: UITableViewController, Loadable {
                 if indexPath.section == 0 {
                     if indexPath.row == 0 {
                         let cell:TextFieldCell = tableView.dequeueReusableCell(withIdentifier: vm.cellId_textfield, for: indexPath) as! TextFieldCell
-                        cell.textField?.placeholder = NSLocalizedString("Title", comment: "").uppercased()
+                        cell.textField?.placeholder = String(localized: "Title").uppercased()
                         cell.textField?.text = UIDevice.current.name
                         cell.textField?.tag = 1
                         return cell
@@ -225,7 +233,7 @@ class SetupViewController: UITableViewController, Loadable {
                     cell.switcher?.tag = SwitchType.localReccording.rawValue
                     cell.switcher?.isOn = vm.localReccording
                     cell.switcher?.onTintColor = TintColors.greenColor
-                    cell.textLabel?.text = NSLocalizedString("Recording", comment: "")
+                    cell.textLabel?.text = String(localized: "Recording")
                     return cell
                 }
                 if indexPath.row < 2 {
@@ -233,11 +241,11 @@ class SetupViewController: UITableViewController, Loadable {
                     cell.switcher?.tag = indexPath.row == 0 ? SwitchType.forbidRecording.rawValue : SwitchType.accessByPasscode.rawValue
                     cell.switcher?.onTintColor = TintColors.redColor
                     cell.switcher?.isOn = indexPath.row == 0 ? vm.forbidRecording : vm.accessByPassccode
-                    cell.textLabel?.text = indexPath.row == 0 ? NSLocalizedString("Forbid recording", comment: "") : NSLocalizedString("Access by passcode", comment: "")
+                    cell.textLabel?.text = indexPath.row == 0 ? String(localized: "Forbid recording") : String(localized: "Access by passcode")
                     return cell
                 }
                 let cell:TextFieldCell = tableView.dequeueReusableCell(withIdentifier: vm.cellId_textfield, for: indexPath) as! TextFieldCell
-                cell.textField?.placeholder = NSLocalizedString("Password", comment: "").uppercased()
+                cell.textField?.placeholder = String(localized: "Passcode").uppercased()
                 cell.textField?.tag = 2
                 return cell
             case .translate:
@@ -253,7 +261,7 @@ class SetupViewController: UITableViewController, Loadable {
                     return cell
                 }
                 let cell:TextFieldCell = tableView.dequeueReusableCell(withIdentifier: vm.cellId_textfield, for: indexPath) as! TextFieldCell
-                cell.textField?.placeholder = NSLocalizedString("Title", comment: "").uppercased()
+                cell.textField?.placeholder = String(localized: "Title").uppercased()
                 cell.textField?.text = UIDevice.current.name
                 cell.textField?.tag = 1
                 return cell

@@ -1095,7 +1095,6 @@
                                     </buttonConfiguration>
                                     <connections>
                                         <action selector="startAction" destination="0ki-vX-PZC" eventType="touchUpInside" id="XW7-1b-vJo"/>
-                                        <segue destination="Bri-4Q-Krx" kind="presentation" identifier="audio" id="tre-GU-0Yv"/>
                                     </connections>
                                 </button>
                             </subviews>
@@ -1233,6 +1232,7 @@
                     <simulatedToolbarMetrics key="simulatedBottomBarMetrics"/>
                     <connections>
                         <outlet property="startButton" destination="nd2-4b-NL3" id="anB-Sn-4Zx"/>
+                        <segue destination="Bri-4Q-Krx" kind="presentation" identifier="audio" id="PEL-XH-3ji"/>
                     </connections>
                 </tableViewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="90y-xF-8Km" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
@@ -1282,6 +1282,7 @@
             <objects>
                 <navigationController automaticallyAdjustsScrollViewInsets="NO" id="Bri-4Q-Krx" sceneMemberID="viewController">
                     <toolbarItems/>
+                    <navigationItem key="navigationItem" id="Xi6-30-Aij"/>
                     <simulatedNavigationBarMetrics key="simulatedTopBarMetrics" prompted="NO"/>
                     <navigationBar key="navigationBar" contentMode="scaleToFill" id="grB-fN-HK1">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="56"/>
@@ -1298,7 +1299,7 @@
         </scene>
     </scenes>
     <inferredMetricsTieBreakers>
-        <segue reference="tre-GU-0Yv"/>
+        <segue reference="PEL-XH-3ji"/>
         <segue reference="pYK-it-gOv"/>
     </inferredMetricsTieBreakers>
     <resources>

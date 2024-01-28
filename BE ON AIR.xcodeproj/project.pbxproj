@@ -63,6 +63,9 @@
 		5A8E66282B1B5CE3002922C4 /* TextCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 5A8E66262B1B5CE2002922C4 /* TextCell.m */; };
 		5A9A222E2B5046A6006CFE55 /* StepperCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A9A222D2B5046A6006CFE55 /* StepperCell.swift */; };
 		5A9A22312B505482006CFE55 /* TextFieldWithLabelCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A9A22302B505482006CFE55 /* TextFieldWithLabelCell.swift */; };
+		5A9AB6772B64E2F800562080 /* BeonairCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5A9AB6762B64E2F800562080 /* BeonairCore.framework */; };
+		5A9AB6782B64E2F800562080 /* BeonairCore.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 5A9AB6762B64E2F800562080 /* BeonairCore.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		5A9AB6812B65A2D100562080 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 5A9AB6802B65A2D100562080 /* Localizable.xcstrings */; };
 		5AB0473A2B42D8BD00742791 /* SetupViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AB047392B42D8BD00742791 /* SetupViewModel.swift */; };
 		5AB0473C2B42D93300742791 /* SetupViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AB0473B2B42D93300742791 /* SetupViewController.swift */; };
 		5AB0473E2B4340A300742791 /* LocalizationSystem.m in Sources */ = {isa = PBXBuildFile; fileRef = 958A572C17C1EA0900B71456 /* LocalizationSystem.m */; };
@@ -1752,6 +1755,20 @@
 		95FCA7C518082964009617DA /* NSData+MKBase64.m in Sources */ = {isa = PBXBuildFile; fileRef = 95FCA7C418082964009617DA /* NSData+MKBase64.m */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXCopyFilesBuildPhase section */
+		5A9AB6792B64E2F800562080 /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				5A9AB6782B64E2F800562080 /* BeonairCore.framework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
 		5A278D7E2B5AD7F500CC972F /* MessagesViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessagesViewModel.swift; sourceTree = "<group>"; };
 		5A278D802B5AD81F00CC972F /* MessagesViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessagesViewController.swift; sourceTree = "<group>"; };
@@ -1806,6 +1823,8 @@
 		5A8E66292B1B9A4B002922C4 /* CoreAudioTypes.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreAudioTypes.framework; path = System/Library/Frameworks/CoreAudioTypes.framework; sourceTree = SDKROOT; };
 		5A9A222D2B5046A6006CFE55 /* StepperCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StepperCell.swift; sourceTree = "<group>"; };
 		5A9A22302B505482006CFE55 /* TextFieldWithLabelCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextFieldWithLabelCell.swift; sourceTree = "<group>"; };
+		5A9AB6762B64E2F800562080 /* BeonairCore.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = BeonairCore.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		5A9AB6802B65A2D100562080 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		5AB047392B42D8BD00742791 /* SetupViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupViewModel.swift; sourceTree = "<group>"; };
 		5AB0473B2B42D93300742791 /* SetupViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupViewController.swift; sourceTree = "<group>"; };
 		5AB047412B443F3000742791 /* SettingsFooterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsFooterView.swift; sourceTree = "<group>"; };
@@ -2195,6 +2214,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				5A9AB6772B64E2F800562080 /* BeonairCore.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2401,6 +2421,7 @@
 				5A4DF8012B4EEDEB00EF32F4 /* SessionOptions.swift */,
 				5A5C10AC2B53275100D58DD9 /* Protocols.swift */,
 				5A3F50EF2B56B5C700E77EFF /* SharedFunctions.swift */,
+				5A9AB6802B65A2D100562080 /* Localizable.xcstrings */,
 			);
 			path = Beonair4;
 			sourceTree = "<group>";
@@ -2542,6 +2563,7 @@
 		956788641580D7E1003BF279 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				5A9AB6762B64E2F800562080 /* BeonairCore.framework */,
 				5A8E66292B1B9A4B002922C4 /* CoreAudioTypes.framework */,
 				95F9DFAA1B5D0C7E00DA6E35 /* StoreKit.framework */,
 				9528C1D11B5BA73F0072C898 /* CoreMedia.framework */,
@@ -3010,6 +3032,7 @@
 				5A3017282B3A0A710043B745 /* Sources */,
 				5A3017292B3A0A710043B745 /* Frameworks */,
 				5A30172A2B3A0A710043B745 /* Resources */,
+				5A9AB6792B64E2F800562080 /* Embed Frameworks */,
 			);
 			buildRules = (
 			);
@@ -3247,6 +3270,7 @@
 			files = (
 				5A30173B2B3A0A740043B745 /* LaunchScreen.storyboard in Resources */,
 				5A3017382B3A0A740043B745 /* Assets.xcassets in Resources */,
+				5A9AB6812B65A2D100562080 /* Localizable.xcstrings in Resources */,
 				5A3017362B3A0A710043B745 /* Main.storyboard in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -5032,6 +5056,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Beonair4/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = BEONAIR;
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Access to the microphone is required for basic functionality of the application";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIMainStoryboardFile = Main;
@@ -5084,6 +5109,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Beonair4/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = BEONAIR;
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Access to the microphone is required for basic functionality of the application";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIMainStoryboardFile = Main;

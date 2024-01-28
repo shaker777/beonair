@@ -21,12 +21,11 @@ class AudioViewModel:NSObject {
     var streamTitle:String?
     
     var tableItems: [String] = {
-        return [NSLocalizedString("Messages", comment: ""), NSLocalizedString("Voting", comment: "")]
+        return [String(localized: "Messages"), String(localized: "Voting")]
     }()
     
     var isMute:Bool = {
             let res = false
-            print("get isMute: \(res)")
             return res}()
         {didSet {
             print("set isMute: \(isMute)")
@@ -35,7 +34,6 @@ class AudioViewModel:NSObject {
     
     var isPlaying:Bool = {
         let res = false
-        print("get isPlaying: \(res)")
         return res}()
         {didSet {
             print("set isPlaying: \(isPlaying)")
@@ -44,7 +42,6 @@ class AudioViewModel:NSObject {
     
     var isStreaming:Bool = {
         let res = true
-        print("get isStreaming: \(res)")
         return res}()
         {didSet {
             print("set isStreaming: \(isStreaming)")

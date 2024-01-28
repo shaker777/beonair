@@ -2,6 +2,9 @@
 <Workspace
    version = "1.0">
    <FileRef
+      location = "group:BeonairCore/BeonairCore.xcodeproj">
+   </FileRef>
+   <FileRef
       location = "group:BE ON AIR.xcodeproj">
    </FileRef>
 </Workspace>

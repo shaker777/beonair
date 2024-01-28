@@ -13,7 +13,7 @@ class VotingDetailsViewModel:NSObject {
         super.init()
     }
     
-    let title = NSLocalizedString("Voting details", comment: "")
+    let title = String(localized: "Voting details")
     let cellId = "VotingDetailCell"
     
     var sectionTitles:[String] = []
@@ -26,11 +26,11 @@ class VotingDetailsViewModel:NSObject {
     func setupData() {
         guard let voting = self.voting else {return}
         sectionTitles = [
-            NSLocalizedString("Answered yea", comment: ""),
-            NSLocalizedString("Answered nay", comment: ""),
+            String(localized: "Answered yea"),
+            String(localized: "Answered nay"),
         ]
         if voting.answerType {
-            sectionTitles.append(NSLocalizedString("Abstained", comment: ""))
+            sectionTitles.append(String(localized: "Abstained"))
         }
         
         voting.answers.forEach{item in

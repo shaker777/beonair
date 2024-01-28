@@ -13,14 +13,14 @@ class VotingViewModel:NSObject {
         super.init()
     }
     
-    let title = NSLocalizedString("Voting", comment: "")
-    let votingResultsTitle = NSLocalizedString("Voting results", comment: "")
-    let questionTitle = NSLocalizedString("Question", comment: "")
-    let anonymousTitle = NSLocalizedString("Anonymous voting", comment: "")
-    let answersTitle = NSLocalizedString("Possible answers", comment: "")
-    let answer1Title = NSLocalizedString("Yea/Nay", comment: "")
-    let answer2Title = NSLocalizedString("Yea/Nay/Abstain", comment: "")
-    let startButtonTitle = NSLocalizedString("Start", comment: "")
+    let title = String(localized: "Voting")
+    let votingResultsTitle = String(localized: "Voting results")
+    let questionTitle = String(localized: "Question")
+    let anonymousTitle = String(localized: "Anonymous voting")
+    let answersTitle = String(localized: "Possible answers")
+    let answer1Title = String(localized: "Yea/Nay")
+    let answer2Title = String(localized: "Yea/Nay/Abstain")
+    let startButtonTitle = String(localized: "Start")
     
     var votings:[VotingModel] = []
     var voting = VotingModel()

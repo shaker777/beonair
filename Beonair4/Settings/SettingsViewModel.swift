@@ -36,11 +36,11 @@ class SettingsViewModel {
     
     var items: [Any] = {
         let items: [String] = [
-            NSLocalizedString("Subscription", comment: ""),
-            NSLocalizedString("Advanced settings", comment: ""),
-            NSLocalizedString("Support", comment: ""),
-            NSLocalizedString("Rate in the App Store", comment: ""),
-            NSLocalizedString("Share", comment: "")
+            String(localized: "Subscription"),
+            String(localized: "Advanced settings"),
+            String(localized: "Support"),
+            String(localized: "Rate in the App Store"),
+            String(localized: "Share")
         ]
         return items
     }()
