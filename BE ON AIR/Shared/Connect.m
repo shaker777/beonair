@@ -22,7 +22,7 @@
 #include <ifaddrs.h>
 #include  <inttypes.h>
 
-#import "BeONAIR-Swift.h"
+//#import "BeONAIR-Swift.h"
 
 #import <UserNotifications/UserNotifications.h>
 
@@ -346,6 +346,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 #pragma mark - Check IP
 
 - (NSString *)currentWifiName {
+
     return @"";
     /*
     // Does not work on the simulator.

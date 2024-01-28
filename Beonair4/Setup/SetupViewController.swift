@@ -130,7 +130,9 @@ class SetupViewController: UITableViewController, Loadable {
         }
         vm.start(completion: { allow in
             if allow {
-                self.performSegue(withIdentifier: "audio", sender: self)
+                DispatchQueue.main.async {
+                    self.performSegue(withIdentifier: "audio", sender: self)
+                }
             }
         })
         

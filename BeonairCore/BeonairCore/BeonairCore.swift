@@ -22,6 +22,8 @@ import AVFoundation
         }
     }
     
+    private var connection = Connect()
+    
     // MARK: INIT
     @objc public static var shared: BeonairCore = {
         let instance = BeonairCore()
@@ -31,7 +33,7 @@ import AVFoundation
 
     private override init() {
         super.init()
-        print("BeonairCore init")
+        log("BeonairCore init")
         
     }
     
@@ -40,6 +42,12 @@ import AVFoundation
         let version = bundle.object(forInfoDictionaryKey: "CFBundleShortVersionString") as! String
         let build = bundle.object(forInfoDictionaryKey: "CFBundleVersion") as! String
         return "\(version).\(build)"
+    }
+    
+    private func log(_ text:String) {
+        if debug {
+            print(text)
+        }
     }
     
     // MARK: Microphone permission
@@ -86,11 +94,15 @@ import AVFoundation
                     }
                 }
             })
-            alert.addAction(UIAlertAction(title: NSLocalizedString("Cancel", bundle: bundle, comment: "")
- , style: .cancel) { action in
+            alert.addAction(UIAlertAction(title: NSLocalizedString("Cancel", bundle: bundle, comment: ""), style: .cancel) { action in
                 completionHandler(false)
             })
             
             alert.presentInKeyWindowPresentedController()
         }
+    
+    // MARK: Browser
+    public func startBrowser() {
+        
+    }
 }

@@ -22,8 +22,9 @@ class SetupViewModel:NSObject {
         }
         */
         BeonairCore.shared.delegate = self
+        BeonairCore.shared.debug = true
         let coreVersion = BeonairCore.shared.version()
-        print("coreVersion: \(coreVersion)")
+        print("Beonair core version: \(coreVersion)")
     }
     
     let cellId_stream = "StreamCell"
