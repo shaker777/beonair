@@ -9,7 +9,7 @@
 #import <Foundation/Foundation.h>
 #import <AudioToolbox/AudioToolbox.h>
 #import <AVFoundation/AVFoundation.h>
-#import "CircularBuffer.h"
+#import <BeonairCore/CircularBuffer.h>
 #import <sys/utsname.h>
 
 

@@ -7,9 +7,9 @@
 //
 
 #import <Foundation/Foundation.h>
-#import "GCDAsyncSocket.h"
-#import "GCDAsyncUdpSocket.h"
-#import "Reachability.h"
+#import <BeonairCore/GCDAsyncSocket.h>
+#import <BeonairCore/GCDAsyncUdpSocket.h>
+#import <BeonairCore/Reachability.h>
 
 #define waitInterval 60
 #define sessionInterval 300

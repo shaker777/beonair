@@ -1,0 +1,4 @@
+module BeonairCore {  
+  header "../Connect.h"
+  export *
+}

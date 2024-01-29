@@ -22,9 +22,10 @@ class SetupViewModel:NSObject {
         }
         */
         BeonairCore.shared.delegate = self
+        print("Beonair core version: \(BeonairCore.shared.version())")
         BeonairCore.shared.debug = true
-        let coreVersion = BeonairCore.shared.version()
-        print("Beonair core version: \(coreVersion)")
+        BeonairCore.shared.mode = self.mode
+        BeonairCore.shared.startBrowser()
     }
     
     let cellId_stream = "StreamCell"
@@ -35,7 +36,7 @@ class SetupViewModel:NSObject {
     
     let startButtonTitle = String(localized: "Start")
     
-    var mode: Mode = .listen
+    var mode: BeonairCoreMode = .listen
     
     var sessionOptions:SessionOptions?
     
@@ -61,7 +62,9 @@ class SetupViewModel:NSObject {
     
     func start(completion: @escaping (_ allow: Bool) -> Void) {
         BeonairCore.shared.requestMicrophoneAccess(completionHandler: {granted in
-            print("banana granted: \(granted)")
+            if granted {
+                BeonairCore.shared.startServer()
+            }
             completion(granted)
         })
     }

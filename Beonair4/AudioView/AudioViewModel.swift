@@ -7,13 +7,14 @@
 //
 
 import Foundation
+import BeonairCore
 
 class AudioViewModel:NSObject {
     override init() {
         super.init()
     }
     
-    var mode: Mode = .listen
+    var mode: BeonairCoreMode = .listen
     var isPlayer = false
     
     let cellId = "AudioViewCell"

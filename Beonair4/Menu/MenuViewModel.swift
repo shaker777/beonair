@@ -7,13 +7,14 @@
 //
 
 import Foundation
+import BeonairCore
 
 class MenuViewModel {
     func appName() -> String {
         return Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as! String
     }
     
-    var items: [Mode] = {
+    var items: [BeonairCoreMode] = {
         return [.listen, .speak, .translate]
     }()
 }

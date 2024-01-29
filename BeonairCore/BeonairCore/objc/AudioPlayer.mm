@@ -7,7 +7,7 @@
 //
 
 #import "AudioPlayer.h"
-
+#import <UIKit/UIKit.h>
 
 // amount to skip on rewind or fast forward
 #define SKIP_TIME 1.0

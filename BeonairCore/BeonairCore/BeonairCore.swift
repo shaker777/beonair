@@ -9,6 +9,21 @@ import Foundation
 import UIKit
 import AVFoundation
 
+public enum BeonairCoreMode:String, CaseIterable,Codable  {
+    case listen,speak,translate
+    
+    public var displayName:String {
+        switch self {
+        case .listen:
+            return String(localized: "Listen")
+        case .speak:
+            return String(localized: "Speak")
+        case .translate:
+            return String(localized: "Translate")
+        }
+    }
+}
+
 @objc public protocol BeonairCoreDelegate:AnyObject {
     
 }
@@ -19,6 +34,12 @@ import AVFoundation
     @objc public var debug = false {
         didSet {
             print("BeonairCore debug: \(debug)")
+        }
+    }
+    
+    public var mode: BeonairCoreMode = .listen {
+        didSet {
+            log("Set mode: \(mode)")
         }
     }
     
@@ -34,7 +55,8 @@ import AVFoundation
     private override init() {
         super.init()
         log("BeonairCore init")
-        
+        connection.connectionDelegate = self
+        //connection._mode = self.mode == 1 ? "SPEAK" : "TRANSLATE"
     }
     
     @objc public func version() -> String {
@@ -101,8 +123,29 @@ import AVFoundation
             alert.presentInKeyWindowPresentedController()
         }
     
-    // MARK: Browser
-    public func startBrowser() {
-        
+    // MARK: Actions
+    @objc public func startBrowser() {
+        connection.startBrowser()
+    }
+    
+    @objc public func startServer() {
+        connection.startServer()
+    }
+}
+
+extension BeonairCore:ConnectionDelegate {
+    public func numberOfListeners() {
+        let сount = connection.connectedSockets.count
+        log("numberOfListeners: \(сount)")
+    }
+    
+    public func updateServerList() {
+        let сount = connection.serverList.count
+        log("updateServerList: \(сount)")
+    }
+    
+    public func connectionStatus() {
+        let status = connection.connectStatus
+        log("connectionStatus: \(status)")
     }
 }

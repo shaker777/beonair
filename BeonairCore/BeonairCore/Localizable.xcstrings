@@ -1,6 +1,15 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Abstained" : {
+
+    },
+    "Answered nay" : {
+
+    },
+    "Answered yea" : {
+
+    },
     "Cancel" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -11,6 +20,9 @@
           }
         }
       }
+    },
+    "Listen" : {
+
     },
     "Open Settings" : {
       "extractionState" : "manual",
@@ -45,6 +57,15 @@
           }
         }
       }
+    },
+    "Speak" : {
+
+    },
+    "Translate" : {
+
+    },
+    "Voting" : {
+
     }
   },
   "version" : "1.0"

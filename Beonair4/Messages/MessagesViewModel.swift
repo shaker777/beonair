@@ -7,6 +7,7 @@
 //
 
 import Foundation
+import BeonairCore
 
 class MessagesViewModel:NSObject {
     
@@ -26,7 +27,7 @@ class MessagesViewModel:NSObject {
     let sendButtonTitle = String(localized: "Send")
     let nameTextfieldPlaceholder = String(localized: "Your name")
     
-    var mode: Mode = .listen
+    var mode: BeonairCoreMode = .listen
     
     var favorites = false
     

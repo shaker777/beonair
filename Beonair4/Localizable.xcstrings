@@ -203,6 +203,7 @@
       }
     },
     "Listen" : {
+      "extractionState" : "stale",
       "localizations" : {
         "ru" : {
           "stringUnit" : {
@@ -437,6 +438,7 @@
       }
     },
     "Translate" : {
+      "extractionState" : "stale",
       "localizations" : {
         "ru" : {
           "stringUnit" : {

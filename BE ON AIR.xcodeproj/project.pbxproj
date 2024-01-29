@@ -72,7 +72,6 @@
 		5AB047422B443F3000742791 /* SettingsFooterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AB047412B443F3000742791 /* SettingsFooterView.swift */; };
 		5AB047442B44421500742791 /* BaseTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AB047432B44421500742791 /* BaseTableViewCell.swift */; };
 		5AB047482B444A3600742791 /* PushButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AB047472B444A3600742791 /* PushButton.swift */; };
-		5AB0474A2B44C46900742791 /* Modes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AB047492B44C46900742791 /* Modes.swift */; };
 		5AB0474C2B44C4E600742791 /* Colors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AB0474B2B44C4E600742791 /* Colors.swift */; };
 		5AB0474E2B44C4FB00742791 /* Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AB0474D2B44C4FB00742791 /* Extensions.swift */; };
 		5ABBA9AE1FE8FED5000AFB20 /* ic-speak.png in Resources */ = {isa = PBXBuildFile; fileRef = 5ABBA99D1FE8FED1000AFB20 /* ic-speak.png */; };
@@ -1830,7 +1829,6 @@
 		5AB047412B443F3000742791 /* SettingsFooterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsFooterView.swift; sourceTree = "<group>"; };
 		5AB047432B44421500742791 /* BaseTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BaseTableViewCell.swift; sourceTree = "<group>"; };
 		5AB047472B444A3600742791 /* PushButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PushButton.swift; sourceTree = "<group>"; };
-		5AB047492B44C46900742791 /* Modes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Modes.swift; sourceTree = "<group>"; };
 		5AB0474B2B44C4E600742791 /* Colors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Colors.swift; sourceTree = "<group>"; };
 		5AB0474D2B44C4FB00742791 /* Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Extensions.swift; sourceTree = "<group>"; };
 		5ABBA99D1FE8FED1000AFB20 /* ic-speak.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "ic-speak.png"; sourceTree = "<group>"; };
@@ -2415,7 +2413,6 @@
 				5A8BD7652B4562E0008F0B45 /* AdvancedSettings */,
 				5AB047472B444A3600742791 /* PushButton.swift */,
 				5A5C10AA2B52DA5600D58DD9 /* HudView.swift */,
-				5AB047492B44C46900742791 /* Modes.swift */,
 				5AB0474B2B44C4E600742791 /* Colors.swift */,
 				5AB0474D2B44C4FB00742791 /* Extensions.swift */,
 				5A4DF8012B4EEDEB00EF32F4 /* SessionOptions.swift */,
@@ -4560,7 +4557,6 @@
 				5A5266C82B613EE100435DAA /* VotingResultCell.swift in Sources */,
 				5A3F50E72B565D4600E77EFF /* FileCell.swift in Sources */,
 				5A8BD7622B456261008F0B45 /* AdvancedSettingsViewModel.swift in Sources */,
-				5AB0474A2B44C46900742791 /* Modes.swift in Sources */,
 				5A3F50F02B56B5C700E77EFF /* SharedFunctions.swift in Sources */,
 				5AB0474C2B44C4E600742791 /* Colors.swift in Sources */,
 				5A30172F2B3A0A710043B745 /* AppDelegate.swift in Sources */,

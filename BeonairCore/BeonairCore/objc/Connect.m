@@ -1238,7 +1238,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 #pragma mark Net Service delegate for client
 
 - (void)netServiceBrowserWillSearch:(NSNetServiceBrowser *)netServiceBrowser {
-    //NSLog(@"netServiceBrowserWillSearch...");
+    NSLog(@"netServiceBrowserWillSearch...");
 }
 
 // for client
