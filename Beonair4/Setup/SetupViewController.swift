@@ -61,6 +61,8 @@ class SetupViewController: UITableViewController, Loadable {
         self.hideKeyboardWhenTappedAround()
         
         setupView()
+        
+        vm.updateUI = self.refreshUI
     }
     
     func setupView() {
@@ -80,6 +82,10 @@ class SetupViewController: UITableViewController, Loadable {
     
     func reload() {
         vm.reset()
+        tableView.reloadData()
+    }
+    
+    func refreshUI() {
         tableView.reloadData()
     }
     
@@ -161,6 +167,7 @@ class SetupViewController: UITableViewController, Loadable {
     }
     
     @IBAction func closeView() {
+        vm.close()
         self.navigationController?.dismiss(animated: true)
     }
     

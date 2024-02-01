@@ -109,8 +109,7 @@
 
 - (NSString *) localWiFiIPAddress;
 
-//- (void) sendUdpControlData;
-
+- (NSDictionary *) decryptedData:(NSString *) data;
 
 @property (nonatomic) Reachability *wifiReachability;
 - (void)updateInterfaceWithReachability:(Reachability *)reach;

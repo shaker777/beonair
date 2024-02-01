@@ -420,7 +420,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
             sampleRateNum = [[NSUserDefaults standardUserDefaults] objectForKey:@"sampleRate"];}
     [sessionSetupDataToSend setObject:sampleRateNum forKey:@"sampleRate"];
     
-    NSLog(@"Speaker set Sample rate: %@", [[NSUserDefaults standardUserDefaults] objectForKey:@"sampleRate"]);
+    // NSLog(@"Speaker set Sample rate: %@", [[NSUserDefaults standardUserDefaults] objectForKey:@"sampleRate"]);
     
     if ([_mode isEqualToString:@"TRANSLATE"]) {
         [sessionSetupDataToSend setObject:[NSString stringWithFormat:@"%@", @1] forKey:@"subStream"];
@@ -1232,6 +1232,17 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     //NSLog(@"Packet %i, delay: %f", packetNumber, delay);
 }
 
+- (NSDictionary *) decryptedData:(NSString *) data {
+    NSString *decoded = [data decryptWithKey:KEY];
+    
+    if(!decoded){
+        NSLog(@"FAILED DECRYPT DATA");
+        return nil;}
+    
+    NSData* decryptedStringData = [decoded dataUsingEncoding:NSUTF8StringEncoding];
+    NSDictionary* receivedData = (NSDictionary*)[NSJSONSerialization JSONObjectWithData:decryptedStringData options:0 error:nil];
+    return receivedData;
+}
 
 
 
@@ -1435,29 +1446,6 @@ withFilterContext:(id)filterContext
     return (NSDictionary *) newMessageObject;
 }
 
--(void) printToConsole:(NSString *) info {
-    [[NSNotificationCenter defaultCenter] postNotificationName: @"consoleNotification" object: info];
-}
-
-- (void)udpSocket:(GCDAsyncUdpSocket *)sock didConnectToAddress:(NSData *)address {
-    //NSLog(@"didConnectToAddress: %@, %i", sock.connectedHost, sock.connectedPort);
-    //NSError *err = nil;
-    
-    //[udpSocket_client_audio bindToAddress:address error:&err];
-    //if (err) {NSLog(@"bindToAddress error: %@", err.localizedDescription);}
-    //[udpSocket_client_audio beginReceiving:&err];
-    //if (err) {NSLog(@"beginReceiving error: %@", err.localizedDescription);}
-    
-    //[udpSocket_client_audio joinMulticastGroup:kBroadcastHost error:&err];
-    //if (err) {NSLog(@"joinMulticastGroup error: %@", err.localizedDescription);}
-    
-    
-}
-
-
-- (void)udpSocket:(GCDAsyncUdpSocket *)sock didNotConnect:(NSError *)error {
-    NSLog(@"didNotConnect: %@", error.localizedDescription);
-}
 
 @end
 

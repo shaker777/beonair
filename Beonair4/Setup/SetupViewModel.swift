@@ -24,8 +24,6 @@ class SetupViewModel:NSObject {
         BeonairCore.shared.delegate = self
         print("Beonair core version: \(BeonairCore.shared.version())")
         BeonairCore.shared.debug = true
-        BeonairCore.shared.mode = self.mode
-        BeonairCore.shared.startBrowser()
     }
     
     let cellId_stream = "StreamCell"
@@ -36,7 +34,13 @@ class SetupViewModel:NSObject {
     
     let startButtonTitle = String(localized: "Start")
     
-    var mode: BeonairCoreMode = .listen
+    var mode: BeonairCoreMode = .listen {
+        didSet {
+            BeonairCore.shared.mode = mode
+        }
+    }
+    
+    var updateUI:(()->())? = nil
     
     var sessionOptions:SessionOptions?
     
@@ -58,12 +62,19 @@ class SetupViewModel:NSObject {
         forbidRecording = false
         accessByPassccode = false
         selectedStreamIndex = -1
+        BeonairCore.shared.reset()
+        let currentMode = mode
+        mode = currentMode
+    }
+    
+    func close() {
+        BeonairCore.shared.reset()
     }
     
     func start(completion: @escaping (_ allow: Bool) -> Void) {
         BeonairCore.shared.requestMicrophoneAccess(completionHandler: {granted in
             if granted {
-                BeonairCore.shared.startServer()
+                //BeonairCore.shared.startStop()
             }
             completion(granted)
         })
@@ -72,10 +83,7 @@ class SetupViewModel:NSObject {
     
     // MOCKUP
     
-    var streams: [String] = {
-        let items: [String] = ["Stream 1", "Stream 2"]
-        return items
-    }()
+    var streams: [String?] = []
     
     var files: [Any] = {
         let items: [String] = ["File 1", "File 2", "File 3"]
@@ -89,5 +97,8 @@ enum SwitchType:Int, CaseIterable, Codable  {
 }
 
 extension SetupViewModel:BeonairCoreDelegate {
-    
+    func updateStreamsList(streams: [String?]) {
+        self.streams = streams
+        self.updateUI!()
+    }
 }
