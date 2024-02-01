@@ -40,6 +40,8 @@ class SetupViewModel:NSObject {
         }
     }
     
+    var streams: [String] = []
+    
     var updateUI:(()->())? = nil
     
     var sessionOptions:SessionOptions?
@@ -71,6 +73,10 @@ class SetupViewModel:NSObject {
         BeonairCore.shared.reset()
     }
     
+    func connectToStream(index:Int) {
+        BeonairCore.shared.connectToStream(index: index)
+    }
+    
     func start(completion: @escaping (_ allow: Bool) -> Void) {
         BeonairCore.shared.requestMicrophoneAccess(completionHandler: {granted in
             if granted {
@@ -82,8 +88,6 @@ class SetupViewModel:NSObject {
     
     
     // MOCKUP
-    
-    var streams: [String?] = []
     
     var files: [Any] = {
         let items: [String] = ["File 1", "File 2", "File 3"]
@@ -97,8 +101,10 @@ enum SwitchType:Int, CaseIterable, Codable  {
 }
 
 extension SetupViewModel:BeonairCoreDelegate {
-    func updateStreamsList(streams: [String?]) {
+    func updateStreamsList(streams: [String]) {
         self.streams = streams
-        self.updateUI!()
+        if let uui = self.updateUI {
+            uui()
+        }
     }
 }

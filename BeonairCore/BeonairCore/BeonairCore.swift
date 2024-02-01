@@ -25,6 +25,7 @@ public enum BeonairCoreMode:String, CaseIterable,Codable  {
     }
 }
 
+/*
 public struct BeonairStream {
     let id:String = UUID().uuidString
     let timestamp:Double = Date().timeIntervalSince1970
@@ -33,9 +34,10 @@ public struct BeonairStream {
     var ip:String
     var setup:NSDictionary
 }
+*/
 
 public protocol BeonairCoreDelegate:AnyObject {
-    func updateStreamsList(streams:[String?])
+    func updateStreamsList(streams:[String])
 }
 
 @objc public class BeonairCore:NSObject {
@@ -58,6 +60,9 @@ public protocol BeonairCoreDelegate:AnyObject {
             legacyAPI = Connect()
             legacyAPI?.connectionDelegate = self
             legacyAPI?._mode = mode.rawValue.uppercased()
+            if let wip = legacyAPI?.localWiFiIPAddress() {
+                log("localWiFiIPAddress: \(wip)")
+            }
             startBrowser()
         }
     }
@@ -103,19 +108,6 @@ public protocol BeonairCoreDelegate:AnyObject {
                     if !self.streams.contains(result) {
                         self.streams.append(result)
                     }
-                    /*
-                    if case NWBrowser.Result.Metadata.bonjour(let txtRecord) = result.metadata {
-                        if let setupDataEncrypted = txtRecord.dictionary["setup"] {
-                            if let decrypted = self.legacyAPI?.decryptedData(setupDataEncrypted) {
-                                self.log(decrypted)
-                                self.connect(endpoint: result.endpoint)
-                            }
-                        }
-                        if let name = self.nameForEndpoint(result.endpoint) {
-                            print("service name: \(name)")}
-                        self.connect(endpoint: result.endpoint)
-                    }
-                     */
                 case .removed(let result):
                     self.log("- \(result.endpoint)")
                     if self.streams.contains(result) {
@@ -139,12 +131,12 @@ public protocol BeonairCoreDelegate:AnyObject {
         log("browser started")
     }
     
-    func nameForEndpoint(_ endpoint: NWEndpoint) -> String? {
+    private func nameForEndpoint(_ endpoint: NWEndpoint) -> String {
         switch endpoint {
-        case .service(let name, _, _ , _):
-            return name
-        default:
-            return nil
+            case .service(let name, _, _ , _):
+                return name
+            default:
+                return ""
         }
     }
     
@@ -160,11 +152,24 @@ public protocol BeonairCoreDelegate:AnyObject {
     public func connectToStream(index:Int) {
         if index < streams.count {
             let stream = self.streams[index]
-            connect(endpoint: stream.endpoint)
+            connect(stream)
         }
     }
     
-    func connect(endpoint: NWEndpoint) {
+    private func connect(_ result: NWBrowser.Result) {
+        // Extract setup data
+        if case NWBrowser.Result.Metadata.bonjour(let txtRecord) = result.metadata {
+            if let setupDataEncrypted = txtRecord.dictionary["setup"] {
+                if let decrypted = self.legacyAPI?.decryptedData(setupDataEncrypted) {
+                    self.log(decrypted)
+                    self.legacyAPI?.sessionSetupData = NSMutableDictionary.init(dictionary: decrypted)
+                    self.legacyAPI?.streamName = self.nameForEndpoint(result.endpoint)
+                    self.legacyAPI?.connect()
+                }
+            }
+        }
+        
+        /*
         let params: NWParameters = {
             let tcpOptions: NWProtocolTCP.Options = {
                 let options = NWProtocolTCP.Options()
@@ -178,7 +183,7 @@ public protocol BeonairCoreDelegate:AnyObject {
             return parames
         }()
         
-        let con = NWConnection(to: endpoint, using: params)
+        let con = NWConnection(to: result.endpoint, using: params)
         con.stateUpdateHandler = { state in
             switch state {
             case .ready:
@@ -187,6 +192,8 @@ public protocol BeonairCoreDelegate:AnyObject {
                     // print("Connected to", "\(host), port: \(port)")
                     if let ipString = "\(host)".components(separatedBy: "%").first {
                         self.log("Stream IP: \(ipString)")
+                        self.legacyAPI?.sessionSetupData["speaker"] = ipString
+                        self.legacyAPI?.connect()
                     }
                 }
             default:
@@ -195,7 +202,7 @@ public protocol BeonairCoreDelegate:AnyObject {
         }
         con.start(queue: .global())
         self.connection = con
-
+        */
     }
     
     @objc public func startServer() {
@@ -214,7 +221,6 @@ public protocol BeonairCoreDelegate:AnyObject {
 //        connection?.restoreConnection = false
 //        connection?.reconnectTimer?.invalidate()
 //        connection?.activeSession = false
-        // connection = nil
     }
     
     
@@ -289,5 +295,11 @@ extension BeonairCore:ConnectionDelegate {
     
     public func updateWiFiStatus(_ connected: Bool, withName name: String?) {
         log("ConnectionDelegate updateWiFiStatus: \(connected)")
+    }
+    
+    public func setupSession() {
+        guard let connection = self.legacyAPI else {return}
+        log("ConnectionDelegate setupSession:")
+        log(connection.sessionSetupData as Any)
     }
 }

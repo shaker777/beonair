@@ -210,6 +210,7 @@ class SetupViewController: UITableViewController, Loadable {
                 if indexPath.section == 0 {
                     if vm.streams.count == 0 {
                         let cell:WaitCell = tableView.dequeueReusableCell(withIdentifier: vm.cellId_wait, for: indexPath) as! WaitCell
+                        cell.activityIndicator?.startAnimating()
                         return cell
                     }
                     let cell:StreamCell = tableView.dequeueReusableCell(withIdentifier: vm.cellId_stream, for: indexPath) as! StreamCell
@@ -284,8 +285,10 @@ class SetupViewController: UITableViewController, Loadable {
         switch vm.mode {
             case .listen:
             if indexPath.section == 0 {
+                if vm.streams.count == 0 {return}
                 let stream = vm.streams[indexPath.row]
                 vm.streamTitle = stream
+                vm.connectToStream(index: indexPath.row)
                 performSegue(withIdentifier: "audio", sender: self)
             }
             case .speak:

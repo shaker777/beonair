@@ -486,16 +486,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     
     if ([_mode isEqualToString:@"SPEAK"]) {
         [sessionSetupData setObject:[NSString stringWithFormat:@"%i",[udpSocket_server_control localPort]] forKey:@"control"];}
-
-    // START NET SERVICE
-    netService = [[NSNetService alloc] initWithDomain:@""
-                                                 type:@"_beonair._tcp."
-                                                 name:streamName
-                                                 port:0];
-    [netService scheduleInRunLoop:[NSRunLoop currentRunLoop] forMode:NSRunLoopCommonModes];
-    [netService setDelegate:self];
-    
-    
+ 
     NSLog(@"sessionSetupData: %@", sessionSetupDataToSend);
     
     NSError *error;
@@ -520,28 +511,19 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     
     BOOL res = [netService setTXTRecordData:[NSNetService dataFromTXTRecordDictionary:info]];
     if (!res) {NSLog(@"Failed set TXT Records");}
-    
-    [netService publishWithOptions:NSNetServiceListenForConnections];
-    
+        
     [self monitorOnAirStatus];
     [self registerForAudioObjectNotifications];
 }
 
 - (void) stopServer
 {
-    [serverService stop];
     
-    //if (netService) {
-        //NSLog(@"NetService: stop");
-        [netService stop];
-        [netService removeFromRunLoop:[NSRunLoop currentRunLoop] forMode:NSRunLoopCommonModes];
-        netService = nil;
-    //}
 }
 
 -(void) restartNetService
 {
-    //[netService publish];
+    
 }
 
 
@@ -645,49 +627,27 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 #pragma mark -
 #pragma mark CLIENT methods
 
-- (void) startBrowser;
-{
-    serverList = [[NSMutableArray alloc] init];
-    serverAddresses = [[NSMutableArray alloc] init];
-    netServiceBrowser = [[NSNetServiceBrowser alloc] init];
-    [netServiceBrowser setDelegate:self];
-    [netServiceBrowser searchForServicesOfType:@"_beonair._tcp." inDomain:@""];
-    restoreConnection = NO;
-}
-
--(void) refreshBrowser {
-    [netServiceBrowser stop];
-    [serverList removeAllObjects];
-    [serverAddresses removeAllObjects];
-    [netServiceBrowser searchForServicesOfType:@"_beonair._tcp." inDomain:@""];
-}
-
 - (void) connect
 {
-    //NSLog(@"connect: currentServerService - %@",[currentServerService name]);
+    //[reconnectTimer invalidate];
+    //restoreConnection = NO;
+        
+    //NSLog(@"SETUP:");
+    //NSLog(@"%@", sessionSetupData);
+    // get sample rate
+    NSNumber *sampleRateNum = [NSNumber numberWithFloat:16000];
+    if ([sessionSetupData objectForKey:@"sampleRate"]) {
+        sampleRateNum = [sessionSetupData objectForKey:@"sampleRate"];}
+    [[NSUserDefaults standardUserDefaults] setObject:sampleRateNum forKey:@"sampleRate"];
+    [[NSUserDefaults standardUserDefaults] synchronize];
+        
+    NSString *audioPortStringValue = [sessionSetupData objectForKey:@"audio"];
+    NSString *controlPortStringValue = [sessionSetupData objectForKey:@"control"];
+    [self openUDPwithAudioPort:audioPortStringValue withControlPort:controlPortStringValue];
 
-    if ([serverList count]>0) {
-        if (restoreConnection == NO) {
-            serverService = [serverList objectAtIndex:selectedStream];
-
-            currentServerService = serverService;
-            //NSLog(@"connect to currentServerService: %@", [currentServerService name]);
-            [currentServerService setDelegate:self];
-            [currentServerService resolveWithTimeout:5.0];
-        }
-        else {
-            for (int i=0; i<[serverList count]; i++) {
-                serverService = [serverList objectAtIndex:i];
-                NSLog(@"Check Service: %@", [serverService name]);
-                if ([[serverService name] isEqualToString:[currentServerService name]])
-                {
-                    currentServerService = serverService;
-                    [currentServerService setDelegate:self];
-                    [currentServerService resolveWithTimeout:5.0];
-                }
-            }
-        }
-    }
+    connectStatus = YES;
+    [connectionDelegate connectionStatus];
+    [connectionDelegate setupSession];
 }
 
 
@@ -746,30 +706,19 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 }
 
 - (void) disconnect {
-    if ( netServiceBrowser == nil ) {
-        return;
-    }
-    else {
-        NSLog(@"disconnect");
-        [connectionDelegate updateServerList];
-        connectedSockets = nil;
-        
-        if ([_mode isEqualToString:@"TRANSLATE"]) {
-            [serverService stop];
-            serverService = nil;
-            netService = nil;
-            [currentServerService stop];
-            [udpSocket_server_audio close];
-            udpSocket_server_audio = nil;
-            [udpSocket_server_control close];
-            udpSocket_server_control = nil;
-        }
-        
+    NSLog(@"disconnect");
+    [connectionDelegate updateServerList];
+    connectedSockets = nil;
+    
+    if ([_mode isEqualToString:@"TRANSLATE"]) {
+        [udpSocket_server_audio close];
+        udpSocket_server_audio = nil;
+        [udpSocket_server_control close];
+        udpSocket_server_control = nil;
     }
 }
 
 - (void) closeByUser {
-
     
     if ([_mode isEqualToString:@"LISTEN"] ){//}|| [_mode isEqualToString:@"TRANSLATE"]) {
         for (int i = 0; i<=3; i++) {
@@ -785,12 +734,6 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     }
     
     sessionSetupData = nil;
-    [serverService stop];
-    [netService stop];
-    [serverService removeFromRunLoop:[NSRunLoop currentRunLoop] forMode:NSRunLoopCommonModes];
-    [netService removeFromRunLoop:[NSRunLoop currentRunLoop] forMode:NSRunLoopCommonModes];
-    serverService = nil;
-    netService = nil;
     
     [udpSocket_server_audio close];
     udpSocket_server_audio = nil;
@@ -821,7 +764,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 - (void) sendMessage:(NSDictionary *) newMessage
 {
     
-    NSLog(@"Send message dict: %@", newMessage);
+    NSLog(@"Send message: %@", newMessage);
     
     //message
     NSMutableDictionary *dictionaryToSend = [NSMutableDictionary dictionaryWithDictionary:newMessage];
@@ -844,7 +787,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
         
         NSData* messageData = [stringToSend dataUsingEncoding:NSUTF8StringEncoding];
         
-        NSLog(@"Send message: %@", newMessage);
+        // NSLog(@"Send message: %@", newMessage);
         
         if ([_mode isEqualToString:@"SPEAK"]) {
             [udpSocket_server_control sendData:messageData toHost:kBroadcastHost port:[udpSocket_server_control localPort] withTimeout:-1 tag:1];
@@ -1294,93 +1237,10 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 // for client
 - (void)netServiceDidResolveAddress:(NSNetService *)sender
 {
-    [reconnectTimer invalidate];
-    restoreConnection = NO;
-    serverAddresses = [[sender addresses] mutableCopy];
     
-    
-    NSData* data = sender.TXTRecordData;
-    NSDictionary* txtDic = [NSNetService dictionaryFromTXTRecordData:data];
-    
-    //NSLog(@"Resolve Service: %@ with txt: %@",sender.name, txtDic);
-    //NSLog(@"Recieved session info: %@", txtDic);
-
-    NSString *stringFromData = [[NSString alloc] initWithData:[txtDic objectForKey:@"setup"] encoding:NSUTF8StringEncoding];
-
-    
-    NSString *decoded = [stringFromData decryptWithKey:KEY];
-    
-    if(!decoded){
-        NSLog(@"FAILED RECIEVE SETUP");
-        return;}
-    
-    NSData* decryptedStringData = [decoded dataUsingEncoding:NSUTF8StringEncoding];
-    NSMutableDictionary* receivedData = (NSMutableDictionary*)[NSJSONSerialization JSONObjectWithData:decryptedStringData options:0 error:nil];
-    sessionSetupData = [NSMutableDictionary dictionaryWithDictionary:receivedData];
-    NSLog(@"RECIEVED sessionSetupData: %@", sessionSetupData);
-    
-    // get sample rate
-    NSNumber *sampleRateNum = [NSNumber numberWithFloat:16000];
-    if ([sessionSetupData objectForKey:@"sampleRate"]) {
-        sampleRateNum = [sessionSetupData objectForKey:@"sampleRate"];}
-    [[NSUserDefaults standardUserDefaults] setObject:sampleRateNum forKey:@"sampleRate"];
-    [[NSUserDefaults standardUserDefaults] synchronize];
-    
-    //NSLog(@"Set Sample rate from Speaker: %@", [[NSUserDefaults standardUserDefaults] objectForKey:@"sampleRate"]);
-    
-    
-    
-    /*
-    
-    if ([_mode isEqualToString:@"TRANSLATE"]) {
-        BOOL allowRec = sessionSetupData[@"allowRec"];
-        [sessionSetupData setObject:[NSString stringWithFormat:@"%@", @(allowRec)] forKey:@"allowRec"];
-        
-        BOOL corp = sessionSetupData[@"corp"];
-        [sessionSetupData setObject:[NSString stringWithFormat:@"%@", @(corp)] forKey:@"corp"];
-        
-        id protected = sessionSetupData[@"protected"];
-        
-        NSLog(@"PROTECTED: %@, %@", sessionSetupData[@"protected"], protected);
-        
-        [sessionSetupData setObject:[NSString stringWithFormat:@"%@", @(protected)] forKey:@"protected"];
-        
-        BOOL sStream = sessionSetupData[@"subStream"];
-        [sessionSetupData setObject:[NSString stringWithFormat:@"%@", @(sStream)] forKey:@"subStream"];
-        
-    }
-    
-    */
-    
-    
-    
-    NSString *audioPortStringValue = [sessionSetupData objectForKey:@"audio"];
-    NSString *controlPortStringValue = [sessionSetupData objectForKey:@"control"];
-    [self openUDPwithAudioPort:audioPortStringValue withControlPort:controlPortStringValue];
-    
-
-    
-    
-    
-    if (!self.streamName) {
-        self.streamName = [sender name];}
-    connectStatus = YES;
-    [connectionDelegate connectionStatus];
-    
-    [connectionDelegate setupSession];
 }
 
-// for client
-- (void)netService:(NSNetService *)sender didNotResolve:(NSDictionary *)errorDict
-{
-    NSLog(@"Unable connect to the stream. Error: %@. Resolve again", [errorDict objectForKey:NSNetServicesErrorCode]);
-    [self connect];
-}
 
-- (void) netService:(NSNetService *)sender didUpdateTXTRecordData:(NSData *)data
-{
-    NSLog(@"didUpdateTXTRecordData: %@", data);
-}
 
 
 #pragma mark UDP Socket delegate
@@ -1389,7 +1249,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 - (void)udpSocket:(GCDAsyncUdpSocket *)sock didReceiveData:(NSData *)data fromAddress:(NSData *)address
 withFilterContext:(id)filterContext
 {
-    //NSLog(@"udpSocket didReceiveData from HOST: %@, PORT: %i", [GCDAsyncUdpSocket hostFromAddress:address], [GCDAsyncUdpSocket portFromAddress:address]);
+    NSLog(@"udpSocket didReceiveData from HOST: %@, PORT: %i", [GCDAsyncUdpSocket hostFromAddress:address], [GCDAsyncUdpSocket portFromAddress:address]);
 
     //Self data
     if ([[GCDAsyncUdpSocket hostFromAddress:address] isEqualToString:[self localWiFiIPAddress]]) {
@@ -1411,7 +1271,7 @@ withFilterContext:(id)filterContext
 
         [info setObject:[GCDAsyncUdpSocket hostFromAddress:address] forKey:@"ip"];
 
-        //NSLog(@"IT'S CONTROL DATA: %@", info);
+        NSLog(@"IT'S CONTROL DATA: %@", info);
         
         //NSString *output = [NSString stringWithFormat:@"%@ - %@", info[@"ip"], info[@"id"]];
         [self messageReceived:info];
@@ -1423,14 +1283,17 @@ withFilterContext:(id)filterContext
     NSMutableDictionary *newMessageObject = [[NSMutableDictionary alloc] init];
     [newMessageObject setObject:message forKey:@"id"];
     
-    NSString *host =nil;
+    NSString *host = [self localWiFiIPAddress];
+    if (host == nil) {
+        return nil;
+    }
+    [newMessageObject setObject:host forKey:@"host"];
+    return (NSDictionary *) newMessageObject;
+    
+    /*
+    NSString *host = nil;
     if ([_mode isEqualToString:@"LISTEN"]) {
-        NSData *address = [currentServerService addresses].firstObject;
-        if (!currentServerService || !address) {
-            return nil;
-        }
-        struct sockaddr_in *socketAddress = (struct sockaddr_in *) [address bytes];
-        host = [NSString stringWithFormat:@"%s",inet_ntoa(socketAddress->sin_addr)];
+        host = sessionSetupData[@"speaker"];
         if (host) {[newMessageObject setObject:host forKey:@"host"];}
     }
     else if ([_mode isEqualToString:@"TRANSLATE"]) {
@@ -1440,10 +1303,8 @@ withFilterContext:(id)filterContext
         }
         [newMessageObject setObject:host forKey:@"host"];
     }
-    
-    
-    
-    return (NSDictionary *) newMessageObject;
+    */
+
 }
 
 

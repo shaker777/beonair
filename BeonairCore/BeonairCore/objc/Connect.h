@@ -89,8 +89,6 @@
 
 - (void) startServer;
 - (void) stopServer;
-- (void) startBrowser;
-- (void) refreshBrowser;
 - (void) connect;
 - (void) disconnect;
 
