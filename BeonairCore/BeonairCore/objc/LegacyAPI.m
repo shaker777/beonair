@@ -282,7 +282,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     switch (netStatus)
     {
         case NotReachable:        {
-            [self.delegate updateWiFiStatus:NO withName:nil];
+            [self.delegate updateWiFiStatus:NO];
             break;
         }
         case ReachableViaWWAN:        {
@@ -291,7 +291,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
         }
         case ReachableViaWiFi:        {
             //NSLog(@"Reachable WiFi: %@", self.currentWifiName);
-            [self.delegate updateWiFiStatus:YES withName:self.currentWifiName];
+            [self.delegate updateWiFiStatus:YES];
             break;
         }
     }
@@ -342,25 +342,6 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 
 
 #pragma mark - Check IP
-
-- (NSString *)currentWifiName {
-
-    return @"";
-    /*
-    // Does not work on the simulator.
-    NSString *ssid = nil;
-    NSArray *ifs = (__bridge_transfer id)CNCopySupportedInterfaces();
-    for (NSString *ifnam in ifs) {
-        NSDictionary *info = (__bridge_transfer id)CNCopyCurrentNetworkInfo((__bridge CFStringRef)ifnam);
-        //NSLog(@"NETWORK INFO: %@", info);
-        if (info[@"SSID"]) {
-            ssid = info[@"SSID"];
-        }
-    }
-    return ssid;
-     */
-}
-
 - (NSString *) localWiFiIPAddress {
     if (self.localIP) {
         return self.localIP;
@@ -484,17 +465,6 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 
     NSString* encryptedString = [jsonString encryptWithKey:KEY];
     return @{@"setup": encryptedString};
-    /*
-    NSLog(@"Session info: %@", info);
-    NSData *dataFromDict = [NSJSONSerialization dataWithJSONObject:info
-                                                           options:NSJSONWritingPrettyPrinted
-                                                             error:&error];
-    if (error != nil) {
-        NSLog(@"Error %@", error);
-    }
-    return dataFromDict;
-    //return [NSKeyedArchiver archivedDataWithRootObject:info requiringSecureCoding:false error:nil];
-    */
 }
 
 - (void) stopServer
@@ -628,7 +598,6 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 
     connectStatus = YES;
     [delegate connectionStatus];
-    [delegate setupSession];
 }
 
 
@@ -956,18 +925,15 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
             NSString *ipString = [newMessage objectForKey:@"ip"];
             if ([_mode isEqualToString:@"TRANSLATE"]) {
                 
-                NSData *address = [currentServerService addresses].firstObject;
-                if (!currentServerService || !address) {
-                    return;}
-                struct sockaddr_in *socketAddress = (struct sockaddr_in *) [address bytes];
-                NSString *host = [NSString stringWithFormat:@"%s",inet_ntoa(socketAddress->sin_addr)];
+                NSString *host = sessionSetupData[@"speaker"];
                 
-                if (![ipString isEqualToString:host]) {
+                if (host && ![ipString isEqualToString:host]) {
                     return;
                 }
                 
                 [self stopServer];
-                [self closeByUser];}
+                [self closeByUser];
+            }
             if ([_mode isEqualToString:@"LISTEN"]) {
                 [udpSocket_client_audio close];
                 udpSocket_client_audio = nil;
@@ -1167,62 +1133,6 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     NSDictionary* receivedData = (NSDictionary*)[NSJSONSerialization JSONObjectWithData:decryptedStringData options:0 error:nil];
     return receivedData;
 }
-
-
-
-#pragma mark Net Service delegate for client
-
-- (void)netServiceBrowserWillSearch:(NSNetServiceBrowser *)netServiceBrowser {
-    NSLog(@"netServiceBrowserWillSearch...");
-}
-
-// for client
-- (void)netServiceBrowser:(NSNetServiceBrowser *)sender
-           didFindService:(NSNetService *)net_Service
-               moreComing:(BOOL)moreServicesComing
-{
-    NSLog(@"Did Find Service: %@", [net_Service name]);
-    
-//    NSData* data = net_Service.TXTRecordData;
-//    NSDictionary* txtDic = [NSNetService dictionaryFromTXTRecordData:data];
-//    NSLog(@"net_Service.TXTRecordData: %@", data);
-    //if (!txtDic) {
-    //    return;}
-    
-    if ([serverList containsObject:net_Service] == NO) {
-        [serverList addObject:net_Service];
-        [delegate updateServerList];
-    }
-}
-
-// for client
-- (void)netServiceBrowser:(NSNetServiceBrowser *)sender
-         didRemoveService:(NSNetService *)net_Service
-               moreComing:(BOOL)moreServicesComing
-{
-    //NSLog(@"Did Remove Service: %@", [net_Service name]);
-    
-    if (connected && [[net_Service name] isEqualToString:[currentServerService name]]) {
-        connectStatus = NO;
-        [delegate connectionStatus];
-        
-        [self disconnect];
-        [self reconnect];
-    }
-    
-    [serverList removeObject:net_Service];
-    [delegate updateServerList];
-    
-}
-
-// for client
-- (void)netServiceDidResolveAddress:(NSNetService *)sender
-{
-    
-}
-
-
-
 
 #pragma mark UDP Socket delegate
 

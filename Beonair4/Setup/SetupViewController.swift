@@ -86,6 +86,7 @@ class SetupViewController: UITableViewController, Loadable {
     }
     
     func refreshUI() {
+        self.hideHUD()
         tableView.reloadData()
     }
     
@@ -289,6 +290,7 @@ class SetupViewController: UITableViewController, Loadable {
                 let stream = vm.streams[indexPath.row]
                 vm.streamTitle = stream
                 vm.connectToStream(index: indexPath.row)
+                self.showHUD(mode: .progress, autoHide: false, text: nil)
                 performSegue(withIdentifier: "audio", sender: self)
             }
             case .speak:

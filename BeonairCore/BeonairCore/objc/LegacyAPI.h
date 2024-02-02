@@ -29,13 +29,9 @@
     id<LegacyAPIDelegate> delegate;
 
     // for server
-    NSNetService *netService;
     NSMutableSet *connectedSockets;
     
     // for client
-    NSNetServiceBrowser *netServiceBrowser;
-	NSNetService *serverService;
-    NSNetService *currentServerService;
     NSMutableArray *serverList;
 	NSMutableArray *serverAddresses;
 	
@@ -114,7 +110,6 @@
 @property (nonatomic) Reachability *wifiReachability;
 - (void)updateInterfaceWithReachability:(Reachability *)reach;
 - (void) monitorOnAirStatus;
-- (NSString *)currentWifiName;
 
 
 @end
@@ -125,14 +120,13 @@
 - (void) updateServerList;
 - (void) connectionStatus;
 - (void) updateMessagesList:(NSDictionary *) info;
-- (void) setupSession;
 - (void) recieveUdpAudioData:(NSData *) audioData;
 
 - (void) recieveVotingData;
 - (void) recieveVotingResult;
 - (void) recieveVotingAnswer;
 
--(void) updateWiFiStatus:(BOOL) connected withName:(NSString*) name;
+-(void) updateWiFiStatus:(BOOL) connected;
 
 @end
 

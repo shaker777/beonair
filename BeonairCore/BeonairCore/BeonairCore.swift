@@ -15,12 +15,27 @@ public enum BeonairCoreMode:String, CaseIterable,Codable  {
     
     public var displayName:String {
         switch self {
-        case .listen:
-            return String(localized: "Listen")
-        case .speak:
-            return String(localized: "Speak")
-        case .translate:
-            return String(localized: "Translate")
+            case .listen:
+                return String(localized: "Listen")
+            case .speak:
+                return String(localized: "Speak")
+            case .translate:
+                return String(localized: "Translate")
+        }
+    }
+}
+
+public enum BeonairCoreState:String, CaseIterable,Codable  {
+    case failed,ready,none
+    
+    public var description:String {
+        switch self {
+            case .none:
+                return "BeonairCore state: None"
+            case .ready:
+                return "BeonairCore state: Ready"
+            case .failed:
+                return "BeonairCore state: Failed"
         }
     }
 }
@@ -39,19 +54,9 @@ public struct BeonairOptions {
     }
 }
 
-/*
-public struct BeonairStream {
-    let id:String = UUID().uuidString
-    let timestamp:Double = Date().timeIntervalSince1970
-    var endpoint:NWEndpoint
-    var name:String
-    var ip:String
-    var setup:NSDictionary
-}
-*/
-
 public protocol BeonairCoreDelegate:AnyObject {
     func updateStreamsList(streams:[String])
+    func updateState(state:BeonairCoreState)
 }
 
 @objc public class BeonairCore:NSObject {
@@ -234,9 +239,6 @@ public protocol BeonairCoreDelegate:AnyObject {
         legacyAPI?.setupSession()
         let txtData = legacyAPI?.txtRecordFromSetupData() as? [String: String]
         let rec:NWTXTRecord = NWTXTRecord(txtData!)
-        //if let d = txtData {
-        //print(txtData?.prettyPrintedJSONString)
-        //}
         guard let listener = try? NWListener(using: .tcp) else { return }
         listener.service = NWListener.Service(name: name, type: serviceType, domain: nil, txtRecord: rec)
         listener.serviceRegistrationUpdateHandler = { change in
@@ -244,6 +246,9 @@ public protocol BeonairCoreDelegate:AnyObject {
         }
         listener.stateUpdateHandler = { newState in
             self.log("server did change state, new: \(newState)")
+            if newState == .ready {
+                self.delegate?.updateState(state: .ready)
+            }
         }
         listener.newConnectionHandler = { connection in
             connection.cancel()
@@ -344,15 +349,12 @@ extension BeonairCore:LegacyAPIDelegate {
         guard let connection = self.legacyAPI else {return}
         let status = connection.connectStatus
         log("ConnectionDelegate connectionStatus: \(status)")
+        log(connection.sessionSetupData as Any)
+        self.delegate?.updateState(state: status ? .ready : .failed)
     }
     
-    public func updateWiFiStatus(_ connected: Bool, withName name: String?) {
+    public func updateWiFiStatus(_ connected: Bool) {
         log("ConnectionDelegate updateWiFiStatus: \(connected)")
     }
-    
-    public func setupSession() {
-        guard let connection = self.legacyAPI else {return}
-        log("ConnectionDelegate setupSession:")
-        log(connection.sessionSetupData as Any)
-    }
+
 }

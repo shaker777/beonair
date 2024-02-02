@@ -102,10 +102,15 @@ enum SwitchType:Int, CaseIterable, Codable  {
 }
 
 extension SetupViewModel:BeonairCoreDelegate {
+    func updateState(state: BeonairCoreState) {
+        print("SetupViewModel updateState: \(state.description)")
+        if state == .ready {
+            if let uui = self.updateUI {uui()}
+        }
+    }
+    
     func updateStreamsList(streams: [String]) {
         self.streams = streams
-        if let uui = self.updateUI {
-            uui()
-        }
+        if let uui = self.updateUI {uui()}
     }
 }
