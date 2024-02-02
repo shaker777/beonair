@@ -25,6 +25,20 @@ public enum BeonairCoreMode:String, CaseIterable,Codable  {
     }
 }
 
+public struct BeonairOptions {
+    var localRecording:Bool = false
+    var forbidRecording:Bool = false
+    var protected:Bool = false
+    var passcode:String?
+    
+    public init(localRecording: Bool, forbidRecording: Bool, protected: Bool, passcode: String? = nil) {
+        self.localRecording = localRecording
+        self.forbidRecording = forbidRecording
+        self.protected = protected
+        self.passcode = passcode
+    }
+}
+
 /*
 public struct BeonairStream {
     let id:String = UUID().uuidString
@@ -42,11 +56,13 @@ public protocol BeonairCoreDelegate:AnyObject {
 
 @objc public class BeonairCore:NSObject {
     public weak var delegate:BeonairCoreDelegate?
-    private var legacyAPI:Connect?
+    private var legacyAPI:LegacyAPI?
     private var browserQ: NWBrowser? = nil
     var connection:NWConnection? = nil
-    
+    private let serviceType = "_beonair._tcp."
     private var streams:[NWBrowser.Result] = []
+    
+    var listenerQ: NWListener? = nil
 
     public var debug = false {
         didSet {
@@ -57,8 +73,8 @@ public protocol BeonairCoreDelegate:AnyObject {
     public var mode: BeonairCoreMode = .listen {
         didSet {
             log("BeonairCore set mode: \(mode)")
-            legacyAPI = Connect()
-            legacyAPI?.connectionDelegate = self
+            legacyAPI = LegacyAPI()
+            legacyAPI?.delegate = self
             legacyAPI?._mode = mode.rawValue.uppercased()
             if let wip = legacyAPI?.localWiFiIPAddress() {
                 log("localWiFiIPAddress: \(wip)")
@@ -67,7 +83,7 @@ public protocol BeonairCoreDelegate:AnyObject {
         }
     }
     
-    // MARK: INIT
+    // MARK: Init
     public static var shared: BeonairCore = {
         let instance = BeonairCore()
 
@@ -79,6 +95,7 @@ public protocol BeonairCoreDelegate:AnyObject {
         log("BeonairCore init")
     }
     
+    // MARK: Debug
     public func version() -> String {
         let bundle = Bundle(for: BeonairCore.self)
         let version = bundle.object(forInfoDictionaryKey: "CFBundleShortVersionString") as! String
@@ -94,7 +111,7 @@ public protocol BeonairCoreDelegate:AnyObject {
     
     // MARK: Network
     public func startBrowser() {
-        let descriptor = NWBrowser.Descriptor.bonjourWithTXTRecord(type: "_beonair._tcp.", domain: "local.")
+        let descriptor = NWBrowser.Descriptor.bonjourWithTXTRecord(type: serviceType, domain: "local.")
         let browser = NWBrowser(for: descriptor, using: .tcp)
         browser.stateUpdateHandler = { newState in
             self.log("browser did change state, new: \(newState)")
@@ -160,7 +177,7 @@ public protocol BeonairCoreDelegate:AnyObject {
         // Extract setup data
         if case NWBrowser.Result.Metadata.bonjour(let txtRecord) = result.metadata {
             if let setupDataEncrypted = txtRecord.dictionary["setup"] {
-                if let decrypted = self.legacyAPI?.decryptedData(setupDataEncrypted) {
+                if let decrypted = self.legacyAPI?.decryptData(setupDataEncrypted) {
                     self.log(decrypted)
                     self.legacyAPI?.sessionSetupData = NSMutableDictionary.init(dictionary: decrypted)
                     self.legacyAPI?.streamName = self.nameForEndpoint(result.endpoint)
@@ -205,16 +222,52 @@ public protocol BeonairCoreDelegate:AnyObject {
         */
     }
     
-    @objc public func startServer() {
-
+    public func startServer(name:String, options:BeonairOptions) {
+        log("server will start")
+        
+        let setupData:NSMutableDictionary = NSMutableDictionary()
+        setupData["localRecording"] = options.localRecording ? 1 : 0
+        setupData["allowRec"] = options.forbidRecording ? 0 : 1
+        setupData["protected"] = options.protected ? 1 : 0
+        setupData["passcode"] = options.passcode
+        legacyAPI?.sessionSetupData = setupData
+        legacyAPI?.setupSession()
+        let txtData = legacyAPI?.txtRecordFromSetupData() as? [String: String]
+        let rec:NWTXTRecord = NWTXTRecord(txtData!)
+        //if let d = txtData {
+        //print(txtData?.prettyPrintedJSONString)
+        //}
+        guard let listener = try? NWListener(using: .tcp) else { return }
+        listener.service = NWListener.Service(name: name, type: serviceType, domain: nil, txtRecord: rec)
+        listener.serviceRegistrationUpdateHandler = { change in
+            self.log(change)
+        }
+        listener.stateUpdateHandler = { newState in
+            self.log("server did change state, new: \(newState)")
+        }
+        listener.newConnectionHandler = { connection in
+            connection.cancel()
+        }
+        listener.start(queue: .main)
+        self.listenerQ = listener
+    }
+    
+    public func stopServer() {
+        if let listener = self.listenerQ {
+            self.log("server will stop")
+            self.listenerQ = nil
+            listener.stateUpdateHandler = nil
+            listener.cancel()
+        }
     }
     
     // MARK: Actions
     
-    @objc public func reset() {
+    public func reset() {
         self.stopBrowser()
         self.connection?.cancel()
         self.connection = nil
+        self.stopServer()
         //connection?.stopServer()
 //        connection?.disconnect()
 //        connection?.closeByUser()
@@ -274,7 +327,7 @@ public protocol BeonairCoreDelegate:AnyObject {
         }
 }
 
-extension BeonairCore:ConnectionDelegate {
+extension BeonairCore:LegacyAPIDelegate {
     public func numberOfListeners() {
         guard let connection = self.legacyAPI else {return}
         let сount = connection.connectedSockets.count

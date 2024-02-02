@@ -37,7 +37,6 @@
 		5A434FB12B42D662009DC226 /* MenuViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A434FB02B42D662009DC226 /* MenuViewController.swift */; };
 		5A434FB32B42D6C1009DC226 /* MenuViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A434FB22B42D6C1009DC226 /* MenuViewModel.swift */; };
 		5A434FB92B42D76A009DC226 /* SettingsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A434FB82B42D76A009DC226 /* SettingsViewModel.swift */; };
-		5A4DF8022B4EEDEB00EF32F4 /* SessionOptions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A4DF8012B4EEDEB00EF32F4 /* SessionOptions.swift */; };
 		5A5266C42B5FD0BA00435DAA /* VotingResultsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A5266C32B5FD0BA00435DAA /* VotingResultsViewModel.swift */; };
 		5A5266C62B60149100435DAA /* VotingAnswerModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A5266C52B60149100435DAA /* VotingAnswerModel.swift */; };
 		5A5266C82B613EE100435DAA /* VotingResultCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A5266C72B613EE100435DAA /* VotingResultCell.swift */; };
@@ -1793,7 +1792,6 @@
 		5A434FB82B42D76A009DC226 /* SettingsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsViewModel.swift; sourceTree = "<group>"; };
 		5A439CAA26BEFCD200FDDAE3 /* BeONAIR-Bridging-Header.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "BeONAIR-Bridging-Header.h"; sourceTree = "<group>"; };
 		5A4823EB1CF8229000B4C81B /* ReadMe.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = ReadMe.txt; sourceTree = SOURCE_ROOT; };
-		5A4DF8012B4EEDEB00EF32F4 /* SessionOptions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionOptions.swift; sourceTree = "<group>"; };
 		5A5266C32B5FD0BA00435DAA /* VotingResultsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VotingResultsViewModel.swift; sourceTree = "<group>"; };
 		5A5266C52B60149100435DAA /* VotingAnswerModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VotingAnswerModel.swift; sourceTree = "<group>"; };
 		5A5266C72B613EE100435DAA /* VotingResultCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VotingResultCell.swift; sourceTree = "<group>"; };
@@ -2415,7 +2413,6 @@
 				5A5C10AA2B52DA5600D58DD9 /* HudView.swift */,
 				5AB0474B2B44C4E600742791 /* Colors.swift */,
 				5AB0474D2B44C4FB00742791 /* Extensions.swift */,
-				5A4DF8012B4EEDEB00EF32F4 /* SessionOptions.swift */,
 				5A5C10AC2B53275100D58DD9 /* Protocols.swift */,
 				5A3F50EF2B56B5C700E77EFF /* SharedFunctions.swift */,
 				5A9AB6802B65A2D100562080 /* Localizable.xcstrings */,
@@ -4547,7 +4544,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				5A83BD7B2B5D4D1900DE8E24 /* VotingResultsViewController.swift in Sources */,
-				5A4DF8022B4EEDEB00EF32F4 /* SessionOptions.swift in Sources */,
 				5A278D862B5B000A00CC972F /* MessageCell.swift in Sources */,
 				5A5266CA2B6168B600435DAA /* VotingProgressView.swift in Sources */,
 				5A3F50F42B56E0EC00E77EFF /* AudioViewModel.swift in Sources */,

@@ -1,5 +1,5 @@
 //
-//  Connect.h
+//  LegacyAPI.h
 //  Speakermate
 //
 //  Created by Alexander Troitsky on 13.07.12.
@@ -16,9 +16,9 @@
 
 @class GCDAsyncSocket;
 @class GCDAsyncUdpSocket;
-@protocol ConnectionDelegate;
+@protocol LegacyAPIDelegate;
 
-@interface Connect : NSObject <NSNetServiceDelegate,NSNetServiceBrowserDelegate>
+@interface LegacyAPI : NSObject
 {
     
     GCDAsyncUdpSocket *udpSocket_server_audio;
@@ -26,7 +26,7 @@
     GCDAsyncUdpSocket *udpSocket_client_audio;
     GCDAsyncUdpSocket *udpSocket_client_control;
     
-    id<ConnectionDelegate> connectionDelegate;
+    id<LegacyAPIDelegate> delegate;
 
     // for server
     NSNetService *netService;
@@ -64,7 +64,7 @@
     
 }
 
-@property(nonatomic,retain) id<ConnectionDelegate> connectionDelegate;
+@property(nonatomic,retain) id<LegacyAPIDelegate> delegate;
 @property(nonatomic,readonly) NSMutableArray *serverList;
 @property(nonatomic,readonly) NSMutableSet *connectedSockets;
 
@@ -74,6 +74,7 @@
 @property (nonatomic) BOOL connectStatus;
 @property(nonatomic,readonly) NSMutableDictionary *receivedMessage;
 @property(nonatomic,strong) NSMutableDictionary *sessionSetupData;
+@property(nonatomic,strong) NSMutableDictionary *sessionSetupDataToSend;
 @property(nonatomic,readonly) NSDictionary *receivedVotingData;
 @property (nonatomic) UInt16 sendedPackets;
 @property (nonatomic) int recievedPackets;
@@ -87,7 +88,8 @@
 
 @property (nonatomic, strong) NSString *key;
 
-- (void) startServer;
+- (NSDictionary*) txtRecordFromSetupData;
+- (void) setupSession;
 - (void) stopServer;
 - (void) connect;
 - (void) disconnect;
@@ -107,7 +109,7 @@
 
 - (NSString *) localWiFiIPAddress;
 
-- (NSDictionary *) decryptedData:(NSString *) data;
+- (NSDictionary *) decryptData:(NSString *) data;
 
 @property (nonatomic) Reachability *wifiReachability;
 - (void)updateInterfaceWithReachability:(Reachability *)reach;
@@ -117,7 +119,7 @@
 
 @end
 
-@protocol ConnectionDelegate <NSObject>
+@protocol LegacyAPIDelegate <NSObject>
 @optional
 - (void) numberOfListeners;
 - (void) updateServerList;

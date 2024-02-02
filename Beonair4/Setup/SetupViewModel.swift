@@ -43,9 +43,7 @@ class SetupViewModel:NSObject {
     var streams: [String] = []
     
     var updateUI:(()->())? = nil
-    
-    var sessionOptions:SessionOptions?
-    
+        
     var streamTitle: String? = UIDevice.current.name
     var passcode: String?
     var localReccording: Bool = false
@@ -80,7 +78,10 @@ class SetupViewModel:NSObject {
     func start(completion: @escaping (_ allow: Bool) -> Void) {
         BeonairCore.shared.requestMicrophoneAccess(completionHandler: {granted in
             if granted {
-                //BeonairCore.shared.startStop()
+                if let title = self.streamTitle {
+                    let options:BeonairOptions = BeonairOptions(localRecording: self.localReccording, forbidRecording: self.forbidRecording, protected: self.accessByPassccode, passcode: self.passcode)
+                    BeonairCore.shared.startServer(name: title, options: options)
+                }
             }
             completion(granted)
         })
