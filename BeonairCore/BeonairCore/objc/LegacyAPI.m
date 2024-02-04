@@ -244,7 +244,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 
 
 @implementation LegacyAPI
-@synthesize _mode, selectedStream, delegate, serverList, connectedSockets, connectStatus, receivedMessage, streamName, sessionSetupData,sessionSetupDataToSend, sendedPackets, recievedPackets, restoreConnection, reconnectTimer, personalHotspotMode, receivedVotingData, onAir, localIP;
+@synthesize _mode, delegate, connectedSockets, receivedMessage, streamName, sessionSetupData,sessionSetupDataToSend, sendedPackets, recievedPackets, receivedVotingData, onAir, localIP;
 
 
 - (instancetype)init {
@@ -296,48 +296,6 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
         }
     }
     
-}
-
-#pragma mark - Create KEY
-
--(NSString *) getSessionKey {
-    if (!self.key) {
-        self.key = [self base64String:[[NSUUID UUID] UUIDString]];
-    }
-    return self.key;
-}
-
--(NSString *) base64String:(NSString *)str
-{
-    NSData *theData = [str dataUsingEncoding: NSASCIIStringEncoding];
-    const uint8_t* input = (const uint8_t*)[theData bytes];
-    NSInteger length = [theData length];
-    
-    static char table[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=";
-    
-    NSMutableData* data = [NSMutableData dataWithLength:((length + 2) / 3) * 4];
-    uint8_t* output = (uint8_t*)data.mutableBytes;
-    
-    NSInteger i;
-    for (i=0; i < length; i += 3) {
-        NSInteger value = 0;
-        NSInteger j;
-        for (j = i; j < (i + 3); j++) {
-            value <<= 8;
-            
-            if (j < length) {
-                value |= (0xFF & input[j]);
-            }
-        }
-        
-        NSInteger theIndex = (i / 3) * 4;
-        output[theIndex + 0] =                    table[(value >> 18) & 0x3F];
-        output[theIndex + 1] =                    table[(value >> 12) & 0x3F];
-        output[theIndex + 2] = (i + 1) < length ? table[(value >> 6)  & 0x3F] : '=';
-        output[theIndex + 3] = (i + 2) < length ? table[(value >> 0)  & 0x3F] : '=';
-    }
-    
-    return [[NSString alloc] initWithData:data encoding:NSASCIIStringEncoding];
 }
 
 
@@ -436,6 +394,8 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     }
     
     if ([_mode isEqualToString:@"SPEAK"]) {
+        NSString *localIP = [self localWiFiIPAddress];
+        [sessionSetupDataToSend setObject:localIP forKey:@"speaker"];
         [sessionSetupDataToSend setObject:[NSString stringWithFormat:@"%i",[udpSocket_server_control localPort]] forKey:@"control"];
     }
     
@@ -449,7 +409,6 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     NSLog(@"sessionSetupDataToSend: %@", sessionSetupDataToSend);
             
     [self monitorOnAirStatus];
-    [self registerForAudioObjectNotifications];
 }
 
 - (NSDictionary*) txtRecordFromSetupData {
@@ -465,29 +424,6 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 
     NSString* encryptedString = [jsonString encryptWithKey:KEY];
     return @{@"setup": encryptedString};
-}
-
-- (void) stopServer
-{
-    
-}
-
--(void) restartNetService
-{
-    
-}
-
-
-- (void) registerForAudioObjectNotifications {
-    
-    [[NSNotificationCenter defaultCenter] addObserver: self
-                                             selector: @selector (restartNetService)
-                                                 name: @"EndInterruptionNotification"
-                                               object: nil];
-}
-
-- (void)applicationWillEnterForeground:(UIApplication *)application {
-    //[netService publish];
 }
 
 - (void) monitorOnAirStatus
@@ -542,49 +478,12 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     //[packetsData appendData:audio];
 }
 
-#pragma mark Net Service delegate for server
-
-// for server
-- (void)netServiceDidPublish:(NSNetService *)ns
-{
-    NSLog(@"Service published: domain(%@) type(%@) name(%@) port(%i)", [ns domain], [ns type], [ns name], (int)[ns port]);
-    
-
-}
-
-- (void)netServiceDidStop:(NSNetService *)ns
-{
-    NSLog(@"Service stoped: domain(%@) type(%@) name(%@) port(%i)", [ns domain], [ns type], [ns name], (int)[ns port]);
-}
-
-
-// for server
-- (void)netService:(NSNetService *)ns didNotPublish:(NSDictionary *)errorDict
-{
-    NSString *errorCode = [errorDict objectForKey:@"NSNetServicesErrorCode"];
-    NSLog(@"Service %@ did not publish! Error code: %@", [ns name], errorCode);
-}
-
-
-
-#pragma mark UDP Socket delegate for server
-
-- (void)udpSocket:(GCDAsyncUdpSocket *)sock didSendDataWithTag:(long)tag
-{
-    //NSLog(@"udpSocket didSendDataWithTag: %li", tag);
-}
-
 
 #pragma mark -
 #pragma mark CLIENT methods
 
-- (void) connect
-{
-    //[reconnectTimer invalidate];
-    //restoreConnection = NO;
-        
-    //NSLog(@"SETUP:");
-    //NSLog(@"%@", sessionSetupData);
+- (void) connect {
+    NSLog(@"Recieved sessionSetupData: %@", sessionSetupData);
     // get sample rate
     NSNumber *sampleRateNum = [NSNumber numberWithFloat:16000];
     if ([sessionSetupData objectForKey:@"sampleRate"]) {
@@ -596,8 +495,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     NSString *controlPortStringValue = [sessionSetupData objectForKey:@"control"];
     [self openUDPwithAudioPort:audioPortStringValue withControlPort:controlPortStringValue];
 
-    connectStatus = YES;
-    [delegate connectionStatus];
+    [delegate updateConnectionStatus:YES];
 }
 
 
@@ -638,7 +536,6 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
         // [self startServer];
     }
     
-    restoreConnection = NO;
 }
 
 -(void) sendClientPingMessages {
@@ -655,20 +552,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     }
 }
 
-- (void) disconnect {
-    NSLog(@"disconnect");
-    [delegate updateServerList];
-    connectedSockets = nil;
-    
-    if ([_mode isEqualToString:@"TRANSLATE"]) {
-        [udpSocket_server_audio close];
-        udpSocket_server_audio = nil;
-        [udpSocket_server_control close];
-        udpSocket_server_control = nil;
-    }
-}
-
-- (void) closeByUser {
+- (void) closeConnections {
     
     if ([_mode isEqualToString:@"LISTEN"] ){//}|| [_mode isEqualToString:@"TRANSLATE"]) {
         for (int i = 0; i<=3; i++) {
@@ -696,12 +580,18 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     udpSocket_client_control = nil;
 }
 
-- (void) reconnect
-{
-    [self disconnect];
-    restoreConnection = YES;
-    reconnectTimer = [NSTimer scheduledTimerWithTimeInterval:2 target:self selector:@selector(connect)userInfo:nil repeats:YES];
+- (NSDictionary *) decryptData:(NSString *) data {
+    NSString *decoded = [data decryptWithKey:KEY];
+    
+    if(!decoded){
+        NSLog(@"FAILED DECRYPT DATA");
+        return nil;}
+    
+    NSData* decryptedStringData = [decoded dataUsingEncoding:NSUTF8StringEncoding];
+    NSDictionary* receivedData = (NSDictionary*)[NSJSONSerialization JSONObjectWithData:decryptedStringData options:0 error:nil];
+    return receivedData;
 }
+
 
 #pragma mark For messages
 
@@ -812,7 +702,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 // for client and server
 - (void) messageReceived:(NSMutableDictionary *) newMessage
 {
-    NSLog(@"messageReceived: %@", newMessage);
+    //NSLog(@"messageReceived: %@", newMessage);
     NSString *idString = [newMessage objectForKey:@"id"];
     //NSLog(@"messageReceived -- ID: %@", idString);
     
@@ -924,15 +814,15 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
             //NSString *hostString = [newMessage objectForKey:@"host"];
             NSString *ipString = [newMessage objectForKey:@"ip"];
             if ([_mode isEqualToString:@"TRANSLATE"]) {
-                
                 NSString *host = sessionSetupData[@"speaker"];
-                
                 if (host && ![ipString isEqualToString:host]) {
                     return;
                 }
                 
-                [self stopServer];
-                [self closeByUser];
+                [udpSocket_server_audio close];
+                udpSocket_server_audio = nil;
+                [udpSocket_server_control closeAfterSending];
+                udpSocket_server_control = nil;
             }
             if ([_mode isEqualToString:@"LISTEN"]) {
                 [udpSocket_client_audio close];
@@ -941,9 +831,8 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
                 udpSocket_client_control = nil;
             }
             
-            connectStatus = NO;
-            [delegate connectionStatus];
-            [self reconnect];}
+            [delegate updateConnectionStatus:NO];
+        }
     }
     
     else if ([idString isEqualToString:@"pause"]) {
@@ -981,7 +870,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
         
         if (![connectedSockets containsObject:recievedIp]) {
             [connectedSockets addObject:recievedIp];
-            [delegate numberOfListeners];
+            [delegate updateListenersCount:connectedSockets.count];
         }
     }
     
@@ -989,7 +878,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     else if ([type isEqualToString:@"bye"]) {
         if ([connectedSockets containsObject:recievedIp]) {
             [connectedSockets removeObject:recievedIp];
-            [delegate numberOfListeners];
+            [delegate updateListenersCount:connectedSockets.count];
         }
     }
 }
@@ -1122,25 +1011,13 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     //NSLog(@"Packet %i, delay: %f", packetNumber, delay);
 }
 
-- (NSDictionary *) decryptData:(NSString *) data {
-    NSString *decoded = [data decryptWithKey:KEY];
-    
-    if(!decoded){
-        NSLog(@"FAILED DECRYPT DATA");
-        return nil;}
-    
-    NSData* decryptedStringData = [decoded dataUsingEncoding:NSUTF8StringEncoding];
-    NSDictionary* receivedData = (NSDictionary*)[NSJSONSerialization JSONObjectWithData:decryptedStringData options:0 error:nil];
-    return receivedData;
-}
-
 #pragma mark UDP Socket delegate
 
 // for client and server
 - (void)udpSocket:(GCDAsyncUdpSocket *)sock didReceiveData:(NSData *)data fromAddress:(NSData *)address
 withFilterContext:(id)filterContext
 {
-    NSLog(@"udpSocket didReceiveData from HOST: %@, PORT: %i", [GCDAsyncUdpSocket hostFromAddress:address], [GCDAsyncUdpSocket portFromAddress:address]);
+    //NSLog(@"udpSocket didReceiveData from HOST: %@, PORT: %i", [GCDAsyncUdpSocket hostFromAddress:address], [GCDAsyncUdpSocket portFromAddress:address]);
 
     //Self data
     if ([[GCDAsyncUdpSocket hostFromAddress:address] isEqualToString:[self localWiFiIPAddress]]) {
@@ -1162,7 +1039,7 @@ withFilterContext:(id)filterContext
 
         [info setObject:[GCDAsyncUdpSocket hostFromAddress:address] forKey:@"ip"];
 
-        NSLog(@"IT'S CONTROL DATA: %@", info);
+        //NSLog(@"IT'S CONTROL DATA: %@", info);
         
         //NSString *output = [NSString stringWithFormat:@"%@ - %@", info[@"ip"], info[@"id"]];
         [self messageReceived:info];
@@ -1196,6 +1073,11 @@ withFilterContext:(id)filterContext
     }
     */
 
+}
+
+- (void)udpSocket:(GCDAsyncUdpSocket *)sock didSendDataWithTag:(long)tag
+{
+    //NSLog(@"udpSocket didSendDataWithTag: %li", tag);
 }
 
 

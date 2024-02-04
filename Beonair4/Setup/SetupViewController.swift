@@ -39,10 +39,7 @@ class SetupViewController: UITableViewController, Loadable {
 
     lazy var okAction: UIAlertAction = {
         let okAction = UIAlertAction(title: "OK", style: .default, handler: {(_) in
-            if self.vm.validatePassword() {
-                print("Password valid")
-                self.showHUD(mode: .done, autoHide: true, text: nil)
-            } else {
+            if !self.vm.validatePassword() {
                 print("Password not valid!")
                 self.showHUD(mode: .failed, autoHide: true, text: String(localized: "Wrong passcode"))
             }
@@ -63,6 +60,8 @@ class SetupViewController: UITableViewController, Loadable {
         setupView()
         
         vm.updateUI = self.refreshUI
+        vm.showAudioView = self.showAudioView
+        vm.showPasswordAlert = self.showPasswordAlert
     }
     
     func setupView() {
@@ -82,6 +81,7 @@ class SetupViewController: UITableViewController, Loadable {
     
     func reload() {
         vm.reset()
+        updateStartButton()
         tableView.reloadData()
     }
     
@@ -128,24 +128,18 @@ class SetupViewController: UITableViewController, Loadable {
     }
     
     @IBAction func startAction() {
-        // showPasswordAlert()
-        
         if vm.mode == .translate {
             if vm.selectedStreamIndex != -1 {
-                
+                print("translate mode. need connect first")
             }
         }
         vm.start(completion: { allow in
             if allow {
                 DispatchQueue.main.async {
-                    self.performSegue(withIdentifier: "audio", sender: self)
+                    self.showHUD(mode: .progress, autoHide: false, text: nil)
                 }
             }
         })
-        
-        //let setupData = "local recording: \(vm.localReccording)\nforbid recording: \(vm.forbidRecording)\naccess by passcode: \(vm.accessByPassccode)"
-        //print(setupData)
-        
     }
     
     @IBAction func switchAction(sender:UISwitch) {
@@ -173,7 +167,19 @@ class SetupViewController: UITableViewController, Loadable {
     }
     
     func showPasswordAlert() {
-        self.present(passwordAlert, animated: true, completion: nil)
+        DispatchQueue.main.async {
+            print("banan showPasswordAlert")
+            self.hideHUD()
+            self.present(self.passwordAlert, animated: true, completion: nil)
+        }
+    }
+    
+    func showAudioView() {
+        DispatchQueue.main.async {
+            self.hideHUD()
+            self.tableView.reloadData()
+            self.performSegue(withIdentifier: "audio", sender: self)
+        }
     }
     
 
@@ -291,7 +297,6 @@ class SetupViewController: UITableViewController, Loadable {
                 vm.streamTitle = stream
                 vm.connectToStream(index: indexPath.row)
                 self.showHUD(mode: .progress, autoHide: false, text: nil)
-                performSegue(withIdentifier: "audio", sender: self)
             }
             case .speak:
                 return

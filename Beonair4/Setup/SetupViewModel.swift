@@ -42,7 +42,10 @@ class SetupViewModel:NSObject {
     
     var streams: [String] = []
     
+    // UI callbacks
     var updateUI:(()->())? = nil
+    var showAudioView:(()->())? = nil
+    var showPasswordAlert:(()->())? = nil
         
     var streamTitle: String? = UIDevice.current.name
     var passcode: String?
@@ -53,7 +56,10 @@ class SetupViewModel:NSObject {
     var selectedStreamIndex = -1
     
     func validatePassword() -> Bool {
-        return self.passcode == "123"
+        if let pass = self.passcode {
+            return BeonairCore.shared.validate(passcode: pass)
+        }
+        return false
     }
     
     func reset() {
@@ -102,15 +108,27 @@ enum SwitchType:Int, CaseIterable, Codable  {
 }
 
 extension SetupViewModel:BeonairCoreDelegate {
+    func updateListeners(count: Int) {
+        print("BeonairCoreDelegate Listeners count: \(count)")
+    }
+    
     func updateState(state: BeonairCoreState) {
         print("SetupViewModel updateState: \(state.description)")
-        if state == .ready {
-            if let uui = self.updateUI {uui()}
+        switch state {
+        case .connected:
+            if let callback = self.showAudioView{callback()}
+        case .disconnected:
+            print("BeonairCoreState disconnected")
+        case .failed:
+            print("BeonairCoreState failed")
+        case .wait:
+            print("BeonairCoreState wait")
+            if let callback = self.showPasswordAlert{callback()}
         }
     }
     
     func updateStreamsList(streams: [String]) {
         self.streams = streams
-        if let uui = self.updateUI {uui()}
+        if let callback = self.updateUI {callback()}
     }
 }

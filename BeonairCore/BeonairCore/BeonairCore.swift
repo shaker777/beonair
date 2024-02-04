@@ -26,16 +26,33 @@ public enum BeonairCoreMode:String, CaseIterable,Codable  {
 }
 
 public enum BeonairCoreState:String, CaseIterable,Codable  {
-    case failed,ready,none
+    case failed,connected,disconnected, wait
     
     public var description:String {
         switch self {
-            case .none:
-                return "BeonairCore state: None"
-            case .ready:
-                return "BeonairCore state: Ready"
+            case .connected:
+                return "Connected"
+            case .disconnected:
+                return "Disconnected"
             case .failed:
-                return "BeonairCore state: Failed"
+                return "Failed"
+            case .wait:
+                return "Wait"
+        }
+    }
+}
+
+public enum BeonairCoreChange:String, CaseIterable,Codable  {
+    case connection,listeners,wifi
+    
+    public var description:String {
+        switch self {
+            case .connection:
+                return "Connection changed"
+            case .listeners:
+                return "Listeners count changed"
+            case .wifi:
+                return "Wifi connection changed"
         }
     }
 }
@@ -57,14 +74,14 @@ public struct BeonairOptions {
 public protocol BeonairCoreDelegate:AnyObject {
     func updateStreamsList(streams:[String])
     func updateState(state:BeonairCoreState)
+    func updateListeners(count:Int)
 }
 
 @objc public class BeonairCore:NSObject {
     public weak var delegate:BeonairCoreDelegate?
     private var legacyAPI:LegacyAPI?
     private var browserQ: NWBrowser? = nil
-    var connection:NWConnection? = nil
-    private let serviceType = "_beonair._tcp."
+    private let serviceType = "_beonair._tcp"
     private var streams:[NWBrowser.Result] = []
     
     var listenerQ: NWListener? = nil
@@ -88,10 +105,14 @@ public protocol BeonairCoreDelegate:AnyObject {
         }
     }
     
+    public func sessionData() -> [String:Any]? {
+        guard let legacyAPI = self.legacyAPI else {return nil}
+        return legacyAPI.sessionSetupData as? [String:Any]
+    }
+    
     // MARK: Init
     public static var shared: BeonairCore = {
         let instance = BeonairCore()
-
         return instance
     }()
 
@@ -127,8 +148,10 @@ public protocol BeonairCoreDelegate:AnyObject {
                 switch change {
                 case .added(let result):
                     self.log("+ \(result.endpoint)")
-                    if !self.streams.contains(result) {
-                        self.streams.append(result)
+                    if !self.isOwnStream(result) {
+                        if !self.streams.contains(result) {
+                            self.streams.append(result)
+                        }
                     }
                 case .removed(let result):
                     self.log("- \(result.endpoint)")
@@ -144,6 +167,16 @@ public protocol BeonairCoreDelegate:AnyObject {
                 @unknown default:
                     break
                 }
+            }
+            if self.mode == .translate {
+                /*
+                self.streams = self.streams.filter{service in
+                    if let translatorService = self.listenerQ?.service {
+                        return "\(service.endpoint)" != "\(translatorService)"
+                    }
+                    return true
+                }
+                 */
             }
             let streamNames = self.streams.map{self.nameForEndpoint($0.endpoint)}
             self.delegate?.updateStreamsList(streams: streamNames)
@@ -162,11 +195,23 @@ public protocol BeonairCoreDelegate:AnyObject {
         }
     }
     
+    private func isOwnStream(_ stream:NWBrowser.Result) -> Bool {
+        if case NWBrowser.Result.Metadata.bonjour(let txtRecord) = stream.metadata {
+            if let setupDataEncrypted = txtRecord.dictionary["setup"],
+               let setup = self.legacyAPI?.decryptData(setupDataEncrypted),
+               let ip = setup["speaker"] as? String, let wip = legacyAPI?.localWiFiIPAddress() {
+                    return ip == wip
+            }
+        }
+        return false
+    }
+    
     public func stopBrowser() {
         if let browser = self.browserQ {
-            self.browserQ = nil
             browser.stateUpdateHandler = nil
             browser.cancel()
+            self.browserQ = nil
+            self.streams = []
             log("browser stopped")
         }
     }
@@ -183,57 +228,27 @@ public protocol BeonairCoreDelegate:AnyObject {
         if case NWBrowser.Result.Metadata.bonjour(let txtRecord) = result.metadata {
             if let setupDataEncrypted = txtRecord.dictionary["setup"] {
                 if let decrypted = self.legacyAPI?.decryptData(setupDataEncrypted) {
-                    self.log(decrypted)
                     self.legacyAPI?.sessionSetupData = NSMutableDictionary.init(dictionary: decrypted)
                     self.legacyAPI?.streamName = self.nameForEndpoint(result.endpoint)
-                    self.legacyAPI?.connect()
-                }
-            }
-        }
-        
-        /*
-        let params: NWParameters = {
-            let tcpOptions: NWProtocolTCP.Options = {
-                let options = NWProtocolTCP.Options()
-                options.connectionTimeout = 5
-                return options
-            }()
-            let parames = NWParameters(tls: nil, tcp: tcpOptions)
-            if let isOption = parames.defaultProtocolStack.internetProtocol as? NWProtocolIP.Options {
-                isOption.version = .v4
-            }
-            return parames
-        }()
-        
-        let con = NWConnection(to: result.endpoint, using: params)
-        con.stateUpdateHandler = { state in
-            switch state {
-            case .ready:
-                if let innerEndpoint = con.currentPath?.remoteEndpoint,
-                   case .hostPort(let host, _ ) = innerEndpoint {
-                    // print("Connected to", "\(host), port: \(port)")
-                    if let ipString = "\(host)".components(separatedBy: "%").first {
-                        self.log("Stream IP: \(ipString)")
-                        self.legacyAPI?.sessionSetupData["speaker"] = ipString
-                        self.legacyAPI?.connect()
+                    if let protected = decrypted["protected"] as? String {
+                        if protected == "1" {
+                            self.delegate?.updateState(state: .wait)
+                        } else {
+                            self.legacyAPI?.connect()
+                        }
                     }
                 }
-            default:
-                break
             }
         }
-        con.start(queue: .global())
-        self.connection = con
-        */
     }
     
     public func startServer(name:String, options:BeonairOptions) {
         log("server will start")
         
         let setupData:NSMutableDictionary = NSMutableDictionary()
-        setupData["localRecording"] = options.localRecording ? 1 : 0
-        setupData["allowRec"] = options.forbidRecording ? 0 : 1
-        setupData["protected"] = options.protected ? 1 : 0
+        setupData["localRecording"] = options.localRecording ? "1" : "0"
+        setupData["allowRec"] = options.forbidRecording ? "0" : "1"
+        setupData["protected"] = options.protected ? "1" : "0"
         setupData["passcode"] = options.passcode
         legacyAPI?.sessionSetupData = setupData
         legacyAPI?.setupSession()
@@ -247,7 +262,7 @@ public protocol BeonairCoreDelegate:AnyObject {
         listener.stateUpdateHandler = { newState in
             self.log("server did change state, new: \(newState)")
             if newState == .ready {
-                self.delegate?.updateState(state: .ready)
+                self.delegate?.updateState(state: .connected)
             }
         }
         listener.newConnectionHandler = { connection in
@@ -260,25 +275,30 @@ public protocol BeonairCoreDelegate:AnyObject {
     public func stopServer() {
         if let listener = self.listenerQ {
             self.log("server will stop")
-            self.listenerQ = nil
             listener.stateUpdateHandler = nil
             listener.cancel()
+            self.listenerQ = nil
         }
     }
     
     // MARK: Actions
     
     public func reset() {
-        self.stopBrowser()
-        self.connection?.cancel()
-        self.connection = nil
         self.stopServer()
-        //connection?.stopServer()
-//        connection?.disconnect()
-//        connection?.closeByUser()
-//        connection?.restoreConnection = false
-//        connection?.reconnectTimer?.invalidate()
-//        connection?.activeSession = false
+        self.stopBrowser()
+        self.legacyAPI?.closeConnections()
+        self.legacyAPI = nil
+    }
+    
+    public func validate(passcode:String) -> Bool {
+        var result = false
+        if let setup = sessionData(), let pass = setup["passcode"] as? String {
+            result = passcode == pass
+        }
+        if result {
+            self.legacyAPI?.connect()
+        }
+        return result
     }
     
     
@@ -333,28 +353,25 @@ public protocol BeonairCoreDelegate:AnyObject {
 }
 
 extension BeonairCore:LegacyAPIDelegate {
-    public func numberOfListeners() {
-        guard let connection = self.legacyAPI else {return}
-        let сount = connection.connectedSockets.count
-        log("ConnectionDelegate numberOfListeners: \(сount)")
+    public func updateListenersCount(_ count: Int) {
+        //guard let legacyAPI = self.legacyAPI else {return}
+        //let сount = legacyAPI.connectedSockets.count
+        self.delegate?.updateListeners(count: count)
     }
     
-    public func updateServerList() {
-        guard let connection = self.legacyAPI else {return}
-        log("ConnectionDelegate updateServerList:")
-        log(connection.serverList as Any)
-    }
-    
-    public func connectionStatus() {
-        guard let connection = self.legacyAPI else {return}
-        let status = connection.connectStatus
+    public func updateConnectionStatus(_ status: Bool) {
+        //guard let legacyAPI = self.legacyAPI else {return}
         log("ConnectionDelegate connectionStatus: \(status)")
-        log(connection.sessionSetupData as Any)
-        self.delegate?.updateState(state: status ? .ready : .failed)
+        //log(legacyAPI.sessionSetupData as Any)
+        self.delegate?.updateState(state: status ? .connected : .disconnected)
     }
     
-    public func updateWiFiStatus(_ connected: Bool) {
-        log("ConnectionDelegate updateWiFiStatus: \(connected)")
+    public func updateWiFiStatus(_ wifi: Bool) {
+        log("ConnectionDelegate updateWiFiStatus: \(wifi)")
+    }
+    
+    public func recieveUdpAudioData(_ audioData: Data!) {
+        
     }
 
 }

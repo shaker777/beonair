@@ -12,7 +12,6 @@
 #import <BeonairCore/Reachability.h>
 
 #define waitInterval 60
-#define sessionInterval 300
 
 @class GCDAsyncSocket;
 @class GCDAsyncUdpSocket;
@@ -30,16 +29,10 @@
 
     // for server
     NSMutableSet *connectedSockets;
-    
-    // for client
-    NSMutableArray *serverList;
-	NSMutableArray *serverAddresses;
-	
+    	
 	BOOL connected;
-    BOOL connectStatus;
     
     NSString *_mode;
-    NSInteger selectedStream;
     NSString *streamName;
     
     NSMutableDictionary *receivedMessage;
@@ -51,7 +44,6 @@
     int recievedPackets;
     
     NSTimer *reconnectTimer;
-    BOOL restoreConnection;
     
     BOOL personalHotspotMode;
     BOOL wifiStatus;
@@ -61,36 +53,26 @@
 }
 
 @property(nonatomic,retain) id<LegacyAPIDelegate> delegate;
-@property(nonatomic,readonly) NSMutableArray *serverList;
 @property(nonatomic,readonly) NSMutableSet *connectedSockets;
 
 @property (nonatomic, strong) NSString *_mode;
 @property (nonatomic, assign) NSInteger selectedStream;
 @property (nonatomic, strong) NSString *streamName;
-@property (nonatomic) BOOL connectStatus;
 @property(nonatomic,readonly) NSMutableDictionary *receivedMessage;
 @property(nonatomic,strong) NSMutableDictionary *sessionSetupData;
 @property(nonatomic,strong) NSMutableDictionary *sessionSetupDataToSend;
 @property(nonatomic,readonly) NSDictionary *receivedVotingData;
 @property (nonatomic) UInt16 sendedPackets;
 @property (nonatomic) int recievedPackets;
-@property (nonatomic) BOOL restoreConnection;
-@property (nonatomic) NSTimer *reconnectTimer;
-@property (nonatomic) BOOL personalHotspotMode;
 @property (nonatomic) BOOL onAir;
-@property (nonatomic) UInt16 tcpPort;
-@property (nonatomic) BOOL activeSession;
 @property (nonatomic, strong) NSString *localIP;
 
 @property (nonatomic, strong) NSString *key;
 
 - (NSDictionary*) txtRecordFromSetupData;
 - (void) setupSession;
-- (void) stopServer;
 - (void) connect;
-- (void) disconnect;
-
-- (void) closeByUser;
+- (void) closeConnections;
 
 - (void) messageReceived:(NSMutableDictionary *) newMessage;
 - (void) sendMessage:(NSDictionary *) newMessage;
@@ -116,17 +98,17 @@
 
 @protocol LegacyAPIDelegate <NSObject>
 @optional
-- (void) numberOfListeners;
-- (void) updateServerList;
-- (void) connectionStatus;
-- (void) updateMessagesList:(NSDictionary *) info;
+- (void) updateListenersCount:(NSInteger) count;
+- (void) updateConnectionStatus:(BOOL) status;
+- (void) updateWiFiStatus:(BOOL) wifi;
+
 - (void) recieveUdpAudioData:(NSData *) audioData;
+
+- (void) updateMessagesList:(NSDictionary *) info;
 
 - (void) recieveVotingData;
 - (void) recieveVotingResult;
 - (void) recieveVotingAnswer;
-
--(void) updateWiFiStatus:(BOOL) connected;
 
 @end
 
