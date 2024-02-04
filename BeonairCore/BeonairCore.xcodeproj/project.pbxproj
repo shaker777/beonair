@@ -18,14 +18,12 @@
 		5AD306452B67E37E00F48BB9 /* GCDAsyncSocket.m in Sources */ = {isa = PBXBuildFile; fileRef = 5AD3062E2B67E37D00F48BB9 /* GCDAsyncSocket.m */; };
 		5AD306462B67E37E00F48BB9 /* GCDAsyncUdpSocket.h in Headers */ = {isa = PBXBuildFile; fileRef = 5AD3062F2B67E37D00F48BB9 /* GCDAsyncUdpSocket.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		5AD306472B67E37E00F48BB9 /* GCDAsyncSocket.h in Headers */ = {isa = PBXBuildFile; fileRef = 5AD306302B67E37D00F48BB9 /* GCDAsyncSocket.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		5AD306482B67E37E00F48BB9 /* Reachability.h in Headers */ = {isa = PBXBuildFile; fileRef = 5AD306332B67E37D00F48BB9 /* Reachability.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		5AD306492B67E37E00F48BB9 /* CircularBuffer.m in Sources */ = {isa = PBXBuildFile; fileRef = 5AD306342B67E37D00F48BB9 /* CircularBuffer.m */; };
 		5AD3064A2B67E37E00F48BB9 /* NSData+MKBase64.h in Headers */ = {isa = PBXBuildFile; fileRef = 5AD306352B67E37D00F48BB9 /* NSData+MKBase64.h */; };
 		5AD3064B2B67E37E00F48BB9 /* CircularBuffer.h in Headers */ = {isa = PBXBuildFile; fileRef = 5AD306362B67E37D00F48BB9 /* CircularBuffer.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		5AD3064C2B67E37E00F48BB9 /* NSData+MKBase64.m in Sources */ = {isa = PBXBuildFile; fileRef = 5AD306372B67E37D00F48BB9 /* NSData+MKBase64.m */; };
 		5AD3064D2B67E37E00F48BB9 /* NSString+Crypt.h in Headers */ = {isa = PBXBuildFile; fileRef = 5AD306382B67E37D00F48BB9 /* NSString+Crypt.h */; };
 		5AD3064E2B67E37E00F48BB9 /* NSString+Crypt.m in Sources */ = {isa = PBXBuildFile; fileRef = 5AD306392B67E37D00F48BB9 /* NSString+Crypt.m */; };
-		5AD3064F2B67E37E00F48BB9 /* Reachability.m in Sources */ = {isa = PBXBuildFile; fileRef = 5AD3063A2B67E37E00F48BB9 /* Reachability.m */; };
 		5AD306502B67E37E00F48BB9 /* AudioPlayer.mm in Sources */ = {isa = PBXBuildFile; fileRef = 5AD3063B2B67E37E00F48BB9 /* AudioPlayer.mm */; };
 		5AD306512B67E37E00F48BB9 /* Base64.h in Headers */ = {isa = PBXBuildFile; fileRef = 5AD3063D2B67E37E00F48BB9 /* Base64.h */; };
 		5AD306522B67E37E00F48BB9 /* Base64.m in Sources */ = {isa = PBXBuildFile; fileRef = 5AD3063E2B67E37E00F48BB9 /* Base64.m */; };
@@ -48,14 +46,12 @@
 		5AD3062F2B67E37D00F48BB9 /* GCDAsyncUdpSocket.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GCDAsyncUdpSocket.h; sourceTree = "<group>"; };
 		5AD306302B67E37D00F48BB9 /* GCDAsyncSocket.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GCDAsyncSocket.h; sourceTree = "<group>"; };
 		5AD306322B67E37D00F48BB9 /* module.modulemap */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = "sourcecode.module-map"; path = module.modulemap; sourceTree = "<group>"; };
-		5AD306332B67E37D00F48BB9 /* Reachability.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Reachability.h; sourceTree = "<group>"; };
 		5AD306342B67E37D00F48BB9 /* CircularBuffer.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CircularBuffer.m; sourceTree = "<group>"; };
 		5AD306352B67E37D00F48BB9 /* NSData+MKBase64.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "NSData+MKBase64.h"; sourceTree = "<group>"; };
 		5AD306362B67E37D00F48BB9 /* CircularBuffer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CircularBuffer.h; sourceTree = "<group>"; };
 		5AD306372B67E37D00F48BB9 /* NSData+MKBase64.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "NSData+MKBase64.m"; sourceTree = "<group>"; };
 		5AD306382B67E37D00F48BB9 /* NSString+Crypt.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "NSString+Crypt.h"; sourceTree = "<group>"; };
 		5AD306392B67E37D00F48BB9 /* NSString+Crypt.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "NSString+Crypt.m"; sourceTree = "<group>"; };
-		5AD3063A2B67E37E00F48BB9 /* Reachability.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Reachability.m; sourceTree = "<group>"; };
 		5AD3063B2B67E37E00F48BB9 /* AudioPlayer.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = AudioPlayer.mm; sourceTree = "<group>"; };
 		5AD3063D2B67E37E00F48BB9 /* Base64.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Base64.h; sourceTree = "<group>"; };
 		5AD3063E2B67E37E00F48BB9 /* Base64.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Base64.m; sourceTree = "<group>"; };
@@ -141,8 +137,6 @@
 				5AD3062A2B67E37D00F48BB9 /* AudioController.m */,
 				5AD3063F2B67E37E00F48BB9 /* AudioPlayer.h */,
 				5AD3063B2B67E37E00F48BB9 /* AudioPlayer.mm */,
-				5AD306332B67E37D00F48BB9 /* Reachability.h */,
-				5AD3063A2B67E37E00F48BB9 /* Reachability.m */,
 				5AD3063C2B67E37E00F48BB9 /* Base64 */,
 				5AD306362B67E37D00F48BB9 /* CircularBuffer.h */,
 				5AD306342B67E37D00F48BB9 /* CircularBuffer.m */,
@@ -168,7 +162,6 @@
 				5AD306532B67E37E00F48BB9 /* AudioPlayer.h in Headers */,
 				5AD306472B67E37E00F48BB9 /* GCDAsyncSocket.h in Headers */,
 				5A9AB66E2B64584900562080 /* BeonairCore.h in Headers */,
-				5AD306482B67E37E00F48BB9 /* Reachability.h in Headers */,
 				5AD3064B2B67E37E00F48BB9 /* CircularBuffer.h in Headers */,
 				5AD3064D2B67E37E00F48BB9 /* NSString+Crypt.h in Headers */,
 				5AD306412B67E37E00F48BB9 /* LegacyAPI.h in Headers */,
@@ -255,7 +248,6 @@
 				5AD306422B67E37E00F48BB9 /* AudioController.m in Sources */,
 				5A9AB6752B6458DE00562080 /* BeonairCore.swift in Sources */,
 				5AD3064C2B67E37E00F48BB9 /* NSData+MKBase64.m in Sources */,
-				5AD3064F2B67E37E00F48BB9 /* Reachability.m in Sources */,
 				5A9AB67C2B6514FA00562080 /* BeonairCoreExtensions.swift in Sources */,
 				5AD306542B67E37E00F48BB9 /* LegacyAPI.m in Sources */,
 				5AD306522B67E37E00F48BB9 /* Base64.m in Sources */,

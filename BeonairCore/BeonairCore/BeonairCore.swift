@@ -43,7 +43,7 @@ public enum BeonairCoreState:String, CaseIterable,Codable  {
 }
 
 public enum BeonairCoreChange:String, CaseIterable,Codable  {
-    case connection,listeners,wifi
+    case connection,listeners,message
     
     public var description:String {
         switch self {
@@ -51,8 +51,8 @@ public enum BeonairCoreChange:String, CaseIterable,Codable  {
                 return "Connection changed"
             case .listeners:
                 return "Listeners count changed"
-            case .wifi:
-                return "Wifi connection changed"
+            case .message:
+                return "New message recieved"
         }
     }
 }
@@ -74,7 +74,6 @@ public struct BeonairOptions {
 public protocol BeonairCoreDelegate:AnyObject {
     func updateStreamsList(streams:[String])
     func updateState(state:BeonairCoreState)
-    func updateListeners(count:Int)
 }
 
 @objc public class BeonairCore:NSObject {
@@ -109,6 +108,8 @@ public protocol BeonairCoreDelegate:AnyObject {
         guard let legacyAPI = self.legacyAPI else {return nil}
         return legacyAPI.sessionSetupData as? [String:Any]
     }
+    
+    public var updateHandler:((_ change:BeonairCoreChange, _ value: Any)->Void)? = nil
     
     // MARK: Init
     public static var shared: BeonairCore = {
@@ -354,20 +355,13 @@ public protocol BeonairCoreDelegate:AnyObject {
 
 extension BeonairCore:LegacyAPIDelegate {
     public func updateListenersCount(_ count: Int) {
-        //guard let legacyAPI = self.legacyAPI else {return}
-        //let сount = legacyAPI.connectedSockets.count
-        self.delegate?.updateListeners(count: count)
+        if let handler = self.updateHandler { handler(.listeners, count)}
     }
     
     public func updateConnectionStatus(_ status: Bool) {
-        //guard let legacyAPI = self.legacyAPI else {return}
         log("ConnectionDelegate connectionStatus: \(status)")
-        //log(legacyAPI.sessionSetupData as Any)
         self.delegate?.updateState(state: status ? .connected : .disconnected)
-    }
-    
-    public func updateWiFiStatus(_ wifi: Bool) {
-        log("ConnectionDelegate updateWiFiStatus: \(wifi)")
+        if let handler = self.updateHandler { handler(.connection, status)}
     }
     
     public func recieveUdpAudioData(_ audioData: Data!) {

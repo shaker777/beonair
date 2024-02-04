@@ -12,6 +12,20 @@ import BeonairCore
 class AudioViewModel:NSObject {
     override init() {
         super.init()
+        
+        BeonairCore.shared.updateHandler = {(change,value) in
+            print("Change: \(change.description), value: \(value)")
+            switch change {
+                case .connection:
+                    break
+                case .listeners:
+                    break
+                case .wifi:
+                    break
+                case .message:
+                    break
+            }
+        }
     }
     
     var mode: BeonairCoreMode = .listen

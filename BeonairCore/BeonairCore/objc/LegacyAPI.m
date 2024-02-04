@@ -244,58 +244,14 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 
 
 @implementation LegacyAPI
-@synthesize _mode, delegate, connectedSockets, receivedMessage, streamName, sessionSetupData,sessionSetupDataToSend, sendedPackets, recievedPackets, receivedVotingData, onAir, localIP;
+@synthesize _mode, delegate, connectedSockets, receivedMessage, streamName, sessionSetupData,sessionSetupDataToSend, sendedPackets, recievedPackets, receivedVotingData, localIP;
 
 
 - (instancetype)init {
     if(self = [super init]){
-        [self setupReachability];
+        
     }
     return self;
-}
-
-- (void)dealloc
-{
-    [[NSNotificationCenter defaultCenter] removeObserver:self name:kReachabilityChangedNotification object:nil];
-}
-
--(void) setupReachability {
-    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(reachabilityChanged:) name:kReachabilityChangedNotification object:nil];
-    if (!_wifiReachability) {
-        _wifiReachability = [Reachability reachabilityForLocalWiFi];
-        [_wifiReachability startNotifier];
-        [self updateInterfaceWithReachability:_wifiReachability];
-    }
-}
-
-- (void) reachabilityChanged:(NSNotification *)note
-{
-    Reachability* curReach = [note object];
-    NSParameterAssert([curReach isKindOfClass:[Reachability class]]);
-    [self updateInterfaceWithReachability:curReach];
-}
-
-
-- (void)updateInterfaceWithReachability:(Reachability *)reach
-{
-    NetworkStatus netStatus = [reach currentReachabilityStatus];
-    switch (netStatus)
-    {
-        case NotReachable:        {
-            [self.delegate updateWiFiStatus:NO];
-            break;
-        }
-        case ReachableViaWWAN:        {
-            //NSLog(@"Reachable WWAN");
-            break;
-        }
-        case ReachableViaWiFi:        {
-            //NSLog(@"Reachable WiFi: %@", self.currentWifiName);
-            [self.delegate updateWiFiStatus:YES];
-            break;
-        }
-    }
-    
 }
 
 
@@ -331,11 +287,6 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     // NSLog(@"localIP: %@",address);
     self.localIP = address;
     return self.localIP;
-}
-
-- (void) checkWifi {
-    wifiStatus = (_wifiReachability.currentReachabilityStatus == ReachableViaWiFi);
-    //NSLog(@"NETWORK STATUS: %ld", (long)reachability.currentReachabilityStatus);
 }
 
 
@@ -408,7 +359,6 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
  
     NSLog(@"sessionSetupDataToSend: %@", sessionSetupDataToSend);
             
-    [self monitorOnAirStatus];
 }
 
 - (NSDictionary*) txtRecordFromSetupData {
@@ -426,18 +376,6 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     return @{@"setup": encryptedString};
 }
 
-- (void) monitorOnAirStatus
-{
-    [self checkWifi];
-    if (wifiStatus) {
-        onAir = YES;
-        //NSLog(@"OnAir");
-    }
-    else {
-        onAir = NO;
-        //NSLog(@"Offline");
-    }
-}
 
 #pragma mark Send data via UDP
 

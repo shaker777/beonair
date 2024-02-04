@@ -9,7 +9,6 @@
 #import <Foundation/Foundation.h>
 #import <BeonairCore/GCDAsyncSocket.h>
 #import <BeonairCore/GCDAsyncUdpSocket.h>
-#import <BeonairCore/Reachability.h>
 
 #define waitInterval 60
 
@@ -45,9 +44,6 @@
     
     NSTimer *reconnectTimer;
     
-    BOOL personalHotspotMode;
-    BOOL wifiStatus;
-    BOOL onAir;
     BOOL subStream;
     
 }
@@ -64,7 +60,6 @@
 @property(nonatomic,readonly) NSDictionary *receivedVotingData;
 @property (nonatomic) UInt16 sendedPackets;
 @property (nonatomic) int recievedPackets;
-@property (nonatomic) BOOL onAir;
 @property (nonatomic, strong) NSString *localIP;
 
 @property (nonatomic, strong) NSString *key;
@@ -89,10 +84,6 @@
 
 - (NSDictionary *) decryptData:(NSString *) data;
 
-@property (nonatomic) Reachability *wifiReachability;
-- (void)updateInterfaceWithReachability:(Reachability *)reach;
-- (void) monitorOnAirStatus;
-
 
 @end
 
@@ -100,7 +91,6 @@
 @optional
 - (void) updateListenersCount:(NSInteger) count;
 - (void) updateConnectionStatus:(BOOL) status;
-- (void) updateWiFiStatus:(BOOL) wifi;
 
 - (void) recieveUdpAudioData:(NSData *) audioData;
 
