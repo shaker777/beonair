@@ -90,7 +90,7 @@
 @protocol LegacyAPIDelegate <NSObject>
 @optional
 - (void) updateListenersCount:(NSInteger) count;
-- (void) updateConnectionStatus:(BOOL) status;
+- (void) updateConnectionStatus:(BOOL) status error:(NSError *) err;
 
 - (void) recieveUdpAudioData:(NSData *) audioData;
 

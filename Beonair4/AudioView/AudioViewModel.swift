@@ -12,20 +12,7 @@ import BeonairCore
 class AudioViewModel:NSObject {
     override init() {
         super.init()
-        
-        BeonairCore.shared.updateHandler = {(change,value) in
-            print("Change: \(change.description), value: \(value)")
-            switch change {
-                case .connection:
-                    break
-                case .listeners:
-                    break
-                case .wifi:
-                    break
-                case .message:
-                    break
-            }
-        }
+        setupUpdateHandler()
     }
     
     var mode: BeonairCoreMode = .listen
@@ -34,6 +21,11 @@ class AudioViewModel:NSObject {
     let cellId = "AudioViewCell"
     
     var streamTitle:String?
+    
+    var listenersCount:Int = 0
+    
+    // UI callback
+    var updateUI:(()->())? = nil
     
     var tableItems: [String] = {
         return [String(localized: "Messages"), String(localized: "Voting")]
@@ -62,6 +54,28 @@ class AudioViewModel:NSObject {
             print("set isStreaming: \(isStreaming)")
         }
     }
+    
+    func setupUpdateHandler() {
+        BeonairCore.shared.updateHandler = {(change,value) in
+            print("AudioView updateHandler change: \(change.description), value: \(value)")
+            switch change {
+                case .streams:
+                    break
+                case .connection:
+                    break
+                case .listeners:
+                    if let val = value as? Int {self.listenersCount = val}
+                case .message:
+                    break
+            }
+            if let callback = self.updateUI {callback()}
+        }
+    }
+    
+    func close() {
+        BeonairCore.shared.updateHandler = nil
+        updateUI = nil
+    }
         
     // MOCKUP
     
@@ -73,10 +87,6 @@ class AudioViewModel:NSObject {
     var votings: [Any] = {
         let items: [String] = ["Voting 1", "Voting 2"]
         return []
-    }()
-    
-    var listenersCount:Int = {
-        return 25
     }()
     
     var fileToPlay:FileModel?

@@ -10,6 +10,7 @@ import UIKit
 import AVFoundation
 import Network
 
+// MARK: - Mode
 public enum BeonairCoreMode:String, CaseIterable,Codable  {
     case listen,speak,translate
     
@@ -25,6 +26,7 @@ public enum BeonairCoreMode:String, CaseIterable,Codable  {
     }
 }
 
+// MARK: - State
 public enum BeonairCoreState:String, CaseIterable,Codable  {
     case failed,connected,disconnected, wait
     
@@ -42,11 +44,14 @@ public enum BeonairCoreState:String, CaseIterable,Codable  {
     }
 }
 
+// MARK: - Change
 public enum BeonairCoreChange:String, CaseIterable,Codable  {
-    case connection,listeners,message
+    case streams,connection,listeners,message
     
     public var description:String {
         switch self {
+            case .streams:
+                return "Streams changed"
             case .connection:
                 return "Connection changed"
             case .listeners:
@@ -57,6 +62,7 @@ public enum BeonairCoreChange:String, CaseIterable,Codable  {
     }
 }
 
+// MARK: - Options
 public struct BeonairOptions {
     var localRecording:Bool = false
     var forbidRecording:Bool = false
@@ -71,13 +77,8 @@ public struct BeonairOptions {
     }
 }
 
-public protocol BeonairCoreDelegate:AnyObject {
-    func updateStreamsList(streams:[String])
-    func updateState(state:BeonairCoreState)
-}
-
+// MARK: - Singleton
 @objc public class BeonairCore:NSObject {
-    public weak var delegate:BeonairCoreDelegate?
     private var legacyAPI:LegacyAPI?
     private var browserQ: NWBrowser? = nil
     private let serviceType = "_beonair._tcp"
@@ -180,7 +181,7 @@ public protocol BeonairCoreDelegate:AnyObject {
                  */
             }
             let streamNames = self.streams.map{self.nameForEndpoint($0.endpoint)}
-            self.delegate?.updateStreamsList(streams: streamNames)
+            if let handler = self.updateHandler { handler(.streams, streamNames)}
         }
         browser.start(queue: .main)
         self.browserQ = browser
@@ -233,7 +234,7 @@ public protocol BeonairCoreDelegate:AnyObject {
                     self.legacyAPI?.streamName = self.nameForEndpoint(result.endpoint)
                     if let protected = decrypted["protected"] as? String {
                         if protected == "1" {
-                            self.delegate?.updateState(state: .wait)
+                            if let handler = self.updateHandler { handler(.connection, BeonairCoreState.wait)}
                         } else {
                             self.legacyAPI?.connect()
                         }
@@ -263,7 +264,7 @@ public protocol BeonairCoreDelegate:AnyObject {
         listener.stateUpdateHandler = { newState in
             self.log("server did change state, new: \(newState)")
             if newState == .ready {
-                self.delegate?.updateState(state: .connected)
+                if let handler = self.updateHandler { handler(.connection, BeonairCoreState.connected)}
             }
         }
         listener.newConnectionHandler = { connection in
@@ -357,11 +358,14 @@ extension BeonairCore:LegacyAPIDelegate {
     public func updateListenersCount(_ count: Int) {
         if let handler = self.updateHandler { handler(.listeners, count)}
     }
-    
-    public func updateConnectionStatus(_ status: Bool) {
+    public func updateConnectionStatus(_ status: Bool, error err: Error?) {
         log("ConnectionDelegate connectionStatus: \(status)")
-        self.delegate?.updateState(state: status ? .connected : .disconnected)
-        if let handler = self.updateHandler { handler(.connection, status)}
+        var state:BeonairCoreState = status ? .connected : .disconnected
+        if let e = err {
+            log(err?.localizedDescription as Any)
+            state = .failed
+        }
+        if let handler = self.updateHandler { handler(.connection, state)}
     }
     
     public func recieveUdpAudioData(_ audioData: Data!) {

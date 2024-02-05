@@ -14,16 +14,9 @@ class SetupViewModel:NSObject {
     
     override init () {
         super.init()
-        /*
-        self.sessionOptions = SessionOptions()
-        if let data = self.sessionOptions?.toDictionary() {
-            let responseData = try! JSONSerialization.data(withJSONObject: data, options: .prettyPrinted)
-            print(responseData.prettyPrintedJSONString)
-        }
-        */
-        BeonairCore.shared.delegate = self
         print("Beonair core version: \(BeonairCore.shared.version())")
         BeonairCore.shared.debug = true
+        setupUpdateHandler()
     }
     
     let cellId_stream = "StreamCell"
@@ -73,7 +66,40 @@ class SetupViewModel:NSObject {
         mode = currentMode
     }
     
+    func setupUpdateHandler() {
+        BeonairCore.shared.updateHandler = {(change,value) in
+            print("SetupView updateHandler change: \(change.description), value: \(value)")
+            switch change {
+                case .streams:
+                    if let val = value as? [String] {self.streams = val}
+                case .connection:
+                if let val = value as? BeonairCoreState {self.handleConnectionStateUpdate(val)}
+                case .listeners:
+                    break
+                case .message:
+                    break
+            }
+            if let callback = self.updateUI {callback()}
+        }
+    }
+    
+    func handleConnectionStateUpdate(_ state: BeonairCoreState) {
+        print("SetupViewModel updateState: \(state.description)")
+        switch state {
+        case .connected:
+            if let callback = self.showAudioView{callback()}
+        case .disconnected:
+            print("BeonairCoreState disconnected")
+        case .failed:
+            print("BeonairCoreState failed")
+        case .wait:
+            print("BeonairCoreState wait")
+            if let callback = self.showPasswordAlert{callback()}
+        }
+    }
+    
     func close() {
+        BeonairCore.shared.updateHandler = nil
         BeonairCore.shared.reset()
     }
     
@@ -107,28 +133,3 @@ enum SwitchType:Int, CaseIterable, Codable  {
     case localReccording,forbidRecording,accessByPasscode
 }
 
-extension SetupViewModel:BeonairCoreDelegate {
-    func updateListeners(count: Int) {
-        print("BeonairCoreDelegate Listeners count: \(count)")
-    }
-    
-    func updateState(state: BeonairCoreState) {
-        print("SetupViewModel updateState: \(state.description)")
-        switch state {
-        case .connected:
-            if let callback = self.showAudioView{callback()}
-        case .disconnected:
-            print("BeonairCoreState disconnected")
-        case .failed:
-            print("BeonairCoreState failed")
-        case .wait:
-            print("BeonairCoreState wait")
-            if let callback = self.showPasswordAlert{callback()}
-        }
-    }
-    
-    func updateStreamsList(streams: [String]) {
-        self.streams = streams
-        if let callback = self.updateUI {callback()}
-    }
-}

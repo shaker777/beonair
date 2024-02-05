@@ -269,11 +269,10 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     if (success) {
         cursor = addrs;
         while (cursor != NULL) {
-            // the second test keeps from picking up the loopback address
             if (cursor->ifa_addr->sa_family == AF_INET && (cursor->ifa_flags & IFF_LOOPBACK) == 0)
             {
                 NSString *name = [NSString stringWithUTF8String:cursor->ifa_name];
-                 //NSLog(@"Network name: %@",name);
+                NSLog(@"Network name: %@",name);
                 if ([name isEqualToString:@"en0"] || [name isEqualToString:@"en1"]) // Wi-Fi adapter
                 {
                     address = [NSString stringWithUTF8String:inet_ntoa(((struct sockaddr_in *)cursor->ifa_addr)->sin_addr)];
@@ -284,7 +283,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
         }
         freeifaddrs(addrs);
     }
-    // NSLog(@"localIP: %@",address);
+    NSLog(@"localIP: %@",address);
     self.localIP = address;
     return self.localIP;
 }
@@ -346,7 +345,13 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     
     if ([_mode isEqualToString:@"SPEAK"]) {
         NSString *localIP = [self localWiFiIPAddress];
-        [sessionSetupDataToSend setObject:localIP forKey:@"speaker"];
+        if (localIP != nil){
+            [sessionSetupDataToSend setObject:localIP forKey:@"speaker"];
+        } else {
+            NSDictionary *userInfo = [NSDictionary dictionaryWithObject:@"Failed get local IP" forKey:NSLocalizedDescriptionKey];
+            [delegate updateConnectionStatus:NO error:[NSError errorWithDomain:@"beonair" code:0 userInfo:userInfo]];
+            return;
+        }
         [sessionSetupDataToSend setObject:[NSString stringWithFormat:@"%i",[udpSocket_server_control localPort]] forKey:@"control"];
     }
     
@@ -433,7 +438,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     NSString *controlPortStringValue = [sessionSetupData objectForKey:@"control"];
     [self openUDPwithAudioPort:audioPortStringValue withControlPort:controlPortStringValue];
 
-    [delegate updateConnectionStatus:YES];
+    [delegate updateConnectionStatus:YES error:nil];
 }
 
 
@@ -542,7 +547,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 - (void) sendMessage:(NSDictionary *) newMessage
 {
     
-    NSLog(@"Send message: %@", newMessage);
+    //NSLog(@"Send message: %@", newMessage);
     
     //message
     NSMutableDictionary *dictionaryToSend = [NSMutableDictionary dictionaryWithDictionary:newMessage];
@@ -769,7 +774,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
                 udpSocket_client_control = nil;
             }
             
-            [delegate updateConnectionStatus:NO];
+            [delegate updateConnectionStatus:NO error:nil];
         }
     }
     

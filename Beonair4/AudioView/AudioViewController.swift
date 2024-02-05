@@ -45,6 +45,8 @@ class AudioViewController: UIViewController {
         tableHeight?.constant = vm.mode == .speak ? 100 : (vm.mode == .listen && !vm.isPlayer ? 50 : 0)
 
         setupView()
+        
+        vm.updateUI = self.refreshUI
     }
     
     override func viewDidAppear(_ animated: Bool) {
@@ -79,6 +81,7 @@ class AudioViewController: UIViewController {
     }
     
     @IBAction func closeView() {
+        self.vm.close()
         self.delegate?.closeAudioView()
     }
     
@@ -96,6 +99,13 @@ class AudioViewController: UIViewController {
             vm.isStreaming = !vm.isStreaming
         }
         updateBigButton()
+    }
+    
+    func refreshUI() {
+        if vm.mode == .speak || vm.mode == .translate {
+            subtitleLabel?.text = "\(String(localized: "Listeners")): \(vm.listenersCount)"
+        }
+        self.tableView?.reloadData()
     }
     
     func updateBigButton() {

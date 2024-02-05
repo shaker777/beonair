@@ -361,6 +361,7 @@ extension SetupViewController:UITextFieldDelegate {
 
 extension SetupViewController:AudioViewControllerDelegate {
     func closeAudioView() {
+        self.vm.setupUpdateHandler()
         self.navigationController?.dismiss(animated: true)
     }
 }
