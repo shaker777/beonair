@@ -28,10 +28,12 @@ public enum BeonairCoreMode:String, CaseIterable,Codable  {
 
 // MARK: - State
 public enum BeonairCoreState:String, CaseIterable,Codable  {
-    case failed,connected,disconnected, wait
+    case ready,failed,connected,disconnected, wait
     
     public var description:String {
         switch self {
+            case .ready:
+                return "Ready"
             case .connected:
                 return "Connected"
             case .disconnected:
@@ -77,6 +79,17 @@ public struct BeonairOptions {
     }
 }
 
+// MARK: - Message
+public struct BeonairMessage {
+    var name:String
+    var message:String
+    
+    public init(name: String, message: String) {
+        self.name = name
+        self.message = message
+    }
+}
+
 // MARK: - Singleton
 @objc public class BeonairCore:NSObject {
     private var legacyAPI:LegacyAPI?
@@ -85,6 +98,8 @@ public struct BeonairOptions {
     private var streams:[NWBrowser.Result] = []
     
     var listenerQ: NWListener? = nil
+    
+    public var audioController:AudioController!
 
     public var debug = false {
         didSet {
@@ -218,13 +233,30 @@ public struct BeonairOptions {
         }
     }
     
-    public func connectToStream(index:Int) {
+    public func connectToStream(index:Int, localRecording:Bool) {
         if index < streams.count {
             let stream = self.streams[index]
-            connect(stream)
+            
+            if case NWBrowser.Result.Metadata.bonjour(let txtRecord) = stream.metadata {
+                if let setupDataEncrypted = txtRecord.dictionary["setup"] {
+                    if let decrypted = self.legacyAPI?.decryptData(setupDataEncrypted) {
+                        self.legacyAPI?.sessionSetupData = NSMutableDictionary.init(dictionary: decrypted)
+                        self.legacyAPI?.sessionSetupData["localRecording"] = localRecording ? "1" : "0"
+                        self.legacyAPI?.streamName = self.nameForEndpoint(stream.endpoint)
+                        if let protected = decrypted["protected"] as? String {
+                            if protected == "1" {
+                                if let handler = self.updateHandler { handler(.connection, BeonairCoreState.wait)}
+                            } else {
+                                self.legacyAPI?.connect()
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
     
+    /*
     private func connect(_ result: NWBrowser.Result) {
         // Extract setup data
         if case NWBrowser.Result.Metadata.bonjour(let txtRecord) = result.metadata {
@@ -243,7 +275,7 @@ public struct BeonairOptions {
             }
         }
     }
-    
+    */
     public func startServer(name:String, options:BeonairOptions) {
         log("server will start")
         
@@ -253,6 +285,7 @@ public struct BeonairOptions {
         setupData["protected"] = options.protected ? "1" : "0"
         setupData["passcode"] = options.passcode
         legacyAPI?.sessionSetupData = setupData
+        legacyAPI?.streamName = name
         legacyAPI?.setupSession()
         let txtData = legacyAPI?.txtRecordFromSetupData() as? [String: String]
         let rec:NWTXTRecord = NWTXTRecord(txtData!)
@@ -264,7 +297,8 @@ public struct BeonairOptions {
         listener.stateUpdateHandler = { newState in
             self.log("server did change state, new: \(newState)")
             if newState == .ready {
-                if let handler = self.updateHandler { handler(.connection, BeonairCoreState.connected)}
+                self.startAudioController()
+                if let handler = self.updateHandler { handler(.connection, BeonairCoreState.ready)}
             }
         }
         listener.newConnectionHandler = { connection in
@@ -283,11 +317,41 @@ public struct BeonairOptions {
         }
     }
     
+    func startAudioController() {
+        if let lRec = legacyAPI?.sessionSetupData["localRecording"] as? NSString, let rRec = legacyAPI?.sessionSetupData["allowRec"] as? NSString {
+            self.audioController = AudioController.init(mode: self.mode.rawValue.uppercased(), withFilePath: audioFilePath(), withAllowLocalRecord: lRec.boolValue, withAllowRemoteRecord: rRec.boolValue)
+            self.audioController.audioControllerDelegate = self
+            self.audioController?.start()
+        }
+    }
+    
+    func stopAudioController() {
+        self.audioController?.stop()
+        self.audioController = nil
+    }
+    
+    func audioFilePath() -> String? {
+        guard let name = legacyAPI?.streamName else {return nil}
+        
+        let fileManager = FileManager.default
+        let documentsUrl =  fileManager.urls(for: .documentDirectory, in: .userDomainMask).first!
+        
+        let dateFormatter = DateFormatter()
+        dateFormatter.dateFormat = "yyyyMMddHHmmss"
+        let timestamp = dateFormatter.string(from: Date())
+        
+        let filename = "Stream__\(name)_\(timestamp)"
+        let dest = documentsUrl.appendingPathComponent(filename)
+        
+        return dest.path()
+    }
+    
     // MARK: Actions
     
     public func reset() {
         self.stopServer()
         self.stopBrowser()
+        self.stopAudioController()
         self.legacyAPI?.closeConnections()
         self.legacyAPI = nil
     }
@@ -301,6 +365,15 @@ public struct BeonairOptions {
             self.legacyAPI?.connect()
         }
         return result
+    }
+    
+    public func send(message:[String:Any]) {
+        var processedMessage:[String:Any] = message
+        processedMessage["id"] = "message"
+        processedMessage.removeValue(forKey: "uid")
+        processedMessage.removeValue(forKey: "isFavorite")
+        processedMessage.removeValue(forKey: "timestamp")
+        self.legacyAPI?.sendTextMessage(processedMessage)
     }
     
     
@@ -356,20 +429,36 @@ public struct BeonairOptions {
 
 extension BeonairCore:LegacyAPIDelegate {
     public func updateListenersCount(_ count: Int) {
+        log("LegacyAPIDelegate updateListenersCount: \(count)")
         if let handler = self.updateHandler { handler(.listeners, count)}
     }
     public func updateConnectionStatus(_ status: Bool, error err: Error?) {
-        log("ConnectionDelegate connectionStatus: \(status)")
+        log("LegacyAPIDelegate connectionStatus: \(status)")
         var state:BeonairCoreState = status ? .connected : .disconnected
         if let e = err {
-            log(err?.localizedDescription as Any)
+            log(e.localizedDescription as Any)
             state = .failed
+        }
+        if state == .connected {
+            self.startAudioController()
         }
         if let handler = self.updateHandler { handler(.connection, state)}
     }
     
     public func recieveUdpAudioData(_ audioData: Data!) {
-        
+        self.audioController?.recieveAudioData(audioData)
+    }
+    
+    public func updateMessagesList(_ info: [AnyHashable : Any]!) {
+        if let handler = self.updateHandler { handler(.message, info as Any)}
     }
 
+}
+
+extension BeonairCore:AudioControllerDelegate {
+    public func sendUDP(_ audioData: Data!) {
+        self.legacyAPI?.sendUdpAudioData(audioData)
+    }
+    
+    
 }

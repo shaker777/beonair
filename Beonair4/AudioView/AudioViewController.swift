@@ -33,7 +33,14 @@ class AudioViewController: UIViewController {
     @IBOutlet var bigButton:UIButton?
     @IBOutlet var bigButtonVerticalPosition:NSLayoutConstraint?
     
+    @IBOutlet weak var waveformView:WaveformView!
+    
     @IBOutlet var progressView:UISlider?
+    
+    weak var messagesVC:MessagesViewController?
+    
+    fileprivate var timer:Timer?
+    fileprivate var waveformTimer: CADisplayLink? = nil
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -44,9 +51,17 @@ class AudioViewController: UIViewController {
         displayView?.backgroundColor = TintColors.displayColor
         tableHeight?.constant = vm.mode == .speak ? 100 : (vm.mode == .listen && !vm.isPlayer ? 50 : 0)
 
+        vm.setup()
         setupView()
         
         vm.updateUI = self.refreshUI
+        
+        if !vm.isPlayer {
+            startTimer()
+        }
+        
+        setupWaveform()
+        self.waveformView.updateDataRaw(nil)
     }
     
     override func viewDidAppear(_ animated: Bool) {
@@ -57,7 +72,7 @@ class AudioViewController: UIViewController {
         shareButton?.layer.opacity = vm.isPlayer ? 1 : 0
         titleLabel?.text = vm.streamTitle
         if vm.mode == .speak || vm.mode == .translate {
-            subtitleLabel?.text = "\(String(localized: "Listeners")): \(vm.listenersCount)"
+            subtitleLabel?.text = vm.infoText
         }
         if vm.isPlayer {
             titleLabel?.text = vm.fileToPlay?.title()
@@ -80,7 +95,24 @@ class AudioViewController: UIViewController {
         updateBigButton()
     }
     
+    func setupWaveform() {
+        waveformTimer = CADisplayLink(target: self, selector: #selector(self.updateWaveform))
+        waveformTimer?.preferredFramesPerSecond = 15
+        waveformTimer?.add(to: RunLoop.main, forMode: RunLoop.Mode.common)
+    }
+    
+    
+    @objc func updateWaveform () {
+        if let data:[Float] = vm.waveformData() {
+            self.waveformView.updateDataRaw(data)
+        }
+        else {
+            self.waveformView.updateDataRaw(nil)
+        }
+    }
+    
     @IBAction func closeView() {
+        self.stopTimer()
         self.vm.close()
         self.delegate?.closeAudioView()
     }
@@ -94,6 +126,11 @@ class AudioViewController: UIViewController {
     
     @IBAction func bigButtonAction() {
         if vm.isPlayer {
+            if vm.isPlaying {
+                stopTimer()
+            } else {
+                startTimer()
+            }
             vm.isPlaying = !vm.isPlaying
         } else {
             vm.isStreaming = !vm.isStreaming
@@ -102,10 +139,11 @@ class AudioViewController: UIViewController {
     }
     
     func refreshUI() {
-        if vm.mode == .speak || vm.mode == .translate {
-            subtitleLabel?.text = "\(String(localized: "Listeners")): \(vm.listenersCount)"
-        }
+        subtitleLabel?.text = vm.infoText
         self.tableView?.reloadData()
+        if let mvc = self.messagesVC {
+            mvc.vm.messages = self.vm.messages
+        }
     }
     
     func updateBigButton() {
@@ -120,6 +158,22 @@ class AudioViewController: UIViewController {
         }
         bigButton?.setImage(.init(systemName: imgName), for: .normal)
         bigButton?.backgroundColor = color
+    }
+    
+    func startTimer() {
+        self.timer = Timer.scheduledTimer(timeInterval: 1, target: self,   selector: (#selector(self.updateSessionTime)), userInfo: nil, repeats: true)
+    }
+    
+    func stopTimer() {
+        if let t = self.timer {
+            t.invalidate()
+            self.timer = nil
+        }
+    }
+    
+    @objc func updateSessionTime () {
+        vm.seconds = vm.seconds + 1;
+        self.timecodeLabel?.text = secondsToTimecode(vm.seconds)
     }
     
     @IBAction func sliderAction(sender:UISlider) {
@@ -148,6 +202,8 @@ class AudioViewController: UIViewController {
         if segue.identifier == "messages" {
             if let vc = segue.destination as? MessagesViewController {
                 vc.vm.mode = self.vm.mode
+                vc.vm.messages = self.vm.messages
+                self.messagesVC = vc
             }
         }
     }

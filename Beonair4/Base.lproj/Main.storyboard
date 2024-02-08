@@ -297,22 +297,33 @@
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="mwB-Iq-1Xn">
                                 <rect key="frame" x="0.0" y="0.0" width="393" height="260"/>
                                 <subviews>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="00:00:00" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="O50-ND-D4y">
-                                        <rect key="frame" x="15" y="107.33333333333331" width="363" height="95.666666666666686"/>
-                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="80"/>
-                                        <nil key="textColor"/>
-                                        <nil key="highlightedColor"/>
-                                    </label>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="M2L-sO-9l4" customClass="WaveformView" customModule="BeONAIR_TourGuide_Listener" customModuleProvider="target">
+                                        <rect key="frame" x="146.66666666666666" y="24" width="100" height="40"/>
+                                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="100" id="61c-B4-q1F"/>
+                                            <constraint firstAttribute="height" constant="40" id="MUk-bq-PGP"/>
+                                        </constraints>
+                                    </view>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Stream title" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="PI7-6W-91x">
-                                        <rect key="frame" x="15" y="74.333333333333329" width="363" height="28"/>
+                                        <rect key="frame" x="15" y="79" width="363" height="28"/>
                                         <fontDescription key="fontDescription" type="system" weight="medium" pointSize="24"/>
                                         <nil key="textColor"/>
                                         <nil key="highlightedColor"/>
                                     </label>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="L5m-Kq-X8F">
-                                        <rect key="frame" x="15" y="208" width="363" height="0.0"/>
+                                        <rect key="frame" x="15" y="203" width="363" height="0.0"/>
                                         <fontDescription key="fontDescription" type="system" weight="medium" pointSize="24"/>
                                         <color key="textColor" systemColor="secondaryLabelColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="center" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="00:00:00" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" sizingRule="oversize" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="O50-ND-D4y">
+                                        <rect key="frame" x="36.666666666666657" y="112" width="320" height="86"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="320" id="YPC-SS-slR"/>
+                                        </constraints>
+                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="72"/>
+                                        <nil key="textColor"/>
                                         <nil key="highlightedColor"/>
                                     </label>
                                 </subviews>
@@ -321,14 +332,14 @@
                                     <constraint firstItem="O50-ND-D4y" firstAttribute="top" secondItem="PI7-6W-91x" secondAttribute="bottom" constant="5" id="298-lw-PU9"/>
                                     <constraint firstAttribute="trailing" secondItem="L5m-Kq-X8F" secondAttribute="trailing" constant="15" id="3Wp-Gy-vlz"/>
                                     <constraint firstItem="L5m-Kq-X8F" firstAttribute="leading" secondItem="mwB-Iq-1Xn" secondAttribute="leading" constant="15" id="8kw-ct-QId"/>
-                                    <constraint firstItem="O50-ND-D4y" firstAttribute="leading" secondItem="mwB-Iq-1Xn" secondAttribute="leading" constant="15" id="9r9-7H-MW2"/>
                                     <constraint firstAttribute="height" constant="260" id="EkT-K9-Kh2"/>
+                                    <constraint firstItem="M2L-sO-9l4" firstAttribute="centerX" secondItem="mwB-Iq-1Xn" secondAttribute="centerX" id="GXr-hS-Nhg"/>
                                     <constraint firstItem="O50-ND-D4y" firstAttribute="centerY" secondItem="mwB-Iq-1Xn" secondAttribute="centerY" constant="25" id="GwZ-rp-VOJ"/>
+                                    <constraint firstItem="O50-ND-D4y" firstAttribute="centerX" secondItem="mwB-Iq-1Xn" secondAttribute="centerX" id="SkW-U9-oft"/>
                                     <constraint firstItem="L5m-Kq-X8F" firstAttribute="top" secondItem="O50-ND-D4y" secondAttribute="bottom" constant="5" id="UfD-Yy-sRQ"/>
                                     <constraint firstItem="PI7-6W-91x" firstAttribute="leading" secondItem="mwB-Iq-1Xn" secondAttribute="leading" constant="15" id="YQu-j6-bVB"/>
                                     <constraint firstAttribute="trailing" secondItem="PI7-6W-91x" secondAttribute="trailing" constant="15" id="Yup-20-X61"/>
-                                    <constraint firstAttribute="trailing" secondItem="O50-ND-D4y" secondAttribute="trailing" constant="15" id="iim-MZ-Msd"/>
-                                    <constraint firstItem="O50-ND-D4y" firstAttribute="centerX" secondItem="mwB-Iq-1Xn" secondAttribute="centerX" id="oNW-tI-Rcl"/>
+                                    <constraint firstItem="PI7-6W-91x" firstAttribute="top" secondItem="M2L-sO-9l4" secondAttribute="bottom" constant="15" id="zXe-9K-Htf"/>
                                 </constraints>
                             </view>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" pointerInteraction="YES" translatesAutoresizingMaskIntoConstraints="NO" id="gEa-Kv-1J2">
@@ -510,6 +521,7 @@
                         <outlet property="timecodeLabel" destination="O50-ND-D4y" id="2qa-pK-UDi"/>
                         <outlet property="titleLabel" destination="PI7-6W-91x" id="0E0-5x-wRa"/>
                         <outlet property="volumeViewContainer" destination="hgA-zD-l7z" id="4Ez-AR-KCK"/>
+                        <outlet property="waveformView" destination="M2L-sO-9l4" id="81c-lG-BGD"/>
                         <segue destination="Wif-fC-8fS" kind="show" identifier="messages" id="S2U-sZ-C4C"/>
                         <segue destination="jEx-7I-9pz" kind="show" identifier="voting" id="SGt-Jp-aKI"/>
                     </connections>

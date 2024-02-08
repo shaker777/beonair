@@ -12,7 +12,7 @@ import BeonairCore
 class AudioViewModel:NSObject {
     override init() {
         super.init()
-        setupUpdateHandler()
+        setup()
     }
     
     var mode: BeonairCoreMode = .listen
@@ -24,6 +24,10 @@ class AudioViewModel:NSObject {
     
     var listenersCount:Int = 0
     
+    var infoText = ""
+    
+    var messages: [MessageModel] = []
+    
     // UI callback
     var updateUI:(()->())? = nil
     
@@ -32,10 +36,10 @@ class AudioViewModel:NSObject {
     }()
     
     var isMute:Bool = {
-            let res = false
-            return res}()
+        return BeonairCore.shared.audioController.mute
+        }()
         {didSet {
-            print("set isMute: \(isMute)")
+            BeonairCore.shared.audioController.muteVolume()
         }
     }
     
@@ -48,27 +52,77 @@ class AudioViewModel:NSObject {
     }
     
     var isStreaming:Bool = {
-        let res = true
-        return res}()
+        return BeonairCore.shared.audioController.isPlaying
+    }()
         {didSet {
             print("set isStreaming: \(isStreaming)")
+            if BeonairCore.shared.audioController.isPlaying {
+                BeonairCore.shared.audioController.stop()
+            } else {
+                BeonairCore.shared.audioController.start()
+            }
         }
     }
     
-    func setupUpdateHandler() {
+    func waveformData() -> [Float]? {
+        return BeonairCore.shared.audioController?.waveformData as? [Float]
+    }
+    
+    func setup() {
+        self.infoText = mode != .listen ? "\(String(localized: "Waiting for listeners"))" : ""
         BeonairCore.shared.updateHandler = {(change,value) in
             print("AudioView updateHandler change: \(change.description), value: \(value)")
             switch change {
                 case .streams:
-                    break
+                    if self.mode != .listen {break}
+                    var activeStreamPresent = false
+                        if let val = value as? [String] {
+                            if val.count > 0 {
+                                if let title = self.streamTitle {
+                                    if val.contains(title) {
+                                        activeStreamPresent = true
+                                    }
+                                }
+                            }
+                            self.infoText = activeStreamPresent ? String(localized: "Connected") : String(localized: "Disconnected")
+                        }
                 case .connection:
-                    break
+                    if let val = value as? BeonairCoreState {self.handleConnectionStateUpdate(val)}
                 case .listeners:
-                    if let val = value as? Int {self.listenersCount = val}
+                    if let val = value as? Int {
+                        self.listenersCount = val
+                        if val > 0 {
+                            self.infoText = "\(String(localized: "Listeners")): \(self.listenersCount)"
+                        } else {
+                            self.infoText = String(localized: "Waiting for listeners")
+                        }
+            
+                }
                 case .message:
+                    if let val = value as? [String:String] {
+                        print("Message: \(val)")
+                        let msg = MessageModel(name: val["name"], message: val["message"])
+                        self.messages.insert(msg, at: 0)
+                    }
                     break
             }
             if let callback = self.updateUI {callback()}
+        }
+    }
+    
+    func handleConnectionStateUpdate(_ state: BeonairCoreState) {
+        print("AudioViewModel updateState: \(state.description)")
+        switch state {
+            case .ready:
+                self.infoText = String(localized: "Waiting for listeners")
+            case .connected:
+                self.infoText = String(localized: "Connected")
+            case .disconnected:
+                self.infoText = String(localized: "Disconnected")
+            case .failed:
+                print("BeonairCoreState failed")
+            case .wait:
+                self.infoText = mode != .listen ? "\(String(localized: "Waiting for listeners"))" : ""
         }
     }
     
@@ -76,13 +130,10 @@ class AudioViewModel:NSObject {
         BeonairCore.shared.updateHandler = nil
         updateUI = nil
     }
+    
+    var seconds = 0
         
     // MOCKUP
-    
-    var messages: [Any] = {
-        let items: [String] = ["Message 1", "Message 2", "Message 3", "Message 4"]
-        return items
-    }()
     
     var votings: [Any] = {
         let items: [String] = ["Voting 1", "Voting 2"]

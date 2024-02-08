@@ -152,12 +152,26 @@
         }
       }
     },
+    "Connected" : {
+
+    },
     "Control port" : {
       "localizations" : {
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Контрольный порт"
+          }
+        }
+      }
+    },
+    "Disconnected" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нет подключения"
           }
         }
       }
@@ -484,6 +498,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Результаты голосования"
+          }
+        }
+      }
+    },
+    "Waiting for listeners" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ожидание слушателей"
           }
         }
       }

@@ -71,6 +71,7 @@ class FilesViewController: UITableViewController {
         if segue.identifier == "audioPlayer" {
             let navC = segue.destination
             if let audioVC = navC.children.first as? AudioViewController {
+                navC.isModalInPresentation = true
                 audioVC.delegate = self
                 audioVC.vm.isPlayer = true
                 let file = vm.files[vm.selectedFileIndex]

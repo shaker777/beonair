@@ -54,6 +54,7 @@
 		5A83BD7B2B5D4D1900DE8E24 /* VotingResultsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A83BD7A2B5D4D1900DE8E24 /* VotingResultsViewController.swift */; };
 		5A83BD7E2B5D50EC00DE8E24 /* VotingViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A83BD7D2B5D50EC00DE8E24 /* VotingViewModel.swift */; };
 		5A83BD802B5D533200DE8E24 /* VotingModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A83BD7F2B5D533200DE8E24 /* VotingModel.swift */; };
+		5A8743212B74CBBD00A36F8A /* WaveformView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A8743202B74CBBC00A36F8A /* WaveformView.swift */; };
 		5A8BD75E2B4560BC008F0B45 /* SubscriptionViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A8BD75D2B4560BC008F0B45 /* SubscriptionViewController.swift */; };
 		5A8BD7602B456115008F0B45 /* AdvancedSettingsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A8BD75F2B456115008F0B45 /* AdvancedSettingsViewController.swift */; };
 		5A8BD7622B456261008F0B45 /* AdvancedSettingsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A8BD7612B456261008F0B45 /* AdvancedSettingsViewModel.swift */; };
@@ -1809,6 +1810,7 @@
 		5A83BD7F2B5D533200DE8E24 /* VotingModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VotingModel.swift; sourceTree = "<group>"; };
 		5A84957E1DA3D71200EC0ECB /* BE ON AIR LISTENER-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "BE ON AIR LISTENER-Info.plist"; sourceTree = SOURCE_ROOT; };
 		5A84957F1DA3D71200EC0ECB /* BE ON AIR CORPORATE-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "BE ON AIR CORPORATE-Info.plist"; sourceTree = SOURCE_ROOT; };
+		5A8743202B74CBBC00A36F8A /* WaveformView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = WaveformView.swift; sourceTree = "<group>"; };
 		5A8BD75D2B4560BC008F0B45 /* SubscriptionViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubscriptionViewController.swift; sourceTree = "<group>"; };
 		5A8BD75F2B456115008F0B45 /* AdvancedSettingsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdvancedSettingsViewController.swift; sourceTree = "<group>"; };
 		5A8BD7612B456261008F0B45 /* AdvancedSettingsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdvancedSettingsViewModel.swift; sourceTree = "<group>"; };
@@ -2433,6 +2435,7 @@
 		5A3F50F52B56E10700E77EFF /* AudioView */ = {
 			isa = PBXGroup;
 			children = (
+				5A8743202B74CBBC00A36F8A /* WaveformView.swift */,
 				5A3F50F32B56E0EC00E77EFF /* AudioViewModel.swift */,
 				5A3F50F12B56E0C000E77EFF /* AudioViewController.swift */,
 			);
@@ -4560,6 +4563,7 @@
 				5A3017312B3A0A710043B745 /* SceneDelegate.swift in Sources */,
 				5A5266C42B5FD0BA00435DAA /* VotingResultsViewModel.swift in Sources */,
 				5A3017462B3B3D970043B745 /* SettingsViewController.swift in Sources */,
+				5A8743212B74CBBD00A36F8A /* WaveformView.swift in Sources */,
 				5A3F50EE2B5669CD00E77EFF /* FileModel.swift in Sources */,
 				5A3F50E92B565D8000E77EFF /* FilesViewController.swift in Sources */,
 				5A434FB32B42D6C1009DC226 /* MenuViewModel.swift in Sources */,

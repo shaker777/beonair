@@ -71,6 +71,7 @@
     
     Float32                         decibels;
     Float32                         decibels2;
+    NSArray                         *waveformData;
     
     BOOL                            cancel;
     
@@ -97,6 +98,7 @@
 @property (nonatomic)           float                       decibels2;
 @property                       BOOL                        cancel;
 @property                       BOOL                        mute;
+@property                       NSArray                      *waveformData;
 
 #pragma mark Methods
 
@@ -116,6 +118,7 @@
 - (void) checkInputDevice;
 - (NSString*) machineName;
 - (void) muteVolume;
+- (NSArray *) generateWaveform: (SInt16 *) vector withLenght:(int) length;
 
 @end
 

@@ -244,7 +244,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 
 
 @implementation LegacyAPI
-@synthesize _mode, delegate, connectedSockets, receivedMessage, streamName, sessionSetupData,sessionSetupDataToSend, sendedPackets, recievedPackets, receivedVotingData, localIP;
+@synthesize _mode, delegate, connectedSockets, streamName, sessionSetupData,sessionSetupDataToSend, sendedPackets, recievedPackets, receivedVotingData, localIP;
 
 
 - (instancetype)init {
@@ -272,7 +272,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
             if (cursor->ifa_addr->sa_family == AF_INET && (cursor->ifa_flags & IFF_LOOPBACK) == 0)
             {
                 NSString *name = [NSString stringWithUTF8String:cursor->ifa_name];
-                NSLog(@"Network name: %@",name);
+                //NSLog(@"Network name: %@",name);
                 if ([name isEqualToString:@"en0"] || [name isEqualToString:@"en1"]) // Wi-Fi adapter
                 {
                     address = [NSString stringWithUTF8String:inet_ntoa(((struct sockaddr_in *)cursor->ifa_addr)->sin_addr)];
@@ -283,7 +283,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
         }
         freeifaddrs(addrs);
     }
-    NSLog(@"localIP: %@",address);
+    //NSLog(@"localIP: %@",address);
     self.localIP = address;
     return self.localIP;
 }
@@ -539,6 +539,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 #pragma mark For messages
 
 - (void) sendTextMessage:(NSDictionary *) newMessage {
+    NSLog(@"%@", newMessage);
     for (int i = 0; i<=3; i++) {
         [self sendMessage:newMessage];
     }
@@ -654,8 +655,14 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
             return;
         }
         // Process message
-        receivedMessage = [NSMutableDictionary dictionaryWithDictionary:newMessage];
-        [delegate updateMessagesList:newMessage];
+        //receivedMessage = [NSMutableDictionary dictionaryWithDictionary:newMessage];
+        if (!self.messages) {
+            self.messages = [NSMutableSet new];
+        }
+        if (![self.messages containsObject:newMessage]) {
+            [self.messages addObject:newMessage];
+            [delegate updateMessagesList:newMessage];
+        }
         
         // Show notification in bg
         UIApplicationState state = [[UIApplication sharedApplication] applicationState];

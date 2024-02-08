@@ -34,7 +34,6 @@
     NSString *_mode;
     NSString *streamName;
     
-    NSMutableDictionary *receivedMessage;
     NSMutableDictionary *sessionSetupData;
     
     NSDictionary *receivedVotingData;
@@ -63,6 +62,8 @@
 @property (nonatomic, strong) NSString *localIP;
 
 @property (nonatomic, strong) NSString *key;
+
+@property (nonatomic, strong) NSMutableSet *messages;
 
 - (NSDictionary*) txtRecordFromSetupData;
 - (void) setupSession;

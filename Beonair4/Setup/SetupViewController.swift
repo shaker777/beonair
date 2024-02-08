@@ -313,6 +313,7 @@ class SetupViewController: UITableViewController, Loadable {
         if segue.identifier == "audio" {
             let navC = segue.destination
             if let audioVC = navC.children.first as? AudioViewController {
+                navC.isModalInPresentation = true
                 audioVC.delegate = self
                 audioVC.vm.mode = self.vm.mode
                 var title = vm.streamTitle

@@ -10,6 +10,10 @@ import Foundation
 import UIKit
 import BeonairCore
 
+enum SwitchType:Int, CaseIterable, Codable  {
+    case localReccording,forbidRecording,accessByPasscode
+}
+
 class SetupViewModel:NSObject {
     
     override init () {
@@ -73,7 +77,7 @@ class SetupViewModel:NSObject {
                 case .streams:
                     if let val = value as? [String] {self.streams = val}
                 case .connection:
-                if let val = value as? BeonairCoreState {self.handleConnectionStateUpdate(val)}
+                    if let val = value as? BeonairCoreState {self.handleConnectionStateUpdate(val)}
                 case .listeners:
                     break
                 case .message:
@@ -86,15 +90,17 @@ class SetupViewModel:NSObject {
     func handleConnectionStateUpdate(_ state: BeonairCoreState) {
         print("SetupViewModel updateState: \(state.description)")
         switch state {
-        case .connected:
-            if let callback = self.showAudioView{callback()}
-        case .disconnected:
-            print("BeonairCoreState disconnected")
-        case .failed:
-            print("BeonairCoreState failed")
-        case .wait:
-            print("BeonairCoreState wait")
-            if let callback = self.showPasswordAlert{callback()}
+            case .ready:
+                if let callback = self.showAudioView{callback()}
+            case .connected:
+                if let callback = self.showAudioView{callback()}
+            case .disconnected:
+                print("BeonairCoreState disconnected")
+            case .failed:
+                print("BeonairCoreState failed")
+            case .wait:
+                print("BeonairCoreState wait")
+                if let callback = self.showPasswordAlert{callback()}
         }
     }
     
@@ -104,7 +110,7 @@ class SetupViewModel:NSObject {
     }
     
     func connectToStream(index:Int) {
-        BeonairCore.shared.connectToStream(index: index)
+        BeonairCore.shared.connectToStream(index: index, localRecording: self.localReccording)
     }
     
     func start(completion: @escaping (_ allow: Bool) -> Void) {
@@ -127,9 +133,5 @@ class SetupViewModel:NSObject {
         return items
     }()
 
-}
-
-enum SwitchType:Int, CaseIterable, Codable  {
-    case localReccording,forbidRecording,accessByPasscode
 }
 

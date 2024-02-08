@@ -28,6 +28,9 @@ class MessagesViewController: UITableViewController {
             headerView?.removeFromSuperview()
             tableView.tableHeaderView = nil
         }
+        
+        vm.updateUI = self.refreshUI
+        
         setupView()
     }
     
@@ -57,6 +60,10 @@ class MessagesViewController: UITableViewController {
         }
     }
     
+    func refreshUI() {
+        self.tableView?.reloadData()
+    }
+    
     @objc func toggleFavorites(sender:UIButton) {
         vm.favorites = !vm.favorites
         let imgName = vm.favorites ? "star.fill" : "star"
@@ -67,7 +74,7 @@ class MessagesViewController: UITableViewController {
     @objc func toggleMessageFavorite(sender:UIButton) {
         if sender.tag >= vm.filteredMessages.count {return}
         let message = vm.filteredMessages[sender.tag]
-        vm.toggleMessageFavorite(message.id)
+        vm.toggleMessageFavorite(message.uid)
         tableView.reloadData()
     }
     
@@ -90,7 +97,6 @@ class MessagesViewController: UITableViewController {
         if let text = messageTextView?.text {
             vm.sendMessage(text)
             messageTextView?.text = nil
-            tableView.reloadData()
         }
     }
 
@@ -147,8 +153,7 @@ class MessagesViewController: UITableViewController {
     override func tableView(_ tableView: UITableView, commit editingStyle: UITableViewCell.EditingStyle, forRowAt indexPath: IndexPath) {
         if editingStyle == .delete {
             let item = vm.filteredMessages[indexPath.row]
-            vm.deleteMessage(item.id)
-            tableView.deleteRows(at: [indexPath], with: .fade)
+            vm.deleteMessage(item.uid)
         }
     }
     

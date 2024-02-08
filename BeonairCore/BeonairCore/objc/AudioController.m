@@ -182,6 +182,8 @@ static OSStatus recordingCallback(void *inRefCon,
     SInt16 *sampleBuffer16 = audioController.outConversionBuffer16;
     alaw_decode(sampleBuffer16, bufferList.mBuffers[0].mData, inNumberFrames);
     audioController.decibels = getMeanVolumeSint16(sampleBuffer16, inNumberFrames);
+
+    audioController.waveformData = [audioController generateWaveform:sampleBuffer16 withLenght:inNumberFrames];
     
     [audioController sendAudioData:&bufferList];
     // clean up the buffer
@@ -326,7 +328,8 @@ static OSStatus playbackCallback_ListenLive(void *inRefCon,
     // For level meter
     SInt16 *sampleBuffer16 = audioController.inConversionBuffer16;
     alaw_decode(sampleBuffer16, buffer.mData, inNumberFrames);
-    audioController.decibels = getMeanVolumeSint16(sampleBuffer16, inNumberFrames);
+    //audioController.decibels = getMeanVolumeSint16(sampleBuffer16, inNumberFrames);
+    audioController.waveformData = [audioController generateWaveform:sampleBuffer16 withLenght:inNumberFrames];
     
     if (audioController.mute == YES) {
         memset(buffer.mData, 0xd5,  size);
@@ -410,7 +413,8 @@ static OSStatus playbackCallback_Translate(void *inRefCon,
             inConversionBuffer16,
             outConversionBuffer16,
             cancel,
-            mute;
+            mute,
+            waveformData;
 
 #pragma mark -
 #pragma mark Init
@@ -501,19 +505,19 @@ static OSStatus playbackCallback_Translate(void *inRefCon,
     inConversionBuffer16 = (void *) malloc(512 * sizeof(SInt16));
     outConversionBuffer16 = (void *) malloc(512 * sizeof(SInt16));
     
-    NSLog(@"Buffer lenght: %i", inCircularBuffer.availableBytes);
+    //NSLog(@"Buffer lenght: %i", inCircularBuffer.availableBytes);
+    NSLog(@"soundFilePath: %@", soundFilePath);
+
     
-    
-    
-    if ([currentMode isEqualToString:@"SPEAK"] || [currentMode isEqualToString:@"VOICE_RECORDER"]) {
+    if ([currentMode isEqualToString:@"SPEAK"]) {
         ////NSLog(@"Allow local recording: %@", [NSString stringWithFormat:@"%@",[NSNumber numberWithBool:allowLocalRecording]]);
-        if (allowLocalRecording || [currentMode isEqualToString:@"VOICE_RECORDER"])
+        if (allowLocalRecording)
         {
             [self record];
         }
     }
 
-    if ([mode isEqualToString:@"LISTEN_LIVE"]) {
+    if ([mode isEqualToString:@"LISTEN"]) {
         ////NSLog(@"Allow remote recording: %@", [NSString stringWithFormat:@"%@",[NSNumber numberWithBool:allowRemoteRecording]]);
         if (allowRemoteRecording)
         {
@@ -527,6 +531,41 @@ static OSStatus playbackCallback_Translate(void *inRefCon,
     [self registerForNotifications];
 
 	return self;
+}
+
+#pragma mark - Waveform
+- (NSArray *) generateWaveform: (SInt16 *) vector withLenght:(int) length
+{
+    int sum, step, ind, averageVolume;
+    float logVolume;
+    
+    step = 20;
+    ind = 0;
+    float output[length/step+1];
+    
+    for ( int j = 0; j < length ; j = j + step ) {
+        sum = 0;
+        for ( int i = j; i < j + step ; i++ ) {
+            if (i>length) {break;}
+            sum += abs((int) vector[i]);
+        }
+        
+        averageVolume = sum / step;
+        logVolume = log10f( (float) averageVolume );
+        logVolume = logVolume / log10(32768);
+        output[ind] = logVolume;
+        ind = ind+1;
+    }
+    
+    NSMutableArray *outArray  = [NSMutableArray new];
+    for ( int a = 0; a< (sizeof(output) / sizeof(float)) ; a++ ) {
+        //printf("BANANA %d = %f\n", a, output[a]);
+        NSNumber *number = [NSNumber numberWithFloat:output[a]];
+        [outArray addObject:number];
+    }
+    
+    //NSLog(@"RES count: %lu", (unsigned long)outArray.count);
+    return  (NSArray*)outArray;
 }
 
 #pragma mark -
@@ -773,7 +812,7 @@ static OSStatus playbackCallback_Translate(void *inRefCon,
     
     /////////////////////////////////////////////////////////////////////////////////////////////
     
-     if ([currentMode isEqualToString:@"LISTEN_LIVE"]) {
+     if ([currentMode isEqualToString:@"LISTEN"]) {
          
          flag = 1;
          
@@ -812,77 +851,6 @@ static OSStatus playbackCallback_Translate(void *inRefCon,
     
     /////////////////////////////////////////////////////////////////////////////////////////////
     
-    if ([currentMode isEqualToString:@"VOICE_RECORDER"]) {
-        
-        // define that we want record io on the input bus
-        status = AudioUnitSetProperty(audioUnit,
-                                      kAudioOutputUnitProperty_EnableIO, // use io
-                                      kAudioUnitScope_Input, // scope to input
-                                      kInputBus, // select input bus (1)
-                                      &flag, // set flag
-                                      sizeof(flag));        
-        
-        // define that we want play on io on the output bus
-        status = AudioUnitSetProperty(audioUnit,
-                                      kAudioOutputUnitProperty_EnableIO, // use io
-                                      kAudioUnitScope_Output, // scope to output
-                                      kOutputBus, // select output bus (0)
-                                      &flag, // set flag
-                                      sizeof(flag));
-        
-        // set the format on the output stream
-        status = AudioUnitSetProperty(audioUnit,
-                                      kAudioUnitProperty_StreamFormat,
-                                      kAudioUnitScope_Output,
-                                      kInputBus,
-                                      &myAudioFormat,
-                                      sizeof(myAudioFormat));
-                
-        // set the format on the input stream
-        status = AudioUnitSetProperty(audioUnit,
-                                      kAudioUnitProperty_StreamFormat,
-                                      kAudioUnitScope_Input,
-                                      kOutputBus,
-                                      &myAudioFormat,
-                                      sizeof(myAudioFormat));
-        
-        [self setSamplesValueDuringScreenLock];
-        
-        
-        AURenderCallbackStruct callbackStruct;
-        
-        // set recording callback
-        callbackStruct.inputProc = recordingCallback_Dictaphone;
-        callbackStruct.inputProcRefCon = (__bridge void *)(self);
-        
-        // set input callback to recording callback on the input bus
-        status = AudioUnitSetProperty(audioUnit,
-                                      kAudioOutputUnitProperty_SetInputCallback,
-                                      kAudioUnitScope_Global,
-                                      kInputBus,
-                                      &callbackStruct,
-                                      sizeof(callbackStruct));
-        
-        callbackStruct.inputProc = playbackCallback_Dictaphone;
-        callbackStruct.inputProcRefCon = (__bridge void *)(self);
-        
-        // set playbackCallback as callback on our renderer for the output bus
-        status = AudioUnitSetProperty(audioUnit,
-                                      kAudioUnitProperty_SetRenderCallback,
-                                      kAudioUnitScope_Global,
-                                      kOutputBus,
-                                      &callbackStruct,
-                                      sizeof(callbackStruct));
-        
-        flag = 0;
-        
-        status = AudioUnitSetProperty(audioUnit,
-                                      kAudioUnitProperty_ShouldAllocateBuffer,
-                                      kAudioUnitScope_Output,
-                                      kInputBus,
-                                      &flag,
-                                      sizeof(flag));
-    }
     
     if ([currentMode isEqualToString:@"TRANSLATE"]) {
         
@@ -1090,25 +1058,18 @@ static OSStatus playbackCallback_Translate(void *inRefCon,
 
 - (void)closeAudioSession
 {
-    if ([currentMode isEqualToString:@"SPEAK"] || [currentMode isEqualToString:@"TRANSLATE"] || [currentMode isEqualToString:@"VOICE_RECORDER"]) {
+    if ([currentMode isEqualToString:@"SPEAK"] || [currentMode isEqualToString:@"TRANSLATE"]) {
             [self stop];
             if (allowLocalRecording) {
                 isRecording = false;
                 ExtAudioFileDispose(myRecordFile);
                 fileDuration = (int)[self getDuration];
             }
-            if ([currentMode isEqualToString:@"VOICE_RECORDER"]){
-                // end recording
-                isRecording = false;
-                ExtAudioFileDispose(myRecordFile);
-                
-                fileDuration = (int)[self getDuration];
-                myRecordFile = NULL;
-            }
+            
         CheckError(AudioComponentInstanceDispose(audioUnit),"Error Audio Unit Dispose");
     }
     
-    if ([currentMode isEqualToString:@"LISTEN_LIVE"]) {
+    if ([currentMode isEqualToString:@"LISTEN"]) {
         
         [self stop];
         

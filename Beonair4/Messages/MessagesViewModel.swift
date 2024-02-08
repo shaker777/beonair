@@ -29,7 +29,16 @@ class MessagesViewModel:NSObject {
     
     var mode: BeonairCoreMode = .listen
     
+    // UI callback
+    var updateUI:(()->())? = nil
+    
     var favorites = false
+    
+    var messages: [MessageModel] = [] {
+        didSet {
+            if let callback = self.updateUI {callback()}
+        }
+    }
     
     var userName:String? {
         didSet {
@@ -45,10 +54,10 @@ class MessagesViewModel:NSObject {
         }
     }
     
-    
     func sendMessage(_ message:String) {
-        print(message)
         let m = MessageModel.init(name: userName, message: message)
+        let dict = m.toDictionary()
+        BeonairCore.shared.send(message: dict)
         messages.insert(m, at: 0)
     }
     
@@ -56,6 +65,7 @@ class MessagesViewModel:NSObject {
         let index = indexByMessageId(id)
         if index != -1 {
             self.messages.remove(at: index)
+            if let callback = self.updateUI {callback()}
         }
     }
     
@@ -68,20 +78,9 @@ class MessagesViewModel:NSObject {
         }
     }
     
-    func indexByMessageId(_ id:String) -> Int{
-        return messages.firstIndex{$0.id == id} ?? -1
+    func indexByMessageId(_ uid:String) -> Int{
+        return messages.firstIndex{$0.uid == uid} ?? -1
     }
-    
-    // MOCKUP
-    
-    var messages: [MessageModel] = {
-        var items: [MessageModel] = [
-            MessageModel.init(name: "Alex", message: "Message 1"),
-            MessageModel.init(name: "Mike", message: "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."),
-            MessageModel.init(name: "Maria", message: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.")
-        ]
-        return items
-    }()
     
     var filteredMessages: [MessageModel] {
         if favorites == true {
