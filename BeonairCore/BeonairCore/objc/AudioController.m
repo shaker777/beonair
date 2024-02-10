@@ -193,56 +193,6 @@ static OSStatus recordingCallback(void *inRefCon,
 }
 
 
-static OSStatus recordingCallback_Dictaphone(void *inRefCon,
-                                  AudioUnitRenderActionFlags *ioActionFlags,
-                                  const AudioTimeStamp *inTimeStamp,
-                                  UInt32 inBusNumber,
-                                  UInt32 inNumberFrames,
-                                  AudioBufferList *ioData) {
-    
-    AudioBuffer buffer;
-    OSStatus status;
-    
-    AudioController *audioController = (__bridge AudioController*) inRefCon;
-    
-    AudioUnit rioUnit = audioController.audioUnit;
-    UInt32 bus1 = 1;
-
-    buffer.mDataByteSize = inNumberFrames * (audioController->myAudioFormat.mBytesPerPacket); // sample size
-    buffer.mNumberChannels = 1; // one channel
-	buffer.mData = malloc( inNumberFrames * (audioController->myAudioFormat.mBytesPerPacket) ); // buffer size
-	
-	AudioBufferList bufferList;
-	bufferList.mNumberBuffers = 1;
-	bufferList.mBuffers[0] = buffer;
-    
-    status = AudioUnitRender(rioUnit,
-                             ioActionFlags,
-                             inTimeStamp,
-                             bus1,
-                             inNumberFrames,
-                             &bufferList);
-
-    
-    [audioController->outCircularBuffer produceToBuffer:buffer.mData ofLength: buffer.mDataByteSize];
-    
-    // For level meter
-    SInt16 *sampleBuffer16 = audioController.outConversionBuffer16;
-    alaw_decode(sampleBuffer16, bufferList.mBuffers[0].mData, inNumberFrames);
-    audioController.decibels = getMeanVolumeSint16(sampleBuffer16, inNumberFrames);
-
-    //if we are recording write the data to a file
-    if (audioController->isRecording){
-        ExtAudioFileWriteAsync(audioController->myRecordFile, inNumberFrames, &bufferList);
-    }
-
-    // clean up the buffer
-	free(bufferList.mBuffers[0].mData);
-
-    return noErr;
-}
-
-
 static OSStatus recordingCallback_Translate(void *inRefCon,
                                   AudioUnitRenderActionFlags *ioActionFlags,
                                   const AudioTimeStamp *inTimeStamp,
@@ -339,28 +289,6 @@ static OSStatus playbackCallback_ListenLive(void *inRefCon,
     return noErr;
 }
 
-
-static OSStatus playbackCallback_Dictaphone (void *inRefCon,
-                                        AudioUnitRenderActionFlags *ioActionFlags,
-                                        const AudioTimeStamp *inTimeStamp,
-                                        UInt32 inBusNumber,
-                                        UInt32 inNumberFrames,
-                                        AudioBufferList *ioData) {
-    
-    AudioController *audioController = (__bridge AudioController*) inRefCon;
-    
-    AudioBuffer buffer = ioData->mBuffers[0];
-    UInt32 size = buffer.mDataByteSize;
-    memset(buffer.mData, 0,  size);
-        
-    [audioController->outCircularBuffer consumeBytesTo:buffer.mData OfLength:size];
-
-    if (audioController.mute == YES) {
-        memset(buffer.mData, 0xd5,  size);
-    }
-    
-    return noErr;
-}
 
 static OSStatus playbackCallback_Translate(void *inRefCon,
                                             AudioUnitRenderActionFlags *ioActionFlags,
@@ -511,16 +439,14 @@ static OSStatus playbackCallback_Translate(void *inRefCon,
     
     if ([currentMode isEqualToString:@"SPEAK"]) {
         ////NSLog(@"Allow local recording: %@", [NSString stringWithFormat:@"%@",[NSNumber numberWithBool:allowLocalRecording]]);
-        if (allowLocalRecording)
-        {
+        if (allowLocalRecording){
             [self record];
         }
     }
 
     if ([mode isEqualToString:@"LISTEN"]) {
         ////NSLog(@"Allow remote recording: %@", [NSString stringWithFormat:@"%@",[NSNumber numberWithBool:allowRemoteRecording]]);
-        if (allowRemoteRecording)
-        {
+        if (allowLocalRecording && allowRemoteRecording) {
             [self record];
         }
         isRecording = NO;
@@ -1001,7 +927,7 @@ static OSStatus playbackCallback_Translate(void *inRefCon,
     //NSLog(@"recieveAudioData: %i", (int)[audioData bytes]);
     
     //if we are recording write the data to a file
-    if (allowRemoteRecording){
+    if (allowLocalRecording && allowRemoteRecording){
         if (isRecording) {
             [self remoteRecordToFile:audioData];
         }

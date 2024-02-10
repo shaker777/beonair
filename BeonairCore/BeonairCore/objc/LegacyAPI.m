@@ -7,7 +7,7 @@
 //
 
 #import "LegacyAPI.h"
-#import "GCDAsyncSocket.h"
+//#import "GCDAsyncSocket.h"
 #import "GCDAsyncUdpSocket.h"
 #import "NSString+Crypt.h"
 #import <SystemConfiguration/CaptiveNetwork.h>
@@ -305,6 +305,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
             sampleRateNum = [[NSUserDefaults standardUserDefaults] objectForKey:@"sampleRate"];}
     [sessionSetupDataToSend setObject:sampleRateNum forKey:@"sampleRate"];
         
+    [sessionSetupDataToSend setObject:[NSString stringWithFormat:@"%@", @0] forKey:@"subStream"];
     if ([_mode isEqualToString:@"TRANSLATE"]) {
         [sessionSetupDataToSend setObject:[NSString stringWithFormat:@"%@", @1] forKey:@"subStream"];
         // Get speaker host
@@ -472,6 +473,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
         NSLog(@"Error connecting to multicast group: %@", error);return;}
     if (![udpSocket_client_control beginReceiving:&error]){return;}
     
+    NSLog(@"Listener control port: %li", [controlPort integerValue]);
     
     
     [self sendClientPingMessages];
@@ -483,13 +485,13 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 
 -(void) sendClientPingMessages {
     if ([_mode isEqualToString:@"LISTEN"]) {
-        for (int i = 0; i<=3; i++) {
+        for (int i = 0; i<3; i++) {
             [self sendMessage:[self pingMessage:@"listener"]];
         }
     }
     
     if ([_mode isEqualToString:@"TRANSLATE"]) {
-        for (int i = 0; i<=3; i++) {
+        for (int i = 0; i<3; i++) {
             [self sendMessage:[self pingMessage:@"interpreter"]];
         }
     }
@@ -498,14 +500,14 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 - (void) closeConnections {
     
     if ([_mode isEqualToString:@"LISTEN"] ){//}|| [_mode isEqualToString:@"TRANSLATE"]) {
-        for (int i = 0; i<=3; i++) {
+        for (int i = 0; i<3; i++) {
             [self sendMessage:[self pingMessage:@"bye"]];
         }
         
     }
     
     if ([_mode isEqualToString:@"SPEAK"] || [_mode isEqualToString:@"TRANSLATE"]) {
-        for (int i = 0; i<=3; i++) {
+        for (int i = 0; i<3; i++) {
             [self sendMessage:[self pingMessage:@"end"]];
         }
     }
@@ -540,7 +542,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 
 - (void) sendTextMessage:(NSDictionary *) newMessage {
     NSLog(@"%@", newMessage);
-    for (int i = 0; i<=3; i++) {
+    for (int i = 0; i<3; i++) {
         [self sendMessage:newMessage];
     }
 }
@@ -548,7 +550,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 - (void) sendMessage:(NSDictionary *) newMessage
 {
     
-    //NSLog(@"Send message: %@", newMessage);
+    NSLog(@"Send message: %@", newMessage);
     
     //message
     NSMutableDictionary *dictionaryToSend = [NSMutableDictionary dictionaryWithDictionary:newMessage];
@@ -646,7 +648,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 // for client and server
 - (void) messageReceived:(NSMutableDictionary *) newMessage
 {
-    //NSLog(@"messageReceived: %@", newMessage);
+    NSLog(@"messageReceived: %@", newMessage);
     NSString *idString = [newMessage objectForKey:@"id"];
     //NSLog(@"messageReceived -- ID: %@", idString);
     
@@ -896,7 +898,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 //    if ([[NSUserDefaults standardUserDefaults] objectForKey:@"mult"]) {
 //        mult = [[NSUserDefaults standardUserDefaults] objectForKey:@"mult"];}
     
-    //NSLog(@"recieveUdpAudioData: %li", audioData.length);
+    //NSLog(@"LegacyAPI recieveUdpAudioData: %li", audioData.length);
     
     // process header
    // NSData *headerData = [audioData subdataWithRange:NSMakeRange(0, 12)];
@@ -967,18 +969,18 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 - (void)udpSocket:(GCDAsyncUdpSocket *)sock didReceiveData:(NSData *)data fromAddress:(NSData *)address
 withFilterContext:(id)filterContext
 {
-    //NSLog(@"udpSocket didReceiveData from HOST: %@, PORT: %i", [GCDAsyncUdpSocket hostFromAddress:address], [GCDAsyncUdpSocket portFromAddress:address]);
+    NSLog(@"udpSocket didReceiveData from HOST: %@, PORT: %i", [GCDAsyncUdpSocket hostFromAddress:address], [GCDAsyncUdpSocket portFromAddress:address]);
 
     //Self data
     if ([[GCDAsyncUdpSocket hostFromAddress:address] isEqualToString:[self localWiFiIPAddress]]) {
-        return;}
+        return;
+    }
 
     
     // Audio data
     if (sock == udpSocket_server_audio || sock == udpSocket_client_audio) {
-        [self recieveUdpAudioData:data];}
-    
-    else if (sock == udpSocket_server_control || sock == udpSocket_client_control) {
+        [self recieveUdpAudioData:data];
+    } else if (sock == udpSocket_server_control || sock == udpSocket_client_control) {
         NSString *recievedDataString = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
         NSString* decryptedString = [recievedDataString decryptWithKey:KEY];
         if (!decryptedString) {
@@ -989,7 +991,7 @@ withFilterContext:(id)filterContext
 
         [info setObject:[GCDAsyncUdpSocket hostFromAddress:address] forKey:@"ip"];
 
-        //NSLog(@"IT'S CONTROL DATA: %@", info);
+        NSLog(@"IT'S CONTROL DATA: %@", info);
         
         //NSString *output = [NSString stringWithFormat:@"%@ - %@", info[@"ip"], info[@"id"]];
         [self messageReceived:info];
@@ -1000,15 +1002,15 @@ withFilterContext:(id)filterContext
 -(NSDictionary *) pingMessage: (NSString *)message {
     NSMutableDictionary *newMessageObject = [[NSMutableDictionary alloc] init];
     [newMessageObject setObject:message forKey:@"id"];
-    
+    /*
     NSString *host = [self localWiFiIPAddress];
     if (host == nil) {
         return nil;
     }
     [newMessageObject setObject:host forKey:@"host"];
     return (NSDictionary *) newMessageObject;
+    */
     
-    /*
     NSString *host = nil;
     if ([_mode isEqualToString:@"LISTEN"]) {
         host = sessionSetupData[@"speaker"];
@@ -1021,13 +1023,12 @@ withFilterContext:(id)filterContext
         }
         [newMessageObject setObject:host forKey:@"host"];
     }
-    */
-
+    return (NSDictionary *) newMessageObject;
 }
 
 - (void)udpSocket:(GCDAsyncUdpSocket *)sock didSendDataWithTag:(long)tag
 {
-    //NSLog(@"udpSocket didSendDataWithTag: %li", tag);
+    NSLog(@"udpSocket didSendDataWithTag: %li", tag);
 }
 
 

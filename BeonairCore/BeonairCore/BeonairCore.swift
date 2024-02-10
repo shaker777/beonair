@@ -97,7 +97,9 @@ public struct BeonairMessage {
     private let serviceType = "_beonair._tcp"
     private var streams:[NWBrowser.Result] = []
     
-    var listenerQ: NWListener? = nil
+    private var listenerQ: NWListener? = nil
+    
+    private let reachability = Reachability()!
     
     public var audioController:AudioController!
 
@@ -136,6 +138,7 @@ public struct BeonairMessage {
     private override init() {
         super.init()
         log("BeonairCore init")
+        setupReachability()
     }
     
     // MARK: Debug
@@ -149,6 +152,29 @@ public struct BeonairMessage {
     private func log(_ value:Any) {
         if debug {
             print(value)
+        }
+    }
+    
+    private func setupReachability () {
+        reachability.whenReachable = { reachability in
+            
+            self.log("reachability whenReachable: \(reachability.connection)")
+            
+            if reachability.connection == .wifi {
+                self.log("ON WiFi")
+            } else {
+                self.log("NO WiFi")
+            }
+        }
+        reachability.whenUnreachable = { _ in
+            self.log("reachability Unreachable!")
+            if let handler = self.updateHandler { handler(.connection, BeonairCoreState.disconnected)}
+        }
+        
+        do {
+            try reachability.startNotifier()
+        } catch {
+            self.log("Unable to start notifier")
         }
     }
     
@@ -256,26 +282,6 @@ public struct BeonairMessage {
         }
     }
     
-    /*
-    private func connect(_ result: NWBrowser.Result) {
-        // Extract setup data
-        if case NWBrowser.Result.Metadata.bonjour(let txtRecord) = result.metadata {
-            if let setupDataEncrypted = txtRecord.dictionary["setup"] {
-                if let decrypted = self.legacyAPI?.decryptData(setupDataEncrypted) {
-                    self.legacyAPI?.sessionSetupData = NSMutableDictionary.init(dictionary: decrypted)
-                    self.legacyAPI?.streamName = self.nameForEndpoint(result.endpoint)
-                    if let protected = decrypted["protected"] as? String {
-                        if protected == "1" {
-                            if let handler = self.updateHandler { handler(.connection, BeonairCoreState.wait)}
-                        } else {
-                            self.legacyAPI?.connect()
-                        }
-                    }
-                }
-            }
-        }
-    }
-    */
     public func startServer(name:String, options:BeonairOptions) {
         log("server will start")
         

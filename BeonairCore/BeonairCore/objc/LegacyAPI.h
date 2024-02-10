@@ -7,16 +7,16 @@
 //
 
 #import <Foundation/Foundation.h>
-#import <BeonairCore/GCDAsyncSocket.h>
+//#import <BeonairCore/GCDAsyncSocket.h>
 #import <BeonairCore/GCDAsyncUdpSocket.h>
 
 #define waitInterval 60
 
-@class GCDAsyncSocket;
+//@class GCDAsyncSocket;
 @class GCDAsyncUdpSocket;
 @protocol LegacyAPIDelegate;
 
-@interface LegacyAPI : NSObject
+@interface LegacyAPI : NSObject<GCDAsyncUdpSocketDelegate>
 {
     
     GCDAsyncUdpSocket *udpSocket_server_audio;

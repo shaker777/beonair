@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		5A87AD262B75713600AC4B10 /* Reachability.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A87AD252B75713600AC4B10 /* Reachability.swift */; };
 		5A9AB66E2B64584900562080 /* BeonairCore.h in Headers */ = {isa = PBXBuildFile; fileRef = 5A9AB66D2B64584900562080 /* BeonairCore.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		5A9AB6752B6458DE00562080 /* BeonairCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A9AB6742B6458DE00562080 /* BeonairCore.swift */; };
 		5A9AB67C2B6514FA00562080 /* BeonairCoreExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A9AB67B2B6514FA00562080 /* BeonairCoreExtensions.swift */; };
@@ -15,9 +16,7 @@
 		5AD306422B67E37E00F48BB9 /* AudioController.m in Sources */ = {isa = PBXBuildFile; fileRef = 5AD3062A2B67E37D00F48BB9 /* AudioController.m */; };
 		5AD306432B67E37E00F48BB9 /* AudioController.h in Headers */ = {isa = PBXBuildFile; fileRef = 5AD3062B2B67E37D00F48BB9 /* AudioController.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		5AD306442B67E37E00F48BB9 /* GCDAsyncUdpSocket.m in Sources */ = {isa = PBXBuildFile; fileRef = 5AD3062D2B67E37D00F48BB9 /* GCDAsyncUdpSocket.m */; };
-		5AD306452B67E37E00F48BB9 /* GCDAsyncSocket.m in Sources */ = {isa = PBXBuildFile; fileRef = 5AD3062E2B67E37D00F48BB9 /* GCDAsyncSocket.m */; };
 		5AD306462B67E37E00F48BB9 /* GCDAsyncUdpSocket.h in Headers */ = {isa = PBXBuildFile; fileRef = 5AD3062F2B67E37D00F48BB9 /* GCDAsyncUdpSocket.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		5AD306472B67E37E00F48BB9 /* GCDAsyncSocket.h in Headers */ = {isa = PBXBuildFile; fileRef = 5AD306302B67E37D00F48BB9 /* GCDAsyncSocket.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		5AD306492B67E37E00F48BB9 /* CircularBuffer.m in Sources */ = {isa = PBXBuildFile; fileRef = 5AD306342B67E37D00F48BB9 /* CircularBuffer.m */; };
 		5AD3064A2B67E37E00F48BB9 /* NSData+MKBase64.h in Headers */ = {isa = PBXBuildFile; fileRef = 5AD306352B67E37D00F48BB9 /* NSData+MKBase64.h */; };
 		5AD3064B2B67E37E00F48BB9 /* CircularBuffer.h in Headers */ = {isa = PBXBuildFile; fileRef = 5AD306362B67E37D00F48BB9 /* CircularBuffer.h */; settings = {ATTRIBUTES = (Public, ); }; };
@@ -32,6 +31,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		5A87AD252B75713600AC4B10 /* Reachability.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Reachability.swift; sourceTree = "<group>"; };
 		5A9AB66A2B64584900562080 /* BeonairCore.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = BeonairCore.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		5A9AB66D2B64584900562080 /* BeonairCore.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BeonairCore.h; sourceTree = "<group>"; };
 		5A9AB6742B6458DE00562080 /* BeonairCore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BeonairCore.swift; sourceTree = "<group>"; };
@@ -42,9 +42,7 @@
 		5AD3062A2B67E37D00F48BB9 /* AudioController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AudioController.m; sourceTree = "<group>"; };
 		5AD3062B2B67E37D00F48BB9 /* AudioController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AudioController.h; sourceTree = "<group>"; };
 		5AD3062D2B67E37D00F48BB9 /* GCDAsyncUdpSocket.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = GCDAsyncUdpSocket.m; sourceTree = "<group>"; };
-		5AD3062E2B67E37D00F48BB9 /* GCDAsyncSocket.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = GCDAsyncSocket.m; sourceTree = "<group>"; };
 		5AD3062F2B67E37D00F48BB9 /* GCDAsyncUdpSocket.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GCDAsyncUdpSocket.h; sourceTree = "<group>"; };
-		5AD306302B67E37D00F48BB9 /* GCDAsyncSocket.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GCDAsyncSocket.h; sourceTree = "<group>"; };
 		5AD306322B67E37D00F48BB9 /* module.modulemap */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = "sourcecode.module-map"; path = module.modulemap; sourceTree = "<group>"; };
 		5AD306342B67E37D00F48BB9 /* CircularBuffer.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CircularBuffer.m; sourceTree = "<group>"; };
 		5AD306352B67E37D00F48BB9 /* NSData+MKBase64.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "NSData+MKBase64.h"; sourceTree = "<group>"; };
@@ -89,6 +87,7 @@
 		5A9AB66C2B64584900562080 /* BeonairCore */ = {
 			isa = PBXGroup;
 			children = (
+				5A87AD252B75713600AC4B10 /* Reachability.swift */,
 				5AD306552B681B9800F48BB9 /* objc */,
 				5AD306312B67E37D00F48BB9 /* ProjectModule */,
 				5A9AB67F2B658A6200562080 /* Info.plist */,
@@ -104,9 +103,7 @@
 			isa = PBXGroup;
 			children = (
 				5AD3062D2B67E37D00F48BB9 /* GCDAsyncUdpSocket.m */,
-				5AD3062E2B67E37D00F48BB9 /* GCDAsyncSocket.m */,
 				5AD3062F2B67E37D00F48BB9 /* GCDAsyncUdpSocket.h */,
-				5AD306302B67E37D00F48BB9 /* GCDAsyncSocket.h */,
 			);
 			path = CocoaAsyncSocket;
 			sourceTree = "<group>";
@@ -160,7 +157,6 @@
 				5AD306512B67E37E00F48BB9 /* Base64.h in Headers */,
 				5AD3064A2B67E37E00F48BB9 /* NSData+MKBase64.h in Headers */,
 				5AD306532B67E37E00F48BB9 /* AudioPlayer.h in Headers */,
-				5AD306472B67E37E00F48BB9 /* GCDAsyncSocket.h in Headers */,
 				5A9AB66E2B64584900562080 /* BeonairCore.h in Headers */,
 				5AD3064B2B67E37E00F48BB9 /* CircularBuffer.h in Headers */,
 				5AD3064D2B67E37E00F48BB9 /* NSString+Crypt.h in Headers */,
@@ -242,9 +238,9 @@
 			files = (
 				5AD3064E2B67E37E00F48BB9 /* NSString+Crypt.m in Sources */,
 				5AD306492B67E37E00F48BB9 /* CircularBuffer.m in Sources */,
+				5A87AD262B75713600AC4B10 /* Reachability.swift in Sources */,
 				5AD306442B67E37E00F48BB9 /* GCDAsyncUdpSocket.m in Sources */,
 				5AD306502B67E37E00F48BB9 /* AudioPlayer.mm in Sources */,
-				5AD306452B67E37E00F48BB9 /* GCDAsyncSocket.m in Sources */,
 				5AD306422B67E37E00F48BB9 /* AudioController.m in Sources */,
 				5A9AB6752B6458DE00562080 /* BeonairCore.swift in Sources */,
 				5AD3064C2B67E37E00F48BB9 /* NSData+MKBase64.m in Sources */,
