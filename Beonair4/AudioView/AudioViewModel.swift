@@ -36,10 +36,13 @@ class AudioViewModel:NSObject {
     }()
     
     var isMute:Bool = {
-        return BeonairCore.shared.audioController.mute
+        if let ac = BeonairCore.shared.audioController {
+            return ac.mute
+        }
+        return false
         }()
         {didSet {
-            BeonairCore.shared.audioController.muteVolume()
+            BeonairCore.shared.audioController?.muteVolume()
         }
     }
     
@@ -52,14 +55,18 @@ class AudioViewModel:NSObject {
     }
     
     var isStreaming:Bool = {
-        return BeonairCore.shared.audioController.isPlaying
+        if let ac = BeonairCore.shared.audioController {
+            return ac.isPlaying
+        }
+        return false
     }()
         {didSet {
             print("set isStreaming: \(isStreaming)")
-            if BeonairCore.shared.audioController.isPlaying {
-                BeonairCore.shared.audioController.stop()
+            guard let ac = BeonairCore.shared.audioController else {return}
+            if ac.isPlaying {
+                ac.stop()
             } else {
-                BeonairCore.shared.audioController.start()
+                ac.start()
             }
         }
     }

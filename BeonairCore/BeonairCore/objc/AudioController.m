@@ -462,6 +462,8 @@ static OSStatus playbackCallback_Translate(void *inRefCon,
 #pragma mark - Waveform
 - (NSArray *) generateWaveform: (SInt16 *) vector withLenght:(int) length
 {
+    if (!self.isPlaying) {return nil;}
+    
     int sum, step, ind, averageVolume;
     float logVolume;
     

@@ -103,6 +103,7 @@ class AudioViewController: UIViewController {
     
     
     @objc func updateWaveform () {
+        if !vm.isStreaming {return}
         if let data:[Float] = vm.waveformData() {
             self.waveformView.updateDataRaw(data)
         }
@@ -114,6 +115,8 @@ class AudioViewController: UIViewController {
     @IBAction func closeView() {
         self.stopTimer()
         self.vm.close()
+        self.waveformTimer?.invalidate()
+        self.waveformTimer = nil
         self.delegate?.closeAudioView()
     }
     
@@ -128,12 +131,16 @@ class AudioViewController: UIViewController {
         if vm.isPlayer {
             if vm.isPlaying {
                 stopTimer()
+                self.waveformView.updateDataRaw(nil)
             } else {
                 startTimer()
             }
             vm.isPlaying = !vm.isPlaying
         } else {
             vm.isStreaming = !vm.isStreaming
+            if !vm.isStreaming {
+                self.waveformView.updateDataRaw(nil)
+            }
         }
         updateBigButton()
     }

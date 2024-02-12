@@ -101,7 +101,7 @@ public struct BeonairMessage {
     
     private let reachability = Reachability()!
     
-    public var audioController:AudioController!
+    public var audioController:AudioController?
 
     public var debug = false {
         didSet {
@@ -303,8 +303,8 @@ public struct BeonairMessage {
         listener.stateUpdateHandler = { newState in
             self.log("server did change state, new: \(newState)")
             if newState == .ready {
-                self.startAudioController()
                 if let handler = self.updateHandler { handler(.connection, BeonairCoreState.ready)}
+                self.startAudioController()
             }
         }
         listener.newConnectionHandler = { connection in
@@ -324,10 +324,12 @@ public struct BeonairMessage {
     }
     
     func startAudioController() {
-        if let lRec = legacyAPI?.sessionSetupData["localRecording"] as? NSString, let rRec = legacyAPI?.sessionSetupData["allowRec"] as? NSString {
-            self.audioController = AudioController.init(mode: self.mode.rawValue.uppercased(), withFilePath: audioFilePath(), withAllowLocalRecord: lRec.boolValue, withAllowRemoteRecord: rRec.boolValue)
-            self.audioController.audioControllerDelegate = self
-            self.audioController?.start()
+        if self.audioController == nil {
+            if let lRec = legacyAPI?.sessionSetupData["localRecording"] as? NSString, let rRec = legacyAPI?.sessionSetupData["allowRec"] as? NSString {
+                self.audioController = AudioController.init(mode: self.mode.rawValue.uppercased(), withFilePath: audioFilePath(), withAllowLocalRecord: lRec.boolValue, withAllowRemoteRecord: rRec.boolValue)
+                self.audioController?.audioControllerDelegate = self
+                self.audioController?.start()
+            }
         }
     }
     
@@ -445,10 +447,10 @@ extension BeonairCore:LegacyAPIDelegate {
             log(e.localizedDescription as Any)
             state = .failed
         }
+        if let handler = self.updateHandler { handler(.connection, state)}
         if state == .connected {
             self.startAudioController()
         }
-        if let handler = self.updateHandler { handler(.connection, state)}
     }
     
     public func recieveUdpAudioData(_ audioData: Data!) {

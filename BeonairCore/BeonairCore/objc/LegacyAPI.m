@@ -30,8 +30,6 @@
 
 
 #define kBroadcastHost @"228.227.226.225"
-//#define kBroadcastHost [[NSUserDefaults standardUserDefaults] objectForKey:@"broadcastHost"]
-
 
 #warning Check for the correct KEY
 /*
@@ -127,22 +125,14 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     if (self) {
         self.body = data;
         
-        //1
         self.version = 2;
         self.paddingFlag = 0;
         self.extensionFlag = 0;
         self.csrcCount = 0;
-        //1
         self.markerFlag = 0;
         self.payloadType = 8;
-        
-        //2
         self.sequenceNumber = sNum;
-        
-        //4
         self.timestamp = tStamp;
-        
-        //4
         self.ssrcIdentifier = ssrcId;
         
         NSMutableData *packetData = [NSMutableData data];
@@ -969,7 +959,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 - (void)udpSocket:(GCDAsyncUdpSocket *)sock didReceiveData:(NSData *)data fromAddress:(NSData *)address
 withFilterContext:(id)filterContext
 {
-    NSLog(@"udpSocket didReceiveData from HOST: %@, PORT: %i", [GCDAsyncUdpSocket hostFromAddress:address], [GCDAsyncUdpSocket portFromAddress:address]);
+    //NSLog(@"udpSocket didReceiveData from HOST: %@, PORT: %i", [GCDAsyncUdpSocket hostFromAddress:address], [GCDAsyncUdpSocket portFromAddress:address]);
 
     //Self data
     if ([[GCDAsyncUdpSocket hostFromAddress:address] isEqualToString:[self localWiFiIPAddress]]) {
@@ -1028,7 +1018,7 @@ withFilterContext:(id)filterContext
 
 - (void)udpSocket:(GCDAsyncUdpSocket *)sock didSendDataWithTag:(long)tag
 {
-    NSLog(@"udpSocket didSendDataWithTag: %li", tag);
+    //NSLog(@"udpSocket didSendDataWithTag: %li", tag);
 }
 
 

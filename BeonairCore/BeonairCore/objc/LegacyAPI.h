@@ -7,12 +7,10 @@
 //
 
 #import <Foundation/Foundation.h>
-//#import <BeonairCore/GCDAsyncSocket.h>
 #import <BeonairCore/GCDAsyncUdpSocket.h>
 
 #define waitInterval 60
 
-//@class GCDAsyncSocket;
 @class GCDAsyncUdpSocket;
 @protocol LegacyAPIDelegate;
 
@@ -40,9 +38,7 @@
 
     UInt16 sendedPackets;
     int recievedPackets;
-    
-    NSTimer *reconnectTimer;
-    
+        
     BOOL subStream;
     
 }

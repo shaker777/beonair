@@ -28,6 +28,7 @@ class WaveformView: UIView {
     func setupView (){
         self.backgroundColor = UIColor.clear
         self.isOpaque = false
+
     }
     
     func setupLines() {
@@ -46,33 +47,31 @@ class WaveformView: UIView {
     var dataRaw: [Float]!
     var strokeWidth: CGFloat = 1.0
     
-    var color:UIColor = .label
+    var color:UIColor = TintColors.greenColor
     
     func updateDataRaw(_ data: [Float]?) {
-        if data == nil {
-            if lines != nil {
-            for i in 0 ..< lines.count {
-                let line = lines[i] as CAShapeLayer
-                line.strokeEnd = 0
+        if data == nil || data?.count == 0 {
+            if lines != nil && lines.count > 0{
+                self.layer.sublayers?.removeAll()
+                self.layer.sublayers = nil;
+                lines = nil
+                dataRaw = nil
             }
+        } else {
+            dataRaw = data
+            strokeWidth = CGFloat(Float(self.frame.size.width) / Float(dataRaw.count))
+            
+            if lines == nil {
+                setupLines ()
             }
-            dataRaw = nil
-            return
-        }
-        
-        
-        
-        dataRaw = data
-        strokeWidth = CGFloat(Float(self.frame.size.width) / Float(dataRaw.count))
-        
-        if lines == nil {
-            setupLines ()
-        }
-        
-        for i in 0 ..< dataRaw.count {
-            let line = lines[i] as CAShapeLayer
-            line.strokeStart = 0
-            line.strokeEnd = CGFloat(dataRaw[i])
+            
+            if lines.count > 0 {
+                for i in 0 ..< dataRaw.count {
+                    let line = lines[i] as CAShapeLayer
+                    line.strokeStart = 0
+                    line.strokeEnd = CGFloat(dataRaw[i])
+                }
+            }
         }
     }
     
@@ -90,9 +89,6 @@ class WaveformView: UIView {
         layer.addSublayer(line)
         
         return line
-        
-        //line.strokeStart = 0
-        //line.strokeEnd = 0.2
     }
     
     override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
