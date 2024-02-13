@@ -32,6 +32,8 @@ class MessagesViewModel:NSObject {
     // UI callback
     var updateUI:(()->())? = nil
     
+    var delegate:MessagesDelegate?
+    
     var favorites = false
     
     var messages: [MessageModel] = [] {
@@ -55,27 +57,16 @@ class MessagesViewModel:NSObject {
     }
     
     func sendMessage(_ message:String) {
-        let m = MessageModel.init(name: userName, message: message)
-        let dict = m.toDictionary()
-        BeonairCore.shared.send(message: dict)
-        messages.insert(m, at: 0)
+        
+        self.delegate?.sendMessage(message)
     }
     
     func deleteMessage(_ id: String) {
-        let index = indexByMessageId(id)
-        if index != -1 {
-            self.messages.remove(at: index)
-            if let callback = self.updateUI {callback()}
-        }
+        self.delegate?.deleteMessage(id)
     }
     
     func toggleMessageFavorite(_ id: String) {
-        let index = indexByMessageId(id)
-        if index != -1 {
-            var message = messages[index]
-            message.isFavorite = !message.isFavorite
-            messages[index] = message
-        }
+        self.delegate?.toggleMessageFavorite(id)
     }
     
     func indexByMessageId(_ uid:String) -> Int{

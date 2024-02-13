@@ -210,6 +210,7 @@ class AudioViewController: UIViewController {
             if let vc = segue.destination as? MessagesViewController {
                 vc.vm.mode = self.vm.mode
                 vc.vm.messages = self.vm.messages
+                vc.vm.delegate = self.vm
                 self.messagesVC = vc
             }
         }

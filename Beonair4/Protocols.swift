@@ -57,3 +57,9 @@ extension DictionaryConvertor {
 protocol AudioViewControllerDelegate {
     func closeAudioView()
 }
+
+protocol MessagesDelegate {
+    func sendMessage(_ message:String)
+    func deleteMessage(_ id: String)
+    func toggleMessageFavorite(_ id: String)
+}

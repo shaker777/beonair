@@ -139,6 +139,10 @@ class AudioViewModel:NSObject {
     }
     
     var seconds = 0
+    
+    func indexByMessageId(_ uid:String) -> Int{
+        return messages.firstIndex{$0.uid == uid} ?? -1
+    }
         
     // MOCKUP
     
@@ -149,4 +153,35 @@ class AudioViewModel:NSObject {
     
     var fileToPlay:FileModel?
 
+}
+
+extension AudioViewModel:MessagesDelegate {
+    func sendMessage(_ message:String) {
+        let settings = UserDefaults.standard
+        if let userName = settings.object(forKey: "userName") as? String {
+            let m = MessageModel.init(name: userName, message: message)
+            let dict = m.toDictionary()
+            BeonairCore.shared.send(message: dict)
+            messages.insert(m, at: 0)
+            if let callback = self.updateUI {callback()}
+        }
+    }
+    
+    func deleteMessage(_ id: String) {
+        let index = indexByMessageId(id)
+        if index != -1 {
+            self.messages.remove(at: index)
+            if let callback = self.updateUI {callback()}
+        }
+    }
+    
+    func toggleMessageFavorite(_ id: String) {
+        let index = indexByMessageId(id)
+        if index != -1 {
+            var message = messages[index]
+            message.isFavorite = !message.isFavorite
+            messages[index] = message
+            if let callback = self.updateUI {callback()}
+        }
+    }
 }

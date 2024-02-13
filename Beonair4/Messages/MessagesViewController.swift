@@ -97,6 +97,7 @@ class MessagesViewController: UITableViewController {
         if let text = messageTextView?.text {
             vm.sendMessage(text)
             messageTextView?.text = nil
+            updateSendButton() 
         }
     }
 
