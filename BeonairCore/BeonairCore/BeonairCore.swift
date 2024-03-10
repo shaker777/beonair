@@ -303,8 +303,10 @@ public struct BeonairMessage {
         listener.stateUpdateHandler = { newState in
             self.log("server did change state, new: \(newState)")
             if newState == .ready {
-                if let handler = self.updateHandler { handler(.connection, BeonairCoreState.ready)}
-                self.startAudioController()
+                DispatchQueue.main.async {
+                    if let handler = self.updateHandler { handler(.connection, BeonairCoreState.ready)}
+                    self.startAudioController()
+                }
             }
         }
         listener.newConnectionHandler = { connection in

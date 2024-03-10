@@ -46,6 +46,12 @@
 @property(nonatomic,retain) id<LegacyAPIDelegate> delegate;
 @property(nonatomic,readonly) NSMutableSet *connectedSockets;
 
+@property(nonatomic,retain) GCDAsyncUdpSocket *udpSocket_server_audio;
+@property(nonatomic,retain) GCDAsyncUdpSocket *udpSocket_server_control;
+@property(nonatomic,retain) GCDAsyncUdpSocket *udpSocket_client_audio;
+@property(nonatomic,retain) GCDAsyncUdpSocket *udpSocket_client_control;
+
+
 @property (nonatomic, strong) NSString *_mode;
 @property (nonatomic, assign) NSInteger selectedStream;
 @property (nonatomic, strong) NSString *streamName;

@@ -234,7 +234,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 
 
 @implementation LegacyAPI
-@synthesize _mode, delegate, connectedSockets, streamName, sessionSetupData,sessionSetupDataToSend, sendedPackets, recievedPackets, receivedVotingData, localIP;
+@synthesize _mode, delegate, connectedSockets, streamName, sessionSetupData,sessionSetupDataToSend, sendedPackets, recievedPackets, receivedVotingData, localIP, udpSocket_server_audio, udpSocket_server_control, udpSocket_client_audio, udpSocket_client_control;
 
 
 - (instancetype)init {
@@ -304,37 +304,49 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     }
     
     //OPEN UDP SOCKETS ============
+    
     // Audio
-    udpSocket_server_audio = [[GCDAsyncUdpSocket alloc] initWithDelegate:self delegateQueue:dispatch_get_main_queue()];
+    self.udpSocket_server_audio = [[GCDAsyncUdpSocket alloc] initWithDelegate:self delegateQueue:dispatch_get_main_queue()];
+    NSNumber *audioPortNum = @(0);
     if ([[NSUserDefaults standardUserDefaults] objectForKey:@"audio_port"]) {
-        NSNumber *audioPortNum = [[NSUserDefaults standardUserDefaults] objectForKey:@"audio_port"];
-        [udpSocket_server_audio bindToPort:audioPortNum.integerValue error:&err];
-    } else {
-        [udpSocket_server_audio bindToPort:0 error:&err];
+        audioPortNum = @([[[NSUserDefaults standardUserDefaults] objectForKey:@"audio_port"] integerValue]);
     }
-    [udpSocket_server_audio enableBroadcast:YES error:&err];
-    [sessionSetupDataToSend setObject:[NSString stringWithFormat:@"%i",[udpSocket_server_audio localPort]] forKey:@"audio"];
+    
+    if (![self.udpSocket_server_audio bindToPort:[audioPortNum integerValue] error:&err]) {
+        NSLog(@"Error udpSocket_server_audio bindToPort: %@", err);
+    }
+    if (![self.udpSocket_server_audio enableBroadcast:YES error:&err]) {
+        NSLog(@"Error udpSocket_server_audio enableBroadcast: %@", err);
+    }
+    [sessionSetupDataToSend setObject:[NSString stringWithFormat:@"%i",[self.udpSocket_server_audio localPort]] forKey:@"audio"];
+    
+    NSLog(@"audioPortNum: %hu", [self.udpSocket_server_audio localPort]);
     
     // Control
-    udpSocket_server_control = [[GCDAsyncUdpSocket alloc] initWithDelegate:self delegateQueue:dispatch_get_main_queue()];
+    self.udpSocket_server_control = [[GCDAsyncUdpSocket alloc] initWithDelegate:self delegateQueue:dispatch_get_main_queue()];
+    NSNumber *controlPortNum = @(0);
     if ([[NSUserDefaults standardUserDefaults] objectForKey:@"control_port"]) {
-        NSNumber *controlPortNum = [[NSUserDefaults standardUserDefaults] objectForKey:@"control_port"];
-        [udpSocket_server_control bindToPort:controlPortNum.integerValue error:&err];
-        if (err) {
-            [udpSocket_server_control bindToPort:0 error:&err];
-        }
-    } else {
-        [udpSocket_server_control bindToPort:0 error:&err];
+        controlPortNum = @([[[NSUserDefaults standardUserDefaults] objectForKey:@"control_port"] integerValue]);
     }
-    [udpSocket_server_control enableBroadcast:YES error:&err];
-    if(![udpSocket_server_control joinMulticastGroup:kBroadcastHost error:&err]){
+        
+    if ([self.udpSocket_server_control bindToPort:[controlPortNum integerValue] error:&err]) {
+        NSLog(@"Error udpSocket_server_control bindToPort: %@", err);
+    }
+    
+    if (![self.udpSocket_server_control enableBroadcast:YES error:&err]) {
+        NSLog(@"Error udpSocket_server_control enableBroadcast: %@", err);
+    }
+    if(![self.udpSocket_server_control joinMulticastGroup:kBroadcastHost error:&err]){
         NSLog(@"Error connecting to multicast group: %@", err);
     }
-    if (![udpSocket_server_control beginReceiving:&err]){
+    if (![self.udpSocket_server_control beginReceiving:&err]){
         NSLog(@"Error beginReceiving: %@", err);
     }
     
+    NSLog(@"controlPortNum: %hu", [self.udpSocket_server_control localPort]);
+    
     if ([_mode isEqualToString:@"SPEAK"]) {
+        [sessionSetupDataToSend setObject:[NSString stringWithFormat:@"%i",[self.udpSocket_server_control localPort]] forKey:@"control"];
         NSString *localIP = [self localWiFiIPAddress];
         if (localIP != nil){
             [sessionSetupDataToSend setObject:localIP forKey:@"speaker"];
@@ -343,18 +355,12 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
             [delegate updateConnectionStatus:NO error:[NSError errorWithDomain:@"beonair" code:0 userInfo:userInfo]];
             return;
         }
-        [sessionSetupDataToSend setObject:[NSString stringWithFormat:@"%i",[udpSocket_server_control localPort]] forKey:@"control"];
     }
     
     [sessionSetupDataToSend removeObjectForKey:@"localRecording"];
     [sessionSetupDataToSend removeObjectForKey:@"streamName"];
     
-    
-    if ([_mode isEqualToString:@"SPEAK"]) {
-        [sessionSetupData setObject:[NSString stringWithFormat:@"%i",[udpSocket_server_control localPort]] forKey:@"control"];}
- 
     NSLog(@"sessionSetupDataToSend: %@", sessionSetupDataToSend);
-            
 }
 
 - (NSDictionary*) txtRecordFromSetupData {
@@ -378,13 +384,15 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 // for server
 - (void) sendUdpAudioData:(NSData *) audioData
 {
-    //NSLog(@"audioData to send size: %lu\n", (unsigned long)audioData.length);
+    NSInteger port = [udpSocket_server_audio localPort];// [sessionSetupDataToSend[@"audio"] integerValue];
+    NSLog(@"audioData to send size: %lu, to port: %ld\n", (unsigned long)audioData.length, port);
     
     NSData *packetToSend = [self packetWithAudioData:audioData];
     
-    //printf("packetToSend size: %lu\n", (unsigned long)packetToSend.length);
-  
-    [udpSocket_server_audio sendData:packetToSend toHost:kBroadcastHost port:[udpSocket_server_audio localPort] withTimeout:-1 tag:1];
+    // printf("packetToSend size: %lu\n", (unsigned long)packetToSend.length);
+    // NSLog(@"to kBroadcastHost: %@, %hu", kBroadcastHost, [udpSocket_server_audio localPort]);
+    
+    [udpSocket_server_audio sendData:packetToSend toHost:kBroadcastHost port:port withTimeout:-1 tag:0];
 }
 
 
@@ -437,6 +445,8 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 {
     NSError *error = nil;
     
+    NSLog(@"openUDP audioPort: %@, controlPort: %@", audioPort, controlPort);
+    
     // Audio port
     udpSocket_client_audio = [[GCDAsyncUdpSocket alloc] initWithDelegate:self delegateQueue:dispatch_get_main_queue()];
     
@@ -461,7 +471,8 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
         NSLog(@"Error enableBroadcast: %@", error);return;}
     if(![udpSocket_client_control joinMulticastGroup:kBroadcastHost error:&error]){
         NSLog(@"Error connecting to multicast group: %@", error);return;}
-    if (![udpSocket_client_control beginReceiving:&error]){return;}
+    if (![udpSocket_client_control beginReceiving:&error]){
+        NSLog(@"udpSocket_client_control Error beginReceiving: %@", error);return;}
     
     NSLog(@"Listener control port: %li", [controlPort integerValue]);
     
@@ -880,6 +891,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 // for client
 - (void) recieveUdpAudioData:(NSData *) audioData
 {
+    NSLog(@"recieveUdpAudioData");
     if ([_mode isEqualToString:@"SPEAK"]) {
         return;
     }
@@ -959,7 +971,7 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
 - (void)udpSocket:(GCDAsyncUdpSocket *)sock didReceiveData:(NSData *)data fromAddress:(NSData *)address
 withFilterContext:(id)filterContext
 {
-    //NSLog(@"udpSocket didReceiveData from HOST: %@, PORT: %i", [GCDAsyncUdpSocket hostFromAddress:address], [GCDAsyncUdpSocket portFromAddress:address]);
+    NSLog(@"udpSocket didReceiveData from HOST: %@, PORT: %i", [GCDAsyncUdpSocket hostFromAddress:address], [GCDAsyncUdpSocket portFromAddress:address]);
 
     //Self data
     if ([[GCDAsyncUdpSocket hostFromAddress:address] isEqualToString:[self localWiFiIPAddress]]) {
@@ -1018,7 +1030,7 @@ withFilterContext:(id)filterContext
 
 - (void)udpSocket:(GCDAsyncUdpSocket *)sock didSendDataWithTag:(long)tag
 {
-    //NSLog(@"udpSocket didSendDataWithTag: %li", tag);
+    NSLog(@"udpSocket didSendDataWithTag: %li", tag);
 }
 
 

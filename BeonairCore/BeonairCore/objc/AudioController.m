@@ -1020,6 +1020,7 @@ static OSStatus playbackCallback_Translate(void *inRefCon,
 
 - (void) start
 {
+    // NSLog(@"START AUDION CONTROLLER MODE: %@", currentMode);
     if (![currentMode isEqualToString:@"TRANSLATE"]){
         CheckError(AudioOutputUnitStart(audioUnit),"Error Audio Unit Start");}
     isPlaying = YES;
