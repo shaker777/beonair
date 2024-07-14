@@ -92,13 +92,16 @@ public struct BeonairMessage {
 
 // MARK: - Singleton
 @objc public class BeonairCore:NSObject {
+    private let kBroadcastHost:NWEndpoint.Host = "228.227.226.225"
+    
     private var legacyAPI:LegacyAPI?
+    
     private var browserQ: NWBrowser? = nil
     private let serviceType = "_beonair._tcp"
     private var streams:[NWBrowser.Result] = []
     
     private var listenerQ: NWListener? = nil
-    
+
     private let reachability = Reachability()!
     
     public var audioController:AudioController?
@@ -325,6 +328,7 @@ public struct BeonairMessage {
         }
     }
     
+    // MARK: Audio
     func startAudioController() {
         if self.audioController == nil {
             if let lRec = legacyAPI?.sessionSetupData["localRecording"] as? NSString, let rRec = legacyAPI?.sessionSetupData["allowRec"] as? NSString {

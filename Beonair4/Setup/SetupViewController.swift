@@ -86,8 +86,10 @@ class SetupViewController: UITableViewController, Loadable {
     }
     
     func refreshUI() {
-        self.hideHUD()
-        tableView.reloadData()
+        DispatchQueue.main.async {
+            self.hideHUD()
+            self.tableView.reloadData()
+        }
     }
     
     func updateStartButton() {
