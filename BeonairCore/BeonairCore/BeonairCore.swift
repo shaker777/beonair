@@ -246,6 +246,8 @@ public struct BeonairMessage {
         bonjour = nil
         self.clientOptions = nil
         self.serverOptions = nil
+        self.client_audio = nil
+        self.client_control = nil
         self.stopAudioController()
     }
     
@@ -279,8 +281,27 @@ public struct BeonairMessage {
         if options.protected {
             if let handler = self.updateHandler { handler(.connection, BeonairCoreState.wait)}
         } else {
-            client_control = UDPClient(port: options.control)
-            client_audio = UDPClient(port: options.audio)
+            client_control = UDPClient(port: options.control, mode: .control)
+            client_control?.onReadyHandler = {ready in
+                if ready {
+                    self.log("client_control ready!")
+                }
+            }
+            client_audio = UDPClient(port: options.audio, mode: .audio)
+            client_audio?.onReadyHandler = {ready in
+                if ready {
+                    self.log("client_audio ready!")
+                }
+            }
+            client_audio?.audioDataRecievedHandler = {data in
+                self.audioController?.recieveAudioData(data)
+            }
+            
+            DispatchQueue.main.async {
+                self.startAudioController()
+                var state:BeonairCoreState = .connected
+                if let handler = self.updateHandler { handler(.connection, state)}
+            }
         }
     }
     
@@ -289,6 +310,7 @@ public struct BeonairMessage {
         if self.audioController == nil {
             let options:BeonairOptions? = self.mode == .speak ? self.serverOptions : self.clientOptions
             guard let opt = options else {return}
+            print(opt)
             self.audioController = AudioController.init(mode: self.mode.rawValue.uppercased(), withFilePath: audioFilePath(), withAllowLocalRecord: opt.localRecording, withAllowRemoteRecord: !opt.forbidRecording)
             self.audioController?.audioControllerDelegate = self
             self.audioController?.start()
