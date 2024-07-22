@@ -11,7 +11,7 @@ import UIKit
 import BeonairCore
 
 enum SwitchType:Int, CaseIterable, Codable  {
-    case localReccording,forbidRecording,accessByPasscode
+    case localRecording,forbidRecording,accessByPasscode
 }
 
 class SetupViewModel:NSObject {
@@ -46,7 +46,7 @@ class SetupViewModel:NSObject {
         
     var streamTitle: String? = UIDevice.current.name
     var passcode: String?
-    var localReccording: Bool = false
+    var localRecording: Bool = false
     var forbidRecording: Bool = false
     var accessByPassccode: Bool = false
     
@@ -61,7 +61,7 @@ class SetupViewModel:NSObject {
     
     func reset() {
         passcode = nil
-        localReccording = false
+        localRecording = false
         forbidRecording = false
         accessByPassccode = false
         selectedStreamIndex = -1
@@ -72,15 +72,19 @@ class SetupViewModel:NSObject {
     
     func setupUpdateHandler() {
         BeonairCore.shared.updateHandler = {(change,value) in
-            print("SetupView updateHandler change: \(change.description), value: \(value)")
+            // print("SetupView updateHandler change: \(change.description), value: \(value)")
             switch change {
                 case .streams:
                     if let val = value as? [String] {self.streams = val}
                 case .connection:
                     if let val = value as? BeonairCoreState {self.handleConnectionStateUpdate(val)}
+                case .options:
+                    break
                 case .listeners:
                     break
                 case .message:
+                    break
+                case .log:
                     break
             }
             if let callback = self.updateUI {callback()}
@@ -88,7 +92,7 @@ class SetupViewModel:NSObject {
     }
     
     func handleConnectionStateUpdate(_ state: BeonairCoreState) {
-        print("SetupViewModel updateState: \(state.description)")
+        // print("SetupViewModel updateState: \(state.description)")
         switch state {
             case .ready:
                 if let callback = self.showAudioView{callback()}
@@ -110,15 +114,15 @@ class SetupViewModel:NSObject {
     }
     
     func connectToStream(index:Int) {
-        BeonairCore.shared.connectToStream(index: index, localRecording: self.localReccording)
+        BeonairCore.shared.connect(index: index, localRecording: self.localRecording)
     }
     
     func start(completion: @escaping (_ allow: Bool) -> Void) {
         BeonairCore.shared.requestMicrophoneAccess(completionHandler: {granted in
             if granted {
                 if let title = self.streamTitle {
-                    let options:BeonairOptions = BeonairOptions(localRecording: self.localReccording, forbidRecording: self.forbidRecording, protected: self.accessByPassccode, passcode: self.passcode)
-                    BeonairCore.shared.startServer(name: title, options: options)
+                    let options:BeonairOptions = BeonairOptions(localRecording: self.localRecording, forbidRecording: self.forbidRecording, protected: self.accessByPassccode, passcode: self.passcode)
+                    BeonairCore.shared.start(name: title, options: options)
                 }
             }
             completion(granted)

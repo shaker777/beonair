@@ -1,4 +1,4 @@
 module BeonairCore {  
-  header "../Connect.h"
+  header "../LegacyAPI.h"
   export *
 }

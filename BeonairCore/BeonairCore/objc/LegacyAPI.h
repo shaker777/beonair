@@ -67,7 +67,7 @@
 
 @property (nonatomic, strong) NSMutableSet *messages;
 
-- (NSDictionary*) txtRecordFromSetupData;
+- (NSDictionary*) txtRecordFromSetupData:(NSMutableDictionary *) sessionSetup;
 - (void) setupSession;
 - (void) connect;
 - (void) closeConnections;

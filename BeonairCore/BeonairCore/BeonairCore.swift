@@ -48,7 +48,7 @@ public enum BeonairCoreState:String, CaseIterable,Codable  {
 
 // MARK: - Change
 public enum BeonairCoreChange:String, CaseIterable,Codable  {
-    case streams,connection,listeners,message
+    case streams,connection,options,listeners,message,log
     
     public var description:String {
         switch self {
@@ -56,10 +56,14 @@ public enum BeonairCoreChange:String, CaseIterable,Codable  {
                 return "Streams changed"
             case .connection:
                 return "Connection changed"
+            case .options:
+                return "Options recieved"
             case .listeners:
                 return "Listeners count changed"
             case .message:
                 return "New message recieved"
+            case .log:
+                return "New log message"
         }
     }
 }
@@ -69,8 +73,14 @@ public struct BeonairOptions {
     var localRecording:Bool = false
     var forbidRecording:Bool = false
     var protected:Bool = false
-    var passcode:String?
-    
+    var passcode:String? = nil
+    var audio:Int = 0
+    var control:Int = 0
+    var server:String? = nil
+    var corp:Bool = true
+    var sampleRate:Int = 16000
+    var subStream:Bool = false
+
     public init(localRecording: Bool, forbidRecording: Bool, protected: Bool, passcode: String? = nil) {
         self.localRecording = localRecording
         self.forbidRecording = forbidRecording
@@ -90,19 +100,16 @@ public struct BeonairMessage {
     }
 }
 
+
+
 // MARK: - Singleton
 @objc public class BeonairCore:NSObject {
-    private let kBroadcastHost:NWEndpoint.Host = "228.227.226.225"
-    
-    private var legacyAPI:LegacyAPI?
-    
-    private var browserQ: NWBrowser? = nil
-    private let serviceType = "_beonair._tcp"
+        
     private var streams:[NWBrowser.Result] = []
     
-    private var listenerQ: NWListener? = nil
-
-    private let reachability = Reachability()!
+    private let reachability = Reachability()
+    
+    private var bonjour:Bonjour?
     
     public var audioController:AudioController?
 
@@ -115,22 +122,53 @@ public struct BeonairMessage {
     public var mode: BeonairCoreMode = .listen {
         didSet {
             log("BeonairCore set mode: \(mode)")
-            legacyAPI = LegacyAPI()
-            legacyAPI?.delegate = self
-            legacyAPI?._mode = mode.rawValue.uppercased()
-            if let wip = legacyAPI?.localWiFiIPAddress() {
-                log("localWiFiIPAddress: \(wip)")
-            }
-            startBrowser()
+            setupBonjour()
         }
     }
     
-    public func sessionData() -> [String:Any]? {
-        guard let legacyAPI = self.legacyAPI else {return nil}
-        return legacyAPI.sessionSetupData as? [String:Any]
-    }
-    
     public var updateHandler:((_ change:BeonairCoreChange, _ value: Any)->Void)? = nil
+    
+    private var serverOptions:BeonairOptions?
+    private var clientOptions:BeonairOptions?
+    
+    private var client_control:UDPClient?
+    private var client_audio:UDPClient?
+    
+    private func setupBonjour() {
+        bonjour = Bonjour()
+        bonjour?.mode = mode
+        bonjour?.updateHandler = {(change,value) in
+            print("bonjour updateHandler change: \(change.description), value: \(value ?? "")")
+            switch change {
+                case .streams:
+                    if let val = value as? [String], let handler = self.updateHandler {
+                        handler(.streams, val)
+                    }
+                case .connection:
+                    if let val = value as? BeonairCoreState, let handler = self.updateHandler {
+                        handler(.connection, val)
+                        if val == .ready {
+                            DispatchQueue.main.async {
+                                self.startAudioController()
+                            }
+                        }
+                    }
+                case .options:
+                    if let val = value as? BeonairOptions {
+                        if self.mode != .speak {
+                            self.clientOptions = val
+                            self.processRecievedOptions()
+                        }
+                    }
+                case .log:
+                    self.log(value)
+                case .listeners:
+                    break
+                case .message:
+                    break
+            }
+        }
+    }
     
     // MARK: Init
     public static var shared: BeonairCore = {
@@ -152,190 +190,108 @@ public struct BeonairMessage {
         return "\(version).\(build)"
     }
     
-    private func log(_ value:Any) {
+    private func log(_ value:Any?) {
         if debug {
-            print(value)
+            print(value ?? "")
         }
     }
-    
+
+    // MARK: Reachability
     private func setupReachability () {
-        reachability.whenReachable = { reachability in
-            
+        reachability?.whenReachable = { reachability in
             self.log("reachability whenReachable: \(reachability.connection)")
             
             if reachability.connection == .wifi {
                 self.log("ON WiFi")
             } else {
                 self.log("NO WiFi")
+                if let handler = self.updateHandler { handler(.connection, BeonairCoreState.disconnected)}
             }
         }
-        reachability.whenUnreachable = { _ in
+        reachability?.whenUnreachable = { _ in
             self.log("reachability Unreachable!")
             if let handler = self.updateHandler { handler(.connection, BeonairCoreState.disconnected)}
         }
         
         do {
-            try reachability.startNotifier()
+            try reachability?.startNotifier()
         } catch {
-            self.log("Unable to start notifier")
+            self.log("Unable to start reachability notifier")
         }
     }
     
-    // MARK: Network
-    public func startBrowser() {
-        let descriptor = NWBrowser.Descriptor.bonjourWithTXTRecord(type: serviceType, domain: "local.")
-        let browser = NWBrowser(for: descriptor, using: .tcp)
-        browser.stateUpdateHandler = { newState in
-            self.log("browser did change state, new: \(newState)")
+    // MARK: Actions
+    
+    public func start(name:String, options:BeonairOptions) {
+        self.serverOptions = options
+        /*
+        let p = 12345
+        let udpServer = UDP(address: kBroadcastHost, port: Int32(p))
+        udpServer?.portBindedHandler = {port in
+            print("banana port: \(port)")
+            self.serverOptions?.control = port
+            // self.serverOptions?.audio = 0
+            self.bonjour?.startServer(name: name, options: self.serverOptions!)
         }
-        browser.browseResultsChangedHandler = { updated, changes in
-            self.log("browser results did change:")
-            for change in changes {
-                switch change {
-                case .added(let result):
-                    self.log("+ \(result.endpoint)")
-                    if !self.isOwnStream(result) {
-                        if !self.streams.contains(result) {
-                            self.streams.append(result)
-                        }
-                    }
-                case .removed(let result):
-                    self.log("- \(result.endpoint)")
-                    if self.streams.contains(result) {
-                        if let ind = self.streams.firstIndex(of: result) {
-                            self.streams.remove(at: ind)
-                        }
-                    }
-                case .changed(old: let old, new: let new, flags: _):
-                    self.log("± \(old.endpoint) \(new.endpoint)")
-                case .identical:
-                    fallthrough
-                @unknown default:
-                    break
-                }
-            }
-            if self.mode == .translate {
-                /*
-                self.streams = self.streams.filter{service in
-                    if let translatorService = self.listenerQ?.service {
-                        return "\(service.endpoint)" != "\(translatorService)"
-                    }
-                    return true
-                }
-                 */
-            }
-            let streamNames = self.streams.map{self.nameForEndpoint($0.endpoint)}
-            if let handler = self.updateHandler { handler(.streams, streamNames)}
-        }
-        browser.start(queue: .main)
-        self.browserQ = browser
-        log("browser started")
+        */
     }
     
-    private func nameForEndpoint(_ endpoint: NWEndpoint) -> String {
-        switch endpoint {
-            case .service(let name, _, _ , _):
-                return name
-            default:
-                return ""
+    public func connect(index:Int, localRecording:Bool) {
+        bonjour?.connectToStream(index: index, localRecording: localRecording)
+    }
+    
+    public func reset() {
+        bonjour?.stopServer()
+        bonjour?.stopBrowser()
+        bonjour = nil
+        self.clientOptions = nil
+        self.serverOptions = nil
+        self.stopAudioController()
+    }
+    
+    public func validate(passcode:String) -> Bool {
+        var result = false
+        if let options = self.clientOptions, let pass = options.passcode {
+            result = passcode == pass
+        }
+        if result {
+            print("need start udp after paas valid")
+        }
+        return result
+    }
+    
+    public func send(message:[String:Any]) {
+        var processedMessage:[String:Any] = message
+        processedMessage["id"] = "message"
+        processedMessage.removeValue(forKey: "uid")
+        processedMessage.removeValue(forKey: "isFavorite")
+        processedMessage.removeValue(forKey: "timestamp")
+        // self.legacyAPI?.sendTextMessage(processedMessage)
+        if self.mode == .listen {
+            let groupSendContent = Data("helloAll".utf8)
+            client_control?.send(data: groupSendContent)
         }
     }
     
-    private func isOwnStream(_ stream:NWBrowser.Result) -> Bool {
-        if case NWBrowser.Result.Metadata.bonjour(let txtRecord) = stream.metadata {
-            if let setupDataEncrypted = txtRecord.dictionary["setup"],
-               let setup = self.legacyAPI?.decryptData(setupDataEncrypted),
-               let ip = setup["speaker"] as? String, let wip = legacyAPI?.localWiFiIPAddress() {
-                    return ip == wip
-            }
-        }
-        return false
-    }
-    
-    public func stopBrowser() {
-        if let browser = self.browserQ {
-            browser.stateUpdateHandler = nil
-            browser.cancel()
-            self.browserQ = nil
-            self.streams = []
-            log("browser stopped")
-        }
-    }
-    
-    public func connectToStream(index:Int, localRecording:Bool) {
-        if index < streams.count {
-            let stream = self.streams[index]
-            
-            if case NWBrowser.Result.Metadata.bonjour(let txtRecord) = stream.metadata {
-                if let setupDataEncrypted = txtRecord.dictionary["setup"] {
-                    if let decrypted = self.legacyAPI?.decryptData(setupDataEncrypted) {
-                        self.legacyAPI?.sessionSetupData = NSMutableDictionary.init(dictionary: decrypted)
-                        self.legacyAPI?.sessionSetupData["localRecording"] = localRecording ? "1" : "0"
-                        self.legacyAPI?.streamName = self.nameForEndpoint(stream.endpoint)
-                        if let protected = decrypted["protected"] as? String {
-                            if protected == "1" {
-                                if let handler = self.updateHandler { handler(.connection, BeonairCoreState.wait)}
-                            } else {
-                                self.legacyAPI?.connect()
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-    
-    public func startServer(name:String, options:BeonairOptions) {
-        log("server will start")
+    private func processRecievedOptions() {
+        guard let options = self.clientOptions else {return}
         
-        let setupData:NSMutableDictionary = NSMutableDictionary()
-        setupData["localRecording"] = options.localRecording ? "1" : "0"
-        setupData["allowRec"] = options.forbidRecording ? "0" : "1"
-        setupData["protected"] = options.protected ? "1" : "0"
-        setupData["passcode"] = options.passcode
-        legacyAPI?.sessionSetupData = setupData
-        legacyAPI?.streamName = name
-        legacyAPI?.setupSession()
-        let txtData = legacyAPI?.txtRecordFromSetupData() as? [String: String]
-        let rec:NWTXTRecord = NWTXTRecord(txtData!)
-        guard let listener = try? NWListener(using: .tcp) else { return }
-        listener.service = NWListener.Service(name: name, type: serviceType, domain: nil, txtRecord: rec)
-        listener.serviceRegistrationUpdateHandler = { change in
-            self.log(change)
-        }
-        listener.stateUpdateHandler = { newState in
-            self.log("server did change state, new: \(newState)")
-            if newState == .ready {
-                DispatchQueue.main.async {
-                    if let handler = self.updateHandler { handler(.connection, BeonairCoreState.ready)}
-                    self.startAudioController()
-                }
-            }
-        }
-        listener.newConnectionHandler = { connection in
-            connection.cancel()
-        }
-        listener.start(queue: .main)
-        self.listenerQ = listener
-    }
-    
-    public func stopServer() {
-        if let listener = self.listenerQ {
-            self.log("server will stop")
-            listener.stateUpdateHandler = nil
-            listener.cancel()
-            self.listenerQ = nil
+        if options.protected {
+            if let handler = self.updateHandler { handler(.connection, BeonairCoreState.wait)}
+        } else {
+            client_control = UDPClient(port: options.control)
+            client_audio = UDPClient(port: options.audio)
         }
     }
     
     // MARK: Audio
     func startAudioController() {
         if self.audioController == nil {
-            if let lRec = legacyAPI?.sessionSetupData["localRecording"] as? NSString, let rRec = legacyAPI?.sessionSetupData["allowRec"] as? NSString {
-                self.audioController = AudioController.init(mode: self.mode.rawValue.uppercased(), withFilePath: audioFilePath(), withAllowLocalRecord: lRec.boolValue, withAllowRemoteRecord: rRec.boolValue)
-                self.audioController?.audioControllerDelegate = self
-                self.audioController?.start()
-            }
+            let options:BeonairOptions? = self.mode == .speak ? self.serverOptions : self.clientOptions
+            guard let opt = options else {return}
+            self.audioController = AudioController.init(mode: self.mode.rawValue.uppercased(), withFilePath: audioFilePath(), withAllowLocalRecord: opt.localRecording, withAllowRemoteRecord: !opt.forbidRecording)
+            self.audioController?.audioControllerDelegate = self
+            self.audioController?.start()
         }
     }
     
@@ -345,7 +301,7 @@ public struct BeonairMessage {
     }
     
     func audioFilePath() -> String? {
-        guard let name = legacyAPI?.streamName else {return nil}
+        guard let name = bonjour?.streamName else {return nil}
         
         let fileManager = FileManager.default
         let documentsUrl =  fileManager.urls(for: .documentDirectory, in: .userDomainMask).first!
@@ -359,37 +315,6 @@ public struct BeonairMessage {
         
         return dest.path()
     }
-    
-    // MARK: Actions
-    
-    public func reset() {
-        self.stopServer()
-        self.stopBrowser()
-        self.stopAudioController()
-        self.legacyAPI?.closeConnections()
-        self.legacyAPI = nil
-    }
-    
-    public func validate(passcode:String) -> Bool {
-        var result = false
-        if let setup = sessionData(), let pass = setup["passcode"] as? String {
-            result = passcode == pass
-        }
-        if result {
-            self.legacyAPI?.connect()
-        }
-        return result
-    }
-    
-    public func send(message:[String:Any]) {
-        var processedMessage:[String:Any] = message
-        processedMessage["id"] = "message"
-        processedMessage.removeValue(forKey: "uid")
-        processedMessage.removeValue(forKey: "isFavorite")
-        processedMessage.removeValue(forKey: "timestamp")
-        self.legacyAPI?.sendTextMessage(processedMessage)
-    }
-    
     
     // MARK: Microphone permission
     @objc public func requestMicrophoneAccess(completionHandler: @escaping (_ accessGranted: Bool) -> Void){
@@ -441,6 +366,13 @@ public struct BeonairMessage {
         }
 }
 
+extension BeonairCore:AudioControllerDelegate {
+    public func sendUDP(_ audioData: Data!) {
+        // self.legacyAPI?.sendUdpAudioData(audioData)
+    }
+}
+
+/*
 extension BeonairCore:LegacyAPIDelegate {
     public func updateListenersCount(_ count: Int) {
         log("LegacyAPIDelegate updateListenersCount: \(count)")
@@ -468,11 +400,4 @@ extension BeonairCore:LegacyAPIDelegate {
     }
 
 }
-
-extension BeonairCore:AudioControllerDelegate {
-    public func sendUDP(_ audioData: Data!) {
-        self.legacyAPI?.sendUdpAudioData(audioData)
-    }
-    
-    
-}
+*/

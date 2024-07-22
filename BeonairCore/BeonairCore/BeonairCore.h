@@ -19,3 +19,4 @@ FOUNDATION_EXPORT const unsigned char BeonairCoreVersionString[];
 #import <BeonairCore/LegacyAPI.h>
 #import <BeonairCore/AudioPlayer.h>
 #import <BeonairCore/AudioController.h>
+#include<ifaddrs.h>

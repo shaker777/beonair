@@ -362,9 +362,9 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     NSLog(@"sessionSetupDataToSend: %@", sessionSetupDataToSend);
 }
 
-- (NSDictionary*) txtRecordFromSetupData {
+- (NSDictionary*) txtRecordFromSetupData:(NSMutableDictionary *) sessionSetup {
     NSError *error;
-    NSData *jsonData = [NSJSONSerialization dataWithJSONObject:sessionSetupDataToSend
+    NSData *jsonData = [NSJSONSerialization dataWithJSONObject:sessionSetup
                                                        options:NSJSONWritingPrettyPrinted
                                                          error:&error];
     if (!jsonData) {

@@ -61,7 +61,7 @@ class AudioViewModel:NSObject {
         return false
     }()
         {didSet {
-            print("set isStreaming: \(isStreaming)")
+            // print("set isStreaming: \(isStreaming)")
             guard let ac = BeonairCore.shared.audioController else {return}
             if ac.isPlaying {
                 ac.stop()
@@ -78,7 +78,7 @@ class AudioViewModel:NSObject {
     func setup() {
         self.infoText = mode != .listen ? "\(String(localized: "Waiting for listeners"))" : ""
         BeonairCore.shared.updateHandler = {(change,value) in
-            print("AudioView updateHandler change: \(change.description), value: \(value)")
+            // print("AudioView updateHandler change: \(change.description), value: \(value)")
             switch change {
                 case .streams:
                     if self.mode != .listen {break}
@@ -112,13 +112,17 @@ class AudioViewModel:NSObject {
                         self.messages.insert(msg, at: 0)
                     }
                     break
+                case .options:
+                    break
+                case .log:
+                    break
             }
             if let callback = self.updateUI {callback()}
         }
     }
     
     func handleConnectionStateUpdate(_ state: BeonairCoreState) {
-        print("AudioViewModel updateState: \(state.description)")
+        // print("AudioViewModel updateState: \(state.description)")
         switch state {
             case .ready:
                 self.infoText = String(localized: "Waiting for listeners")

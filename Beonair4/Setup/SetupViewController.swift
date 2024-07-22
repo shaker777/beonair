@@ -149,7 +149,7 @@ class SetupViewController: UITableViewController, Loadable {
         switch sender.tag {
             case 0:
                 print("local recording: \(sender.isOn)")
-            vm.localReccording = sender.isOn
+            vm.localRecording = sender.isOn
             case 1:
                 print("forbid recording: \(sender.isOn)")
                 vm.forbidRecording = sender.isOn
@@ -170,7 +170,6 @@ class SetupViewController: UITableViewController, Loadable {
     
     func showPasswordAlert() {
         DispatchQueue.main.async {
-            print("banan showPasswordAlert")
             self.hideHUD()
             self.present(self.passwordAlert, animated: true, completion: nil)
         }
@@ -230,8 +229,8 @@ class SetupViewController: UITableViewController, Loadable {
                 if indexPath.row == 0 {
                     let cell:SwitchCell = tableView.dequeueReusableCell(withIdentifier: vm.cellId_switch, for: indexPath) as! SwitchCell
                     cell.textLabel?.text = String(localized: "Recording")
-                    cell.switcher?.isOn = vm.localReccording
-                    cell.switcher?.tag = SwitchType.localReccording.rawValue
+                    cell.switcher?.isOn = vm.localRecording
+                    cell.switcher?.tag = SwitchType.localRecording.rawValue
                     return cell
                 }
                 let cell:FilesCell = tableView.dequeueReusableCell(withIdentifier: vm.cellId_files, for: indexPath) as! FilesCell
@@ -249,8 +248,8 @@ class SetupViewController: UITableViewController, Loadable {
                         return cell
                     }
                     let cell:SwitchCell = tableView.dequeueReusableCell(withIdentifier: vm.cellId_switch, for: indexPath) as! SwitchCell
-                    cell.switcher?.tag = SwitchType.localReccording.rawValue
-                    cell.switcher?.isOn = vm.localReccording
+                    cell.switcher?.tag = SwitchType.localRecording.rawValue
+                    cell.switcher?.isOn = vm.localRecording
                     cell.switcher?.onTintColor = TintColors.greenColor
                     cell.textLabel?.text = String(localized: "Recording")
                     return cell
