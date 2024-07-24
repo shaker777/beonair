@@ -153,7 +153,14 @@
       }
     },
     "Connected" : {
-
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подключено"
+          }
+        }
+      }
     },
     "Control port" : {
       "localizations" : {

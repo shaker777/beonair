@@ -46,54 +46,12 @@ import Network
     private var server_control:UDPClient?
     private var server_audio:UDPClient?
     
-    private func setupBonjour() {
-        bonjour = Bonjour()
-        bonjour?.mode = mode
-        bonjour?.updateHandler = {(change,value) in
-            print("bonjour updateHandler change: \(change.description), value: \(value ?? "")")
-            switch change {
-                case .streams:
-                    if let val = value as? [String], let handler = self.updateHandler {
-                        DispatchQueue.main.async {
-                            handler(.streams, val)
-                        }
-                    }
-                case .connection:
-                    if let val = value as? BeonairCoreState, let handler = self.updateHandler {
-                        handler(.connection, val)
-                        if val == .ready {
-                            DispatchQueue.main.async {
-                                self.startAudioController()
-                            }
-                        }
-                    }
-                case .options:
-                    if let val = value as? BeonairOptions {
-                        if self.mode != .speak {
-                            self.clientOptions = val
-                            self.processRecievedOptions()
-                        }
-                    }
-                case .log:
-                    self.log(value)
-                case .listeners:
-                    break
-                case .message:
-                    break
-            }
-        }
-    }
-    
     // MARK: Init
-    public static var shared: BeonairCore = {
-        let instance = BeonairCore()
-        return instance
-    }()
 
-    private override init() {
+    public override init() {
         super.init()
-        log("BeonairCore init")
-        setupReachability()
+        log("BeonairCore init. Version: \(version())")
+        self.setupReachability()
     }
     
     // MARK: Debug
@@ -131,6 +89,45 @@ import Network
             try reachability?.startNotifier()
         } catch {
             self.log("Unable to start reachability notifier")
+        }
+    }
+    
+    // MARK: Setup Bonjour
+    private func setupBonjour() {
+        bonjour = Bonjour()
+        bonjour?.mode = self.mode
+        bonjour?.updateHandler = {(change,value) in
+            // print("bonjour updateHandler change: \(change.description), value: \(value ?? "")")
+            switch change {
+                case .streams:
+                    if let val = value as? [String], let handler = self.updateHandler {
+                        DispatchQueue.main.async {
+                            handler(.streams, val)
+                        }
+                    }
+                case .connection:
+                    if let val = value as? BeonairCoreState, let handler = self.updateHandler {
+                        handler(.connection, val)
+                        if val == .ready {
+                            DispatchQueue.main.async {
+                                self.startAudioController()
+                            }
+                        }
+                    }
+                case .options:
+                    if let val = value as? BeonairOptions {
+                        if self.mode != .speak {
+                            self.clientOptions = val
+                            self.processRecievedOptions()
+                        }
+                    }
+                case .log:
+                    self.log(value)
+                case .listeners:
+                    break
+                case .message:
+                    break
+            }
         }
     }
     
@@ -205,7 +202,7 @@ import Network
                             self.log("client_audio ready!")
                             DispatchQueue.main.async {
                                 self.startAudioController()
-                                var state:BeonairCoreState = .connected
+                                let state:BeonairCoreState = .connected
                                 if let handler = self.updateHandler { handler(.connection, state)}
                             }
                         }
@@ -225,7 +222,7 @@ import Network
                         self.client_audio = nil
                         DispatchQueue.main.async {
                             self.stopAudioController()
-                            var state:BeonairCoreState = .disconnected
+                            let state:BeonairCoreState = .disconnected
                             if let handler = self.updateHandler { handler(.connection, state)}
                         }
                         break

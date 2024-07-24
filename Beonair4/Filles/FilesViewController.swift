@@ -72,7 +72,6 @@ class FilesViewController: UITableViewController {
             let navC = segue.destination
             if let audioVC = navC.children.first as? AudioViewController {
                 navC.isModalInPresentation = true
-                audioVC.delegate = self
                 audioVC.vm.isPlayer = true
                 let file = vm.files[vm.selectedFileIndex]
                 audioVC.vm.fileToPlay = file
@@ -81,12 +80,6 @@ class FilesViewController: UITableViewController {
         }
     }
 
-}
-
-extension FilesViewController:AudioViewControllerDelegate {
-    func closeAudioView() {
-        self.navigationController?.dismiss(animated: true)
-    }
 }
 
 extension FilesViewController: UIViewControllerTransitioningDelegate {

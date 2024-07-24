@@ -13,8 +13,6 @@ class AudioViewController: UIViewController {
 
     var vm = AudioViewModel()
     
-    var delegate:AudioViewControllerDelegate?
-    
     @IBOutlet var displayView:UIView?
     @IBOutlet var closeButton:UIButton?
     @IBOutlet var shareButton:UIButton?
@@ -71,9 +69,7 @@ class AudioViewController: UIViewController {
     func setupView() {
         shareButton?.layer.opacity = vm.isPlayer ? 1 : 0
         titleLabel?.text = vm.streamTitle
-        if vm.mode == .speak || vm.mode == .translate {
-            subtitleLabel?.text = vm.infoText
-        }
+        subtitleLabel?.text = vm.infoText
         if vm.isPlayer {
             titleLabel?.text = vm.fileToPlay?.title()
             subtitleLabel?.text = vm.fileToPlay?.duration()
@@ -83,7 +79,7 @@ class AudioViewController: UIViewController {
         volumeControl?.tintColor = TintColors.grayColor
         volumeViewContainer?.addSubview(volumeControl!)
         
-        muteButton?.backgroundColor = vm.isMute ? TintColors.lightGrayColor : TintColors.grayColor
+        muteButton?.backgroundColor = TintColors.grayColor
         muteButton?.layer.cornerRadius = 18
         
         progressView?.layer.opacity = vm.isPlayer ? 1 : 0
@@ -92,7 +88,7 @@ class AudioViewController: UIViewController {
         bigButton?.layer.opacity = (vm.mode == .listen && !vm.isPlayer) ? 0 : 1
         bigButtonVerticalPosition?.constant = vm.isPlayer ? -50 : 0
         bigButton?.layer.cornerRadius = 100
-        updateBigButton()
+        updateBigButton(active: vm.isPlayer ? false : true)
     }
     
     func setupWaveform() {
@@ -103,7 +99,7 @@ class AudioViewController: UIViewController {
     
     
     @objc func updateWaveform () {
-        if !vm.isStreaming {return}
+        // if !vm.isStreaming {return}
         if let data:[Float] = vm.waveformData() {
             self.waveformView.updateDataRaw(data)
         }
@@ -117,32 +113,33 @@ class AudioViewController: UIViewController {
         self.vm.close()
         self.waveformTimer?.invalidate()
         self.waveformTimer = nil
-        self.delegate?.closeAudioView()
+        self.navigationController?.dismiss(animated: true)
     }
     
     @IBAction func muteAction() {
-        vm.isMute = !vm.isMute
-        let imgName = vm.isMute ? "speaker.slash.fill" : "speaker.fill"
+        let mute:Bool = vm.mute()
+        let imgName = mute ? "speaker.slash.fill" : "speaker.fill"
         muteButton?.setImage(.init(systemName: imgName), for: .normal)
-        muteButton?.backgroundColor = vm.isMute ? TintColors.lightGrayColor : TintColors.grayColor
+        muteButton?.backgroundColor = mute ? TintColors.lightGrayColor : TintColors.grayColor
     }
     
     @IBAction func bigButtonAction() {
         if vm.isPlayer {
-            if vm.isPlaying {
+            let playing:Bool = vm.playing()
+            if playing {
                 stopTimer()
                 self.waveformView.updateDataRaw(nil)
             } else {
                 startTimer()
             }
-            vm.isPlaying = !vm.isPlaying
+            updateBigButton(active: playing)
         } else {
-            vm.isStreaming = !vm.isStreaming
-            if !vm.isStreaming {
+            let streaming:Bool = vm.streaming()
+            if !streaming {
                 self.waveformView.updateDataRaw(nil)
             }
+            updateBigButton(active: streaming)
         }
-        updateBigButton()
     }
     
     func refreshUI() {
@@ -153,15 +150,15 @@ class AudioViewController: UIViewController {
         }
     }
     
-    func updateBigButton() {
+    func updateBigButton(active:Bool) {
         var imgName = ""
         var color:UIColor = .clear
         if vm.isPlayer {
-            imgName = vm.isPlaying ? "pause.fill" : "play.fill"
-            color = vm.isPlaying ? TintColors.greenColor : TintColors.blueColor
+            imgName = active ? "pause.fill" : "play.fill"
+            color = active ? TintColors.greenColor : TintColors.blueColor
         } else {
-            imgName = vm.isStreaming ? "mic.fill" : "mic.slash.fill"
-            color = vm.isStreaming ? TintColors.redColor : TintColors.grayColor
+            imgName = active ? "mic.fill" : "mic.slash.fill"
+            color = active ? TintColors.redColor : TintColors.grayColor
         }
         bigButton?.setImage(.init(systemName: imgName), for: .normal)
         bigButton?.backgroundColor = color

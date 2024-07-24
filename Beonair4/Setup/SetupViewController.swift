@@ -14,6 +14,8 @@ class SetupViewController: UITableViewController, Loadable {
         
     @IBOutlet var startButton:UIButton?
     
+    // var audioVC:AudioViewController?
+    
     lazy var passwordAlert: UIAlertController = {
         let alert = UIAlertController(title: vm.streamTitle, message: String(localized: "Protected stream"), preferredStyle: .alert)
         alert.addTextField { (textField) in
@@ -315,7 +317,7 @@ class SetupViewController: UITableViewController, Loadable {
             let navC = segue.destination
             if let audioVC = navC.children.first as? AudioViewController {
                 navC.isModalInPresentation = true
-                audioVC.delegate = self
+                audioVC.vm.delegate = self.vm
                 audioVC.vm.mode = self.vm.mode
                 var title = vm.streamTitle
                 if vm.mode == .translate {
@@ -323,6 +325,8 @@ class SetupViewController: UITableViewController, Loadable {
                     title = "\(vm.streamTitle!) (\(selectedStream))"
                 }
                 audioVC.vm.streamTitle = title
+                vm.audioViewUpdateHandler = audioVC.vm.updateHandler
+                // self.audioVC = audioVC
                 navC.transitioningDelegate = self
             }
         }
@@ -358,13 +362,6 @@ extension SetupViewController:UITextFieldDelegate {
     ) -> Bool {
         processTextFieldInput(textField)
         return true
-    }
-}
-
-extension SetupViewController:AudioViewControllerDelegate {
-    func closeAudioView() {
-        self.vm.setupUpdateHandler()
-        self.navigationController?.dismiss(animated: true)
     }
 }
 

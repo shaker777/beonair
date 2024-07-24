@@ -18,10 +18,9 @@ class SetupViewModel:NSObject {
     
     override init () {
         super.init()
-        print("Beonair core version: \(BeonairCore.shared.version())")
-        BeonairCore.shared.debug = true
-        setupUpdateHandler()
     }
+    
+    var beonairCore = BeonairCore()
     
     let cellId_stream = "StreamCell"
     let cellId_switch = "SwitchCell"
@@ -33,11 +32,16 @@ class SetupViewModel:NSObject {
     
     var mode: BeonairCoreMode = .listen {
         didSet {
-            BeonairCore.shared.mode = mode
+            beonairCore = BeonairCore()
+            beonairCore.mode = mode
+            beonairCore.debug = true
+            setupUpdateHandler()
         }
     }
     
     var streams: [String] = []
+    
+    var audioViewUpdateHandler:((_ change:BeonairCoreChange, _ value: Any)->Void)? = nil
     
     // UI callbacks
     var updateUI:(()->())? = nil
@@ -54,7 +58,7 @@ class SetupViewModel:NSObject {
     
     func validatePassword() -> Bool {
         if let pass = self.passcode {
-            return BeonairCore.shared.validate(passcode: pass)
+            return self.beonairCore.validate(passcode: pass)
         }
         return false
     }
@@ -65,13 +69,13 @@ class SetupViewModel:NSObject {
         forbidRecording = false
         accessByPassccode = false
         selectedStreamIndex = -1
-        BeonairCore.shared.reset()
+        self.beonairCore.reset()
         let currentMode = mode
         mode = currentMode
     }
     
     func setupUpdateHandler() {
-        BeonairCore.shared.updateHandler = {(change,value) in
+        self.beonairCore.updateHandler = {(change,value) in
             // print("SetupView updateHandler change: \(change.description), value: \(value)")
             switch change {
                 case .streams:
@@ -88,6 +92,9 @@ class SetupViewModel:NSObject {
                     break
             }
             if let callback = self.updateUI {callback()}
+            if let audioHandler = self.audioViewUpdateHandler {
+                audioHandler(change, value)
+            }
         }
     }
     
@@ -111,20 +118,20 @@ class SetupViewModel:NSObject {
     }
     
     func close() {
-        BeonairCore.shared.updateHandler = nil
-        BeonairCore.shared.reset()
+        self.beonairCore.updateHandler = nil
+        self.beonairCore.reset()
     }
     
     func connectToStream(index:Int) {
-        BeonairCore.shared.connect(index: index, localRecording: self.localRecording)
+        self.beonairCore.connect(index: index, localRecording: self.localRecording)
     }
     
     func start(completion: @escaping (_ allow: Bool) -> Void) {
-        BeonairCore.shared.requestMicrophoneAccess(completionHandler: {granted in
+        self.beonairCore.requestMicrophoneAccess(completionHandler: {granted in
             if granted {
                 if let title = self.streamTitle {
                     let options:BeonairOptions = BeonairOptions(localRecording: self.localRecording, forbidRecording: self.forbidRecording, protected: self.accessByPassccode, passcode: self.passcode)
-                    BeonairCore.shared.start(name: title, options: options)
+                    self.beonairCore.start(name: title, options: options)
                 }
             }
             completion(granted)
@@ -139,5 +146,50 @@ class SetupViewModel:NSObject {
         return items
     }()
 
+}
+
+extension SetupViewModel:AudioViewDelegate {
+    func mute() -> Bool{
+        if let ac = self.beonairCore.audioController {
+            ac.muteVolume()
+            return ac.mute
+        }
+        return false
+    }
+    
+    func streaming() -> Bool{
+        if let ac = self.beonairCore.audioController {
+            ac.isPlaying = !ac.isPlaying
+            if ac.isPlaying {
+                ac.stop()
+            } else {
+                ac.start()
+            }
+            return ac.isPlaying
+        }
+        return false
+    }
+    
+    func playing() -> Bool{
+        if let ac = self.beonairCore.audioController {
+            ac.isPlaying = !ac.isPlaying
+            if ac.isPlaying {
+                ac.stop()
+            } else {
+                ac.start()
+            }
+            return ac.isPlaying
+        }
+        return false
+    }
+    
+    func waveformData() -> [Float]? {
+        return self.beonairCore.audioController?.waveformData as? [Float]
+    }
+    
+    func send(message: [String : Any]) {
+        self.beonairCore.send(message: message)
+    }
+    
 }
 
