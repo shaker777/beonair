@@ -10,98 +10,6 @@ import UIKit
 import AVFoundation
 import Network
 
-// MARK: - Mode
-public enum BeonairCoreMode:String, CaseIterable,Codable  {
-    case listen,speak,translate
-    
-    public var displayName:String {
-        switch self {
-            case .listen:
-                return String(localized: "Listen")
-            case .speak:
-                return String(localized: "Speak")
-            case .translate:
-                return String(localized: "Translate")
-        }
-    }
-}
-
-// MARK: - State
-public enum BeonairCoreState:String, CaseIterable,Codable  {
-    case ready,failed,connected,disconnected, wait
-    
-    public var description:String {
-        switch self {
-            case .ready:
-                return "Ready"
-            case .connected:
-                return "Connected"
-            case .disconnected:
-                return "Disconnected"
-            case .failed:
-                return "Failed"
-            case .wait:
-                return "Wait"
-        }
-    }
-}
-
-// MARK: - Change
-public enum BeonairCoreChange:String, CaseIterable,Codable  {
-    case streams,connection,options,listeners,message,log
-    
-    public var description:String {
-        switch self {
-            case .streams:
-                return "Streams changed"
-            case .connection:
-                return "Connection changed"
-            case .options:
-                return "Options recieved"
-            case .listeners:
-                return "Listeners count changed"
-            case .message:
-                return "New message recieved"
-            case .log:
-                return "New log message"
-        }
-    }
-}
-
-// MARK: - Options
-public struct BeonairOptions {
-    var localRecording:Bool = false
-    var forbidRecording:Bool = false
-    var protected:Bool = false
-    var passcode:String? = nil
-    var audio:Int = 0
-    var control:Int = 0
-    var server:String? = nil
-    var corp:Bool = true
-    var sampleRate:Int = 16000
-    var subStream:Bool = false
-
-    public init(localRecording: Bool, forbidRecording: Bool, protected: Bool, passcode: String? = nil) {
-        self.localRecording = localRecording
-        self.forbidRecording = forbidRecording
-        self.protected = protected
-        self.passcode = passcode
-    }
-}
-
-// MARK: - Message
-public struct BeonairMessage {
-    var name:String
-    var message:String
-    
-    public init(name: String, message: String) {
-        self.name = name
-        self.message = message
-    }
-}
-
-
-
 // MARK: - Singleton
 @objc public class BeonairCore:NSObject {
         
@@ -128,11 +36,15 @@ public struct BeonairMessage {
     
     public var updateHandler:((_ change:BeonairCoreChange, _ value: Any)->Void)? = nil
     
-    private var serverOptions:BeonairOptions?
+    // Client
     private var clientOptions:BeonairOptions?
-    
     private var client_control:UDPClient?
     private var client_audio:UDPClient?
+    
+    // Server
+    private var serverOptions:BeonairOptions?
+    private var server_control:UDPClient?
+    private var server_audio:UDPClient?
     
     private func setupBonjour() {
         bonjour = Bonjour()
@@ -142,7 +54,9 @@ public struct BeonairMessage {
             switch change {
                 case .streams:
                     if let val = value as? [String], let handler = self.updateHandler {
-                        handler(.streams, val)
+                        DispatchQueue.main.async {
+                            handler(.streams, val)
+                        }
                     }
                 case .connection:
                     if let val = value as? BeonairCoreState, let handler = self.updateHandler {
@@ -285,22 +199,43 @@ public struct BeonairMessage {
             client_control?.onReadyHandler = {ready in
                 if ready {
                     self.log("client_control ready!")
+                    self.client_audio = UDPClient(port: options.audio, mode: .audio)
+                    self.client_audio?.onReadyHandler = {ready in
+                        if ready {
+                            self.log("client_audio ready!")
+                            DispatchQueue.main.async {
+                                self.startAudioController()
+                                var state:BeonairCoreState = .connected
+                                if let handler = self.updateHandler { handler(.connection, state)}
+                            }
+                        }
+                    }
+                    self.client_audio?.audioDataRecievedHandler = {data in
+                        self.audioController?.recieveAudioData(data)
+                    }
                 }
             }
-            client_audio = UDPClient(port: options.audio, mode: .audio)
-            client_audio?.onReadyHandler = {ready in
-                if ready {
-                    self.log("client_audio ready!")
+            client_control?.controlDataRecievedHandler = {data in
+                guard let id = data["id"] as? String, let type:BeonairCoreMessageType = BeonairCoreMessageType.init(rawValue: id) else {return}
+                self.log("Recieved data type: \(type.description)")
+                self.log(data)
+                switch type {
+                    case .end:
+                        self.client_control = nil
+                        self.client_audio = nil
+                        DispatchQueue.main.async {
+                            self.stopAudioController()
+                            var state:BeonairCoreState = .disconnected
+                            if let handler = self.updateHandler { handler(.connection, state)}
+                        }
+                        break
+                    case .votingData:
+                        break
+                    case .finishedVotingResult:
+                        break
+                    default:
+                        break
                 }
-            }
-            client_audio?.audioDataRecievedHandler = {data in
-                self.audioController?.recieveAudioData(data)
-            }
-            
-            DispatchQueue.main.async {
-                self.startAudioController()
-                var state:BeonairCoreState = .connected
-                if let handler = self.updateHandler { handler(.connection, state)}
             }
         }
     }
@@ -390,7 +325,7 @@ public struct BeonairMessage {
 
 extension BeonairCore:AudioControllerDelegate {
     public func sendUDP(_ audioData: Data!) {
-        // self.legacyAPI?.sendUdpAudioData(audioData)
+        self.server_audio?.send(data: audioData)
     }
 }
 

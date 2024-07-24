@@ -134,6 +134,8 @@ class AudioViewModel:NSObject {
                 print("BeonairCoreState failed")
             case .wait:
                 self.infoText = mode != .listen ? "\(String(localized: "Waiting for listeners"))" : ""
+            default:
+                break
         }
     }
     

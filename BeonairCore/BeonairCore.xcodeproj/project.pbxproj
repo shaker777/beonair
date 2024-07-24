@@ -11,6 +11,8 @@
 		5A6CD3442C4468E80022EDCE /* Bonjour.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A6CD3432C4468E80022EDCE /* Bonjour.swift */; };
 		5A73852F2C4C2026001E4C04 /* UDP.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A73852E2C4C2026001E4C04 /* UDP.swift */; };
 		5A87AD262B75713600AC4B10 /* Reachability.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A87AD252B75713600AC4B10 /* Reachability.swift */; };
+		5A9AB2BC2C4FA32E00D9527C /* BeonairCoreEnums.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A9AB2BB2C4FA32E00D9527C /* BeonairCoreEnums.swift */; };
+		5A9AB2BE2C4FA3BF00D9527C /* BeonairCoreStructs.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A9AB2BD2C4FA3BF00D9527C /* BeonairCoreStructs.swift */; };
 		5A9AB66E2B64584900562080 /* BeonairCore.h in Headers */ = {isa = PBXBuildFile; fileRef = 5A9AB66D2B64584900562080 /* BeonairCore.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		5A9AB6752B6458DE00562080 /* BeonairCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A9AB6742B6458DE00562080 /* BeonairCore.swift */; };
 		5A9AB67C2B6514FA00562080 /* BeonairCoreExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A9AB67B2B6514FA00562080 /* BeonairCoreExtensions.swift */; };
@@ -38,6 +40,8 @@
 		5A6CD3432C4468E80022EDCE /* Bonjour.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Bonjour.swift; sourceTree = "<group>"; };
 		5A73852E2C4C2026001E4C04 /* UDP.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UDP.swift; sourceTree = "<group>"; };
 		5A87AD252B75713600AC4B10 /* Reachability.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Reachability.swift; sourceTree = "<group>"; };
+		5A9AB2BB2C4FA32E00D9527C /* BeonairCoreEnums.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BeonairCoreEnums.swift; sourceTree = "<group>"; };
+		5A9AB2BD2C4FA3BF00D9527C /* BeonairCoreStructs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BeonairCoreStructs.swift; sourceTree = "<group>"; };
 		5A9AB66A2B64584900562080 /* BeonairCore.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = BeonairCore.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		5A9AB66D2B64584900562080 /* BeonairCore.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BeonairCore.h; sourceTree = "<group>"; };
 		5A9AB6742B6458DE00562080 /* BeonairCore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BeonairCore.swift; sourceTree = "<group>"; };
@@ -104,6 +108,8 @@
 				5A6CD3432C4468E80022EDCE /* Bonjour.swift */,
 				5A73852E2C4C2026001E4C04 /* UDP.swift */,
 				5A2C3CE92C4E8FDF00125B59 /* UDPClient.swift */,
+				5A9AB2BB2C4FA32E00D9527C /* BeonairCoreEnums.swift */,
+				5A9AB2BD2C4FA3BF00D9527C /* BeonairCoreStructs.swift */,
 			);
 			path = BeonairCore;
 			sourceTree = "<group>";
@@ -245,9 +251,11 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				5A9AB2BC2C4FA32E00D9527C /* BeonairCoreEnums.swift in Sources */,
 				5A73852F2C4C2026001E4C04 /* UDP.swift in Sources */,
 				5AD3064E2B67E37E00F48BB9 /* NSString+Crypt.m in Sources */,
 				5AD306492B67E37E00F48BB9 /* CircularBuffer.m in Sources */,
+				5A9AB2BE2C4FA3BF00D9527C /* BeonairCoreStructs.swift in Sources */,
 				5A87AD262B75713600AC4B10 /* Reachability.swift in Sources */,
 				5A2C3CEA2C4E8FDF00125B59 /* UDPClient.swift in Sources */,
 				5AD306442B67E37E00F48BB9 /* GCDAsyncUdpSocket.m in Sources */,

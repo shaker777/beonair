@@ -67,7 +67,7 @@
 
 @property (nonatomic, strong) NSMutableSet *messages;
 
-- (NSDictionary*) txtRecordFromSetupData:(NSMutableDictionary *) sessionSetup;
+
 - (void) setupSession;
 - (void) connect;
 - (void) closeConnections;
@@ -85,8 +85,10 @@
 
 - (NSString *) localWiFiIPAddress;
 
+// ACTUAL FUNCTIONS
+- (NSDictionary*) txtRecordFromSetupData:(NSMutableDictionary *) sessionSetup;
 - (NSDictionary *) decryptData:(NSString *) data;
-
+- (NSData *) packetWithAudioData:(NSData *) audio;
 
 @end
 

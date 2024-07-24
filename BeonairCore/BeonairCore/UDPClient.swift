@@ -8,23 +8,21 @@
 import Foundation
 import Network
 
-public enum UDPClientMode:String, CaseIterable,Codable  {
-    case control,audio
-}
-
 class UDPClient {
     let kBroadcastHost = "228.227.226.225" // 228.227.226.225 224.0.0.251
     
     private var group:NWConnectionGroup?
-    private var mode:UDPClientMode = .control
+    private var mode:BeonairCoreUDPMode = .control
     private var legacyAPI = LegacyAPI()
     
     public var onReadyHandler:((_ ready: Bool)->Void)? = nil
-    public var controlDataRecievedHandler:((_ data: Data)->Void)? = nil
+    public var controlDataRecievedHandler:((_ data: [AnyHashable:Any])->Void)? = nil
     public var audioDataRecievedHandler:((_ data: Data)->Void)? = nil
     
-    init?(port newPort: Int, mode: UDPClientMode) {
+    init?(port newPort: Int, mode: BeonairCoreUDPMode) {
         self.mode = mode
+        self.localIP = NWInterface.InterfaceType.wifi.ipv4
+        
         guard let codedAddress = IPv4Address(kBroadcastHost),
               let codedPort = NWEndpoint.Port(rawValue: NWEndpoint.Port.RawValue(newPort)) else {
                 print("Failed to create connection address")
@@ -41,17 +39,23 @@ class UDPClient {
         group = NWConnectionGroup(with: multicast, using: .udp)
         
         group?.setReceiveHandler(maximumMessageSize: Int.max) { message, data, b in
+            
+            var senderIP:NWEndpoint.Host? = nil
             if let remoteEndpoint = message.remoteEndpoint,
                case .hostPort(let host, _) = remoteEndpoint {
                 //print("Received message from: ", "\(host)")
-                if self.selfIP("\(host)") {return}
+                senderIP = host
             }
             
+            guard let sIP = senderIP else {return}
+            if self.selfIP("\(sIP)") {return}
+            
             if let d = data {
-                // print("Received data:")
-                // print(d)
                 if self.mode == .control {
-                    if let dh = self.controlDataRecievedHandler {dh(d)}
+                    guard let recievedDataString = String(data: d, encoding: .utf8) else {return}
+                    guard var decryptedData = self.legacyAPI.decryptData(recievedDataString) else {return}
+                    decryptedData["ip"] = sIP
+                    if let dh = self.controlDataRecievedHandler {dh(decryptedData)}
                 } else {
                     let aData:NSMutableData = NSMutableData.init(data: d)
                     aData.replaceBytes(in: NSMakeRange(0, 12), withBytes: nil, length: 0)
@@ -65,8 +69,6 @@ class UDPClient {
             
         }
         group?.start(queue: .global())
-        
-        self.localIP = NWInterface.InterfaceType.wifi.ipv4
     }
     
     deinit {
@@ -85,8 +87,15 @@ class UDPClient {
     }
     
     public func send(data:Data) {
-        group?.send(content: data) { error in
-            print("Send complete with error \(String(describing: error))")
+        if self.mode == .control {
+            group?.send(content: data) { error in
+                print("Send complete with error \(String(describing: error))")
+            }
+        } else {
+            let dataPacket = self.legacyAPI.packet(withAudioData: data)
+            group?.send(content: dataPacket) { error in
+                print("Send complete with error \(String(describing: error))")
+            }
         }
     }
 }

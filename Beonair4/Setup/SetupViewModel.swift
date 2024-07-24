@@ -105,6 +105,8 @@ class SetupViewModel:NSObject {
             case .wait:
                 print("BeonairCoreState wait")
                 if let callback = self.showPasswordAlert{callback()}
+            default:
+                break
         }
     }
     
