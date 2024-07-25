@@ -86,6 +86,13 @@ class UDPClient {
         return true
     }
     
+    public func sendControlData(_ data:[AnyHashable:Any]) {
+        if let dataPacket = self.legacyAPI.encryptData(data) {
+            // print("sendControlData: \(data)")
+            self.send(data: dataPacket)
+        }
+    }
+    
     public func send(data:Data) {
         if self.mode == .control {
             group?.send(content: data) { error in

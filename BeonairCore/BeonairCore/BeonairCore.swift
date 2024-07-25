@@ -179,16 +179,14 @@ import Network
         return result
     }
     
-    public func send(message:[String:Any]) {
+    public func sendMessage(_ message:[String:Any]) {
         var processedMessage:[String:Any] = message
         processedMessage["id"] = "message"
         processedMessage.removeValue(forKey: "uid")
         processedMessage.removeValue(forKey: "isFavorite")
         processedMessage.removeValue(forKey: "timestamp")
-        // self.legacyAPI?.sendTextMessage(processedMessage)
         if self.mode == .listen {
-            let groupSendContent = Data("helloAll".utf8)
-            client_control?.send(data: groupSendContent)
+            client_control?.sendControlData(processedMessage)
         }
     }
     

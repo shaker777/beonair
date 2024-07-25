@@ -924,6 +924,9 @@ static OSStatus playbackCallback_Translate(void *inRefCon,
 
 - (void) recieveAudioData:(NSData *)audioData
 {
+    if (audioData == nil) {
+        return;
+    }
     [inCircularBuffer produceToBuffer:[audioData bytes] ofLength:(int)[audioData length]];
     
     //NSLog(@"recieveAudioData: %i", (int)[audioData bytes]);

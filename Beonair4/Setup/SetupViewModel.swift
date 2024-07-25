@@ -188,7 +188,7 @@ extension SetupViewModel:AudioViewDelegate {
     }
     
     func send(message: [String : Any]) {
-        self.beonairCore.send(message: message)
+        self.beonairCore.sendMessage(message)
     }
     
 }

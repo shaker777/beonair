@@ -88,6 +88,7 @@
 // ACTUAL FUNCTIONS
 - (NSDictionary*) txtRecordFromSetupData:(NSMutableDictionary *) sessionSetup;
 - (NSDictionary *) decryptData:(NSString *) data;
+- (NSData *) encryptData:(NSDictionary *) data;
 - (NSData *) packetWithAudioData:(NSData *) audio;
 
 @end

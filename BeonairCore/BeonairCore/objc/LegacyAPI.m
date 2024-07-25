@@ -537,6 +537,26 @@ NALV5Z2QfzL/UcP7xxEK7+Ew0kgvrOxMLOMy09cIpZ9buFDBRpLd";
     return receivedData;
 }
 
+- (NSData *) encryptData:(NSDictionary *) data {
+    NSMutableDictionary *dictionaryToSend = [NSMutableDictionary dictionaryWithDictionary:data];
+    NSString *terminatorString = @"\r\n";
+    NSError *error;
+    NSData *jsonData = [NSJSONSerialization dataWithJSONObject:dictionaryToSend
+                                                       options:NSJSONWritingPrettyPrinted
+                                                         error:&error];
+    if (!jsonData) {
+        NSLog(@"Got an error: %@", error);
+        return nil;
+    }
+    NSString *jsonString = [[NSString alloc] initWithData:jsonData encoding:NSUTF8StringEncoding];
+    
+    NSString* encryptedString = [jsonString encryptWithKey:KEY];
+    NSString* stringToSend = [NSString stringWithFormat:@"%@%@",encryptedString, terminatorString];
+    
+    NSData* messageData = [stringToSend dataUsingEncoding:NSUTF8StringEncoding];
+    return messageData;
+}
+
 
 #pragma mark For messages
 
