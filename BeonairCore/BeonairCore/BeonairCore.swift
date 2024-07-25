@@ -155,10 +155,15 @@ import Network
         bonjour?.stopServer()
         bonjour?.stopBrowser()
         bonjour = nil
+        
         self.clientOptions = nil
-        self.serverOptions = nil
         self.client_audio = nil
         self.client_control = nil
+        
+        self.serverOptions = nil
+        self.server_audio = nil
+        self.server_control = nil
+        
         self.stopAudioController()
     }
     
@@ -169,6 +174,7 @@ import Network
         }
         if result {
             print("need start udp after paas valid")
+            self.openClientUDPports()
         }
         return result
     }
@@ -188,51 +194,55 @@ import Network
     
     private func processRecievedOptions() {
         guard let options = self.clientOptions else {return}
-        
         if options.protected {
             if let handler = self.updateHandler { handler(.connection, BeonairCoreState.wait)}
         } else {
-            client_control = UDPClient(port: options.control, mode: .control)
-            client_control?.onReadyHandler = {ready in
-                if ready {
-                    self.log("client_control ready!")
-                    self.client_audio = UDPClient(port: options.audio, mode: .audio)
-                    self.client_audio?.onReadyHandler = {ready in
-                        if ready {
-                            self.log("client_audio ready!")
-                            DispatchQueue.main.async {
-                                self.startAudioController()
-                                let state:BeonairCoreState = .connected
-                                if let handler = self.updateHandler { handler(.connection, state)}
-                            }
-                        }
-                    }
-                    self.client_audio?.audioDataRecievedHandler = {data in
-                        self.audioController?.recieveAudioData(data)
-                    }
-                }
-            }
-            client_control?.controlDataRecievedHandler = {data in
-                guard let id = data["id"] as? String, let type:BeonairCoreMessageType = BeonairCoreMessageType.init(rawValue: id) else {return}
-                self.log("Recieved data type: \(type.description)")
-                self.log(data)
-                switch type {
-                    case .end:
-                        self.client_control = nil
-                        self.client_audio = nil
+            self.openClientUDPports()
+        }
+    }
+    
+    func openClientUDPports() {
+        guard let options = self.clientOptions else {return}
+        client_control = UDPClient(port: options.control, mode: .control)
+        client_control?.onReadyHandler = {ready in
+            if ready {
+                self.log("client_control ready!")
+                self.client_audio = UDPClient(port: options.audio, mode: .audio)
+                self.client_audio?.onReadyHandler = {ready in
+                    if ready {
+                        self.log("client_audio ready!")
                         DispatchQueue.main.async {
-                            self.stopAudioController()
-                            let state:BeonairCoreState = .disconnected
+                            self.startAudioController()
+                            let state:BeonairCoreState = .connected
                             if let handler = self.updateHandler { handler(.connection, state)}
                         }
-                        break
-                    case .votingData:
-                        break
-                    case .finishedVotingResult:
-                        break
-                    default:
-                        break
+                    }
                 }
+                self.client_audio?.audioDataRecievedHandler = {data in
+                    self.audioController?.recieveAudioData(data)
+                }
+            }
+        }
+        client_control?.controlDataRecievedHandler = {data in
+            guard let id = data["id"] as? String, let type:BeonairCoreMessageType = BeonairCoreMessageType.init(rawValue: id) else {return}
+            self.log("Recieved data type: \(type.description)")
+            self.log(data)
+            switch type {
+                case .end:
+                    self.client_control = nil
+                    self.client_audio = nil
+                    DispatchQueue.main.async {
+                        self.stopAudioController()
+                        let state:BeonairCoreState = .disconnected
+                        if let handler = self.updateHandler { handler(.connection, state)}
+                    }
+                    break
+                case .votingData:
+                    break
+                case .finishedVotingResult:
+                    break
+                default:
+                    break
             }
         }
     }
