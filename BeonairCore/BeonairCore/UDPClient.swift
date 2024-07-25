@@ -111,16 +111,13 @@ class UDPClient {
     }
     
     public func close(message:BeonairCoreMessageType) {
-        if self.mode == .control {
-            var info:[AnyHashable:Any] = [:]
-            info["id"] = message.rawValue
-            if let dataPacket = self.legacyAPI.encryptData(info) {
-                group?.send(content: dataPacket) { error in
-                    if (error != nil) {
-                        print("Send error \(String(describing: error))")
-                    }
-                    self.group?.cancel()
-                }
+        var info:[AnyHashable:Any] = [:]
+        info["id"] = message.rawValue
+        if let dataPacket = self.legacyAPI.encryptData(info) {
+            group?.send(content: dataPacket) { error in
+                if (error != nil) {
+                    print("Send error \(String(describing: error))")}
+                self.group?.cancel()
             }
         }
     }

@@ -135,6 +135,7 @@ import Network
     
     public func start(name:String, options:BeonairOptions) {
         self.serverOptions = options
+        log(options)
         /*
         let p = 12345
         let udpServer = UDP(address: kBroadcastHost, port: Int32(p))
@@ -175,15 +176,15 @@ import Network
             result = passcode == pass
         }
         if result {
-            print("need start udp after paas valid")
             self.openClientUDPports()
         }
         return result
     }
     
     public func sendMessage(_ message:[String:Any]) {
-        var processedMessage:[String:Any] = message
-        processedMessage["id"] = "message"
+        var processedMessage:[AnyHashable:Any] = message
+        let type:BeonairCoreMessageType = .message
+        processedMessage["id"] = type.rawValue
         processedMessage.removeValue(forKey: "uid")
         processedMessage.removeValue(forKey: "isFavorite")
         processedMessage.removeValue(forKey: "timestamp")
@@ -222,8 +223,9 @@ import Network
                     self.audioController?.recieveAudioData(data)
                 }
                 // Ping server
-                var message:[String:Any] = [:]
-                message["id"] = "listener"
+                var message:[AnyHashable:Any] = [:]
+                let type:BeonairCoreMessageType = .listener
+                message["id"] = type.rawValue
                 self.client_control?.sendControlData(message)
             }
         }
