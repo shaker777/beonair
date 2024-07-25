@@ -158,10 +158,12 @@ import Network
         
         self.clientOptions = nil
         self.client_audio = nil
+        self.client_control?.close(message: .bye)
         self.client_control = nil
         
         self.serverOptions = nil
         self.server_audio = nil
+        self.server_control?.close(message: .end)
         self.server_control = nil
         
         self.stopAudioController()
@@ -219,6 +221,10 @@ import Network
                 self.client_audio?.audioDataRecievedHandler = {data in
                     self.audioController?.recieveAudioData(data)
                 }
+                // Ping server
+                var message:[String:Any] = [:]
+                message["id"] = "listener"
+                self.client_control?.sendControlData(message)
             }
         }
         client_control?.controlDataRecievedHandler = {data in

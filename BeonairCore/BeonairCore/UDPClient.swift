@@ -95,13 +95,32 @@ class UDPClient {
     
     public func send(data:Data) {
         if self.mode == .control {
-            group?.send(content: data) { error in
-                print("Send complete with error \(String(describing: error))")
+            group?.send(content: data) { error in 
+                if (error != nil) {
+                    print("Send error \(String(describing: error))")
+                }
             }
         } else {
             let dataPacket = self.legacyAPI.packet(withAudioData: data)
             group?.send(content: dataPacket) { error in
-                print("Send complete with error \(String(describing: error))")
+                if (error != nil) {
+                    print("Send error \(String(describing: error))")
+                }
+            }
+        }
+    }
+    
+    public func close(message:BeonairCoreMessageType) {
+        if self.mode == .control {
+            var info:[AnyHashable:Any] = [:]
+            info["id"] = message.rawValue
+            if let dataPacket = self.legacyAPI.encryptData(info) {
+                group?.send(content: dataPacket) { error in
+                    if (error != nil) {
+                        print("Send error \(String(describing: error))")
+                    }
+                    self.group?.cancel()
+                }
             }
         }
     }
