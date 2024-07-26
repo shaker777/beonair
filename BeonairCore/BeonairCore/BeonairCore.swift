@@ -20,6 +20,9 @@ import Network
     private var bonjour:Bonjour?
     
     public var audioController:AudioController?
+    
+    private var connectedListeners:NSMutableSet = NSMutableSet()
+    private var messages:NSMutableSet = NSMutableSet()
 
     public var debug = false {
         didSet {
@@ -135,17 +138,75 @@ import Network
     
     public func start(name:String, options:BeonairOptions) {
         self.serverOptions = options
-        log(options)
-        /*
-        let p = 12345
-        let udpServer = UDP(address: kBroadcastHost, port: Int32(p))
-        udpServer?.portBindedHandler = {port in
-            print("banana port: \(port)")
-            self.serverOptions?.control = port
-            // self.serverOptions?.audio = 0
-            self.bonjour?.startServer(name: name, options: self.serverOptions!)
+        // log(options)
+        
+        let control_port = Int.random(in: 5000..<60000)
+        self.serverOptions?.control = control_port
+        server_control = UDPClient(port: control_port, mode: .control)
+        server_control?.onReadyHandler = {ready in
+            if ready {
+                self.log("server_control ready!")
+                let audio_port = Int.random(in: 5000..<60000)
+                self.serverOptions?.audio = audio_port
+                self.server_audio = UDPClient(port: audio_port, mode: .audio)
+                self.server_audio?.onReadyHandler = {ready in
+                    if ready {
+                        self.log("server_audio ready!")
+                        self.bonjour?.startServer(name: name, options: self.serverOptions!)
+                    }
+                }
+            }
         }
-        */
+        server_control?.controlDataRecievedHandler = {data in
+            guard let id = data["id"] as? String,
+                  let type:BeonairCoreMessageType = BeonairCoreMessageType.init(rawValue: id),
+                  let ip = data["ip"] as? String else {return}
+            self.log("Recieved data type: \(type.description)")
+            // self.log(data)
+
+            switch type {
+                case .listener:
+                    self.addListener(ip)
+                    break
+                case .message:
+                    self.addMessage(data)
+                    break
+                case .votingAnswer:
+                    break
+                case .bye:
+                    self.removeListener(ip)
+                    break
+                default:
+                    break
+            }
+        }
+    }
+    
+    func addMessage(_ data: Any) {
+        DispatchQueue.main.async {
+            if !self.messages.contains(data) {
+                self.messages.add(data)
+                if let handler = self.updateHandler { handler(.message, data as Any)}
+            }
+        }
+    }
+    
+    func addListener(_ ip:String) {
+        DispatchQueue.main.async {
+            if !self.connectedListeners.contains(ip) {
+                self.connectedListeners.add(ip)
+                if let handler = self.updateHandler { handler(.listeners, self.connectedListeners.count)}
+            }
+        }
+    }
+    
+    func removeListener(_ ip:String) {
+        DispatchQueue.main.async {
+            if self.connectedListeners.contains(ip) {
+                self.connectedListeners.remove(ip)
+                if let handler = self.updateHandler { handler(.listeners, self.connectedListeners.count)}
+            }
+        }
     }
     
     public func connect(index:Int, localRecording:Bool) {
@@ -359,14 +420,6 @@ extension BeonairCore:LegacyAPIDelegate {
         if state == .connected {
             self.startAudioController()
         }
-    }
-    
-    public func recieveUdpAudioData(_ audioData: Data!) {
-        self.audioController?.recieveAudioData(audioData)
-    }
-    
-    public func updateMessagesList(_ info: [AnyHashable : Any]!) {
-        if let handler = self.updateHandler { handler(.message, info as Any)}
     }
 
 }

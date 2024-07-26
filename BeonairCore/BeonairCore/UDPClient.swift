@@ -43,18 +43,20 @@ class UDPClient {
             var senderIP:NWEndpoint.Host? = nil
             if let remoteEndpoint = message.remoteEndpoint,
                case .hostPort(let host, _) = remoteEndpoint {
-                //print("Received message from: ", "\(host)")
                 senderIP = host
             }
             
             guard let sIP = senderIP else {return}
             if self.selfIP("\(sIP)") {return}
             
+            // print("Received message from: ", "\(sIP)")
+            
             if let d = data {
                 if self.mode == .control {
                     guard let recievedDataString = String(data: d, encoding: .utf8) else {return}
                     guard var decryptedData = self.legacyAPI.decryptData(recievedDataString) else {return}
-                    decryptedData["ip"] = sIP
+                    decryptedData["ip"] = "\(sIP)"
+                    //print(decryptedData)
                     if let dh = self.controlDataRecievedHandler {dh(decryptedData)}
                 } else {
                     let aData:NSMutableData = NSMutableData.init(data: d)
@@ -72,7 +74,7 @@ class UDPClient {
     }
     
     deinit {
-        group?.cancel()
+        // group?.cancel()
     }
     
     private var localIP:String?
