@@ -156,11 +156,13 @@ class AudioViewController: UIViewController {
             mvc.vm.messages = self.vm.messages
         }
         
-        if vm.connected == true {
-            self.checkConnectionStatus()
-        } else {
-            DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
-                self.startReconnectMode()
+        if self.vm.mode == .listen {
+            if vm.connected == true {
+                self.checkConnectionStatus()
+            } else {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+                    self.startReconnectMode()
+                }
             }
         }
     }

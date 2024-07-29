@@ -178,13 +178,13 @@ class SetupViewController: UITableViewController, Loadable {
     }
     
     func showAudioView() {
-        if let presentedVC = UIApplication.shared.keyWindowPresentedController as? UINavigationController {
-            if let avc = presentedVC.children.first as? AudioViewController {
-                return
-            }
-        }
-        
         DispatchQueue.main.async {
+            if let presentedVC = UIApplication.shared.keyWindowPresentedController as? UINavigationController {
+                if let _ = presentedVC.children.first as? AudioViewController {
+                    return
+                }
+            }
+    
             self.hideHUD()
             self.tableView.reloadData()
             self.performSegue(withIdentifier: "audio", sender: self)
