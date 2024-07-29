@@ -44,6 +44,7 @@
 		5A5266CC2B62A90700435DAA /* VotingDetailsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A5266CB2B62A90700435DAA /* VotingDetailsViewController.swift */; };
 		5A5266CE2B62A93B00435DAA /* VotingDetailsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A5266CD2B62A93B00435DAA /* VotingDetailsViewModel.swift */; };
 		5A52D8EF1F78ECA000329607 /* SubscriptionsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 5A52D8EE1F78ECA000329607 /* SubscriptionsViewController.m */; };
+		5A5AE0B32C54FFF300D0246A /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 95F9DFAA1B5D0C7E00DA6E35 /* StoreKit.framework */; };
 		5A5C10AB2B52DA5600D58DD9 /* HudView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A5C10AA2B52DA5600D58DD9 /* HudView.swift */; };
 		5A5C10AD2B53275100D58DD9 /* Protocols.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A5C10AC2B53275100D58DD9 /* Protocols.swift */; };
 		5A76BEEC1F0CC2E60066F011 /* Launch Screen.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9528C1C71B5B74AA0072C898 /* Launch Screen.xib */; };
@@ -2214,6 +2215,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				5A9AB6772B64E2F800562080 /* BeonairCore.framework in Frameworks */,
+				5A5AE0B32C54FFF300D0246A /* StoreKit.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -5044,7 +5046,7 @@
 				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
 				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
 				CODE_SIGN_ENTITLEMENTS = Beonair4/Beonair4.entitlements;
-				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = dwarf;
@@ -5071,8 +5073,9 @@
 				MARKETING_VERSION = 4.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = com.speakermate.beonair.conferencesystem4;
+				PRODUCT_BUNDLE_IDENTIFIER = com.speakermate.beonair.speaker;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
@@ -5097,7 +5100,7 @@
 				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
 				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
 				CODE_SIGN_ENTITLEMENTS = Beonair4/Beonair4.entitlements;
-				CODE_SIGN_IDENTITY = "iPhone Distribution";
+				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 1;
@@ -5126,7 +5129,7 @@
 				MARKETING_VERSION = 4.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = com.speakermate.beonair.conferencesystem4;
+				PRODUCT_BUNDLE_IDENTIFIER = com.speakermate.beonair.speaker;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_EMIT_LOC_STRINGS = YES;

@@ -35,10 +35,13 @@ class AudioViewController: UIViewController {
     
     @IBOutlet var progressView:UISlider?
     
+    @IBOutlet var activityIndicator:UIActivityIndicatorView?
+    
     weak var messagesVC:MessagesViewController?
     
     fileprivate var timer:Timer?
     fileprivate var waveformTimer: CADisplayLink? = nil
+    fileprivate var reconnectTimer:Timer?
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -89,6 +92,8 @@ class AudioViewController: UIViewController {
         bigButtonVerticalPosition?.constant = vm.isPlayer ? -50 : 0
         bigButton?.layer.cornerRadius = 100
         updateBigButton(active: vm.isPlayer ? false : true)
+        
+        activityIndicator?.hidesWhenStopped = true
     }
     
     func setupWaveform() {
@@ -113,6 +118,8 @@ class AudioViewController: UIViewController {
         self.vm.close()
         self.waveformTimer?.invalidate()
         self.waveformTimer = nil
+        self.reconnectTimer?.invalidate()
+        self.reconnectTimer = nil
         self.navigationController?.dismiss(animated: true)
     }
     
@@ -147,6 +154,37 @@ class AudioViewController: UIViewController {
         self.tableView?.reloadData()
         if let mvc = self.messagesVC {
             mvc.vm.messages = self.vm.messages
+        }
+        
+        if vm.connected == true {
+            self.checkConnectionStatus()
+        } else {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+                self.startReconnectMode()
+            }
+        }
+    }
+    
+    func startReconnectMode() {
+        if self.reconnectTimer == nil && self.vm.connected == false {
+            self.reconnectTimer = Timer.scheduledTimer(timeInterval: 2, target: self,   selector: (#selector(self.tryReconnect)), userInfo: nil, repeats: true)
+            self.activityIndicator?.startAnimating()
+            self.timecodeLabel?.isHidden = true
+            self.waveformView?.isHidden = true
+        }
+    }
+    
+    @objc func tryReconnect() {
+        self.vm.delegate?.reconnect()
+    }
+    
+    func checkConnectionStatus() {
+        if self.vm.connected == true {
+            self.activityIndicator?.stopAnimating()
+            self.timecodeLabel?.isHidden = false
+            self.waveformView?.isHidden = false
+            self.reconnectTimer?.invalidate()
+            self.reconnectTimer = nil
         }
     }
     

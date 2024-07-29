@@ -24,7 +24,7 @@ extension UIApplication {
                 .first(where: \.isKeyWindow)
         }
     
-    var keyWindowPresentedController: UIViewController? {
+    public var keyWindowPresentedController: UIViewController? {
             var viewController = self.keyWindow?.rootViewController
             
             // If root `UIViewController` is a `UITabBarController`

@@ -148,7 +148,12 @@ class SetupViewModel:NSObject {
 
 }
 
-extension SetupViewModel:AudioViewDelegate {
+extension SetupViewModel:AudioViewDelegate {   
+    func reconnect() {
+        if self.beonairCore.connected() { return }
+        self.beonairCore.reconnect(localRecording: self.localRecording)
+    }
+    
     func mute() -> Bool{
         if let ac = self.beonairCore.audioController {
             ac.muteVolume()

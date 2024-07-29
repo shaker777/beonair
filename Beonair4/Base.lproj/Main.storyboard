@@ -297,7 +297,7 @@
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="mwB-Iq-1Xn">
                                 <rect key="frame" x="0.0" y="0.0" width="393" height="260"/>
                                 <subviews>
-                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="M2L-sO-9l4" customClass="WaveformView" customModule="BeONAIR_TourGuide_Listener" customModuleProvider="target">
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="M2L-sO-9l4" customClass="WaveformView" customModule="Beonair4" customModuleProvider="target">
                                         <rect key="frame" x="146.66666666666666" y="24" width="100" height="40"/>
                                         <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <constraints>
@@ -326,6 +326,10 @@
                                         <nil key="textColor"/>
                                         <nil key="highlightedColor"/>
                                     </label>
+                                    <activityIndicatorView opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" style="large" translatesAutoresizingMaskIntoConstraints="NO" id="dLS-Ox-i0P">
+                                        <rect key="frame" x="178" y="136.66666666666666" width="37" height="37"/>
+                                        <color key="color" systemColor="labelColor"/>
+                                    </activityIndicatorView>
                                 </subviews>
                                 <color key="backgroundColor" systemColor="systemGray2Color"/>
                                 <constraints>
@@ -339,6 +343,8 @@
                                     <constraint firstItem="L5m-Kq-X8F" firstAttribute="top" secondItem="O50-ND-D4y" secondAttribute="bottom" constant="5" id="UfD-Yy-sRQ"/>
                                     <constraint firstItem="PI7-6W-91x" firstAttribute="leading" secondItem="mwB-Iq-1Xn" secondAttribute="leading" constant="15" id="YQu-j6-bVB"/>
                                     <constraint firstAttribute="trailing" secondItem="PI7-6W-91x" secondAttribute="trailing" constant="15" id="Yup-20-X61"/>
+                                    <constraint firstItem="dLS-Ox-i0P" firstAttribute="centerY" secondItem="O50-ND-D4y" secondAttribute="centerY" id="bMI-Et-t2q"/>
+                                    <constraint firstItem="dLS-Ox-i0P" firstAttribute="centerX" secondItem="mwB-Iq-1Xn" secondAttribute="centerX" id="bpY-uH-qco"/>
                                     <constraint firstItem="PI7-6W-91x" firstAttribute="top" secondItem="M2L-sO-9l4" secondAttribute="bottom" constant="15" id="zXe-9K-Htf"/>
                                 </constraints>
                             </view>
@@ -508,6 +514,7 @@
                     <navigationItem key="navigationItem" id="Gc4-mL-JTO"/>
                     <nil key="simulatedTopBarMetrics"/>
                     <connections>
+                        <outlet property="activityIndicator" destination="dLS-Ox-i0P" id="ngL-hf-dbL"/>
                         <outlet property="bigButton" destination="ady-zq-RZg" id="h3e-9h-asC"/>
                         <outlet property="bigButtonVerticalPosition" destination="Dgd-fw-itP" id="Vty-mN-mPk"/>
                         <outlet property="closeButton" destination="gEa-Kv-1J2" id="tVN-7h-mfP"/>

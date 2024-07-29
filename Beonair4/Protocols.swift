@@ -55,13 +55,15 @@ extension DictionaryConvertor {
 }
 
 protocol AudioViewDelegate {
-    func mute() -> Bool
-    func streaming() -> Bool
-    func playing() -> Bool
+    func mute () -> Bool
+    func streaming () -> Bool
+    func playing () -> Bool
     
-    func waveformData() -> [Float]?
+    func waveformData () -> [Float]?
     
     func send(message:[String:Any])
+    
+    func reconnect()
 }
 
 protocol MessagesDelegate {

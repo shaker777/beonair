@@ -23,6 +23,8 @@ class Bonjour {
     
     private var listenerQ: NWListener? = nil
         
+    public var selectedStream:NWBrowser.Result?
+        
     func log(_ value: Any?) {
         if let handler = self.updateHandler { handler(.log, value)}
     }
@@ -116,6 +118,22 @@ class Bonjour {
         }
     }
     
+    public func reconnect(localRecording:Bool) {
+        print("tryReconnect")
+        guard let ss = self.selectedStream else {return}
+        
+        var index:Int? = nil
+        for (ind , element) in self.streams.enumerated() {
+            if nameForEndpoint(element.endpoint) == nameForEndpoint(ss.endpoint) {
+                index = ind
+            }
+        }
+        
+        if let ind = index {
+            self.connectToStream(index: ind, localRecording: localRecording)
+        }
+    }
+    
     public func connectToStream(index:Int, localRecording:Bool) {
         if index < streams.count {
             let stream = self.streams[index]
@@ -127,6 +145,7 @@ class Bonjour {
                         print("Recieved setup:")
                         var options:BeonairOptions = setupToOptions(decrypted)
                         options.localRecording = options.forbidRecording ? false : localRecording
+                        self.selectedStream = stream
                         if let handler = self.updateHandler { handler(.options, options)}
                 }
             }

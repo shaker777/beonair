@@ -209,6 +209,14 @@ import Network
         }
     }
     
+    public func connected () -> Bool {
+        return self.client_control != nil && self.client_audio != nil && self.bonjour?.selectedStream != nil
+    }
+    
+    public func reconnect(localRecording:Bool) {
+        self.bonjour?.reconnect(localRecording:localRecording)
+    }
+    
     public func connect(index:Int, localRecording:Bool) {
         bonjour?.connectToStream(index: index, localRecording: localRecording)
     }
