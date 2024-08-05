@@ -71,16 +71,16 @@ class Bonjour {
                 }
             }
             if self.mode == .translate {
-                /*
                 self.streams = self.streams.filter{service in
-                    if let translatorService = self.listenerQ?.service {
-                        return "\(service.endpoint)" != "\(translatorService)"
+                    if let translatorService = self.listenerQ?.service, let name = translatorService.name {
+                        return "\(self.nameForEndpoint(service.endpoint))" != "\(name)"
                     }
                     return true
                 }
-                 */
             }
             let streamNames = self.streams.map{self.nameForEndpoint($0.endpoint)}
+            self.log("streamNames:")
+            self.log(streamNames)
             if let handler = self.updateHandler { handler(.streams, streamNames)}
         }
         browser.start(queue: .global(qos: .userInitiated))

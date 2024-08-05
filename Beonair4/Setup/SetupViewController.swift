@@ -98,14 +98,14 @@ class SetupViewController: UITableViewController, Loadable {
         var enabled = false
         if vm.mode == .speak {
             if vm.accessByPassccode {
-                enabled = vm.streamTitle != nil && vm.streamTitle!.count > 0 && vm.passcode != nil && vm.passcode!.count > 0
+                enabled = vm.streamTitle.count > 0 && vm.passcode != nil && vm.passcode!.count > 0
             }
             else {
-                enabled = vm.streamTitle != nil && vm.streamTitle!.count > 0
+                enabled = vm.streamTitle.count > 0
             }
         }
         else if vm.mode == .translate {
-            enabled = vm.streamTitle != nil && vm.streamTitle!.count > 0 && vm.selectedStreamIndex != -1
+            enabled = vm.streamTitle.count > 0 && vm.selectedStreamIndex != -1
         }
         startButton?.isEnabled = enabled
     }
@@ -114,7 +114,7 @@ class SetupViewController: UITableViewController, Loadable {
         // print("text: \(String(describing: textField.text))")
         switch textField.tag {
             case 1:
-                vm.streamTitle = textField.text
+            vm.streamTitle = textField.text ?? ""
             case 2:
                 vm.passcode = textField.text
             case 3:
@@ -132,11 +132,6 @@ class SetupViewController: UITableViewController, Loadable {
     }
     
     @IBAction func startAction() {
-        if vm.mode == .translate {
-            if vm.selectedStreamIndex != -1 {
-                print("translate mode. need connect first")
-            }
-        }
         vm.start(completion: { allow in
             if allow {
                 DispatchQueue.main.async {
@@ -328,7 +323,7 @@ class SetupViewController: UITableViewController, Loadable {
                 var title = vm.streamTitle
                 if vm.mode == .translate {
                     let selectedStream = vm.streams[vm.selectedStreamIndex]
-                    title = "\(vm.streamTitle!) (\(selectedStream))"
+                    title = "\(vm.streamTitle) (\(selectedStream))"
                 }
                 audioVC.vm.streamTitle = title
                 vm.audioViewUpdateHandler = audioVC.vm.updateHandler

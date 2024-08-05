@@ -140,6 +140,10 @@ import Network
         self.serverOptions = options
         // log(options)
         
+        if self.mode == .translate {
+            self.serverOptions?.subStream = true
+        }
+        
         let control_port = Int.random(in: 5000..<60000)
         self.serverOptions?.control = control_port
         server_control = UDPClient(port: control_port, mode: .control)
@@ -264,6 +268,11 @@ import Network
     
     private func processRecievedOptions() {
         guard let options = self.clientOptions else {return}
+        print("processRecievedOptions:")
+        print(options)
+        UserDefaults.standard.setValue(options.sampleRate, forKey: "sampleRate")
+        UserDefaults.standard.synchronize()
+        
         if options.protected {
             if let handler = self.updateHandler { handler(.connection, BeonairCoreState.wait)}
         } else {
@@ -291,11 +300,18 @@ import Network
                 self.client_audio?.audioDataRecievedHandler = {data in
                     self.audioController?.recieveAudioData(data)
                 }
+                
                 // Ping server
-                var message:[AnyHashable:Any] = [:]
-                let type:BeonairCoreMessageType = .listener
-                message["id"] = type.rawValue
-                self.client_control?.sendControlData(message)
+                if self.mode == .listen {
+                    var message:[AnyHashable:Any] = [:]
+                    let type:BeonairCoreMessageType = .listener
+                    message["id"] = type.rawValue
+                    self.client_control?.sendControlData(message)
+                }
+                
+                if self.mode == .translate {
+                    
+                }
             }
         }
         client_control?.controlDataRecievedHandler = {data in
@@ -327,6 +343,7 @@ import Network
         if self.audioController == nil {
             let options:BeonairOptions? = self.mode == .speak ? self.serverOptions : self.clientOptions
             guard let opt = options else {return}
+            print("startAudioController options:")
             print(opt)
             self.audioController = AudioController.init(mode: self.mode.rawValue.uppercased(), withFilePath: audioFilePath(), withAllowLocalRecord: opt.localRecording, withAllowRemoteRecord: !opt.forbidRecording)
             self.audioController?.audioControllerDelegate = self

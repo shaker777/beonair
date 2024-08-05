@@ -48,7 +48,7 @@ class SetupViewModel:NSObject {
     var showAudioView:(()->())? = nil
     var showPasswordAlert:(()->())? = nil
         
-    var streamTitle: String? = UIDevice.current.name
+    var streamTitle: String = UIDevice.current.name
     var passcode: String?
     var localRecording: Bool = false
     var forbidRecording: Bool = false
@@ -104,7 +104,13 @@ class SetupViewModel:NSObject {
             case .ready:
                 if let callback = self.showAudioView{callback()}
             case .connected:
-                if let callback = self.showAudioView{callback()}
+                if self.mode == .listen {
+                    if let callback = self.showAudioView{callback()}
+                }
+                if self.mode == .translate {
+                    var options:BeonairOptions = BeonairOptions(localRecording: self.localRecording, forbidRecording: self.forbidRecording, protected: self.accessByPassccode, passcode: self.passcode)
+                    self.beonairCore.start(name: self.streamTitle, options: options)
+                }
             case .disconnected:
                 print("BeonairCoreState disconnected")
             case .failed:
@@ -129,9 +135,15 @@ class SetupViewModel:NSObject {
     func start(completion: @escaping (_ allow: Bool) -> Void) {
         self.beonairCore.requestMicrophoneAccess(completionHandler: {granted in
             if granted {
-                if let title = self.streamTitle {
+                if self.mode == .translate {
+                    if self.selectedStreamIndex != -1 {
+                        print("translate mode. need connect first")
+                        self.beonairCore.connect(index: self.selectedStreamIndex, localRecording: false)
+                    }
+                }
+                if self.mode == .speak {
                     let options:BeonairOptions = BeonairOptions(localRecording: self.localRecording, forbidRecording: self.forbidRecording, protected: self.accessByPassccode, passcode: self.passcode)
-                    self.beonairCore.start(name: title, options: options)
+                    self.beonairCore.start(name: self.streamTitle, options: options)
                 }
             }
             completion(granted)
@@ -164,12 +176,12 @@ extension SetupViewModel:AudioViewDelegate {
     
     func streaming() -> Bool{
         if let ac = self.beonairCore.audioController {
-            ac.isPlaying = !ac.isPlaying
             if ac.isPlaying {
                 ac.stop()
             } else {
                 ac.start()
             }
+            // ac.isPlaying = !ac.isPlaying
             return ac.isPlaying
         }
         return false

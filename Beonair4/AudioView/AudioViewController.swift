@@ -67,6 +67,13 @@ class AudioViewController: UIViewController {
     
     override func viewDidAppear(_ animated: Bool) {
         self.navigationController?.setNavigationBarHidden(true, animated: true)
+        UIApplication.shared.beginReceivingRemoteControlEvents()
+            // self.becomeFirstResponder()
+    }
+    
+    deinit {
+        UIApplication.shared.endReceivingRemoteControlEvents()
+        // self.resignFirstResponder()
     }
     
     func setupView() {
