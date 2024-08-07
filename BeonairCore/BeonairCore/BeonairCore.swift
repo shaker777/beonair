@@ -77,9 +77,8 @@ import Network
             self.log("reachability whenReachable: \(reachability.connection)")
             
             if reachability.connection == .wifi {
-                self.log("ON WiFi")
+                if let handler = self.updateHandler { handler(.connection, BeonairCoreState.connected)}
             } else {
-                self.log("NO WiFi")
                 if let handler = self.updateHandler { handler(.connection, BeonairCoreState.disconnected)}
             }
         }
@@ -256,13 +255,17 @@ import Network
     
     public func sendMessage(_ message:[String:Any]) {
         var processedMessage:[AnyHashable:Any] = message
-        let type:BeonairCoreMessageType = .message
-        processedMessage["id"] = type.rawValue
         processedMessage.removeValue(forKey: "uid")
         processedMessage.removeValue(forKey: "isFavorite")
         processedMessage.removeValue(forKey: "timestamp")
+        processedMessage.removeValue(forKey: "numberOfListeners")
+        processedMessage.removeValue(forKey: "isFinished")
+        processedMessage.removeValue(forKey: "answers")
         if self.mode == .listen {
             client_control?.sendControlData(processedMessage)
+        }
+        if self.mode == .speak {
+            server_control?.sendControlData(processedMessage)
         }
     }
     

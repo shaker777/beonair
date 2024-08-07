@@ -145,7 +145,7 @@ extension AudioViewModel:MessagesDelegate {
         if let userName = settings.object(forKey: "userName") as? String {
             let m = MessageModel.init(name: userName, message: message)
             let dict = m.toDictionary()
-            self.delegate?.send(message: dict)
+            self.delegate?.send(data: dict)
             messages.insert(m, at: 0)
             if let callback = self.updateUI {callback()}
         }
@@ -168,4 +168,17 @@ extension AudioViewModel:MessagesDelegate {
             if let callback = self.updateUI {callback()}
         }
     }
+}
+
+extension AudioViewModel:VotingDelegate {
+    func sendVoting(_ data: VotingModel) {
+        let dict = data.toDictionary()
+        self.delegate?.send(data: dict)
+    }
+    
+    func sendVotingResult(_ data: Any) {
+        print("sendVotingResult: \(data)")
+    }
+    
+    
 }

@@ -91,9 +91,11 @@ class SetupViewModel:NSObject {
                 case .log:
                     break
             }
-            if let callback = self.updateUI {callback()}
-            if let audioHandler = self.audioViewUpdateHandler {
-                audioHandler(change, value)
+            DispatchQueue.main.async {
+                if let callback = self.updateUI {callback()}
+                if let audioHandler = self.audioViewUpdateHandler {
+                    audioHandler(change, value)
+                }
             }
         }
     }
@@ -108,7 +110,7 @@ class SetupViewModel:NSObject {
                     if let callback = self.showAudioView{callback()}
                 }
                 if self.mode == .translate {
-                    var options:BeonairOptions = BeonairOptions(localRecording: self.localRecording, forbidRecording: self.forbidRecording, protected: self.accessByPassccode, passcode: self.passcode)
+                    let options:BeonairOptions = BeonairOptions(localRecording: self.localRecording, forbidRecording: self.forbidRecording, protected: self.accessByPassccode, passcode: self.passcode)
                     self.beonairCore.start(name: self.streamTitle, options: options)
                 }
             case .disconnected:
@@ -204,8 +206,8 @@ extension SetupViewModel:AudioViewDelegate {
         return self.beonairCore.audioController?.waveformData as? [Float]
     }
     
-    func send(message: [String : Any]) {
-        self.beonairCore.sendMessage(message)
+    func send(data: [String : Any]) {
+        self.beonairCore.sendMessage(data)
     }
     
 }

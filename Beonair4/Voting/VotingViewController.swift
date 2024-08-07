@@ -60,7 +60,7 @@ class VotingViewController: UITableViewController {
     }
     
     @IBAction func switchAction(sender:UISwitch) {
-        vm.voting.isAnonymous = sender.isOn
+        vm.voting.anonymous = sender.isOn
     }
     
     @IBAction func startVotingAction() {
@@ -71,8 +71,8 @@ class VotingViewController: UITableViewController {
     }
     
     func updateStartButton() {
-        vm.voting.question = questionTextView?.text
-        startButton?.isEnabled = vm.voting.question != nil && vm.voting.question!.count > 0
+        vm.voting.questionText = questionTextView?.text
+        startButton?.isEnabled = vm.voting.questionText != nil && vm.voting.questionText!.count > 0
     }
 
     // MARK: - Table view data source

@@ -327,7 +327,6 @@ class SetupViewController: UITableViewController, Loadable {
                 }
                 audioVC.vm.streamTitle = title
                 vm.audioViewUpdateHandler = audioVC.vm.updateHandler
-                // self.audioVC = audioVC
                 navC.transitioningDelegate = self
             }
         }

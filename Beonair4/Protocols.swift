@@ -61,7 +61,7 @@ protocol AudioViewDelegate {
     
     func waveformData () -> [Float]?
     
-    func send(message:[String:Any])
+    func send(data:[String:Any])
     
     func reconnect()
 }
@@ -70,4 +70,9 @@ protocol MessagesDelegate {
     func sendMessage(_ message:String)
     func deleteMessage(_ id: String)
     func toggleMessageFavorite(_ id: String)
+}
+
+protocol VotingDelegate {
+    func sendVoting(_ data:VotingModel)
+    func sendVotingResult(_ data:Any)
 }

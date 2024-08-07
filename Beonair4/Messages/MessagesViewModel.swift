@@ -57,7 +57,6 @@ class MessagesViewModel:NSObject {
     }
     
     func sendMessage(_ message:String) {
-        
         self.delegate?.sendMessage(message)
     }
     

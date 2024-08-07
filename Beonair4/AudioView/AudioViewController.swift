@@ -68,12 +68,12 @@ class AudioViewController: UIViewController {
     override func viewDidAppear(_ animated: Bool) {
         self.navigationController?.setNavigationBarHidden(true, animated: true)
         UIApplication.shared.beginReceivingRemoteControlEvents()
-            // self.becomeFirstResponder()
+            self.becomeFirstResponder()
     }
     
     deinit {
         UIApplication.shared.endReceivingRemoteControlEvents()
-        // self.resignFirstResponder()
+        self.resignFirstResponder()
     }
     
     func setupView() {
@@ -167,7 +167,7 @@ class AudioViewController: UIViewController {
             if vm.connected == true {
                 self.checkConnectionStatus()
             } else {
-                DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
                     self.startReconnectMode()
                 }
             }
@@ -256,6 +256,11 @@ class AudioViewController: UIViewController {
                 vc.vm.messages = self.vm.messages
                 vc.vm.delegate = self.vm
                 self.messagesVC = vc
+            }
+        }
+        if segue.identifier == "voting" {
+            if let vc = segue.destination as? VotingViewController {
+                vc.vm.delegate = self.vm
             }
         }
     }

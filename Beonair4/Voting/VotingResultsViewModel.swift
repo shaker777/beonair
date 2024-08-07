@@ -19,7 +19,7 @@ class VotingResultsViewModel:NSObject {
     // MOCKUP
     
     var votings:[VotingModel] = [
-        VotingModel.init(isAnonymous: false, answerType: true, question: "First question. Some long text here about this event.", isFinished: false, answers: [
+        VotingModel.init(anonymous: false, answerType: true, questionText: "First question. Some long text here about this event.", isFinished: false, answers: [
             VotingAnswerModel(votingId: 0, answer: 0, name: "Alex"),
             VotingAnswerModel(votingId: 0, answer: 0, name: "Vladimir"),
             VotingAnswerModel(votingId: 0, answer: 0, name: "Bob"),
@@ -28,7 +28,7 @@ class VotingResultsViewModel:NSObject {
             VotingAnswerModel(votingId: 0, answer: 1, name: "Maria"),
             VotingAnswerModel(votingId: 0, answer: 2, name: "Sergei")],
             numberOfListeners: 7),
-        VotingModel.init(isAnonymous: true, answerType: true, question: "Second question. Anonymous voting with abstain option. Long text here for testing user interface", isFinished: false, answers: [
+        VotingModel.init(anonymous: true, answerType: true, questionText: "Second question. Anonymous voting with abstain option. Long text here for testing user interface", isFinished: false, answers: [
             VotingAnswerModel(votingId: 1, answer: 0, name: nil),
             VotingAnswerModel(votingId: 1, answer: 1, name: nil),
             VotingAnswerModel(votingId: 1, answer: 1, name: nil),

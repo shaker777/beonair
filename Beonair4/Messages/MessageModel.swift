@@ -9,6 +9,7 @@
 import Foundation
 
 struct MessageModel:DictionaryConvertor {
+    let id = "message"
     let uid:String = UUID().uuidString
     let timestamp:Double = Date().timeIntervalSince1970
     var isFavorite:Bool = false

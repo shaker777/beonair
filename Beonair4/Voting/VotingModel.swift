@@ -8,13 +8,15 @@
 
 import Foundation
 
-struct VotingModel {
-    let id:String = UUID().uuidString
+struct VotingModel: DictionaryConvertor {
+    let id = "votingData"
+    let uid:String = UUID().uuidString
     let timestamp:Double = Date().timeIntervalSince1970
-    var isAnonymous:Bool = false
+    var anonymous:Bool = false
     var answerType:Bool = false
-    var question:String?
+    var questionText:String?
     var isFinished:Bool = false
     var answers:[VotingAnswerModel] = []
     var numberOfListeners = 0
+    var votingID:Int = 0
 }

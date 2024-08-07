@@ -28,7 +28,7 @@ class VotingResultCell: BaseTableViewCell {
     }
     
     func setupWithData(_ voting:VotingModel) {
-        questionLabel?.text = voting.question
+        questionLabel?.text = voting.questionText
         let totalTitle = NSLocalizedString("Total voted", comment: "")
         totalLabel?.text = "\(totalTitle): \(voting.answers.count) / \(voting.numberOfListeners)"
         
