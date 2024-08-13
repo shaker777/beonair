@@ -29,7 +29,7 @@ class VotingDetailsViewModel:NSObject {
             String(localized: "Answered yea"),
             String(localized: "Answered nay"),
         ]
-        if voting.answerType {
+        if voting.answerType == true {
             sectionTitles.append(String(localized: "Abstained"))
         }
         

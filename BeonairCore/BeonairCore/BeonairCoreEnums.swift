@@ -47,7 +47,7 @@ public enum BeonairCoreState:String, CaseIterable,Codable  {
 
 // MARK: - Change
 public enum BeonairCoreChange:String, CaseIterable,Codable  {
-    case streams,connection,options,listeners,message,log
+    case streams,connection,options,listeners,controlData,log
     
     public var description:String {
         switch self {
@@ -59,8 +59,8 @@ public enum BeonairCoreChange:String, CaseIterable,Codable  {
                 return "Options recieved"
             case .listeners:
                 return "Listeners count changed"
-            case .message:
-                return "New message recieved"
+            case .controlData:
+                return "New control data recieved"
             case .log:
                 return "New log message"
         }
@@ -73,7 +73,7 @@ public enum BeonairCoreUDPMode:String, CaseIterable,Codable  {
 }
 
 // MARK: - Control message type
-public enum BeonairCoreMessageType:String, CaseIterable,Codable  {
+public enum BeonairCoreControlDataType:String, CaseIterable,Codable  {
     case message,listener,interpreter,bye,end,votingData,finishedVotingResult,votingAnswer
     
     public var description:String {

@@ -9,14 +9,15 @@
 import Foundation
 
 struct VotingModel: DictionaryConvertor {
-    let id = "votingData"
-    let uid:String = UUID().uuidString
-    let timestamp:Double = Date().timeIntervalSince1970
+    var votingID:Int?
     var anonymous:Bool = false
     var answerType:Bool = false
     var questionText:String?
+    let id = "votingData"
     var isFinished:Bool = false
     var answers:[VotingAnswerModel] = []
     var numberOfListeners = 0
-    var votingID:Int = 0
+    var ip:String = ""
+    let uid:String = UUID().uuidString
+    let timestamp:Double = Date().timeIntervalSince1970
 }

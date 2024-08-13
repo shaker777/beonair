@@ -34,7 +34,7 @@ class VotingResultsViewController: UITableViewController {
         let cell = tableView.dequeueReusableCell(withIdentifier: vm.cellId, for: indexPath) as! VotingResultCell
         let item = vm.votings[indexPath.section]
         cell.setupWithData(item)
-        cell.accessoryType = item.anonymous ? .none : .disclosureIndicator
+        cell.accessoryType = item.anonymous ?? false ? .none : .disclosureIndicator
 
         return cell
     }
@@ -44,7 +44,7 @@ class VotingResultsViewController: UITableViewController {
     override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         tableView.deselectRow(at: indexPath, animated: true)
         let item = vm.votings[indexPath.section]
-        if !item.anonymous {
+        if !(item.anonymous ?? false) {
             selectedIndex = indexPath.section
             performSegue(withIdentifier: "votingDetail", sender: self)
         }

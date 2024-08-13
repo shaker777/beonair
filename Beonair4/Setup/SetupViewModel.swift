@@ -86,10 +86,9 @@ class SetupViewModel:NSObject {
                     break
                 case .listeners:
                     break
-                case .message:
+                default:
                     break
-                case .log:
-                    break
+
             }
             DispatchQueue.main.async {
                 if let callback = self.updateUI {callback()}

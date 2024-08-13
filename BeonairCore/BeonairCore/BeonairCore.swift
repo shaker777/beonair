@@ -125,10 +125,9 @@ import Network
                     }
                 case .log:
                     self.log(value)
-                case .listeners:
+                default:
                     break
-                case .message:
-                    break
+
             }
         }
     }
@@ -162,7 +161,7 @@ import Network
         }
         server_control?.controlDataRecievedHandler = {data in
             guard let id = data["id"] as? String,
-                  let type:BeonairCoreMessageType = BeonairCoreMessageType.init(rawValue: id),
+                  let type:BeonairCoreControlDataType = BeonairCoreControlDataType.init(rawValue: id),
                   let ip = data["ip"] as? String else {return}
             self.log("Recieved data type: \(type.description)")
             // self.log(data)
@@ -189,7 +188,7 @@ import Network
         DispatchQueue.main.async {
             if !self.messages.contains(data) {
                 self.messages.add(data)
-                if let handler = self.updateHandler { handler(.message, data as Any)}
+                if let handler = self.updateHandler { handler(.controlData, data as Any)}
             }
         }
     }
@@ -307,7 +306,7 @@ import Network
                 // Ping server
                 if self.mode == .listen {
                     var message:[AnyHashable:Any] = [:]
-                    let type:BeonairCoreMessageType = .listener
+                    let type:BeonairCoreControlDataType = .listener
                     message["id"] = type.rawValue
                     self.client_control?.sendControlData(message)
                 }
@@ -318,7 +317,7 @@ import Network
             }
         }
         client_control?.controlDataRecievedHandler = {data in
-            guard let id = data["id"] as? String, let type:BeonairCoreMessageType = BeonairCoreMessageType.init(rawValue: id) else {return}
+            guard let id = data["id"] as? String, let type:BeonairCoreControlDataType = BeonairCoreControlDataType.init(rawValue: id) else {return}
             self.log("Recieved data type: \(type.description)")
             self.log(data)
             switch type {
@@ -331,9 +330,8 @@ import Network
                         if let handler = self.updateHandler { handler(.connection, state)}
                     }
                     break
-                case .votingData:
-                    break
-                case .finishedVotingResult:
+            case .votingData, .finishedVotingResult:
+                    if let handler = self.updateHandler { handler(.controlData, data)}
                     break
                 default:
                     break

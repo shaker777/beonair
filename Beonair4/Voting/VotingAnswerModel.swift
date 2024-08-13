@@ -8,8 +8,8 @@
 
 import Foundation
 
-struct VotingAnswerModel {
-    let votingId:Int
-    let answer:Int
-    let name:String?
+struct VotingAnswerModel: DictionaryConvertor {
+    var votingId:Int?
+    var answer:Int?
+    var name:String?
 }

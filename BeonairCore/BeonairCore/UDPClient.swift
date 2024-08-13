@@ -112,7 +112,7 @@ class UDPClient {
         }
     }
     
-    public func close(message:BeonairCoreMessageType) {
+    public func close(message:BeonairCoreControlDataType) {
         var info:[AnyHashable:Any] = [:]
         info["id"] = message.rawValue
         if let dataPacket = self.legacyAPI.encryptData(info) {

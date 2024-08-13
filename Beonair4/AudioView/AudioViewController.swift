@@ -52,10 +52,11 @@ class AudioViewController: UIViewController {
         displayView?.backgroundColor = TintColors.displayColor
         tableHeight?.constant = vm.mode == .speak ? 100 : (vm.mode == .listen && !vm.isPlayer ? 50 : 0)
 
-        vm.setup()
+        // vm.setup()
         setupView()
         
         vm.updateUI = self.refreshUI
+        vm.showVotingAlert = self.showVotingAlert
         
         if !vm.isPlayer {
             startTimer()
@@ -74,6 +75,10 @@ class AudioViewController: UIViewController {
     deinit {
         UIApplication.shared.endReceivingRemoteControlEvents()
         self.resignFirstResponder()
+        
+        NotificationCenter.default.removeObserver(self.vm, name: NSNotification.Name(rawValue: "votingAnswerNotification"), object: nil)
+        NotificationCenter.default.removeObserver(self.vm, name: NSNotification.Name(rawValue: "votingDataNotification"), object: nil)
+        NotificationCenter.default.removeObserver(self.vm, name: NSNotification.Name(rawValue: "votingResultNotification"), object: nil)
     }
     
     func setupView() {
@@ -247,6 +252,12 @@ class AudioViewController: UIViewController {
         }
         
         present(controller, animated: true)
+    }
+    
+    func showVotingAlert() {
+        if let al = vm.alert {
+            self.present(al, animated: true)
+        }
     }
     
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {

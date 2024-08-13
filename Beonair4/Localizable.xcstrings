@@ -1,6 +1,9 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "abstain" : {
+
+    },
     "Abstain" : {
       "localizations" : {
         "ru" : {
@@ -274,6 +277,9 @@
         }
       }
     },
+    "nay" : {
+
+    },
     "Nay" : {
       "localizations" : {
         "ru" : {
@@ -539,6 +545,9 @@
           }
         }
       }
+    },
+    "yea" : {
+
     },
     "Yea" : {
       "localizations" : {
