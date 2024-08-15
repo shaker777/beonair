@@ -44,7 +44,7 @@ class AudioViewModel:NSObject {
     var showVotingAlert:(()->())? = nil
     
     var tableItems: [String] = {
-        return [String(localized: "Messages"), String(localized: "Voting")]
+        return [String(localized: "Messages"), String(localized: "Votings")]
     }()
     
     func mute() -> Bool {
@@ -174,6 +174,7 @@ class AudioViewModel:NSObject {
         }
         print("votings:")
         print(votings)
+        if let callback = self.updateUI {callback()}
     }
     
     func votingDataRecieved(_ data:[String:Any]) {
@@ -308,6 +309,7 @@ extension AudioViewModel:VotingDelegate {
         self.votings.append(vot)
         let dict = vot.toDictionary()
         self.delegate?.send(data: dict)
+        if let callback = self.updateUI {callback()}
     }
     
     func sendVotingResult(_ data: Any) {

@@ -13,9 +13,13 @@ class VotingResultsViewModel:NSObject {
         super.init()
     }
     
-    let title = String(localized: "Voting results")
+    let title = String(localized: "Votings results")
     let cellId = "VotingResultCell"
     
+    var updateUI:(()->())? = nil
+    var votings:[VotingModel] = []
+    
+    /*
     // MOCKUP
     
     var votings:[VotingModel] = [
@@ -36,4 +40,5 @@ class VotingResultsViewModel:NSObject {
             VotingAnswerModel(votingID: 1, answer: 0, name: nil),
             VotingAnswerModel(votingID: 1, answer: 2, name: nil)],numberOfListeners: 6)
     ]
+     */
 }

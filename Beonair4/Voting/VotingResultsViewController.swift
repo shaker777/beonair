@@ -17,6 +17,12 @@ class VotingResultsViewController: UITableViewController {
         super.viewDidLoad()
         self.navigationItem.title = vm.title
         self.tableView.rowHeight = UITableView.automaticDimension
+        
+        vm.updateUI = self.refreshUI
+    }
+    
+    func refreshUI () {
+        self.tableView?.reloadData()
     }
 
     // MARK: - Table view data source

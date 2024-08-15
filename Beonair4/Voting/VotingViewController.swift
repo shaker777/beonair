@@ -13,6 +13,7 @@ class VotingViewController: UITableViewController {
     let vm = VotingViewModel()
     
     @IBOutlet var votingResultsLabel:UILabel?
+    @IBOutlet var votingResultsCounterLabel:UILabel?
     
     @IBOutlet var questionTextView:UITextView?
     
@@ -27,6 +28,8 @@ class VotingViewController: UITableViewController {
     
     @IBOutlet var startButton:PushButton?
     
+    weak var resultsVC:VotingResultsViewController?
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         
@@ -37,9 +40,15 @@ class VotingViewController: UITableViewController {
 
     }
     
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        self.refreshUI()
+    }
+    
     func setupView() {
         self.navigationItem.title = vm.title
         votingResultsLabel?.text = vm.votingResultsTitle
+        votingResultsCounterLabel?.text = vm.votings.count > 0 ? "\(vm.votings.count)" : ""
         anonymousLabel?.text = vm.anonymousTitle
         anonymousSwitch?.isOn = false
         anonymousSwitch?.onTintColor = TintColors.greenColor
@@ -57,6 +66,13 @@ class VotingViewController: UITableViewController {
         startButton?.tintColor = TintColors.blueColor
         startButton?.setAttributedTitle(NSAttributedString(string: vm.startButtonTitle.uppercased(), attributes: attributes), for: .normal)
         startButton?.isEnabled = false
+        
+        vm.updateUI = self.refreshUI
+    }
+    
+    func refreshUI () {
+        votingResultsCounterLabel?.text = vm.votings.count > 0 ? "\(vm.votings.count)" : ""
+        self.tableView?.reloadData()
     }
     
     @IBAction func switchAction(sender:UISwitch) {
@@ -67,12 +83,22 @@ class VotingViewController: UITableViewController {
         vm.startVoting()
         questionTextView?.text = nil
         startButton?.isEnabled = false
-        performSegue(withIdentifier: "votingResults", sender: self)
+        performSegue(withIdentifier: "votingsResults", sender: self)
     }
     
     func updateStartButton() {
         vm.voting.questionText = questionTextView?.text
         startButton?.isEnabled = vm.voting.questionText != nil && vm.voting.questionText!.count > 0
+    }
+    
+    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
+        if segue.identifier == "votingsResults" {
+            if let vc = segue.destination as? VotingResultsViewController {
+                vc.vm.votings = self.vm.votings
+                //vc.vm.delegate = self.vm
+                self.resultsVC = vc
+            }
+        }
     }
 
     // MARK: - Table view data source

@@ -13,8 +13,8 @@ class VotingViewModel:NSObject {
         super.init()
     }
     
-    let title = String(localized: "Voting")
-    let votingResultsTitle = String(localized: "Voting results")
+    let title = String(localized: "Votings")
+    let votingResultsTitle = String(localized: "Votings results")
     let questionTitle = String(localized: "Question")
     let anonymousTitle = String(localized: "Anonymous voting")
     let answersTitle = String(localized: "Possible answers")
@@ -22,10 +22,17 @@ class VotingViewModel:NSObject {
     let answer2Title = String(localized: "Yea/Nay/Abstain")
     let startButtonTitle = String(localized: "Start")
     
-    var votings:[VotingModel] = []
+    var votings:[VotingModel] = [] {
+        didSet {
+            if let callback = self.updateUI {callback()}
+        }
+    }
+    
     var voting = VotingModel()
     
     var delegate:VotingDelegate?
+    
+    var updateUI:(()->())? = nil
     
     func startVoting() {
         if let del = self.delegate {

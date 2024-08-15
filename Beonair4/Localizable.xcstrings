@@ -520,11 +520,32 @@
       }
     },
     "Voting results" : {
+      "extractionState" : "stale",
       "localizations" : {
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Результаты голосования"
+          }
+        }
+      }
+    },
+    "Votings" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Голосования"
+          }
+        }
+      }
+    },
+    "Votings results" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Результаты голосований"
           }
         }
       }

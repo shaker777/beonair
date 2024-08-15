@@ -694,7 +694,7 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <view key="tableFooterView" contentMode="scaleToFill" id="cEv-Jk-MoX">
-                            <rect key="frame" x="0.0" y="464" width="393" height="90"/>
+                            <rect key="frame" x="0.0" y="463.99999999999994" width="393" height="90.000000000000057"/>
                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                             <subviews>
                                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Ozp-jj-JJb" customClass="PushButton" customModule="Beonair4" customModuleProvider="target">
@@ -727,24 +727,28 @@
                         <sections>
                             <tableViewSection id="iEX-n2-EzC">
                                 <cells>
-                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" accessoryType="disclosureIndicator" indentationWidth="10" rowHeight="50" id="9r4-27-tek" customClass="BaseTableViewCell" customModule="Beonair4" customModuleProvider="target">
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" accessoryType="disclosureIndicator" indentationWidth="10" textLabel="u3F-Wi-otH" detailTextLabel="bbw-VA-B1C" rowHeight="50" style="IBUITableViewCellStyleValue1" id="9r4-27-tek" customClass="BaseTableViewCell" customModule="Beonair4" customModuleProvider="target">
                                         <rect key="frame" x="0.0" y="18" width="393" height="50"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="9r4-27-tek" id="Yep-7S-dJr">
                                             <rect key="frame" x="0.0" y="0.0" width="362.66666666666669" height="50"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
-                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="YsV-SW-0ep">
-                                                    <rect key="frame" x="19.999999999999996" y="11.999999999999998" width="53.666666666666657" height="26.333333333333329"/>
-                                                    <fontDescription key="fontDescription" type="system" weight="medium" pointSize="22"/>
+                                                <label opaque="NO" multipleTouchEnabled="YES" contentMode="left" insetsLayoutMarginsFromSafeArea="NO" text="Title" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="u3F-Wi-otH">
+                                                    <rect key="frame" x="20" y="18" width="25" height="14.333333333333334"/>
+                                                    <autoresizingMask key="autoresizingMask"/>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="0.0"/>
+                                                    <nil key="textColor"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                                <label opaque="NO" multipleTouchEnabled="YES" contentMode="left" insetsLayoutMarginsFromSafeArea="NO" text="Detail" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="bbw-VA-B1C">
+                                                    <rect key="frame" x="322" y="18" width="32.666666666666664" height="14.333333333333334"/>
+                                                    <autoresizingMask key="autoresizingMask"/>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="0.0"/>
                                                     <nil key="textColor"/>
                                                     <nil key="highlightedColor"/>
                                                 </label>
                                             </subviews>
-                                            <constraints>
-                                                <constraint firstItem="YsV-SW-0ep" firstAttribute="leading" secondItem="Yep-7S-dJr" secondAttribute="leadingMargin" id="Eee-Lb-vYE"/>
-                                                <constraint firstItem="YsV-SW-0ep" firstAttribute="centerY" secondItem="Yep-7S-dJr" secondAttribute="centerY" id="bcB-td-LNR"/>
-                                            </constraints>
                                         </tableViewCellContentView>
                                     </tableViewCell>
                                 </cells>
@@ -874,8 +878,9 @@
                         <outlet property="answer2Label" destination="Lhp-Ic-zbl" id="RgG-am-wtt"/>
                         <outlet property="questionTextView" destination="asU-1X-szd" id="969-Bd-9fu"/>
                         <outlet property="startButton" destination="Ozp-jj-JJb" id="o38-wV-XNv"/>
-                        <outlet property="votingResultsLabel" destination="YsV-SW-0ep" id="8tz-3f-W0B"/>
-                        <segue destination="DrS-UK-4ZN" kind="show" identifier="votingResults" id="VaU-wu-fEN"/>
+                        <outlet property="votingResultsCounterLabel" destination="bbw-VA-B1C" id="YIP-Cw-wfM"/>
+                        <outlet property="votingResultsLabel" destination="u3F-Wi-otH" id="7nV-pp-U6N"/>
+                        <segue destination="DrS-UK-4ZN" kind="show" identifier="votingsResults" id="VaU-wu-fEN"/>
                     </connections>
                 </tableViewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="WGD-RZ-Rhv" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>

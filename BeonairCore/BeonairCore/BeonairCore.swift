@@ -269,8 +269,8 @@ import Network
         processedMessage.removeValue(forKey: "isFinished")
         processedMessage.removeValue(forKey: "answers")
         
-        log("sendMessage:")
-        log(processedMessage)
+        // log("sendMessage:")
+        // log(processedMessage)
         if self.mode == .listen {
             client_control?.sendControlData(processedMessage)
         }
@@ -281,8 +281,8 @@ import Network
     
     private func processRecievedOptions() {
         guard let options = self.clientOptions else {return}
-        print("processRecievedOptions:")
-        print(options)
+        // print("processRecievedOptions:")
+        // print(options)
         UserDefaults.standard.setValue(options.sampleRate, forKey: "sampleRate")
         UserDefaults.standard.synchronize()
         

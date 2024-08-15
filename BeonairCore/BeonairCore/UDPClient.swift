@@ -90,7 +90,7 @@ class UDPClient {
     
     public func sendControlData(_ data:[AnyHashable:Any]) {
         if let dataPacket = self.legacyAPI.encryptData(data) {
-            print("sendControlData: \(data)")
+            // print("sendControlData: \(data)")
             self.send(data: dataPacket)
         }
     }
