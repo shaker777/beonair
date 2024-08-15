@@ -2,7 +2,14 @@
   "sourceLanguage" : "en",
   "strings" : {
     "abstain" : {
-
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "воздержаться"
+          }
+        }
+      }
     },
     "Abstain" : {
       "localizations" : {
@@ -278,7 +285,14 @@
       }
     },
     "nay" : {
-
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "нет"
+          }
+        }
+      }
     },
     "Nay" : {
       "localizations" : {
@@ -547,7 +561,14 @@
       }
     },
     "yea" : {
-
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "да"
+          }
+        }
+      }
     },
     "Yea" : {
       "localizations" : {

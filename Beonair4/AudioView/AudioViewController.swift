@@ -38,6 +38,7 @@ class AudioViewController: UIViewController {
     @IBOutlet var activityIndicator:UIActivityIndicatorView?
     
     weak var messagesVC:MessagesViewController?
+    weak var votingsVC:VotingViewController?
     
     fileprivate var timer:Timer?
     fileprivate var waveformTimer: CADisplayLink? = nil
@@ -168,6 +169,10 @@ class AudioViewController: UIViewController {
             mvc.vm.messages = self.vm.messages
         }
         
+        if let vvc = self.votingsVC {
+            vvc.vm.votings = self.vm.votings
+        }
+        
         if self.vm.mode == .listen {
             if vm.connected == true {
                 self.checkConnectionStatus()
@@ -271,7 +276,9 @@ class AudioViewController: UIViewController {
         }
         if segue.identifier == "voting" {
             if let vc = segue.destination as? VotingViewController {
+                vc.vm.votings = self.vm.votings
                 vc.vm.delegate = self.vm
+                self.votingsVC = vc
             }
         }
     }

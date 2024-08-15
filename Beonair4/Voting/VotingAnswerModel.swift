@@ -9,7 +9,9 @@
 import Foundation
 
 struct VotingAnswerModel: DictionaryConvertor {
-    var votingId:Int?
+    var votingID:Int?
     var answer:Int?
     var name:String?
+    let id:String = "votingAnswer"
+    var ip:String = ""
 }

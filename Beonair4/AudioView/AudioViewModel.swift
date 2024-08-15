@@ -29,9 +29,15 @@ class AudioViewModel:NSObject {
     
     var messages: [MessageModel] = []
     
+    var votings: [VotingModel] = []
+    
     var delegate:AudioViewDelegate?
     
     var alert:UIAlertController?
+    
+    var connected = false
+    
+    var seconds = 0
         
     // UI callback
     var updateUI:(()->())? = nil
@@ -102,6 +108,7 @@ class AudioViewModel:NSObject {
                             self.votingDataRecieved(val)
                             break
                         case .votingAnswer:
+                            self.votingAnswerRecieved(val)
                             break
                         case .finishedVotingResult:
                             break
@@ -138,7 +145,6 @@ class AudioViewModel:NSObject {
     }
     
     func messageRecieved(_ message:[String:Any]) {
-        // print("Message: \(message)")
         guard let name = message["name"] as? String,
                 let ms = message["message"] as? String else {return}
         
@@ -153,21 +159,39 @@ class AudioViewModel:NSObject {
         }
     }
     
-    func votingDataRecieved(_ voting:[String:Any]) {
-        guard let votingId = voting["votingID"] as? Int,
-                let anonymous = voting["anonymous"] as? Bool,
-                let answerType = voting["answerType"] as? Bool,
-                let questionText = voting["questionText"] as? String else {return}
+    func votingAnswerRecieved(_ data:[String:Any]) {
+        guard let votingId = data["votingID"] as? Int,
+                let answer = data["answer"] as? Int,
+                let name = data["name"] as? String else {return}
         
-        let vot = VotingModel(votingID: votingId, anonymous: anonymous, answerType: answerType, questionText: questionText)
+        let votingAnswer = VotingAnswerModel(votingID: votingId, answer: answer, name: name)
+        
+        let index = self.indexByVotingId(votingId)
+        if index > -1 {
+            var voting = self.votings[index]
+            voting.answers.append(votingAnswer)
+            self.votings[index] = voting
+        }
+        print("votings:")
+        print(votings)
+    }
+    
+    func votingDataRecieved(_ data:[String:Any]) {
+        guard let votingId = data["votingID"] as? Int,
+                let anonymous = data["anonymous"] as? Bool,
+                let answerType = data["answerType"] as? Bool,
+                let questionText = data["questionText"] as? String else {return}
+        
+        let voting = VotingModel(votingID: votingId, anonymous: anonymous, answerType: answerType, questionText: questionText)
+        self.votings.append(voting)
         
         let state = UIApplication.shared.applicationState
         if state != .active {
             if let appDelegate = UIApplication.shared.delegate as? AppDelegate {
-                appDelegate.scheduleVotingNotification(voting: vot)
+                appDelegate.scheduleVotingNotification(voting: voting)
             }
         } else {
-            self.showVotingAlert(vot)
+            self.showVotingAlert(voting)
         }
     }
     
@@ -198,21 +222,21 @@ class AudioViewModel:NSObject {
         if let savedUserName = settings.string(forKey: "userName") {
             userName = savedUserName
         }
-        let answer = VotingAnswerModel(votingId: votingId, answer: answerNumber, name: userName)
+        let answer = VotingAnswerModel(votingID: votingId, answer: answerNumber, name: userName)
         self.sendVotingAnswer(answer.toDictionary())
     }
-    
-    var connected = false
     
     func close() {
         updateUI = nil
         delegate = nil
     }
     
-    var seconds = 0
-    
     func indexByMessageId(_ uid:String) -> Int{
         return messages.firstIndex{$0.uid == uid} ?? -1
+    }
+    
+    func indexByVotingId(_ id:Int) -> Int{
+        return votings.firstIndex{$0.votingID == id} ?? -1
     }
     
     // handle notification
@@ -241,12 +265,6 @@ class AudioViewModel:NSObject {
     }
         
     // MOCKUP
-    
-    var votings: [Any] = {
-        let items: [String] = ["Voting 1", "Voting 2"]
-        return []
-    }()
-    
     var fileToPlay:FileModel?
 
 }
@@ -284,7 +302,11 @@ extension AudioViewModel:MessagesDelegate {
 
 extension AudioViewModel:VotingDelegate {
     func sendVoting(_ data: VotingModel) {
-        let dict = data.toDictionary()
+        var vot = data
+        vot.votingID = votings.count
+        vot.numberOfListeners = self.listenersCount
+        self.votings.append(vot)
+        let dict = vot.toDictionary()
         self.delegate?.send(data: dict)
     }
     

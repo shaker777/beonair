@@ -134,7 +134,7 @@ extension AppDelegate: UNUserNotificationCenterDelegate {
             NotificationCenter.default.post(name: NSNotification.Name(rawValue: "votingDataNotification"), object: nil, userInfo: userInfo)
         } else {
             guard let votingId = userInfo["votingID"] as? Int else {return}
-            let answer = VotingAnswerModel(votingId: votingId, answer: answerNumber, name: userName)
+            let answer = VotingAnswerModel(votingID: votingId, answer: answerNumber, name: userName)
             NotificationCenter.default.post(name: NSNotification.Name(rawValue: "votingAnswerNotification"), object: nil, userInfo: answer.toDictionary())
         }
 

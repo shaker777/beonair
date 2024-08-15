@@ -23,6 +23,7 @@ import Network
     
     private var connectedListeners:NSMutableSet = NSMutableSet()
     private var messages:NSMutableSet = NSMutableSet()
+    private var votings:NSMutableSet = NSMutableSet()
 
     public var debug = false {
         didSet {
@@ -164,7 +165,7 @@ import Network
                   let type:BeonairCoreControlDataType = BeonairCoreControlDataType.init(rawValue: id),
                   let ip = data["ip"] as? String else {return}
             self.log("Recieved data type: \(type.description)")
-            // self.log(data)
+            self.log(data)
 
             switch type {
                 case .listener:
@@ -174,6 +175,7 @@ import Network
                     self.addMessage(data)
                     break
                 case .votingAnswer:
+                    self.addVotingAnswer(data)
                     break
                 case .bye:
                     self.removeListener(ip)
@@ -190,6 +192,12 @@ import Network
                 self.messages.add(data)
                 if let handler = self.updateHandler { handler(.controlData, data as Any)}
             }
+        }
+    }
+    
+    func addVotingAnswer(_ data: Any) {
+        DispatchQueue.main.async {
+            if let handler = self.updateHandler { handler(.controlData, data as Any)}
         }
     }
     
@@ -260,6 +268,9 @@ import Network
         processedMessage.removeValue(forKey: "numberOfListeners")
         processedMessage.removeValue(forKey: "isFinished")
         processedMessage.removeValue(forKey: "answers")
+        
+        log("sendMessage:")
+        log(processedMessage)
         if self.mode == .listen {
             client_control?.sendControlData(processedMessage)
         }

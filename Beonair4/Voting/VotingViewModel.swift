@@ -29,8 +29,6 @@ class VotingViewModel:NSObject {
     
     func startVoting() {
         if let del = self.delegate {
-            self.voting.votingID = votings.count
-            self.votings.append(self.voting)
             del.sendVoting(self.voting)
         }
     }
