@@ -44,6 +44,7 @@ class VotingResultCell: BaseTableViewCell {
                 a = a + 1}
         }
         
+        answersView?.subviews.forEach({ $0.removeFromSuperview() })
         let yesPV = VotingProgressView.init(type: 0, total: voting.numberOfListeners, count: y)
         let noPV = VotingProgressView.init(type: 1, total: voting.numberOfListeners, count: n)
         answersView?.addArrangedSubview(yesPV)

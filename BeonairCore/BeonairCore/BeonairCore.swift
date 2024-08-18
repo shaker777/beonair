@@ -266,8 +266,8 @@ import Network
         processedMessage.removeValue(forKey: "isFavorite")
         processedMessage.removeValue(forKey: "timestamp")
         processedMessage.removeValue(forKey: "numberOfListeners")
-        processedMessage.removeValue(forKey: "isFinished")
-        processedMessage.removeValue(forKey: "answers")
+        // processedMessage.removeValue(forKey: "isFinished")
+        // processedMessage.removeValue(forKey: "answers")
         
         // log("sendMessage:")
         // log(processedMessage)

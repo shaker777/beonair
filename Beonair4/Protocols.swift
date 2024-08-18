@@ -74,5 +74,5 @@ protocol MessagesDelegate {
 
 protocol VotingDelegate {
     func sendVoting(_ data:VotingModel)
-    func sendVotingResult(_ data:Any)
+    func sendVotingResult(_ data:[String:Any])
 }

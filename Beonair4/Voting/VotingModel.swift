@@ -13,11 +13,15 @@ struct VotingModel: DictionaryConvertor {
     var anonymous:Bool = false
     var answerType:Bool = false
     var questionText:String?
-    let id = "votingData"
+    var id = "votingData"
     var isFinished:Bool = false
     var answers:[VotingAnswerModel] = []
     var numberOfListeners = 0
     var ip:String = ""
     let uid:String = UUID().uuidString
     let timestamp:Double = Date().timeIntervalSince1970
+    
+    var yesCount:Int = 0
+    var noCount:Int = 0
+    var refrainCount:Int = 0
 }

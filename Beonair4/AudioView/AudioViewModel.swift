@@ -111,6 +111,7 @@ class AudioViewModel:NSObject {
                             self.votingAnswerRecieved(val)
                             break
                         case .finishedVotingResult:
+                            self.votingResultRecieved(val)
                             break
                         default:
                             break
@@ -154,7 +155,8 @@ class AudioViewModel:NSObject {
         let state = UIApplication.shared.applicationState
         if state != .active {
             if let appDelegate = UIApplication.shared.delegate as? AppDelegate {
-                appDelegate.scheduleMessageNotification(message: msg)
+                let info:(String, String) = (name, ms)
+                appDelegate.scheduleMessageNotification(info)
             }
         }
     }
@@ -170,11 +172,48 @@ class AudioViewModel:NSObject {
         if index > -1 {
             var voting = self.votings[index]
             voting.answers.append(votingAnswer)
+            
+            if voting.answers.count == voting.numberOfListeners {
+                voting.isFinished = true
+                self.createVotingResult(voting)
+            }
+            
+            
             self.votings[index] = voting
         }
-        print("votings:")
-        print(votings)
+
         if let callback = self.updateUI {callback()}
+    }
+    
+    func createVotingResult(_ voting:VotingModel) {
+        var fv = voting
+        fv.id = "finishedVotingResult"
+        
+        var yesCount = 0
+        var noCount = 0
+        var refrainCount = 0
+        voting.answers.forEach{answer in
+            switch answer.answer {
+            case 0:
+                yesCount += 1
+                break
+            case 1:
+                noCount += 1
+                break
+            case 2:
+                refrainCount += 1
+                break
+            case .none:
+                break
+            case .some(_):
+                break
+            }
+        }
+        fv.yesCount = yesCount
+        fv.noCount = noCount
+        fv.refrainCount = refrainCount
+        
+        self.sendVotingResult(fv.toDictionary())
     }
     
     func votingDataRecieved(_ data:[String:Any]) {
@@ -196,8 +235,48 @@ class AudioViewModel:NSObject {
         }
     }
     
+    func votingResultRecieved(_ data:[String:Any]) {
+        guard let answerType = data["answerType"] as? Bool,
+                let questionText = data["questionText"] as? String else {return}
+        
+        print("votingResultRecieved:")
+        print(data)
+        
+        let title = String(localized: "Voting results")
+        
+        var answerTypes:[String] = [String(localized: "Answered yea"), String(localized: "Answered nay")]
+        if answerType == true {
+            answerTypes.append(String(localized: "Abstained"))
+        }
+        
+        let combinedMessage:NSMutableString = NSMutableString.init(string:"\(questionText)\n\(answerTypes[0]): \(data["yesCount"]!)\n\(answerTypes[1]): \(data["noCount"]!)")
+        if answerType == true {
+            combinedMessage.append("\n\(answerTypes[2]): \(data["refrainCount"]!)")
+        }
+        
+        let info:(String, String) = (title, String(combinedMessage))
+                
+        let state = UIApplication.shared.applicationState
+        if state != .active {
+            if let appDelegate = UIApplication.shared.delegate as? AppDelegate {
+                appDelegate.scheduleMessageNotification(info)
+            }
+        } else {
+            self.showVotingResultAlert(info)
+        }
+    }
+    
+    func showVotingResultAlert(_ message:(String, String)) {
+        self.alert = nil
+        let ac = UIAlertController(title: message.0, message: message.1, preferredStyle: .alert)
+        ac.addAction(UIAlertAction(title: "Ok", style: .default, handler: nil))
+        self.alert = ac
+        if let callback = self.showVotingAlert {callback()}
+    }
+    
     func showVotingAlert(_ voting:VotingModel) {
         guard let votingId = voting.votingID else {return}
+        self.alert = nil
         let ac = UIAlertController(title: String(localized: "Voting"), message: voting.questionText, preferredStyle: .alert)
          
         ac.addAction(UIAlertAction(title: String(localized: "yea"), style: .default, handler: { action in
@@ -312,8 +391,8 @@ extension AudioViewModel:VotingDelegate {
         if let callback = self.updateUI {callback()}
     }
     
-    func sendVotingResult(_ data: Any) {
-        print("sendVotingResult: \(data)")
+    func sendVotingResult(_ data: [String:Any]) {
+        self.delegate?.send(data: data)
     }
     
     func sendVotingAnswer(_ data: [String:Any]) {

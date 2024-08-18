@@ -46,13 +46,12 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     
     // MARK: Notifications
     
-    func scheduleMessageNotification(message:MessageModel) {
+    func scheduleMessageNotification(_ message:(String, String)) {
         UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge]) { granted, error in
             if granted {
                 let content = UNMutableNotificationContent()
-                guard let name = message.name, let msg = message.message else {return}
-                content.title = name
-                content.body = msg
+                content.title = message.0
+                content.body = message.1
                 content.sound = UNNotificationSound.default
 
                 let trigger = UNTimeIntervalNotificationTrigger(timeInterval: 1, repeats: false)

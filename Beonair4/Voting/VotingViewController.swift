@@ -73,6 +73,9 @@ class VotingViewController: UITableViewController {
     func refreshUI () {
         votingResultsCounterLabel?.text = vm.votings.count > 0 ? "\(vm.votings.count)" : ""
         self.tableView?.reloadData()
+        if let rvc = self.resultsVC {
+            rvc.vm.votings = self.vm.votings
+        }
     }
     
     @IBAction func switchAction(sender:UISwitch) {
