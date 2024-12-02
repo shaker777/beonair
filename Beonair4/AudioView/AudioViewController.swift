@@ -174,6 +174,7 @@ class AudioViewController: UIViewController {
         }
         
         if self.vm.mode == .listen {
+            print("banana vm.connected: \(vm.connected)")
             if vm.connected == true {
                 self.checkConnectionStatus()
             } else {
@@ -185,6 +186,7 @@ class AudioViewController: UIViewController {
     }
     
     func startReconnectMode() {
+        print("startReconnectMode")
         if self.reconnectTimer == nil && self.vm.connected == false {
             self.reconnectTimer = Timer.scheduledTimer(timeInterval: 2, target: self,   selector: (#selector(self.tryReconnect)), userInfo: nil, repeats: true)
             self.activityIndicator?.startAnimating()

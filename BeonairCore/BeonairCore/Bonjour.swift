@@ -44,14 +44,14 @@ class Bonjour {
         let descriptor = NWBrowser.Descriptor.bonjourWithTXTRecord(type: serviceType, domain: "local.")
         let browser = NWBrowser(for: descriptor, using: .tcp)
         browser.stateUpdateHandler = { newState in
-            self.log("browser did change state, new: \(newState)")
+            // self.log("browser did change state, new: \(newState)")
         }
         browser.browseResultsChangedHandler = { updated, changes in
-            self.log("browser results did change:")
+            // self.log("browser results did change:")
             for change in changes {
                 switch change {
                 case .added(let result):
-                    if !self.streams.contains(result) {
+                    if !self.streams.contains(result) && !self.isOwnStream(result) {
                         self.log("+ \(result.endpoint)")
                         self.streams.append(result)
                     }
@@ -73,14 +73,16 @@ class Bonjour {
             if self.mode == .translate {
                 self.streams = self.streams.filter{service in
                     if let translatorService = self.listenerQ?.service, let name = translatorService.name {
+                        //print("nameForEndpoint: \(self.nameForEndpoint(service.endpoint))")
+                        //print("translatorService.name: \(name)")
                         return "\(self.nameForEndpoint(service.endpoint))" != "\(name)"
                     }
                     return true
                 }
             }
             let streamNames = self.streams.map{self.nameForEndpoint($0.endpoint)}
-            self.log("streamNames:")
-            self.log(streamNames)
+            // self.log("streamNames:")
+            // self.log(streamNames)
             if let handler = self.updateHandler { handler(.streams, streamNames)}
         }
         browser.start(queue: .global(qos: .userInitiated))
@@ -102,7 +104,8 @@ class Bonjour {
             if let setupDataEncrypted = txtRecord.dictionary["setup"],
                let setup = self.legacyAPI.decryptData(setupDataEncrypted),
                let ip = setup["speaker"] as? String, let wip = NWInterface.InterfaceType.wifi.ipv4 {
-                    return ip == wip
+                //print("BANANA isOwnStream check")
+                return ip == wip
             }
         }
         return false
@@ -143,6 +146,7 @@ class Bonjour {
                 if let setupDataEncrypted = txtRecord.dictionary["setup"],
                    let decrypted = self.legacyAPI.decryptData(setupDataEncrypted) as? NSDictionary {
                         print("Recieved setup:")
+                        print(decrypted)
                         var options:BeonairOptions = setupToOptions(decrypted)
                         options.localRecording = options.forbidRecording ? false : localRecording
                         self.selectedStream = stream
@@ -168,7 +172,7 @@ class Bonjour {
             self.log(change)
         }
         listener.stateUpdateHandler = { newState in
-            self.log("server did change state, new: \(newState)")
+            // self.log("bonjour server did change state, new: \(newState)")
             if newState == .ready {
                 if let handler = self.updateHandler { handler(.connection, BeonairCoreState.ready)}
             }
@@ -183,8 +187,8 @@ class Bonjour {
     public func stopServer() {
         if let listener = self.listenerQ {
             self.log("server will stop")
-            listener.stateUpdateHandler = nil
             listener.cancel()
+            listener.stateUpdateHandler = nil
             self.listenerQ = nil
         }
     }
@@ -198,8 +202,14 @@ class Bonjour {
         setupData["control"] = "\(options.control)"
         setupData["corp"] = options.corp ? "1" : "0"
         setupData["subStream"] = options.subStream ? "1" : "0"
-        setupData["sampleRate"] = "\(options.sampleRate)"
-        if let lip = NWInterface.InterfaceType.wifi.ipv4 {setupData["server"] = lip}
+        setupData["sampleRate"] = NSNumber.init(integerLiteral: options.sampleRate) //"\(options.sampleRate)"
+        if let serv = options.server {
+            setupData["server"] = serv
+        } else {
+            if let lip = NWInterface.InterfaceType.wifi.ipv4 {
+                setupData["server"] = lip
+            }
+        }
         return setupData
     }
     
@@ -209,7 +219,7 @@ class Bonjour {
         let passcode = setup["passcode"] as? NSString
         let audio = setup["audio"] as! NSString
         let control = setup["control"] as! NSString
-        let sampleRate = setup["sampleRate"] as! NSString
+        let sampleRate = setup["sampleRate"] as! NSNumber
         let corp = setup["corp"] as! NSString
         let subStream = setup["subStream"] as! NSString
         let server = setup["server"] as? NSString
@@ -219,7 +229,7 @@ class Bonjour {
         options.passcode = passcode as? String
         options.audio = audio.integerValue
         options.control = control.integerValue
-        options.sampleRate = sampleRate.integerValue
+        options.sampleRate = sampleRate.intValue
         options.corp = corp.boolValue
         options.subStream = subStream.boolValue
         options.server = server as? String

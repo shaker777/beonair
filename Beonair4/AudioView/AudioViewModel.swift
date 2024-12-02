@@ -35,7 +35,7 @@ class AudioViewModel:NSObject {
     
     var alert:UIAlertController?
     
-    var connected = false
+    var connected = true
     
     var seconds = 0
         
@@ -73,6 +73,7 @@ class AudioViewModel:NSObject {
     }
     
     func setup() {
+        //print("AudioView mode: \(mode)")
         self.infoText = mode != .listen ? String(localized: "Waiting for listeners") : String(localized: "Connected")
         
         NotificationCenter.default.addObserver(self, selector: #selector(self.handleVotingAnswer(_:)), name: NSNotification.Name(rawValue: "votingAnswerNotification"), object: nil)
@@ -84,7 +85,7 @@ class AudioViewModel:NSObject {
     }
     
     lazy var updateHandler:((_ change:BeonairCoreChange, _ value: Any)->Void) = {(change,value) in
-        // print("AudioView updateHandler change: \(change), value: \(value)")
+        print("AudioView updateHandler change: \(change), value: \(value)")
         switch change {
             case .connection:
                 if let val = value as? BeonairCoreState {self.handleConnectionStateUpdate(val)}
@@ -125,10 +126,10 @@ class AudioViewModel:NSObject {
     }
     
     func handleConnectionStateUpdate(_ state: BeonairCoreState) {
-        // print("AudioViewModel updateState: \(state.description)")
+        print("AudioViewModel updateState: \(state.description)")
         switch state {
             case .ready:
-                self.infoText = String(localized: "Waiting for listeners")
+                self.infoText = mode != .listen ? "\(String(localized: "Waiting for listeners"))" : String(localized: "Connected")
             case .connected:
                 self.connected = true
                 self.infoText = String(localized: "Connected")
@@ -307,6 +308,7 @@ class AudioViewModel:NSObject {
     }
     
     func close() {
+        self.delegate?.closeAudioView()
         updateUI = nil
         delegate = nil
     }

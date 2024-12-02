@@ -1004,7 +1004,7 @@ static OSStatus playbackCallback_Translate(void *inRefCon,
         
         [self stop];
         
-        if (allowRemoteRecording){
+        if (allowRemoteRecording && allowLocalRecording){
             isRecording = false;
             ExtAudioFileDispose(myRecordFile);
             fileDuration = (int)[self getDuration];

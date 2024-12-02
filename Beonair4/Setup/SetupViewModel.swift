@@ -100,17 +100,26 @@ class SetupViewModel:NSObject {
     }
     
     func handleConnectionStateUpdate(_ state: BeonairCoreState) {
-        // print("SetupViewModel updateState: \(state.description)")
+        print("SetupViewModel updateState: \(state.description)")
         switch state {
             case .ready:
-                if let callback = self.showAudioView{callback()}
-            case .connected:
-                if self.mode == .listen {
-                    if let callback = self.showAudioView{callback()}
-                }
                 if self.mode == .translate {
-                    let options:BeonairOptions = BeonairOptions(localRecording: self.localRecording, forbidRecording: self.forbidRecording, protected: self.accessByPassccode, passcode: self.passcode)
-                    self.beonairCore.start(name: self.streamTitle, options: options)
+                    if self.beonairCore.started() {
+                        if let callback = self.showAudioView{callback()}
+                    } else {
+                        print("Connected to Speaker. Need start translate")
+                        var options:BeonairOptions = BeonairOptions(localRecording: self.localRecording, forbidRecording: self.forbidRecording, protected: self.accessByPassccode, passcode: self.passcode)
+                        options.subStream = true
+                        self.beonairCore.start(name: self.streamTitle, options: options)
+                    }
+                } else {
+                    //if self.mode == .speak {
+                        if let callback = self.showAudioView{callback()}
+                    //}
+                }
+            case .connected:
+                if self.mode == .listen && self.beonairCore.started() {
+                    if let callback = self.showAudioView{callback()}
                 }
             case .disconnected:
                 print("BeonairCoreState disconnected")
@@ -125,6 +134,7 @@ class SetupViewModel:NSObject {
     }
     
     func close() {
+        self.selectedStreamIndex = -1
         self.beonairCore.updateHandler = nil
         self.beonairCore.reset()
     }
@@ -138,7 +148,7 @@ class SetupViewModel:NSObject {
             if granted {
                 if self.mode == .translate {
                     if self.selectedStreamIndex != -1 {
-                        print("translate mode. need connect first")
+                        print("translate mode. need connect to speaker first")
                         self.beonairCore.connect(index: self.selectedStreamIndex, localRecording: false)
                     }
                 }
@@ -161,7 +171,12 @@ class SetupViewModel:NSObject {
 
 }
 
-extension SetupViewModel:AudioViewDelegate {   
+extension SetupViewModel:AudioViewDelegate {
+    func closeAudioView() {
+        print("SetupViewModel closeAudioView")
+        self.close()
+    }
+    
     func reconnect() {
         if self.beonairCore.connected() { return }
         self.beonairCore.reconnect(localRecording: self.localRecording)

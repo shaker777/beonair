@@ -100,7 +100,7 @@ import Network
         bonjour = Bonjour()
         bonjour?.mode = self.mode
         bonjour?.updateHandler = {(change,value) in
-            // print("bonjour updateHandler change: \(change.description), value: \(value ?? "")")
+            print("bonjour updateHandler change: \(change.description), value: \(value ?? "")")
             switch change {
                 case .streams:
                     if let val = value as? [String], let handler = self.updateHandler {
@@ -136,6 +136,7 @@ import Network
     // MARK: Actions
     
     public func start(name:String, options:BeonairOptions) {
+        if server_control != nil {return}
         self.serverOptions = options
         // log(options)
         
@@ -155,6 +156,9 @@ import Network
                 self.server_audio?.onReadyHandler = {ready in
                     if ready {
                         self.log("server_audio ready!")
+                        if let clientOptions = self.clientOptions {
+                            self.serverOptions?.server = clientOptions.server
+                        }
                         self.bonjour?.startServer(name: name, options: self.serverOptions!)
                     }
                 }
@@ -223,6 +227,13 @@ import Network
         return self.client_control != nil && self.client_audio != nil && self.bonjour?.selectedStream != nil
     }
     
+    public func started () -> Bool {
+        if self.mode == .listen {
+            return self.client_control != nil && self.client_audio != nil
+        }
+        return self.server_control != nil && self.server_audio != nil
+    }
+    
     public func reconnect(localRecording:Bool) {
         self.bonjour?.reconnect(localRecording:localRecording)
     }
@@ -234,6 +245,7 @@ import Network
     public func reset() {
         bonjour?.stopServer()
         bonjour?.stopBrowser()
+        bonjour?.selectedStream = nil
         bonjour = nil
         
         self.clientOptions = nil
@@ -305,7 +317,7 @@ import Network
                         self.log("client_audio ready!")
                         DispatchQueue.main.async {
                             self.startAudioController()
-                            let state:BeonairCoreState = .connected
+                            let state:BeonairCoreState = .ready
                             if let handler = self.updateHandler { handler(.connection, state)}
                         }
                     }
@@ -323,7 +335,7 @@ import Network
                 }
                 
                 if self.mode == .translate {
-                    
+                    //print("Connected to Speaker. Need start translate")
                 }
             }
         }
@@ -340,9 +352,14 @@ import Network
                         let state:BeonairCoreState = .disconnected
                         if let handler = self.updateHandler { handler(.connection, state)}
                     }
+                    if self.mode == .translate {
+                        print("Speaker end. Need stop translate")
+                    }
                     break
-            case .votingData, .finishedVotingResult:
-                    if let handler = self.updateHandler { handler(.controlData, data)}
+                case .votingData, .finishedVotingResult:
+                    if self.mode == .listen {
+                        if let handler = self.updateHandler { handler(.controlData, data)}
+                    }
                     break
                 default:
                     break
@@ -352,20 +369,24 @@ import Network
     
     // MARK: Audio
     func startAudioController() {
-        if self.audioController == nil {
-            let options:BeonairOptions? = self.mode == .speak ? self.serverOptions : self.clientOptions
-            guard let opt = options else {return}
-            print("startAudioController options:")
-            print(opt)
-            self.audioController = AudioController.init(mode: self.mode.rawValue.uppercased(), withFilePath: audioFilePath(), withAllowLocalRecord: opt.localRecording, withAllowRemoteRecord: !opt.forbidRecording)
-            self.audioController?.audioControllerDelegate = self
-            self.audioController?.start()
+        DispatchQueue.main.async {
+            if self.audioController == nil {
+                let options:BeonairOptions? = self.mode == .speak ? self.serverOptions : self.clientOptions
+                guard let opt = options else {return}
+                print("AudioController options:")
+                print(opt)
+                self.audioController = AudioController.init(mode: self.mode.rawValue.uppercased(), withFilePath: self.audioFilePath(), withAllowLocalRecord: opt.localRecording, withAllowRemoteRecord: !opt.forbidRecording)
+                self.audioController?.audioControllerDelegate = self
+                self.audioController?.start()
+            }
         }
     }
     
     func stopAudioController() {
-        self.audioController?.stop()
-        self.audioController = nil
+        DispatchQueue.main.async {
+            self.audioController?.closeAudioSession()
+            self.audioController = nil
+        }
     }
     
     func audioFilePath() -> String? {
@@ -439,25 +460,3 @@ extension BeonairCore:AudioControllerDelegate {
         self.server_audio?.send(data: audioData)
     }
 }
-
-/*
-extension BeonairCore:LegacyAPIDelegate {
-    public func updateListenersCount(_ count: Int) {
-        log("LegacyAPIDelegate updateListenersCount: \(count)")
-        if let handler = self.updateHandler { handler(.listeners, count)}
-    }
-    public func updateConnectionStatus(_ status: Bool, error err: Error?) {
-        log("LegacyAPIDelegate connectionStatus: \(status)")
-        var state:BeonairCoreState = status ? .connected : .disconnected
-        if let e = err {
-            log(e.localizedDescription as Any)
-            state = .failed
-        }
-        if let handler = self.updateHandler { handler(.connection, state)}
-        if state == .connected {
-            self.startAudioController()
-        }
-    }
-
-}
-*/

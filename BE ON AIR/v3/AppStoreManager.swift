@@ -329,7 +329,7 @@ extension Data {
         // Fetch IAP Products available
         fetchAvailableProducts()
         
-        NotificationCenter.default.addObserver(self, selector: #selector(AppStoreManager.goToForeground), name: NSNotification.Name.UIApplicationDidBecomeActive, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(AppStoreManager.goToForeground), name: UIApplication.NSNotification.Name.UIApplicationWillResignActive, object: nil)
     }
     
     @objc func goToForeground () {

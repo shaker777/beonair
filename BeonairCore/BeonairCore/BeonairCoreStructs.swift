@@ -18,7 +18,7 @@ public struct BeonairOptions {
     var server:String? = nil
     var corp:Bool = true
     var sampleRate:Int = 16000
-    var subStream:Bool = false
+    public var subStream:Bool = false
 
     public init(localRecording: Bool, forbidRecording: Bool, protected: Bool, passcode: String? = nil) {
         self.localRecording = localRecording

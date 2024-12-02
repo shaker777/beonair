@@ -64,6 +64,8 @@ protocol AudioViewDelegate {
     func send(data:[String:Any])
     
     func reconnect()
+    
+    func closeAudioView()
 }
 
 protocol MessagesDelegate {

@@ -322,8 +322,10 @@ class SetupViewController: UITableViewController, Loadable {
                 audioVC.vm.mode = self.vm.mode
                 var title = vm.streamTitle
                 if vm.mode == .translate {
-                    let selectedStream = vm.streams[vm.selectedStreamIndex]
-                    title = "\(vm.streamTitle) (\(selectedStream))"
+                    if vm.streams.count > 0 && vm.selectedStreamIndex != -1 {
+                        let selectedStream = vm.streams[vm.selectedStreamIndex]
+                        title = "\(vm.streamTitle) (\(selectedStream))"
+                    }
                 }
                 audioVC.vm.streamTitle = title
                 vm.audioViewUpdateHandler = audioVC.vm.updateHandler
