@@ -8,22 +8,38 @@
 
 import Foundation
 
-class FilesViewModel {
+class FilesViewModel:NSObject {
+    
+    override init () {
+        super.init()
+        load()
+    }
+    
     let cellId = "FileTableViewCell"
     let title = String(localized: "Saved data")
 
     var selectedFileIndex = 0
     
     func deleteFileAtIndex(_ index: Int) {
-        self.files.remove(at: index)
+        let file = self.files[index]
+        do {
+            try FileManager.default.removeItem(at: file.fileURL)
+            self.files.remove(at: index)
+        } catch {
+            print("Error deleting file: \(error)")
+        }
     }
     
-    // MOCKUP
+    var files: [FileModel] = []
     
-    var files: [FileModel] = {
-        let f1 = FileModel.init(fileURL: URL.init(string:"documents/Stream__iPhone 15_20240115215756-33.wav")!)
-        let f2 = FileModel.init(fileURL: URL.init(string:"documents/Stream__Lecture about enything by world long days go_20240112215756-126.wav")!)
-        let f3 = FileModel.init(fileURL: URL.init(string:"documents/Stream__Long stream_20240107165756-8274.wav")!)
-        return [f1, f2, f3]
-    }()
+    func load(){
+        print(FileManager.default.urls(for: .documentDirectory) ?? "none")
+        if let urls = FileManager.default.urls(for: .documentDirectory) {
+            files = urls.map{FileModel.init(fileURL:$0)}
+            files.sort {
+                $0.date() > $1.date()
+            }
+        }
+    }
+    
 }

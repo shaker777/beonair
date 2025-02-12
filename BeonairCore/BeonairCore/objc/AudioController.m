@@ -995,6 +995,7 @@ static OSStatus playbackCallback_Translate(void *inRefCon,
                 isRecording = false;
                 ExtAudioFileDispose(myRecordFile);
                 fileDuration = (int)[self getDuration];
+                [self saveAudioFile];
             }
             
         CheckError(AudioComponentInstanceDispose(audioUnit),"Error Audio Unit Dispose");
@@ -1008,6 +1009,7 @@ static OSStatus playbackCallback_Translate(void *inRefCon,
             isRecording = false;
             ExtAudioFileDispose(myRecordFile);
             fileDuration = (int)[self getDuration];
+            [self saveAudioFile];
             CheckError(AudioComponentInstanceDispose(audioUnit),"Error Audio Unit Dispose");
             myRecordFile = NULL;
         }
@@ -1018,6 +1020,20 @@ static OSStatus playbackCallback_Translate(void *inRefCon,
     
     [self unregisterForNotifications];
 
+}
+
+-(void) saveAudioFile {
+    NSLog(@"SAVE AUDIO FILE: %@, duration: %i", recordingFilePath, fileDuration);
+    
+    // Append duration info to filename
+    NSString *fullFilePath = recordingFilePath;
+    NSString *fullNewFilePath = [NSString stringWithFormat:@"%@-%d.wav", recordingFilePath, fileDuration];
+
+    NSFileManager *fileManager = [NSFileManager defaultManager];
+    [fileManager moveItemAtPath:fullFilePath toPath:fullNewFilePath error:nil];
+    if (fileDuration == 0) {
+        [fileManager removeItemAtPath:fullNewFilePath error:nil];
+    }
 }
 
 

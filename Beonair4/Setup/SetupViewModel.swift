@@ -18,6 +18,7 @@ class SetupViewModel:NSObject {
     
     override init () {
         super.init()
+        loadFilesList()
     }
     
     var beonairCore = BeonairCore()
@@ -72,6 +73,7 @@ class SetupViewModel:NSObject {
         self.beonairCore.reset()
         let currentMode = mode
         mode = currentMode
+        loadFilesList()
     }
     
     func setupUpdateHandler() {
@@ -162,18 +164,19 @@ class SetupViewModel:NSObject {
     }
     
     
-    // MOCKUP
+    var files: [FileModel] = []
     
-    var files: [Any] = {
-        let items: [String] = ["File 1", "File 2", "File 3"]
-        return items
-    }()
+    func loadFilesList(){
+        if let urls = FileManager.default.urls(for: .documentDirectory) {
+            files = urls.map{FileModel.init(fileURL:$0)}
+        }
+        if let callback = self.updateUI {callback()}
+    }
 
 }
 
 extension SetupViewModel:AudioViewDelegate {
     func closeAudioView() {
-        print("SetupViewModel closeAudioView")
         self.close()
     }
     

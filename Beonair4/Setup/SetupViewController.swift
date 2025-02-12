@@ -66,6 +66,10 @@ class SetupViewController: UITableViewController, Loadable {
         vm.showPasswordAlert = self.showPasswordAlert
     }
     
+    override func viewWillAppear(_ animated: Bool) {
+        vm.loadFilesList()
+    }
+    
     func setupView() {
         startButton?.layer.opacity = vm.mode == .listen ? 0 : 1
         updateStartButton()

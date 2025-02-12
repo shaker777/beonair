@@ -13,7 +13,7 @@ struct FileModel {
     
     func title() -> String {
         if let name = fileURL.lastPathComponent.components(separatedBy: "__").last?.components(separatedBy: "_").first {
-            return name
+            return name.removingPercentEncoding!
         }
         return "File"
     }

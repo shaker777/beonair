@@ -46,6 +46,8 @@ class UDPClient {
                 senderIP = host
             }
             
+            // print("Received message from: ", "\(senderIP ?? "NOPE")")
+            
             guard let sIP = senderIP else {return}
             if self.selfIP("\(sIP)") {return}
             
@@ -56,7 +58,9 @@ class UDPClient {
                     guard let recievedDataString = String(data: d, encoding: .utf8) else {return}
                     guard var decryptedData = self.legacyAPI.decryptData(recievedDataString) else {return}
                     decryptedData["ip"] = "\(sIP)"
-                    //print(decryptedData)
+                    print("Received message from: ", "\(sIP)")
+                    print("decryptedData:")
+                    print(decryptedData)
                     if let dh = self.controlDataRecievedHandler {dh(decryptedData)}
                 } else {
                     let aData:NSMutableData = NSMutableData.init(data: d)

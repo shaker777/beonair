@@ -308,9 +308,9 @@ class AudioViewModel:NSObject {
     }
     
     func close() {
-        self.delegate?.closeAudioView()
         updateUI = nil
         delegate = nil
+        self.delegate?.closeAudioView()
     }
     
     func indexByMessageId(_ uid:String) -> Int{
