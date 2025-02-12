@@ -382,14 +382,8 @@ import Network
         }
     }
     
-    func saveAudioFile() {
-                
-        
-    }
-    
     func stopAudioController() {
         DispatchQueue.main.async {
-            self.saveAudioFile()
             self.audioController?.closeAudioSession()
             self.audioController = nil
         }
@@ -461,7 +455,7 @@ import Network
         }
 }
 
-extension BeonairCore:AudioControllerDelegate {
+extension BeonairCore: AudioControllerDelegate {
     public func sendUDP(_ audioData: Data!) {
         self.server_audio?.send(data: audioData)
     }

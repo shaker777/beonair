@@ -9,7 +9,7 @@ import Foundation
 
 // MARK: - Mode
 public enum BeonairCoreMode:String, CaseIterable,Codable  {
-    case listen,speak,translate
+    case listen,speak,translate, player
     
     public var displayName:String {
         switch self {
@@ -19,6 +19,8 @@ public enum BeonairCoreMode:String, CaseIterable,Codable  {
                 return String(localized: "Speak")
             case .translate:
                 return String(localized: "Translate")
+            case .player:
+                return String(localized: "Player")
         }
     }
 }

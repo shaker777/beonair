@@ -1023,7 +1023,7 @@ static OSStatus playbackCallback_Translate(void *inRefCon,
 }
 
 -(void) saveAudioFile {
-    NSLog(@"SAVE AUDIO FILE: %@, duration: %i", recordingFilePath, fileDuration);
+    // NSLog(@"SAVE AUDIO FILE: %@, duration: %i", recordingFilePath, fileDuration);
     
     // Append duration info to filename
     NSString *fullFilePath = recordingFilePath;

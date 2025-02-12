@@ -51,7 +51,7 @@ class AudioViewController: UIViewController {
         self.navigationItem.title = ""
         view.backgroundColor = TintColors.whiteColor
         displayView?.backgroundColor = TintColors.displayColor
-        tableHeight?.constant = vm.mode == .speak ? 100 : (vm.mode == .listen && !vm.isPlayer ? 50 : 0)
+        tableHeight?.constant = vm.mode == .speak ? 100 : (vm.mode == .listen ? 50 : 0)
 
         // vm.setup()
         setupView()
@@ -59,7 +59,7 @@ class AudioViewController: UIViewController {
         vm.updateUI = self.refreshUI
         vm.showVotingAlert = self.showVotingAlert
         
-        if !vm.isPlayer {
+        if vm.mode != .player {
             startTimer()
         }
         
@@ -83,10 +83,10 @@ class AudioViewController: UIViewController {
     }
     
     func setupView() {
-        shareButton?.layer.opacity = vm.isPlayer ? 1 : 0
+        shareButton?.layer.opacity = vm.mode == .player ? 1 : 0
         titleLabel?.text = vm.streamTitle
         subtitleLabel?.text = vm.infoText
-        if vm.isPlayer {
+        if vm.mode == .player {
             titleLabel?.text = vm.fileToPlay?.title()
             subtitleLabel?.text = vm.fileToPlay?.duration()
         }
@@ -98,13 +98,15 @@ class AudioViewController: UIViewController {
         muteButton?.backgroundColor = TintColors.grayColor
         muteButton?.layer.cornerRadius = 18
         
-        progressView?.layer.opacity = vm.isPlayer ? 1 : 0
+        progressView?.layer.opacity = vm.mode == .player ? 1 : 0
         progressView?.minimumTrackTintColor = TintColors.grayColor
+        self.progressView?.maximumValue = vm.playerDuration()
+        self.progressView?.minimumValue = 0.0;
         
-        bigButton?.layer.opacity = (vm.mode == .listen && !vm.isPlayer) ? 0 : 1
-        bigButtonVerticalPosition?.constant = vm.isPlayer ? -50 : 0
+        bigButton?.layer.opacity = (vm.mode == .listen) ? 0 : 1
+        bigButtonVerticalPosition?.constant = vm.mode == .player ? -50 : 0
         bigButton?.layer.cornerRadius = 100
-        updateBigButton(active: vm.isPlayer ? false : true)
+        updateBigButton(active: vm.mode == .player ? false : true)
         
         activityIndicator?.hidesWhenStopped = true
     }
@@ -144,13 +146,13 @@ class AudioViewController: UIViewController {
     }
     
     @IBAction func bigButtonAction() {
-        if vm.isPlayer {
+        if vm.mode == .player {
             let playing:Bool = vm.playing()
             if playing {
-                stopTimer()
-                self.waveformView.updateDataRaw(nil)
+                // stopTimer()
+                // self.waveformView.updateDataRaw(nil)
             } else {
-                startTimer()
+                // startTimer()
             }
             updateBigButton(active: playing)
         } else {
@@ -163,6 +165,13 @@ class AudioViewController: UIViewController {
     }
     
     func refreshUI() {
+        if vm.mode == .player {
+            self.progressView?.value = self.vm.playerCurrentTime()
+            updateBigButton(active: vm.playerIsPlaying())
+            self.timecodeLabel?.text = secondsToTimecode(Int(vm.playerCurrentTime()))
+            return
+        }
+        
         subtitleLabel?.text = vm.infoText
         self.tableView?.reloadData()
         if let mvc = self.messagesVC {
@@ -174,7 +183,6 @@ class AudioViewController: UIViewController {
         }
         
         if self.vm.mode == .listen {
-            print("banana vm.connected: \(vm.connected)")
             if vm.connected == true {
                 self.checkConnectionStatus()
             } else {
@@ -186,7 +194,7 @@ class AudioViewController: UIViewController {
     }
     
     func startReconnectMode() {
-        print("startReconnectMode")
+        // print("startReconnectMode")
         if self.reconnectTimer == nil && self.vm.connected == false {
             self.reconnectTimer = Timer.scheduledTimer(timeInterval: 2, target: self,   selector: (#selector(self.tryReconnect)), userInfo: nil, repeats: true)
             self.activityIndicator?.startAnimating()
@@ -212,7 +220,7 @@ class AudioViewController: UIViewController {
     func updateBigButton(active:Bool) {
         var imgName = ""
         var color:UIColor = .clear
-        if vm.isPlayer {
+        if vm.mode == .player {
             imgName = active ? "pause.fill" : "play.fill"
             color = active ? TintColors.greenColor : TintColors.blueColor
         } else {
@@ -240,13 +248,13 @@ class AudioViewController: UIViewController {
     }
     
     @IBAction func sliderAction(sender:UISlider) {
-        print("sliderAction: \(sender.value)")
+        self.vm.player_scroll(sender.value)
     }
     
     @IBAction func shareAction(sender:UIButton) {
-        guard let file = vm.fileToPlay else {return}
-        let text = file.title()
-        let url = file.fileURL
+        guard let fileToPlay = vm.fileToPlay else {return}
+        let text = fileToPlay.title()
+        let url = fileToPlay.fileURL
         let activityItems = [ text, url ] as [Any]
 
         let controller = UIActivityViewController(activityItems: activityItems, applicationActivities: nil)
@@ -300,6 +308,8 @@ extension AudioViewController:UITableViewDataSource, UITableViewDelegate {
             case .speak:
                 return 2
             case .translate:
+                return 0
+            case .player:
                 return 0
         }
     }

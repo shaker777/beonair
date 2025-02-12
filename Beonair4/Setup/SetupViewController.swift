@@ -201,6 +201,8 @@ class SetupViewController: UITableViewController, Loadable {
                 return section == 0 ? nil : NSLocalizedString("For recipients", comment: "")
             case .translate:
                 return section == 0 ? String(localized: "Streams") : String(localized: "For recipients")
+            case .player:
+                return nil
         }
     }
 
@@ -216,6 +218,8 @@ class SetupViewController: UITableViewController, Loadable {
             return section == 0 ? 2 : (vm.accessByPassccode ? 3 : 2)
             case .translate:
                 return section == 0 ? (vm.streams.count > 0 ? vm.streams.count : 1) : 1
+            case .player:
+                return 0
         }
     }
 
@@ -290,6 +294,8 @@ class SetupViewController: UITableViewController, Loadable {
                 cell.textField?.text = UIDevice.current.name
                 cell.textField?.tag = 1
                 return cell
+            case .player:
+                return UITableViewCell()
         }
     }
 
@@ -314,6 +320,8 @@ class SetupViewController: UITableViewController, Loadable {
                     tableView.reloadSections(IndexSet(integer: 0), with: .none)
                     updateStartButton()
                 }
+            case .player:
+                break
         }
     }
     

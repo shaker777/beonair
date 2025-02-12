@@ -115,9 +115,7 @@ class MessagesViewController: UITableViewController {
         switch vm.mode {
             case .listen:
             return vm.filteredMessages.count > 0 ? NSLocalizedString("My messages", comment: "") : nil
-            case .speak:
-                return nil
-            case .translate:
+            case .speak, .translate, .player:
                 return nil
         }
     }

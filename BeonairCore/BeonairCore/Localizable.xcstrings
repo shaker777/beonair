@@ -41,6 +41,9 @@
         }
       }
     },
+    "Player" : {
+
+    },
     "Require access to microphone to proceed. Would you like to open Settings and grant permission to Microphone?" : {
       "extractionState" : "manual",
       "localizations" : {

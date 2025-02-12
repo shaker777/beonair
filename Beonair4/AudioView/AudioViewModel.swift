@@ -16,8 +16,7 @@ class AudioViewModel:NSObject {
         setup()
     }
     
-    var mode: BeonairCoreMode = .listen
-    var isPlayer = false
+    var mode: BeonairCoreMode = .listen 
     
     let cellId = "AudioViewCell"
     
@@ -38,6 +37,8 @@ class AudioViewModel:NSObject {
     var connected = true
     
     var seconds = 0
+    
+    var audioPlayer:AudioPlayer?
         
     // UI callback
     var updateUI:(()->())? = nil
@@ -48,6 +49,10 @@ class AudioViewModel:NSObject {
     }()
     
     func mute() -> Bool {
+        if self.mode == .player {
+            return self.player_mute()
+        }
+        
         if let del = self.delegate {
             return del.mute()
         }
@@ -55,8 +60,13 @@ class AudioViewModel:NSObject {
     }
     
     func playing() -> Bool {
-        if let del = self.delegate {
-            return del.playing()
+        if let aplayer = self.audioPlayer {
+            if aplayer.player.isPlaying {
+                aplayer.pause()
+            } else {
+                aplayer.play()
+            }
+            return aplayer.player.isPlaying
         }
         return false
     }
@@ -308,9 +318,12 @@ class AudioViewModel:NSObject {
     }
     
     func close() {
-        updateUI = nil
-        delegate = nil
+        self.audioPlayer?.stop()
+        self.audioPlayer?.audioPlayerDelegate = nil
+        self.audioPlayer = nil
         self.delegate?.closeAudioView()
+        self.updateUI = nil
+        self.delegate = nil
     }
     
     func indexByMessageId(_ uid:String) -> Int{
@@ -346,8 +359,59 @@ class AudioViewModel:NSObject {
        }
     }
         
-    // MOCKUP
-    var fileToPlay:FileModel?
+    // MARK: Audio player
+    
+    var fileToPlay:FileModel? {
+        didSet {
+            setupPlayer()
+        }
+    }
+    
+    func setupPlayer() {
+        self.audioPlayer = AudioPlayer(filePath: self.fileToPlay!.fileURL.path())
+        self.audioPlayer?.audioPlayerDelegate = self
+    }
+    
+    func player_mute() -> Bool {
+        if let audioPlayer = self.audioPlayer {
+            audioPlayer.muteVolume()
+            return audioPlayer.mute
+        }
+        return false
+    }
+    
+    func player_scroll(_ progress:Float) {
+        self.audioPlayer?.adjustProgress(progress)
+    }
+    
+    func playerLevelData() -> Float {
+        if let audioPlayer = self.audioPlayer {
+            return audioPlayer.levelValue
+        }
+        return 0
+    }
+    
+    func playerCurrentTime() -> Float {
+        if let audioPlayer = self.audioPlayer {
+            return Float(audioPlayer.player.currentTime)
+        }
+        return 0
+    }
+    
+    func playerDuration() -> Float {
+        if let audioPlayer = self.audioPlayer {
+            return Float(audioPlayer.player.duration)
+        }
+        return 0
+    }
+    
+    func playerIsPlaying() -> Bool {
+        if let audioPlayer = self.audioPlayer {
+            return audioPlayer.player.isPlaying
+        }
+        return false
+    }
+
 
 }
 
@@ -400,5 +464,21 @@ extension AudioViewModel:VotingDelegate {
     func sendVotingAnswer(_ data: [String:Any]) {
         self.delegate?.send(data: data)
     }
+    
+}
+
+extension AudioViewModel: AudioPlayerDelegate {
+    public func updateButton() {
+        if let callback = self.updateUI {callback()}
+    }
+    
+    public func updateCurrentTime(_ currTime: TimeInterval) {
+        if let callback = self.updateUI {callback()}
+    }
+    
+    public func updateCurrentLevelforPlayer(_ currLevel: Float) {
+        // print("updateCurrentLevelforPlayer: \(currLevel)")
+    }
+    
     
 }
