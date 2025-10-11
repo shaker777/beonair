@@ -316,7 +316,7 @@ extension Data {
         // iTunes URL
         iTunesURL = productionURL
         
-        
+        // saveStateToKeychain(value: false)
         
         // Cleanup keychain
         if isKeyPresentInUserDefaults(key: "firstSetup") == false {
@@ -328,8 +328,9 @@ extension Data {
         
         // Fetch IAP Products available
         fetchAvailableProducts()
-        
-        NotificationCenter.default.addObserver(self, selector: #selector(AppStoreManager.goToForeground), name: UIApplication.NSNotification.Name.UIApplicationWillResignActive, object: nil)
+
+        NotificationCenter.default.addObserver(self, selector:#selector(AppStoreManager.goToForeground), name: UIApplication.willResignActiveNotification, object: nil)
+
     }
     
     @objc func goToForeground () {
@@ -376,7 +377,7 @@ extension Data {
         return SKPaymentQueue.canMakePayments()
     }
     
-    @objc public func purchaseProduct(productId: NSString) {
+    @objc public func purchaseProduct(productId: String) {
         if self.canMakePurchases() {
             guard let product = self.products.filter({$0.productIdentifier == productId as String}).first else {
                 print("noProductsAvailable!")
@@ -424,6 +425,8 @@ extension Data {
                 NotificationCenter.default.post(name: NSNotification.Name(rawValue: IAP_RestoreCompeted), object:nil)
             case .deferred:
                 print("paymentQueue - deferred - \(transaction.payment.productIdentifier)")
+            @unknown default:
+                return
             }
         }
         

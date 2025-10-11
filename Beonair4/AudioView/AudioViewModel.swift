@@ -60,13 +60,13 @@ class AudioViewModel:NSObject {
     }
     
     func playing() -> Bool {
-        if let aplayer = self.audioPlayer {
-            if aplayer.player.isPlaying {
+        if let aplayer = self.audioPlayer, let player = aplayer.player {
+            if player.isPlaying {
                 aplayer.pause()
             } else {
                 aplayer.play()
             }
-            return aplayer.player.isPlaying
+            return player.isPlaying
         }
         return false
     }
@@ -319,6 +319,9 @@ class AudioViewModel:NSObject {
     
     func close() {
         self.audioPlayer?.stop()
+        self.audioPlayer?.playerTimer.invalidate()
+        self.audioPlayer?.playerTimer = nil
+        self.audioPlayer?.closeAudioSession()
         self.audioPlayer?.audioPlayerDelegate = nil
         self.audioPlayer = nil
         self.delegate?.closeAudioView()
@@ -392,22 +395,22 @@ class AudioViewModel:NSObject {
     }
     
     func playerCurrentTime() -> Float {
-        if let audioPlayer = self.audioPlayer {
-            return Float(audioPlayer.player.currentTime)
+        if let audioPlayer = self.audioPlayer, let player = audioPlayer.player {
+            return Float(player.currentTime)
         }
         return 0
     }
     
     func playerDuration() -> Float {
-        if let audioPlayer = self.audioPlayer {
-            return Float(audioPlayer.player.duration)
+        if let audioPlayer = self.audioPlayer, let player = audioPlayer.player {
+            return Float(player.duration)
         }
         return 0
     }
     
     func playerIsPlaying() -> Bool {
-        if let audioPlayer = self.audioPlayer {
-            return audioPlayer.player.isPlaying
+        if let audioPlayer = self.audioPlayer, let player = audioPlayer.player {
+            return player.isPlaying
         }
         return false
     }

@@ -234,7 +234,7 @@
       }
     },
     "Listen" : {
-      "extractionState" : "stale",
+      "extractionState" : "manual",
       "localizations" : {
         "ru" : {
           "stringUnit" : {
@@ -260,6 +260,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Низкое"
+          }
+        }
+      }
+    },
+    "Manage subscription" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Управление подпиской"
           }
         }
       }
@@ -304,6 +314,27 @@
         }
       }
     },
+    "One-time purchase" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Единовременная покупка"
+          }
+        }
+      }
+    },
+    "Open Settings" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Открыть настройки"
+          }
+        }
+      }
+    },
     "Passcode" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -315,12 +346,54 @@
         }
       }
     },
+    "Permanent license" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Постоянная лицензия"
+          }
+        }
+      }
+    },
+    "Player" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Плеер"
+          }
+        }
+      }
+    },
+    "Please read about the auto-renewable nature of the subscription before buy it.\n• Payment will be charged to iTunes Account at confirmation of purchase.\n• Subscription automatically renews unless auto-renew is turned off at least 24-hours before the end of the current period.\n• Account will be charged for renewal within 24-hours prior to the end of the current period, and identify the cost of the renewal.\n• Subscriptions may be managed by the user and auto-renewal may be turned off by going to the user's Account Settings after purchase.\n• Any unused portion of a free trial period, if offered, will be forfeited when the user purchases a subscription to that publication, where applicable." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перед покупкой ознакомьтесь с информацией об автоматическом продлении подписки.\n• Оплата будет списана с учётной записи iTunes при подтверждении покупки.\n• Подписка продлевается автоматически, если автоматическое продление не будет отключено не менее чем за 24 часа до окончания текущего периода.\n• С учётной записи будет списана плата за продление в течение 24 часов до окончания текущего периода, и будет указана стоимость продления.\n• Пользователь может управлять подписками и отключить автоматическое продление в настройках учётной записи после покупки.\n• Любая неиспользованная часть бесплатного пробного периода, если таковая предлагается, будет аннулирована при покупке пользователем подписки на данное издание, где это применимо."
+          }
+        }
+      }
+    },
     "Possible answers" : {
       "localizations" : {
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Возможные ответы"
+          }
+        }
+      }
+    },
+    "Privacy policy" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Политика конфиденциальности"
           }
         }
       }
@@ -365,12 +438,43 @@
         }
       }
     },
+    "Renewable subscription" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Возобновляемая подписка"
+          }
+        }
+      }
+    },
+    "Require access to microphone to proceed. Would you like to open Settings and grant permission to Microphone?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для продолжения работы требуется доступ к микрофону. Хотите открыть Настройки и предоставить разрешение на микрофон?"
+          }
+        }
+      }
+    },
     "Reset" : {
       "localizations" : {
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Сбросить"
+          }
+        }
+      }
+    },
+    "Restore purchase" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Восстановить покупку"
           }
         }
       }
@@ -448,12 +552,32 @@
         }
       }
     },
+    "Subscription is active and may be managed in user's Account Settings" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подписка активна и может управляться в настройках учетной записи пользователя."
+          }
+        }
+      }
+    },
     "Support" : {
       "localizations" : {
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Поддержка"
+          }
+        }
+      }
+    },
+    "Terms of use" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Условия использования"
           }
         }
       }
@@ -479,12 +603,22 @@
       }
     },
     "Translate" : {
-      "extractionState" : "stale",
+      "extractionState" : "manual",
       "localizations" : {
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Переводить"
+          }
+        }
+      }
+    },
+    "Unlock Speaker and Interpreter modes!\nYou will be able to create sessions and connect to others for simultaneous interpreting. Choose purchase options that fits your needs." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разблокируйте режимы докладчика и переводчика!\nВы сможете создавать сеансы и подключаться к другим пользователям для синхронного перевода. Выберите подходящий вам вариант покупки."
           }
         }
       }
@@ -560,12 +694,12 @@
         }
       }
     },
-    "When working in WiFi infrastructure consisting of more than one router, like router->repeater or main switch with lot of access points it's recommended to try different setting from 1 to 2 or 3 to determine which settings allow maximum packets reach listener's device." : {
+    "When working in WiFi infrastructure consisting of more than one router, like router-repeater or main switch with lot of access points it's recommended to try different setting from 1 to 2 or 3 to determine which settings allow maximum packets reach listener's device." : {
       "localizations" : {
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "При работе в инфраструктуре WiFi, состоящей из нескольких маршрутизаторов, например маршрутизатор->ретранслятор или главный коммутатор с большим количеством точек доступа, рекомендуется попробовать различные настройки от 1 до 2 или 3, чтобы определить, какие настройки позволяют максимальным пакетам достигать устройства слушателя."
+            "value" : "При работе в инфраструктуре WiFi, состоящей из более чем одного маршрутизатора, например маршрутизатора-повторителя или главного коммутатора с большим количеством точек доступа, рекомендуется попробовать различные настройки от 1 до 2 или 3, чтобы определить, какие настройки позволяют максимальному количеству пакетов достичь устройства прослушивателя."
           }
         }
       }
@@ -616,6 +750,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Да/Нет/Воздержаться"
+          }
+        }
+      }
+    },
+    "You have access to all the functions of the application!" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вам доступны все функции приложения!"
           }
         }
       }

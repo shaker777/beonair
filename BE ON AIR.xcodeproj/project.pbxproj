@@ -177,6 +177,8 @@
 		5ABBAA111FE9025A000AFB20 /* ic-translate@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = 5ABBA9A51FE8FED3000AFB20 /* ic-translate@3x.png */; };
 		5ABBAA121FE9025A000AFB20 /* wifi.png in Resources */ = {isa = PBXBuildFile; fileRef = 5ABBA9A21FE8FED3000AFB20 /* wifi.png */; };
 		5ABBAA131FE9025A000AFB20 /* wifi@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 5ABBA9AB1FE8FED4000AFB20 /* wifi@2x.png */; };
+		5ABC90CD2D6B4B690062A991 /* AppStoreManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95E30AC11F308646003A54D6 /* AppStoreManager.swift */; };
+		5ABC90D02D6BC4250062A991 /* Product.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5ABC90CF2D6BC4250062A991 /* Product.swift */; };
 		5ACF749E2B47FDAA0088627C /* SwitchCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5ACF749D2B47FDAA0088627C /* SwitchCell.swift */; };
 		5ACF74A02B47FDE20088627C /* StreamCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5ACF749F2B47FDE20088627C /* StreamCell.swift */; };
 		5ACF74A22B47FE0D0088627C /* FilesCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5ACF74A12B47FE0D0088627C /* FilesCell.swift */; };
@@ -1850,6 +1852,7 @@
 		5ABBA9AB1FE8FED4000AFB20 /* wifi@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "wifi@2x.png"; sourceTree = "<group>"; };
 		5ABBA9AC1FE8FED5000AFB20 /* ic-translate@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "ic-translate@2x.png"; sourceTree = "<group>"; };
 		5ABBA9AD1FE8FED5000AFB20 /* ic-speak@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "ic-speak@3x.png"; sourceTree = "<group>"; };
+		5ABC90CF2D6BC4250062A991 /* Product.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Product.swift; sourceTree = "<group>"; };
 		5ACF749D2B47FDAA0088627C /* SwitchCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwitchCell.swift; sourceTree = "<group>"; };
 		5ACF749F2B47FDE20088627C /* StreamCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreamCell.swift; sourceTree = "<group>"; };
 		5ACF74A12B47FE0D0088627C /* FilesCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilesCell.swift; sourceTree = "<group>"; };
@@ -2495,6 +2498,7 @@
 			children = (
 				5A8BD7632B45627B008F0B45 /* SubscriptionViewModel.swift */,
 				5A8BD75D2B4560BC008F0B45 /* SubscriptionViewController.swift */,
+				5ABC90CF2D6BC4250062A991 /* Product.swift */,
 			);
 			path = Subscription;
 			sourceTree = "<group>";
@@ -4563,6 +4567,7 @@
 				5A3F50F02B56B5C700E77EFF /* SharedFunctions.swift in Sources */,
 				5AB0474C2B44C4E600742791 /* Colors.swift in Sources */,
 				5A30172F2B3A0A710043B745 /* AppDelegate.swift in Sources */,
+				5ABC90CD2D6B4B690062A991 /* AppStoreManager.swift in Sources */,
 				5A5266C62B60149100435DAA /* VotingAnswerModel.swift in Sources */,
 				5A3017312B3A0A710043B745 /* SceneDelegate.swift in Sources */,
 				5A5266C42B5FD0BA00435DAA /* VotingResultsViewModel.swift in Sources */,
@@ -4574,6 +4579,7 @@
 				5A9A22312B505482006CFE55 /* TextFieldWithLabelCell.swift in Sources */,
 				5AB047442B44421500742791 /* BaseTableViewCell.swift in Sources */,
 				5A5C10AB2B52DA5600D58DD9 /* HudView.swift in Sources */,
+				5ABC90D02D6BC4250062A991 /* Product.swift in Sources */,
 				5ACF74A42B47FE4E0088627C /* TextFieldCell.swift in Sources */,
 				5A278D842B5AFB4F00CC972F /* MessageModel.swift in Sources */,
 				5ACF749E2B47FDAA0088627C /* SwitchCell.swift in Sources */,
@@ -5048,7 +5054,7 @@
 				CODE_SIGN_ENTITLEMENTS = Beonair4/Beonair4.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 5;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = AWDGECLCXQ;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
@@ -5103,7 +5109,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 5;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = AWDGECLCXQ;
 				ENABLE_NS_ASSERTIONS = NO;

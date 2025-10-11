@@ -15,7 +15,7 @@ class SettingsViewController: UITableViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        self.navigationItem.title = " "
+        self.navigationItem.title = vm.appName()
         
         self.navigationController?.navigationBar.shadowImage = UIImage()
         tableView.backgroundColor = TintColors.tableBGColor

@@ -71,6 +71,7 @@ class SetupViewController: UITableViewController, Loadable {
     }
     
     func setupView() {
+        vm.streamTitle = vm.lastStreamName() ?? UIDevice.current.name
         startButton?.layer.opacity = vm.mode == .listen ? 0 : 1
         updateStartButton()
         
@@ -83,6 +84,7 @@ class SetupViewController: UITableViewController, Loadable {
         
         startButton?.tintColor = TintColors.blueColor
         startButton?.setAttributedTitle(NSAttributedString(string: vm.startButtonTitle.uppercased(), attributes: attributes), for: .normal)
+        tableView.reloadData()
     }
     
     func reload() {
@@ -136,8 +138,11 @@ class SetupViewController: UITableViewController, Loadable {
     }
     
     @IBAction func startAction() {
-        vm.start(completion: { allow in
-            if allow {
+        vm.start(completion: { (subscriptionActive, allowMicrophone) in
+            if !subscriptionActive {
+                self.showSubscriptionView()
+            }
+            if allowMicrophone {
                 DispatchQueue.main.async {
                     self.showHUD(mode: .progress, autoHide: false, text: nil)
                 }
@@ -190,6 +195,21 @@ class SetupViewController: UITableViewController, Loadable {
         }
     }
     
+    func showSubscriptionView() {
+        DispatchQueue.main.async {
+            if let presentedVC = UIApplication.shared.keyWindowPresentedController as? UINavigationController {
+                if let _ = presentedVC.children.first as? SubscriptionViewController {
+                    return
+                }
+            }
+    
+            self.hideHUD()
+            self.tableView.reloadData()
+            self.performSegue(withIdentifier: "subscriptionSegue", sender: self)
+        }
+    }
+    
+    
 
     // MARK: - Table view data source
     
@@ -198,7 +218,7 @@ class SetupViewController: UITableViewController, Loadable {
             case .listen:
                 return section == 0 ? String(localized: "Streams") : nil
             case .speak:
-                return section == 0 ? nil : NSLocalizedString("For recipients", comment: "")
+                return section == 0 ? nil : String(localized: "For recipients")
             case .translate:
                 return section == 0 ? String(localized: "Streams") : String(localized: "For recipients")
             case .player:
@@ -254,7 +274,7 @@ class SetupViewController: UITableViewController, Loadable {
                     if indexPath.row == 0 {
                         let cell:TextFieldCell = tableView.dequeueReusableCell(withIdentifier: vm.cellId_textfield, for: indexPath) as! TextFieldCell
                         cell.textField?.placeholder = String(localized: "Title").uppercased()
-                        cell.textField?.text = UIDevice.current.name
+                        cell.textField?.text = vm.streamTitle
                         cell.textField?.tag = 1
                         return cell
                     }
@@ -342,6 +362,12 @@ class SetupViewController: UITableViewController, Loadable {
                 audioVC.vm.streamTitle = title
                 vm.audioViewUpdateHandler = audioVC.vm.updateHandler
                 navC.transitioningDelegate = self
+            }
+        }
+        if segue.identifier == "subscriptionSegue" {
+            let navC = segue.destination
+            if let storeVC = navC.children.first as? SubscriptionViewController {
+                storeVC.modal = true
             }
         }
     }

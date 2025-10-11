@@ -24,7 +24,7 @@ class AdvancedSettingsViewModel:NSObject {
     let resetButtonTitle = NSLocalizedString("Reset", comment: "")
     
     var sectionsTitles:[String] = [
-        NSLocalizedString("When working in WiFi infrastructure consisting of more than one router, like router->repeater or main switch with lot of access points it's recommended to try different setting from 1 to 2 or 3 to determine which settings allow maximum packets reach listener's device.", comment: ""),
+        NSLocalizedString("When working in WiFi infrastructure consisting of more than one router, like router-repeater or main switch with lot of access points it's recommended to try different setting from 1 to 2 or 3 to determine which settings allow maximum packets reach listener's device.", comment: ""),
         NSLocalizedString("Increase buffer size in case of weak wifi network to avoid audio glitches. Warning - increasing buffer will increase audio latency. For Listening only.", comment: ""),
         NSLocalizedString("Audio quality", comment: ""),
         NSLocalizedString("Broadcast address. Default 224.0.0.251", comment: ""),

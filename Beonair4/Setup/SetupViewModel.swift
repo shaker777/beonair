@@ -49,7 +49,13 @@ class SetupViewModel:NSObject {
     var showAudioView:(()->())? = nil
     var showPasswordAlert:(()->())? = nil
         
-    var streamTitle: String = UIDevice.current.name
+    var streamTitle: String = UIDevice.current.name {
+        didSet {
+            UserDefaults.standard.setValue(streamTitle, forKey: "lastStreamName")
+            UserDefaults.standard.synchronize()
+        }
+    }
+    
     var passcode: String?
     var localRecording: Bool = false
     var forbidRecording: Bool = false
@@ -62,6 +68,10 @@ class SetupViewModel:NSObject {
             return self.beonairCore.validate(passcode: pass)
         }
         return false
+    }
+    
+    func lastStreamName() -> String? {
+        return UserDefaults.standard.value(forKey: "lastStreamName") as? String
     }
     
     func reset() {
@@ -145,12 +155,15 @@ class SetupViewModel:NSObject {
         self.beonairCore.connect(index: index, localRecording: self.localRecording)
     }
     
-    func start(completion: @escaping (_ allow: Bool) -> Void) {
+    func start(completion: @escaping (_ subscriptionActive: Bool, _ allowMicrophone: Bool) -> Void) {
+        if AppStoreManager.sharedInstance.status() == false {
+            completion(false, false)
+            return
+        }
         self.beonairCore.requestMicrophoneAccess(completionHandler: {granted in
             if granted {
                 if self.mode == .translate {
                     if self.selectedStreamIndex != -1 {
-                        print("translate mode. need connect to speaker first")
                         self.beonairCore.connect(index: self.selectedStreamIndex, localRecording: false)
                     }
                 }
@@ -159,7 +172,7 @@ class SetupViewModel:NSObject {
                     self.beonairCore.start(name: self.streamTitle, options: options)
                 }
             }
-            completion(granted)
+            completion(true, granted)
         })
     }
     

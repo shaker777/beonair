@@ -243,6 +243,8 @@ import Network
     }
     
     public func reset() {
+        self.stopAudioController()
+        
         bonjour?.stopServer()
         bonjour?.stopBrowser()
         bonjour?.selectedStream = nil
@@ -258,7 +260,6 @@ import Network
         self.server_control?.close(message: .end)
         self.server_control = nil
         
-        self.stopAudioController()
     }
     
     public func validate(passcode:String) -> Bool {
