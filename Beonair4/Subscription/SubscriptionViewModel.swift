@@ -55,6 +55,7 @@ class SubscriptionViewModel:NSObject {
     }
     
     @objc func updateProductsList() {
+        print(AppStoreManager.sharedInstance.products)
         products = AppStoreManager.sharedInstance.products.map {(p:SKProduct) in
             
             var title = p.localizedTitle.components(separatedBy: "(").last?.components(separatedBy: ")").first?.capitalizingFirstLetter()
@@ -147,7 +148,18 @@ class SubscriptionViewModel:NSObject {
     let restoreButtonTitle = String(localized: "Restore purchase")
     
     
-    let aboutTitle = String(localized: "Please read about the auto-renewable nature of the subscription before buy it.\n• Payment will be charged to iTunes Account at confirmation of purchase.\n• Subscription automatically renews unless auto-renew is turned off at least 24-hours before the end of the current period.\n• Account will be charged for renewal within 24-hours prior to the end of the current period, and identify the cost of the renewal.\n• Subscriptions may be managed by the user and auto-renewal may be turned off by going to the user's Account Settings after purchase.\n• Any unused portion of a free trial period, if offered, will be forfeited when the user purchases a subscription to that publication, where applicable.")
+    let about_subTitle1 = String(localized: "Please read about the auto-renewable nature of the subscription before buy it")
+    let about_subTitle2 = String(localized: "Payment will be charged to iTunes Account at confirmation of purchase")
+    let about_subTitle3 = String(localized: "Subscription automatically renews unless auto-renew is turned off at least 24-hours before the end of the current period")
+    let about_subTitle4 = String(localized: "Account will be charged for renewal within 24-hours prior to the end of the current period, and identify the cost of the renewal")
+    let about_subTitle5 = String(localized: "Subscriptions may be managed by the user and auto-renewal may be turned off by going to the user's Account Settings after purchase")
+    let about_subTitle6 = String(localized: "Any unused portion of a free trial period, if offered, will be forfeited when the user purchases a subscription to that publication, where applicable")
+    let about_newLine = ".\n- "
+    
+    func aboutTitle () -> String {
+        return about_subTitle1 + about_newLine + about_subTitle2 + about_newLine + about_subTitle3 + about_newLine + about_subTitle4 + about_newLine + about_subTitle5 + about_newLine + about_subTitle6
+        
+    }
     
     func buyAction(productId: String) {
         print("Buy action for: \(productId)")

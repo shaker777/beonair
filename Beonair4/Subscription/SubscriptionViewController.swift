@@ -128,7 +128,7 @@ class SubscriptionViewController: UITableViewController, Loadable {
             text = vm.restoreButtonTitle
         }
         if indexPath.section == 4 {
-            text = vm.aboutTitle
+            text = vm.aboutTitle()
         }
         cell.textLabel?.text = text
         

@@ -3,6 +3,12 @@
   "strings" : {
     "abstain" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enhaltung"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13,6 +19,12 @@
     },
     "Abstain" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sich enthalten"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -23,6 +35,12 @@
     },
     "Abstained" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enthaltungen"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -33,6 +51,12 @@
     },
     "Access by passcode" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zugriff mit einem Code"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -41,8 +65,24 @@
         }
       }
     },
+    "Account will be charged for renewal within 24-hours prior to the end of the current period, and identify the cost of the renewal" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "С учётной записи будет списана плата за продление в течение 24 часов до окончания текущего периода, и будет указана стоимость продления"
+          }
+        }
+      }
+    },
     "Address" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adresse"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -53,6 +93,12 @@
     },
     "Advanced settings" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erweiterte Einstellungen"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -63,6 +109,12 @@
     },
     "Anonymous voting" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anonyme Abstimmung"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -73,6 +125,12 @@
     },
     "Answered nay" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Antworteten mit Nein"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -83,6 +141,12 @@
     },
     "Answered yea" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Antworteten mit Ja"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -91,8 +155,24 @@
         }
       }
     },
+    "Any unused portion of a free trial period, if offered, will be forfeited when the user purchases a subscription to that publication, where applicable" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Любая неиспользованная часть бесплатного пробного периода, если таковая предлагается, будет аннулирована при покупке пользователем подписки на данное издание, где это применимо"
+          }
+        }
+      }
+    },
     "Audio buffer size" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Audiopuffergröße"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -103,6 +183,12 @@
     },
     "Audio port" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Audio-Portnummer"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -113,6 +199,12 @@
     },
     "Audio quality" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Audioqualität"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -123,6 +215,12 @@
     },
     "Audio recording from BeONAIR" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Audioaufnahme von BeONAIR"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -133,6 +231,12 @@
     },
     "Broadcast address. Default 224.0.0.251" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Broadcast-Adresse. Standard 224.0.0.251"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -143,6 +247,12 @@
     },
     "Cancel" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abbrechen"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -164,6 +274,12 @@
     },
     "Connected" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbunden"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -174,6 +290,12 @@
     },
     "Control port" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Steuerportnummer"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -185,6 +307,12 @@
     "Disconnected" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbindung getrennt"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -195,6 +323,12 @@
     },
     "For recipients" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für Empfänger"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -205,6 +339,12 @@
     },
     "Forbid recording" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aufzeichnung verbieten"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -215,6 +355,12 @@
     },
     "High" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hoch"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -236,6 +382,12 @@
     "Listen" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zuhören"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -246,6 +398,12 @@
     },
     "Listeners" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zuhörer"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -256,6 +414,12 @@
     },
     "Low" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niedrig"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -266,6 +430,12 @@
     },
     "Manage subscription" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abonnement verwalten"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -276,6 +446,12 @@
     },
     "Messages" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nachrichten"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -286,6 +462,12 @@
     },
     "My messages" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meine Nachrichten"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -296,6 +478,12 @@
     },
     "nay" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nein"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -306,6 +494,12 @@
     },
     "Nay" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nein"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -316,6 +510,12 @@
     },
     "One-time purchase" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einmaliger Kauf"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -327,6 +527,12 @@
     "Open Settings" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffnen Sie die Einstellungen"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -338,6 +544,12 @@
     "Passcode" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Code"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -346,9 +558,25 @@
         }
       }
     },
+    "Payment will be charged to iTunes Account at confirmation of purchase" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оплата будет списана с учётной записи iTunes при подтверждении покупки"
+          }
+        }
+      }
+    },
     "Permanent license" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unbefristete Lizenz"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -360,6 +588,12 @@
     "Player" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Player"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -368,18 +602,24 @@
         }
       }
     },
-    "Please read about the auto-renewable nature of the subscription before buy it.\n• Payment will be charged to iTunes Account at confirmation of purchase.\n• Subscription automatically renews unless auto-renew is turned off at least 24-hours before the end of the current period.\n• Account will be charged for renewal within 24-hours prior to the end of the current period, and identify the cost of the renewal.\n• Subscriptions may be managed by the user and auto-renewal may be turned off by going to the user's Account Settings after purchase.\n• Any unused portion of a free trial period, if offered, will be forfeited when the user purchases a subscription to that publication, where applicable." : {
+    "Please read about the auto-renewable nature of the subscription before buy it" : {
       "localizations" : {
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Перед покупкой ознакомьтесь с информацией об автоматическом продлении подписки.\n• Оплата будет списана с учётной записи iTunes при подтверждении покупки.\n• Подписка продлевается автоматически, если автоматическое продление не будет отключено не менее чем за 24 часа до окончания текущего периода.\n• С учётной записи будет списана плата за продление в течение 24 часов до окончания текущего периода, и будет указана стоимость продления.\n• Пользователь может управлять подписками и отключить автоматическое продление в настройках учётной записи после покупки.\n• Любая неиспользованная часть бесплатного пробного периода, если таковая предлагается, будет аннулирована при покупке пользователем подписки на данное издание, где это применимо."
+            "value" : "Перед покупкой ознакомьтесь с информацией об автоматическом продлении подписки"
           }
         }
       }
     },
     "Possible answers" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mögliche Antworten"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -390,6 +630,12 @@
     },
     "Privacy policy" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datenschutzrichtlinie"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -400,6 +646,12 @@
     },
     "Protected stream" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geschützter Stream"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -410,6 +662,12 @@
     },
     "Question" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frage"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -420,6 +678,12 @@
     },
     "Rate in the App Store" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Im App Store bewerten"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -430,6 +694,12 @@
     },
     "Recording" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wird aufgezeichnet"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -440,6 +710,12 @@
     },
     "Renewable subscription" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verlängerbares Abonnement"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -461,6 +737,12 @@
     },
     "Reset" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zurücksetzen"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -471,6 +753,12 @@
     },
     "Restore purchase" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Käufe wiederherstellen"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -481,6 +769,12 @@
     },
     "Saved data" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gespeicherte Daten"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -492,6 +786,12 @@
     "Send" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Senden"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -502,6 +802,12 @@
     },
     "Share" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktie"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -513,6 +819,12 @@
     "Speak" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sprechen"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -524,6 +836,12 @@
     "Start" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -534,6 +852,12 @@
     },
     "Streams" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Streams"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -544,10 +868,26 @@
     },
     "Subscription" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abonnement"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Подписка"
+          }
+        }
+      }
+    },
+    "Subscription automatically renews unless auto-renew is turned off at least 24-hours before the end of the current period" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подписка продлевается автоматически, если автоматическое продление не будет отключено не менее чем за 24 часа до окончания текущего периода"
           }
         }
       }
@@ -562,8 +902,24 @@
         }
       }
     },
+    "Subscriptions may be managed by the user and auto-renewal may be turned off by going to the user's Account Settings after purchase" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пользователь может управлять подписками и отключить автоматическое продление в настройках учётной записи после покупки"
+          }
+        }
+      }
+    },
     "Support" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unterstützung"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -574,6 +930,12 @@
     },
     "Terms of use" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nutzungsbedingungen"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -584,6 +946,12 @@
     },
     "Title" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Titel"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -594,6 +962,12 @@
     },
     "Total voted" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stimmen total"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -605,6 +979,12 @@
     "Translate" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Übersetzen"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -625,6 +1005,12 @@
     },
     "Voice streaming app for iOS" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voice-Streaming-App für iOS"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -635,6 +1021,12 @@
     },
     "Voting" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abstimmung"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -645,6 +1037,12 @@
     },
     "Voting details" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Infos zur Abstimmung"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -655,6 +1053,12 @@
     },
     "Voting results" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abstimmungsergebnisse"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -665,6 +1069,12 @@
     },
     "Votings" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abstimmungen"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -675,6 +1085,12 @@
     },
     "Votings results" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abstimmungsergebnisse"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -686,6 +1102,12 @@
     "Waiting for listeners" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Warten auf Zuhörer"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -706,6 +1128,12 @@
     },
     "Wrong passcode" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Falscher Passcode"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -716,6 +1144,12 @@
     },
     "yea" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ja"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -726,6 +1160,12 @@
     },
     "Yea" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ja"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -736,6 +1176,12 @@
     },
     "Yea/Nay" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ja/Nein"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -746,6 +1192,12 @@
     },
     "Yea/Nay/Abstain" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ja/Nein/Enthaltung"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -767,6 +1219,12 @@
     "Your name" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ihr name"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",

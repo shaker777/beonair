@@ -197,6 +197,8 @@ extension Data {
     
     @objc public var products: [SKProduct] = []
     
+    private var request: SKProductsRequest!
+    
     public var expirationDate: Date?
     @objc public var purchasedProduct:String!
     
@@ -325,6 +327,7 @@ extension Data {
             UserDefaults.standard.synchronize()
         }
         
+        request = SKProductsRequest()
         
         // Fetch IAP Products available
         fetchAvailableProducts()
@@ -342,34 +345,37 @@ extension Data {
     // MARK: - FETCH AVAILABLE IAP PRODUCTS
     @objc func fetchAvailableProducts()  {
         let productIdentifiers = NSSet.init(array: inAppProductsIds)
-        //print("fetchAvailableProducts: \(productIdentifiers)")
+        print("fetchAvailableProducts: \(productIdentifiers)")
         
-        let productsRequest = SKProductsRequest(productIdentifiers: productIdentifiers as! Set<String>)
-        productsRequest.delegate = self
-        productsRequest.start()
+        request = SKProductsRequest(productIdentifiers: productIdentifiers as! Set<String>)
+        request.delegate = self
+        request.start()
     }
     
     // MARK: - RECIEVE AVAILABLE IAP PRODUCTS
     public func productsRequest (_ request:SKProductsRequest, didReceive response:SKProductsResponse) {
-
-        if self.products.count > 0 {
-            return}
+        print("PRODUCTS LIST RECIEVED: \(response.products)")
+        //if self.products.count > 0 {
+        //    return}
 
         if (response.products.count > 0) {
-            //print("PRODUCTS LIST RECIEVED:")
+            print("PRODUCTS LIST RECIEVED:")
             self.products = response.products
             self.products.sort {
                 return Float(truncating: $0.price) > Float(truncating: $1.price)
             }
-            
-            NotificationCenter.default.post(name: NSNotification.Name(rawValue: IAP_ProductsRecieved), object:nil)
             
              for product in self.products {
                 print("\(product.localizedTitle) - price: \(product.price)")
             }
         }
         
+        NotificationCenter.default.post(name: NSNotification.Name(rawValue: IAP_ProductsRecieved), object:nil)
         updateSubscriptionStatus()
+    }
+    
+    public func request(_ request: SKRequest, didFailWithError error: Error) {
+        print("Request failed: \(error)")
     }
     
     // MARK: - MAKE PURCHASE OF A PRODUCT
