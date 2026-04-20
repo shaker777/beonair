@@ -1,0 +1,9 @@
+/* Bundle display name */
+"CFBundleDisplayName" = "BeONAIR";
+
+/* Bundle name */
+"CFBundleName" = "BeONAIR Speaker";
+
+/* Privacy - Microphone Usage Description */
+"NSMicrophoneUsageDescription" = "애플리케이션의 주요 기능을 제공하기 위해 마이크 접근이 필요합니다";
+

@@ -1,0 +1,15 @@
+/* No comment provided by engineer. */
+"GCDAsyncSocketClosedError" = "Socket chiuso dal peer remoto";
+
+/* No comment provided by engineer. */
+"GCDAsyncSocketConnectTimeoutError" = "Il tentativo di connessione all'host è scaduto";
+
+/* No comment provided by engineer. */
+"GCDAsyncSocketReadMaxedOutError" = "L'operazione di lettura ha raggiunto la lunghezza massima impostata";
+
+/* No comment provided by engineer. */
+"GCDAsyncSocketReadTimeoutError" = "L'operazione di lettura è scaduta";
+
+/* No comment provided by engineer. */
+"GCDAsyncSocketWriteTimeoutError" = "L'operazione di scrittura è scaduta";
+

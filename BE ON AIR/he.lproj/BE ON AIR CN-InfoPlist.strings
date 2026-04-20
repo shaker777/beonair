@@ -1,0 +1,9 @@
+/* Bundle display name */
+"CFBundleDisplayName" = "SpeakEasy";
+
+/* Bundle name */
+"CFBundleName" = "SpeakEasy";
+
+/* Privacy - Microphone Usage Description */
+"NSMicrophoneUsageDescription" = "נדרשת גישה למיקרופון כדי לספק את הפונקציונליות העיקרית של האפליקציה";
+

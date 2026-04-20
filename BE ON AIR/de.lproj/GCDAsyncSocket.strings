@@ -1,0 +1,15 @@
+/* No comment provided by engineer. */
+"GCDAsyncSocketClosedError" = "Socket wurde vom Remote-Peer geschlossen";
+
+/* No comment provided by engineer. */
+"GCDAsyncSocketConnectTimeoutError" = "Verbindungsversuch zum Host ist abgelaufen";
+
+/* No comment provided by engineer. */
+"GCDAsyncSocketReadMaxedOutError" = "Leseoperation hat die maximale Länge erreicht";
+
+/* No comment provided by engineer. */
+"GCDAsyncSocketReadTimeoutError" = "Leseoperation ist abgelaufen";
+
+/* No comment provided by engineer. */
+"GCDAsyncSocketWriteTimeoutError" = "Schreiboperation ist abgelaufen";
+

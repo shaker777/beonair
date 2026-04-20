@@ -1,0 +1,6 @@
+/* No comment provided by engineer. */
+"GCDAsyncUdpSocketClosedError" = "Socket chiuso";
+
+/* No comment provided by engineer. */
+"GCDAsyncUdpSocketSendTimeoutError" = "L'operazione di invio è scaduta";
+

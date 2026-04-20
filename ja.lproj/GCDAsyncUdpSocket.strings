@@ -1,0 +1,6 @@
+/* No comment provided by engineer. */
+"GCDAsyncUdpSocketClosedError" = "ソケットが閉じられました";
+
+/* No comment provided by engineer. */
+"GCDAsyncUdpSocketSendTimeoutError" = "送信操作がタイムアウトしました";
+

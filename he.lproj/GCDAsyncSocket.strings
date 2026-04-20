@@ -1,0 +1,15 @@
+/* No comment provided by engineer. */
+"GCDAsyncSocketClosedError" = "השקע נסגר על ידי הצד המרוחק";
+
+/* No comment provided by engineer. */
+"GCDAsyncSocketConnectTimeoutError" = "ניסיון ההתחברות לשרת פג תוקף";
+
+/* No comment provided by engineer. */
+"GCDAsyncSocketReadMaxedOutError" = "פעולת הקריאה הגיעה לאורך המרבי שנקבע";
+
+/* No comment provided by engineer. */
+"GCDAsyncSocketReadTimeoutError" = "פעולת הקריאה פגה";
+
+/* No comment provided by engineer. */
+"GCDAsyncSocketWriteTimeoutError" = "פעולת הכתיבה פגה";
+

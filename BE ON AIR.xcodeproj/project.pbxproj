@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 54;
+	objectVersion = 60;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -179,6 +179,25 @@
 		5ABBAA131FE9025A000AFB20 /* wifi@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 5ABBA9AB1FE8FED4000AFB20 /* wifi@2x.png */; };
 		5ABC90CD2D6B4B690062A991 /* AppStoreManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95E30AC11F308646003A54D6 /* AppStoreManager.swift */; };
 		5ABC90D02D6BC4250062A991 /* Product.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5ABC90CF2D6BC4250062A991 /* Product.swift */; };
+		5AC038932F95E6D7007BBE19 /* BE ON AIR CN-InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 5AC038912F95E6D7007BBE19 /* BE ON AIR CN-InfoPlist.strings */; };
+		5AC038962F95E6D7007BBE19 /* BE ON AIR PRO-InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 5AC038942F95E6D7007BBE19 /* BE ON AIR PRO-InfoPlist.strings */; };
+		5AC038992F95E6D7007BBE19 /* BE ON AIR-InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 5AC038972F95E6D7007BBE19 /* BE ON AIR-InfoPlist.strings */; };
+		5AC0389C2F95E6D7007BBE19 /* GCDAsyncSocket.strings in Resources */ = {isa = PBXBuildFile; fileRef = 5AC0389A2F95E6D7007BBE19 /* GCDAsyncSocket.strings */; };
+		5AC0389D2F95E6D7007BBE19 /* GCDAsyncSocket.strings in Resources */ = {isa = PBXBuildFile; fileRef = 5AC0389A2F95E6D7007BBE19 /* GCDAsyncSocket.strings */; };
+		5AC0389E2F95E6D7007BBE19 /* GCDAsyncSocket.strings in Resources */ = {isa = PBXBuildFile; fileRef = 5AC0389A2F95E6D7007BBE19 /* GCDAsyncSocket.strings */; };
+		5AC038A12F95E6D7007BBE19 /* GCDAsyncUdpSocket.strings in Resources */ = {isa = PBXBuildFile; fileRef = 5AC0389F2F95E6D7007BBE19 /* GCDAsyncUdpSocket.strings */; };
+		5AC038A22F95E6D7007BBE19 /* GCDAsyncUdpSocket.strings in Resources */ = {isa = PBXBuildFile; fileRef = 5AC0389F2F95E6D7007BBE19 /* GCDAsyncUdpSocket.strings */; };
+		5AC038A32F95E6D7007BBE19 /* GCDAsyncUdpSocket.strings in Resources */ = {isa = PBXBuildFile; fileRef = 5AC0389F2F95E6D7007BBE19 /* GCDAsyncUdpSocket.strings */; };
+		5AC038A62F95E6D7007BBE19 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 5AC038A52F95E6D7007BBE19 /* InfoPlist.xcstrings */; };
+		5AC038A92F95E6D7007BBE19 /* BE ON AIR CORPORATE-InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 5AC038A72F95E6D7007BBE19 /* BE ON AIR CORPORATE-InfoPlist.strings */; };
+		5AC038AC2F95E6D7007BBE19 /* BE ON AIR LISTENER-InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 5AC038AA2F95E6D7007BBE19 /* BE ON AIR LISTENER-InfoPlist.strings */; };
+		5AC038AF2F95E6D7007BBE19 /* BeONAIR-InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 5AC038AD2F95E6D7007BBE19 /* BeONAIR-InfoPlist.strings */; };
+		5AC038B22F95E6D7007BBE19 /* GCDAsyncSocket.strings in Resources */ = {isa = PBXBuildFile; fileRef = 5AC038B02F95E6D7007BBE19 /* GCDAsyncSocket.strings */; };
+		5AC038B32F95E6D7007BBE19 /* GCDAsyncSocket.strings in Resources */ = {isa = PBXBuildFile; fileRef = 5AC038B02F95E6D7007BBE19 /* GCDAsyncSocket.strings */; };
+		5AC038B42F95E6D7007BBE19 /* GCDAsyncSocket.strings in Resources */ = {isa = PBXBuildFile; fileRef = 5AC038B02F95E6D7007BBE19 /* GCDAsyncSocket.strings */; };
+		5AC038B72F95E6D8007BBE19 /* GCDAsyncUdpSocket.strings in Resources */ = {isa = PBXBuildFile; fileRef = 5AC038B52F95E6D8007BBE19 /* GCDAsyncUdpSocket.strings */; };
+		5AC038B82F95E6D8007BBE19 /* GCDAsyncUdpSocket.strings in Resources */ = {isa = PBXBuildFile; fileRef = 5AC038B52F95E6D8007BBE19 /* GCDAsyncUdpSocket.strings */; };
+		5AC038B92F95E6D8007BBE19 /* GCDAsyncUdpSocket.strings in Resources */ = {isa = PBXBuildFile; fileRef = 5AC038B52F95E6D8007BBE19 /* GCDAsyncUdpSocket.strings */; };
 		5ACF749E2B47FDAA0088627C /* SwitchCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5ACF749D2B47FDAA0088627C /* SwitchCell.swift */; };
 		5ACF74A02B47FDE20088627C /* StreamCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5ACF749F2B47FDE20088627C /* StreamCell.swift */; };
 		5ACF74A22B47FE0D0088627C /* FilesCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5ACF74A12B47FE0D0088627C /* FilesCell.swift */; };
@@ -1847,6 +1866,118 @@
 		5ABBA9AC1FE8FED5000AFB20 /* ic-translate@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "ic-translate@2x.png"; sourceTree = "<group>"; };
 		5ABBA9AD1FE8FED5000AFB20 /* ic-speak@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "ic-speak@3x.png"; sourceTree = "<group>"; };
 		5ABC90CF2D6BC4250062A991 /* Product.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Product.swift; sourceTree = "<group>"; };
+		5AC038922F95E6D7007BBE19 /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = "de.lproj/BE ON AIR CN-InfoPlist.strings"; sourceTree = "<group>"; };
+		5AC038952F95E6D7007BBE19 /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = "de.lproj/BE ON AIR PRO-InfoPlist.strings"; sourceTree = "<group>"; };
+		5AC038982F95E6D7007BBE19 /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = "de.lproj/BE ON AIR-InfoPlist.strings"; sourceTree = "<group>"; };
+		5AC0389B2F95E6D7007BBE19 /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/GCDAsyncSocket.strings; sourceTree = "<group>"; };
+		5AC038A02F95E6D7007BBE19 /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/GCDAsyncUdpSocket.strings; sourceTree = "<group>"; };
+		5AC038A42F95E6D7007BBE19 /* mul */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; name = mul; path = mul.lproj/Main.xcstrings; sourceTree = "<group>"; };
+		5AC038A52F95E6D7007BBE19 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
+		5AC038A82F95E6D7007BBE19 /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = "de.lproj/BE ON AIR CORPORATE-InfoPlist.strings"; sourceTree = "<group>"; };
+		5AC038AB2F95E6D7007BBE19 /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = "de.lproj/BE ON AIR LISTENER-InfoPlist.strings"; sourceTree = "<group>"; };
+		5AC038AE2F95E6D7007BBE19 /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = "de.lproj/BeONAIR-InfoPlist.strings"; sourceTree = "<group>"; };
+		5AC038B12F95E6D7007BBE19 /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/GCDAsyncSocket.strings; sourceTree = "<group>"; };
+		5AC038B62F95E6D8007BBE19 /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/GCDAsyncUdpSocket.strings; sourceTree = "<group>"; };
+		5AC038BA2F95E721007BBE19 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = "es.lproj/BE ON AIR CN-InfoPlist.strings"; sourceTree = "<group>"; };
+		5AC038BB2F95E721007BBE19 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = "es.lproj/BE ON AIR PRO-InfoPlist.strings"; sourceTree = "<group>"; };
+		5AC038BC2F95E721007BBE19 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = "es.lproj/BE ON AIR-InfoPlist.strings"; sourceTree = "<group>"; };
+		5AC038BD2F95E721007BBE19 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/GCDAsyncSocket.strings; sourceTree = "<group>"; };
+		5AC038BE2F95E721007BBE19 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/GCDAsyncUdpSocket.strings; sourceTree = "<group>"; };
+		5AC038BF2F95E721007BBE19 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = "es.lproj/BE ON AIR CORPORATE-InfoPlist.strings"; sourceTree = "<group>"; };
+		5AC038C02F95E721007BBE19 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = "es.lproj/BE ON AIR LISTENER-InfoPlist.strings"; sourceTree = "<group>"; };
+		5AC038C12F95E721007BBE19 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = "es.lproj/BeONAIR-InfoPlist.strings"; sourceTree = "<group>"; };
+		5AC038C22F95E721007BBE19 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/GCDAsyncSocket.strings; sourceTree = "<group>"; };
+		5AC038C32F95E721007BBE19 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/GCDAsyncUdpSocket.strings; sourceTree = "<group>"; };
+		5AC038C42F95E9CB007BBE19 /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = "fr.lproj/BE ON AIR CN-InfoPlist.strings"; sourceTree = "<group>"; };
+		5AC038C52F95E9CB007BBE19 /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = "fr.lproj/BE ON AIR PRO-InfoPlist.strings"; sourceTree = "<group>"; };
+		5AC038C62F95E9CB007BBE19 /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = "fr.lproj/BE ON AIR-InfoPlist.strings"; sourceTree = "<group>"; };
+		5AC038C72F95E9CB007BBE19 /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/GCDAsyncSocket.strings; sourceTree = "<group>"; };
+		5AC038C82F95E9CB007BBE19 /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/GCDAsyncUdpSocket.strings; sourceTree = "<group>"; };
+		5AC038C92F95E9CB007BBE19 /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = "fr.lproj/BE ON AIR CORPORATE-InfoPlist.strings"; sourceTree = "<group>"; };
+		5AC038CA2F95E9CB007BBE19 /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = "fr.lproj/BE ON AIR LISTENER-InfoPlist.strings"; sourceTree = "<group>"; };
+		5AC038CB2F95E9CB007BBE19 /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = "fr.lproj/BeONAIR-InfoPlist.strings"; sourceTree = "<group>"; };
+		5AC038CC2F95E9CB007BBE19 /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/GCDAsyncSocket.strings; sourceTree = "<group>"; };
+		5AC038CD2F95E9CB007BBE19 /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/GCDAsyncUdpSocket.strings; sourceTree = "<group>"; };
+		5AC038CE2F95EA74007BBE19 /* he */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = he; path = "he.lproj/BE ON AIR CN-InfoPlist.strings"; sourceTree = "<group>"; };
+		5AC038CF2F95EA74007BBE19 /* he */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = he; path = "he.lproj/BE ON AIR PRO-InfoPlist.strings"; sourceTree = "<group>"; };
+		5AC038D02F95EA74007BBE19 /* he */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = he; path = "he.lproj/BE ON AIR-InfoPlist.strings"; sourceTree = "<group>"; };
+		5AC038D12F95EA74007BBE19 /* he */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = he; path = he.lproj/GCDAsyncSocket.strings; sourceTree = "<group>"; };
+		5AC038D22F95EA74007BBE19 /* he */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = he; path = he.lproj/GCDAsyncUdpSocket.strings; sourceTree = "<group>"; };
+		5AC038D32F95EA74007BBE19 /* he */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = he; path = "he.lproj/BE ON AIR CORPORATE-InfoPlist.strings"; sourceTree = "<group>"; };
+		5AC038D42F95EA74007BBE19 /* he */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = he; path = "he.lproj/BE ON AIR LISTENER-InfoPlist.strings"; sourceTree = "<group>"; };
+		5AC038D52F95EA74007BBE19 /* he */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = he; path = "he.lproj/BeONAIR-InfoPlist.strings"; sourceTree = "<group>"; };
+		5AC038D62F95EA74007BBE19 /* he */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = he; path = he.lproj/GCDAsyncSocket.strings; sourceTree = "<group>"; };
+		5AC038D72F95EA74007BBE19 /* he */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = he; path = he.lproj/GCDAsyncUdpSocket.strings; sourceTree = "<group>"; };
+		5AC038D82F95EA7E007BBE19 /* it */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = it; path = "it.lproj/BE ON AIR CN-InfoPlist.strings"; sourceTree = "<group>"; };
+		5AC038D92F95EA7E007BBE19 /* it */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = it; path = "it.lproj/BE ON AIR PRO-InfoPlist.strings"; sourceTree = "<group>"; };
+		5AC038DA2F95EA7E007BBE19 /* it */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = it; path = "it.lproj/BE ON AIR-InfoPlist.strings"; sourceTree = "<group>"; };
+		5AC038DB2F95EA7E007BBE19 /* it */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = it; path = it.lproj/GCDAsyncSocket.strings; sourceTree = "<group>"; };
+		5AC038DC2F95EA7E007BBE19 /* it */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = it; path = it.lproj/GCDAsyncUdpSocket.strings; sourceTree = "<group>"; };
+		5AC038DD2F95EA7E007BBE19 /* it */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = it; path = "it.lproj/BE ON AIR CORPORATE-InfoPlist.strings"; sourceTree = "<group>"; };
+		5AC038DE2F95EA7E007BBE19 /* it */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = it; path = "it.lproj/BE ON AIR LISTENER-InfoPlist.strings"; sourceTree = "<group>"; };
+		5AC038DF2F95EA7E007BBE19 /* it */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = it; path = "it.lproj/BeONAIR-InfoPlist.strings"; sourceTree = "<group>"; };
+		5AC038E02F95EA7E007BBE19 /* it */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = it; path = it.lproj/GCDAsyncSocket.strings; sourceTree = "<group>"; };
+		5AC038E12F95EA7E007BBE19 /* it */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = it; path = it.lproj/GCDAsyncUdpSocket.strings; sourceTree = "<group>"; };
+		5AC038E22F95EA9E007BBE19 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = "ja.lproj/BE ON AIR CN-InfoPlist.strings"; sourceTree = "<group>"; };
+		5AC038E32F95EA9E007BBE19 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = "ja.lproj/BE ON AIR PRO-InfoPlist.strings"; sourceTree = "<group>"; };
+		5AC038E42F95EA9E007BBE19 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = "ja.lproj/BE ON AIR-InfoPlist.strings"; sourceTree = "<group>"; };
+		5AC038E52F95EA9E007BBE19 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/GCDAsyncSocket.strings; sourceTree = "<group>"; };
+		5AC038E62F95EA9E007BBE19 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/GCDAsyncUdpSocket.strings; sourceTree = "<group>"; };
+		5AC038E72F95EA9E007BBE19 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = "ja.lproj/BE ON AIR CORPORATE-InfoPlist.strings"; sourceTree = "<group>"; };
+		5AC038E82F95EA9E007BBE19 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = "ja.lproj/BE ON AIR LISTENER-InfoPlist.strings"; sourceTree = "<group>"; };
+		5AC038E92F95EA9E007BBE19 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = "ja.lproj/BeONAIR-InfoPlist.strings"; sourceTree = "<group>"; };
+		5AC038EA2F95EA9E007BBE19 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/GCDAsyncSocket.strings; sourceTree = "<group>"; };
+		5AC038EB2F95EA9E007BBE19 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/GCDAsyncUdpSocket.strings; sourceTree = "<group>"; };
+		5AC038EC2F95EAA8007BBE19 /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ko; path = "ko.lproj/BE ON AIR CN-InfoPlist.strings"; sourceTree = "<group>"; };
+		5AC038ED2F95EAA8007BBE19 /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ko; path = "ko.lproj/BE ON AIR PRO-InfoPlist.strings"; sourceTree = "<group>"; };
+		5AC038EE2F95EAA8007BBE19 /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ko; path = "ko.lproj/BE ON AIR-InfoPlist.strings"; sourceTree = "<group>"; };
+		5AC038EF2F95EAA8007BBE19 /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ko; path = ko.lproj/GCDAsyncSocket.strings; sourceTree = "<group>"; };
+		5AC038F02F95EAA8007BBE19 /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ko; path = ko.lproj/GCDAsyncUdpSocket.strings; sourceTree = "<group>"; };
+		5AC038F12F95EAA8007BBE19 /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ko; path = "ko.lproj/BE ON AIR CORPORATE-InfoPlist.strings"; sourceTree = "<group>"; };
+		5AC038F22F95EAA8007BBE19 /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ko; path = "ko.lproj/BE ON AIR LISTENER-InfoPlist.strings"; sourceTree = "<group>"; };
+		5AC038F32F95EAA8007BBE19 /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ko; path = "ko.lproj/BeONAIR-InfoPlist.strings"; sourceTree = "<group>"; };
+		5AC038F42F95EAA8007BBE19 /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ko; path = ko.lproj/GCDAsyncSocket.strings; sourceTree = "<group>"; };
+		5AC038F52F95EAA8007BBE19 /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ko; path = ko.lproj/GCDAsyncUdpSocket.strings; sourceTree = "<group>"; };
+		5AC038F62F95EAB2007BBE19 /* pt */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = pt; path = "pt.lproj/BE ON AIR CN-InfoPlist.strings"; sourceTree = "<group>"; };
+		5AC038F72F95EAB2007BBE19 /* pt */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = pt; path = "pt.lproj/BE ON AIR PRO-InfoPlist.strings"; sourceTree = "<group>"; };
+		5AC038F82F95EAB2007BBE19 /* pt */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = pt; path = "pt.lproj/BE ON AIR-InfoPlist.strings"; sourceTree = "<group>"; };
+		5AC038F92F95EAB2007BBE19 /* pt */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = pt; path = pt.lproj/GCDAsyncSocket.strings; sourceTree = "<group>"; };
+		5AC038FA2F95EAB2007BBE19 /* pt */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = pt; path = pt.lproj/GCDAsyncUdpSocket.strings; sourceTree = "<group>"; };
+		5AC038FB2F95EAB2007BBE19 /* pt */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = pt; path = "pt.lproj/BE ON AIR CORPORATE-InfoPlist.strings"; sourceTree = "<group>"; };
+		5AC038FC2F95EAB2007BBE19 /* pt */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = pt; path = "pt.lproj/BE ON AIR LISTENER-InfoPlist.strings"; sourceTree = "<group>"; };
+		5AC038FD2F95EAB2007BBE19 /* pt */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = pt; path = "pt.lproj/BeONAIR-InfoPlist.strings"; sourceTree = "<group>"; };
+		5AC038FE2F95EAB2007BBE19 /* pt */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = pt; path = pt.lproj/GCDAsyncSocket.strings; sourceTree = "<group>"; };
+		5AC038FF2F95EAB2007BBE19 /* pt */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = pt; path = pt.lproj/GCDAsyncUdpSocket.strings; sourceTree = "<group>"; };
+		5AC039002F95EB0A007BBE19 /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = "ru.lproj/BE ON AIR CN-InfoPlist.strings"; sourceTree = "<group>"; };
+		5AC039012F95EB0A007BBE19 /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = "ru.lproj/BE ON AIR PRO-InfoPlist.strings"; sourceTree = "<group>"; };
+		5AC039022F95EB0A007BBE19 /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = "ru.lproj/BE ON AIR-InfoPlist.strings"; sourceTree = "<group>"; };
+		5AC039032F95EB0A007BBE19 /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/GCDAsyncSocket.strings; sourceTree = "<group>"; };
+		5AC039042F95EB0A007BBE19 /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/GCDAsyncUdpSocket.strings; sourceTree = "<group>"; };
+		5AC039052F95EB0A007BBE19 /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = "ru.lproj/BE ON AIR CORPORATE-InfoPlist.strings"; sourceTree = "<group>"; };
+		5AC039062F95EB0A007BBE19 /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = "ru.lproj/BE ON AIR LISTENER-InfoPlist.strings"; sourceTree = "<group>"; };
+		5AC039072F95EB0A007BBE19 /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = "ru.lproj/BeONAIR-InfoPlist.strings"; sourceTree = "<group>"; };
+		5AC039082F95EB0A007BBE19 /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/GCDAsyncSocket.strings; sourceTree = "<group>"; };
+		5AC039092F95EB0A007BBE19 /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/GCDAsyncUdpSocket.strings; sourceTree = "<group>"; };
+		5AC0390A2F95EB16007BBE19 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/BE ON AIR CN-InfoPlist.strings"; sourceTree = "<group>"; };
+		5AC0390B2F95EB16007BBE19 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/BE ON AIR PRO-InfoPlist.strings"; sourceTree = "<group>"; };
+		5AC0390C2F95EB16007BBE19 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/BE ON AIR-InfoPlist.strings"; sourceTree = "<group>"; };
+		5AC0390D2F95EB16007BBE19 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/GCDAsyncSocket.strings"; sourceTree = "<group>"; };
+		5AC0390E2F95EB16007BBE19 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/GCDAsyncUdpSocket.strings"; sourceTree = "<group>"; };
+		5AC0390F2F95EB16007BBE19 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/BE ON AIR CORPORATE-InfoPlist.strings"; sourceTree = "<group>"; };
+		5AC039102F95EB16007BBE19 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/BE ON AIR LISTENER-InfoPlist.strings"; sourceTree = "<group>"; };
+		5AC039112F95EB16007BBE19 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/BeONAIR-InfoPlist.strings"; sourceTree = "<group>"; };
+		5AC039122F95EB16007BBE19 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/GCDAsyncSocket.strings"; sourceTree = "<group>"; };
+		5AC039132F95EB16007BBE19 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/GCDAsyncUdpSocket.strings"; sourceTree = "<group>"; };
+		5AC039142F95EB25007BBE19 /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "zh-Hant.lproj/BE ON AIR CN-InfoPlist.strings"; sourceTree = "<group>"; };
+		5AC039152F95EB25007BBE19 /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "zh-Hant.lproj/BE ON AIR PRO-InfoPlist.strings"; sourceTree = "<group>"; };
+		5AC039162F95EB25007BBE19 /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "zh-Hant.lproj/BE ON AIR-InfoPlist.strings"; sourceTree = "<group>"; };
+		5AC039172F95EB25007BBE19 /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "zh-Hant.lproj/GCDAsyncSocket.strings"; sourceTree = "<group>"; };
+		5AC039182F95EB25007BBE19 /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "zh-Hant.lproj/GCDAsyncUdpSocket.strings"; sourceTree = "<group>"; };
+		5AC039192F95EB25007BBE19 /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "zh-Hant.lproj/BE ON AIR CORPORATE-InfoPlist.strings"; sourceTree = "<group>"; };
+		5AC0391A2F95EB25007BBE19 /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "zh-Hant.lproj/BE ON AIR LISTENER-InfoPlist.strings"; sourceTree = "<group>"; };
+		5AC0391B2F95EB25007BBE19 /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "zh-Hant.lproj/BeONAIR-InfoPlist.strings"; sourceTree = "<group>"; };
+		5AC0391C2F95EB25007BBE19 /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "zh-Hant.lproj/GCDAsyncSocket.strings"; sourceTree = "<group>"; };
+		5AC0391D2F95EB25007BBE19 /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "zh-Hant.lproj/GCDAsyncUdpSocket.strings"; sourceTree = "<group>"; };
 		5ACF749D2B47FDAA0088627C /* SwitchCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwitchCell.swift; sourceTree = "<group>"; };
 		5ACF749F2B47FDE20088627C /* StreamCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreamCell.swift; sourceTree = "<group>"; };
 		5ACF74A12B47FE0D0088627C /* FilesCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilesCell.swift; sourceTree = "<group>"; };
@@ -2383,6 +2514,7 @@
 		5A30172D2B3A0A710043B745 /* Beonair4 */ = {
 			isa = PBXGroup;
 			children = (
+				5AC038A52F95E6D7007BBE19 /* InfoPlist.xcstrings */,
 				5A7385302C4D84C7001E4C04 /* Beonair4.entitlements */,
 				5A9A222F2B5046C7006CFE55 /* Cells */,
 				5A30172E2B3A0A710043B745 /* AppDelegate.swift */,
@@ -2530,6 +2662,7 @@
 				956788641580D7E1003BF279 /* Frameworks */,
 				956788621580D7E1003BF279 /* Products */,
 				95A5A2261F0C30F50013DF3F /* BeONAIR-Info.plist */,
+				5AC038AD2F95E6D7007BBE19 /* BeONAIR-InfoPlist.strings */,
 			);
 			sourceTree = "<group>";
 		};
@@ -2603,12 +2736,21 @@
 			isa = PBXGroup;
 			children = (
 				5A84957E1DA3D71200EC0ECB /* BE ON AIR LISTENER-Info.plist */,
+				5AC038B52F95E6D8007BBE19 /* GCDAsyncUdpSocket.strings */,
+				5AC038B02F95E6D7007BBE19 /* GCDAsyncSocket.strings */,
+				5AC038AA2F95E6D7007BBE19 /* BE ON AIR LISTENER-InfoPlist.strings */,
 				5A84957F1DA3D71200EC0ECB /* BE ON AIR CORPORATE-Info.plist */,
+				5AC038A72F95E6D7007BBE19 /* BE ON AIR CORPORATE-InfoPlist.strings */,
 				95743FD21B8B1D5200B819DD /* Fonts */,
 				95CCEBF518104077005AD925 /* BE ON AIR PRO-Info.plist */,
+				5AC038942F95E6D7007BBE19 /* BE ON AIR PRO-InfoPlist.strings */,
 				959B721917E507DA00BE3E3E /* BE ON AIR CN-Info.plist */,
+				5AC0389F2F95E6D7007BBE19 /* GCDAsyncUdpSocket.strings */,
+				5AC0389A2F95E6D7007BBE19 /* GCDAsyncSocket.strings */,
+				5AC038912F95E6D7007BBE19 /* BE ON AIR CN-InfoPlist.strings */,
 				958A56EB17C1E91500B71456 /* main.m */,
 				958A56E817C1E90500B71456 /* BE ON AIR-Info.plist */,
+				5AC038972F95E6D7007BBE19 /* BE ON AIR-InfoPlist.strings */,
 				958A56E917C1E90500B71456 /* BE ON AIR-Prefix.pch */,
 			);
 			name = "Supporting Files";
@@ -3255,6 +3397,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				5A30173B2B3A0A740043B745 /* LaunchScreen.storyboard in Resources */,
+				5AC038A62F95E6D7007BBE19 /* InfoPlist.xcstrings in Resources */,
 				5A3017382B3A0A740043B745 /* Assets.xcassets in Resources */,
 				5A9AB6812B65A2D100562080 /* Localizable.xcstrings in Resources */,
 				5A3017362B3A0A710043B745 /* Main.storyboard in Resources */,
@@ -3416,6 +3559,7 @@
 				950F36BF180FF69E00F7BEE2 /* speakermate_128.png in Resources */,
 				950F36C0180FF69E00F7BEE2 /* star_gray.png in Resources */,
 				950F36C1180FF69E00F7BEE2 /* star_gray@2x.png in Resources */,
+				5AC038962F95E6D7007BBE19 /* BE ON AIR PRO-InfoPlist.strings in Resources */,
 				950F36C2180FF69E00F7BEE2 /* star_yellow.png in Resources */,
 				950F36C3180FF69E00F7BEE2 /* star_yellow@2x.png in Resources */,
 				5ABBAA0C1FE9025A000AFB20 /* ic-speak.png in Resources */,
@@ -3427,6 +3571,8 @@
 				950F36CB180FF69E00F7BEE2 /* Default-Landscape-Full.png in Resources */,
 				950F36CC180FF69E00F7BEE2 /* volume_on@2x.png in Resources */,
 				950F36CD180FF69E00F7BEE2 /* navbar_7.png in Resources */,
+				5AC038A32F95E6D7007BBE19 /* GCDAsyncUdpSocket.strings in Resources */,
+				5AC0389E2F95E6D7007BBE19 /* GCDAsyncSocket.strings in Resources */,
 				950F36D0180FF69E00F7BEE2 /* voting-progress-blue.png in Resources */,
 				950F36D1180FF69E00F7BEE2 /* voting-progress-blue@2x.png in Resources */,
 				950F36D2180FF69E00F7BEE2 /* voting-progress-green.png in Resources */,
@@ -3497,6 +3643,7 @@
 				9531FA7B17DEF3CD00941A5B /* bar-button-bg-right@2x.png in Resources */,
 				95743FE11B8B1D5200B819DD /* Roboto-Regular.ttf in Resources */,
 				9531FA7C17DEF3CD00941A5B /* bar-button-close.png in Resources */,
+				5AC0389C2F95E6D7007BBE19 /* GCDAsyncSocket.strings in Resources */,
 				9531FA7D17DEF3CD00941A5B /* bar-button-close@2x.png in Resources */,
 				9531FA7E17DEF3CD00941A5B /* bar-button-done.png in Resources */,
 				9531FA7F17DEF3CD00941A5B /* bar-button-done@2x.png in Resources */,
@@ -3578,6 +3725,7 @@
 				9531FACE17DEF3CD00941A5B /* icon_online@2x.png in Resources */,
 				9531FACF17DEF3CD00941A5B /* icon_pause.png in Resources */,
 				9531FAD017DEF3CD00941A5B /* icon_pause@2x.png in Resources */,
+				5AC038A12F95E6D7007BBE19 /* GCDAsyncUdpSocket.strings in Resources */,
 				9531FAD117DEF3CD00941A5B /* icon_play.png in Resources */,
 				9531FAD217DEF3CD00941A5B /* icon_play@2x.png in Resources */,
 				9531FAD317DEF3CD00941A5B /* icon_rew.png in Resources */,
@@ -3588,6 +3736,7 @@
 				951F54F517EDBBC700DB4CCE /* button_big_rec_on@2x.png in Resources */,
 				9531FAD817DEF3CD00941A5B /* icon_store@2x.png in Resources */,
 				9531FAD917DEF3CD00941A5B /* icon_stream.png in Resources */,
+				5AC038932F95E6D7007BBE19 /* BE ON AIR CN-InfoPlist.strings in Resources */,
 				9531FADA17DEF3CD00941A5B /* icon_stream@2x.png in Resources */,
 				9531FADB17DEF3CD00941A5B /* LevelMeter-blue.png in Resources */,
 				9531FADC17DEF3CD00941A5B /* LevelMeter-blue@2x.png in Resources */,
@@ -3849,6 +3998,8 @@
 				95E7C81A17EB0F2A0018D9A8 /* navbar_7.png in Resources */,
 				958A589017C1EA1A00B71456 /* voting-progress-blue.png in Resources */,
 				958A589117C1EA1A00B71456 /* voting-progress-blue@2x.png in Resources */,
+				5AC038A22F95E6D7007BBE19 /* GCDAsyncUdpSocket.strings in Resources */,
+				5AC0389D2F95E6D7007BBE19 /* GCDAsyncSocket.strings in Resources */,
 				958A589217C1EA1A00B71456 /* voting-progress-green.png in Resources */,
 				958A589317C1EA1A00B71456 /* voting-progress-green@2x.png in Resources */,
 				958A589417C1EA1A00B71456 /* voting-progress-red.png in Resources */,
@@ -3858,6 +4009,7 @@
 				958A589717C1EA1A00B71456 /* voting-progress-white@2x.png in Resources */,
 				958A58C117C1EA2900B71456 /* AudioView_iPad.xib in Resources */,
 				9516F71F17EC3CF700275073 /* Default-Portrait-Full.png in Resources */,
+				5AC038992F95E6D7007BBE19 /* BE ON AIR-InfoPlist.strings in Resources */,
 				958A58C317C1EA2900B71456 /* LanguageView_iPad.xib in Resources */,
 				958A58C417C1EA2900B71456 /* MainWindow-iPad.xib in Resources */,
 				958A58C617C1EA2900B71456 /* MessageView_iPad.xib in Resources */,
@@ -3924,6 +4076,7 @@
 				95A5A17B1F0C30F40013DF3F /* bar-button-done@2x.png in Resources */,
 				95A5A17C1F0C30F40013DF3F /* bar-button-edit.png in Resources */,
 				95A5A17D1F0C30F40013DF3F /* bar-button-edit@2x.png in Resources */,
+				5AC038B32F95E6D7007BBE19 /* GCDAsyncSocket.strings in Resources */,
 				95A5A17E1F0C30F40013DF3F /* bar-button-settings.png in Resources */,
 				95A5A17F1F0C30F40013DF3F /* bar-button-settings@2x.png in Resources */,
 				95A5A2271F0C34640013DF3F /* Launch Screen.xib in Resources */,
@@ -3957,6 +4110,7 @@
 				95A5A1991F0C30F40013DF3F /* FilesView_iPhone.xib in Resources */,
 				95A5A19A1F0C30F40013DF3F /* cell60_plain@2x.png in Resources */,
 				95A5A19B1F0C30F40013DF3F /* cells60_single.png in Resources */,
+				5AC038B82F95E6D8007BBE19 /* GCDAsyncUdpSocket.strings in Resources */,
 				95A5A19C1F0C30F40013DF3F /* cells60_single@2x.png in Resources */,
 				95A5A19D1F0C30F40013DF3F /* checkmark.png in Resources */,
 				95A5A19E1F0C30F40013DF3F /* checkmark@2x.png in Resources */,
@@ -4023,6 +4177,7 @@
 				95A5A1D51F0C30F40013DF3F /* messages_sendView_bg@2x.png in Resources */,
 				95A5A1D61F0C30F40013DF3F /* FilesView_iPad.xib in Resources */,
 				95A5A1D71F0C30F40013DF3F /* messages_sendView_button.png in Resources */,
+				5AC038AF2F95E6D7007BBE19 /* BeONAIR-InfoPlist.strings in Resources */,
 				95A5A1D81F0C30F40013DF3F /* messages_sendView_button@2x.png in Resources */,
 				95A5A1D91F0C30F40013DF3F /* navbar.png in Resources */,
 				95A5A1DA1F0C30F40013DF3F /* navbar@2x.png in Resources */,
@@ -4119,6 +4274,7 @@
 				95F9DDCF1B5CF00F00DA6E35 /* CellVoteDetails.xib in Resources */,
 				95F9DDD01B5CF00F00DA6E35 /* CellVoteResult.xib in Resources */,
 				95F9DDD11B5CF00F00DA6E35 /* bar-button-arrow.png in Resources */,
+				5AC038A92F95E6D7007BBE19 /* BE ON AIR CORPORATE-InfoPlist.strings in Resources */,
 				95F9DDD21B5CF00F00DA6E35 /* bar-button-arrow@2x.png in Resources */,
 				95F9DDD31B5CF00F00DA6E35 /* bar-button-bg-left.png in Resources */,
 				95F9DDD41B5CF00F00DA6E35 /* bar-button-bg-left@2x.png in Resources */,
@@ -4266,6 +4422,8 @@
 				95F9DE541B5CF00F00DA6E35 /* Default-Landscape-Full.png in Resources */,
 				95F9DE551B5CF00F00DA6E35 /* volume_on@2x.png in Resources */,
 				95F9DE561B5CF00F00DA6E35 /* navbar_7.png in Resources */,
+				5AC038B92F95E6D8007BBE19 /* GCDAsyncUdpSocket.strings in Resources */,
+				5AC038B42F95E6D7007BBE19 /* GCDAsyncSocket.strings in Resources */,
 				95F9DE571B5CF00F00DA6E35 /* voting-progress-blue.png in Resources */,
 				95F9DE581B5CF00F00DA6E35 /* voting-progress-blue@2x.png in Resources */,
 				95F9DE591B5CF00F00DA6E35 /* voting-progress-green.png in Resources */,
@@ -4444,6 +4602,7 @@
 				5ABBA9E61FE90259000AFB20 /* ic-listen@3x.png in Resources */,
 				95F9DF581B5D0A4800DA6E35 /* navbar@2x.png in Resources */,
 				95F9DF591B5D0A4800DA6E35 /* progress_end.png in Resources */,
+				5AC038AC2F95E6D7007BBE19 /* BE ON AIR LISTENER-InfoPlist.strings in Resources */,
 				95F9DF5A1B5D0A4800DA6E35 /* progress_end@2x.png in Resources */,
 				95F9DF5B1B5D0A4800DA6E35 /* progress_start.png in Resources */,
 				5ABBA9E51FE90259000AFB20 /* ic-listen@2x.png in Resources */,
@@ -4477,6 +4636,8 @@
 				95F9DF741B5D0A4800DA6E35 /* Default-Landscape-Full.png in Resources */,
 				95F9DF751B5D0A4800DA6E35 /* volume_on@2x.png in Resources */,
 				95F9DF761B5D0A4800DA6E35 /* navbar_7.png in Resources */,
+				5AC038B72F95E6D8007BBE19 /* GCDAsyncUdpSocket.strings in Resources */,
+				5AC038B22F95E6D7007BBE19 /* GCDAsyncSocket.strings in Resources */,
 				95F9DF771B5D0A4800DA6E35 /* voting-progress-blue.png in Resources */,
 				95F9DF781B5D0A4800DA6E35 /* voting-progress-blue@2x.png in Resources */,
 				95F9DF791B5D0A4800DA6E35 /* voting-progress-green.png in Resources */,
@@ -4976,6 +5137,7 @@
 			isa = PBXVariantGroup;
 			children = (
 				5A3017352B3A0A710043B745 /* Base */,
+				5AC038A42F95E6D7007BBE19 /* mul */,
 			);
 			name = Main.storyboard;
 			sourceTree = "<group>";
@@ -4986,6 +5148,190 @@
 				5A30173A2B3A0A740043B745 /* Base */,
 			);
 			name = LaunchScreen.storyboard;
+			sourceTree = "<group>";
+		};
+		5AC038912F95E6D7007BBE19 /* BE ON AIR CN-InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				5AC038922F95E6D7007BBE19 /* de */,
+				5AC038BA2F95E721007BBE19 /* es */,
+				5AC038C42F95E9CB007BBE19 /* fr */,
+				5AC038CE2F95EA74007BBE19 /* he */,
+				5AC038D82F95EA7E007BBE19 /* it */,
+				5AC038E22F95EA9E007BBE19 /* ja */,
+				5AC038EC2F95EAA8007BBE19 /* ko */,
+				5AC038F62F95EAB2007BBE19 /* pt */,
+				5AC039002F95EB0A007BBE19 /* ru */,
+				5AC0390A2F95EB16007BBE19 /* zh-Hans */,
+				5AC039142F95EB25007BBE19 /* zh-Hant */,
+			);
+			name = "BE ON AIR CN-InfoPlist.strings";
+			sourceTree = "<group>";
+		};
+		5AC038942F95E6D7007BBE19 /* BE ON AIR PRO-InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				5AC038952F95E6D7007BBE19 /* de */,
+				5AC038BB2F95E721007BBE19 /* es */,
+				5AC038C52F95E9CB007BBE19 /* fr */,
+				5AC038CF2F95EA74007BBE19 /* he */,
+				5AC038D92F95EA7E007BBE19 /* it */,
+				5AC038E32F95EA9E007BBE19 /* ja */,
+				5AC038ED2F95EAA8007BBE19 /* ko */,
+				5AC038F72F95EAB2007BBE19 /* pt */,
+				5AC039012F95EB0A007BBE19 /* ru */,
+				5AC0390B2F95EB16007BBE19 /* zh-Hans */,
+				5AC039152F95EB25007BBE19 /* zh-Hant */,
+			);
+			name = "BE ON AIR PRO-InfoPlist.strings";
+			sourceTree = "<group>";
+		};
+		5AC038972F95E6D7007BBE19 /* BE ON AIR-InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				5AC038982F95E6D7007BBE19 /* de */,
+				5AC038BC2F95E721007BBE19 /* es */,
+				5AC038C62F95E9CB007BBE19 /* fr */,
+				5AC038D02F95EA74007BBE19 /* he */,
+				5AC038DA2F95EA7E007BBE19 /* it */,
+				5AC038E42F95EA9E007BBE19 /* ja */,
+				5AC038EE2F95EAA8007BBE19 /* ko */,
+				5AC038F82F95EAB2007BBE19 /* pt */,
+				5AC039022F95EB0A007BBE19 /* ru */,
+				5AC0390C2F95EB16007BBE19 /* zh-Hans */,
+				5AC039162F95EB25007BBE19 /* zh-Hant */,
+			);
+			name = "BE ON AIR-InfoPlist.strings";
+			sourceTree = "<group>";
+		};
+		5AC0389A2F95E6D7007BBE19 /* GCDAsyncSocket.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				5AC0389B2F95E6D7007BBE19 /* de */,
+				5AC038BD2F95E721007BBE19 /* es */,
+				5AC038C72F95E9CB007BBE19 /* fr */,
+				5AC038D12F95EA74007BBE19 /* he */,
+				5AC038DB2F95EA7E007BBE19 /* it */,
+				5AC038E52F95EA9E007BBE19 /* ja */,
+				5AC038EF2F95EAA8007BBE19 /* ko */,
+				5AC038F92F95EAB2007BBE19 /* pt */,
+				5AC039032F95EB0A007BBE19 /* ru */,
+				5AC0390D2F95EB16007BBE19 /* zh-Hans */,
+				5AC039172F95EB25007BBE19 /* zh-Hant */,
+			);
+			name = GCDAsyncSocket.strings;
+			sourceTree = "<group>";
+		};
+		5AC0389F2F95E6D7007BBE19 /* GCDAsyncUdpSocket.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				5AC038A02F95E6D7007BBE19 /* de */,
+				5AC038BE2F95E721007BBE19 /* es */,
+				5AC038C82F95E9CB007BBE19 /* fr */,
+				5AC038D22F95EA74007BBE19 /* he */,
+				5AC038DC2F95EA7E007BBE19 /* it */,
+				5AC038E62F95EA9E007BBE19 /* ja */,
+				5AC038F02F95EAA8007BBE19 /* ko */,
+				5AC038FA2F95EAB2007BBE19 /* pt */,
+				5AC039042F95EB0A007BBE19 /* ru */,
+				5AC0390E2F95EB16007BBE19 /* zh-Hans */,
+				5AC039182F95EB25007BBE19 /* zh-Hant */,
+			);
+			name = GCDAsyncUdpSocket.strings;
+			sourceTree = "<group>";
+		};
+		5AC038A72F95E6D7007BBE19 /* BE ON AIR CORPORATE-InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				5AC038A82F95E6D7007BBE19 /* de */,
+				5AC038BF2F95E721007BBE19 /* es */,
+				5AC038C92F95E9CB007BBE19 /* fr */,
+				5AC038D32F95EA74007BBE19 /* he */,
+				5AC038DD2F95EA7E007BBE19 /* it */,
+				5AC038E72F95EA9E007BBE19 /* ja */,
+				5AC038F12F95EAA8007BBE19 /* ko */,
+				5AC038FB2F95EAB2007BBE19 /* pt */,
+				5AC039052F95EB0A007BBE19 /* ru */,
+				5AC0390F2F95EB16007BBE19 /* zh-Hans */,
+				5AC039192F95EB25007BBE19 /* zh-Hant */,
+			);
+			name = "BE ON AIR CORPORATE-InfoPlist.strings";
+			path = ..;
+			sourceTree = "<group>";
+		};
+		5AC038AA2F95E6D7007BBE19 /* BE ON AIR LISTENER-InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				5AC038AB2F95E6D7007BBE19 /* de */,
+				5AC038C02F95E721007BBE19 /* es */,
+				5AC038CA2F95E9CB007BBE19 /* fr */,
+				5AC038D42F95EA74007BBE19 /* he */,
+				5AC038DE2F95EA7E007BBE19 /* it */,
+				5AC038E82F95EA9E007BBE19 /* ja */,
+				5AC038F22F95EAA8007BBE19 /* ko */,
+				5AC038FC2F95EAB2007BBE19 /* pt */,
+				5AC039062F95EB0A007BBE19 /* ru */,
+				5AC039102F95EB16007BBE19 /* zh-Hans */,
+				5AC0391A2F95EB25007BBE19 /* zh-Hant */,
+			);
+			name = "BE ON AIR LISTENER-InfoPlist.strings";
+			path = ..;
+			sourceTree = "<group>";
+		};
+		5AC038AD2F95E6D7007BBE19 /* BeONAIR-InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				5AC038AE2F95E6D7007BBE19 /* de */,
+				5AC038C12F95E721007BBE19 /* es */,
+				5AC038CB2F95E9CB007BBE19 /* fr */,
+				5AC038D52F95EA74007BBE19 /* he */,
+				5AC038DF2F95EA7E007BBE19 /* it */,
+				5AC038E92F95EA9E007BBE19 /* ja */,
+				5AC038F32F95EAA8007BBE19 /* ko */,
+				5AC038FD2F95EAB2007BBE19 /* pt */,
+				5AC039072F95EB0A007BBE19 /* ru */,
+				5AC039112F95EB16007BBE19 /* zh-Hans */,
+				5AC0391B2F95EB25007BBE19 /* zh-Hant */,
+			);
+			name = "BeONAIR-InfoPlist.strings";
+			sourceTree = "<group>";
+		};
+		5AC038B02F95E6D7007BBE19 /* GCDAsyncSocket.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				5AC038B12F95E6D7007BBE19 /* de */,
+				5AC038C22F95E721007BBE19 /* es */,
+				5AC038CC2F95E9CB007BBE19 /* fr */,
+				5AC038D62F95EA74007BBE19 /* he */,
+				5AC038E02F95EA7E007BBE19 /* it */,
+				5AC038EA2F95EA9E007BBE19 /* ja */,
+				5AC038F42F95EAA8007BBE19 /* ko */,
+				5AC038FE2F95EAB2007BBE19 /* pt */,
+				5AC039082F95EB0A007BBE19 /* ru */,
+				5AC039122F95EB16007BBE19 /* zh-Hans */,
+				5AC0391C2F95EB25007BBE19 /* zh-Hant */,
+			);
+			name = GCDAsyncSocket.strings;
+			path = ..;
+			sourceTree = "<group>";
+		};
+		5AC038B52F95E6D8007BBE19 /* GCDAsyncUdpSocket.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				5AC038B62F95E6D8007BBE19 /* de */,
+				5AC038C32F95E721007BBE19 /* es */,
+				5AC038CD2F95E9CB007BBE19 /* fr */,
+				5AC038D72F95EA74007BBE19 /* he */,
+				5AC038E12F95EA7E007BBE19 /* it */,
+				5AC038EB2F95EA9E007BBE19 /* ja */,
+				5AC038F52F95EAA8007BBE19 /* ko */,
+				5AC038FF2F95EAB2007BBE19 /* pt */,
+				5AC039092F95EB0A007BBE19 /* ru */,
+				5AC039132F95EB16007BBE19 /* zh-Hans */,
+				5AC0391D2F95EB25007BBE19 /* zh-Hant */,
+			);
+			name = GCDAsyncUdpSocket.strings;
+			path = ..;
 			sourceTree = "<group>";
 		};
 /* End PBXVariantGroup section */

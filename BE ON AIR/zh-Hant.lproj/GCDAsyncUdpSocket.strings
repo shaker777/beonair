@@ -1,0 +1,6 @@
+/* No comment provided by engineer. */
+"GCDAsyncUdpSocketClosedError" = "套接字已關閉";
+
+/* No comment provided by engineer. */
+"GCDAsyncUdpSocketSendTimeoutError" = "傳送操作逾時";
+

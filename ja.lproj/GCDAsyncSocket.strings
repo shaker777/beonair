@@ -1,0 +1,15 @@
+/* No comment provided by engineer. */
+"GCDAsyncSocketClosedError" = "リモートピアによってソケットが閉じられました";
+
+/* No comment provided by engineer. */
+"GCDAsyncSocketConnectTimeoutError" = "ホストへの接続試行がタイムアウトしました";
+
+/* No comment provided by engineer. */
+"GCDAsyncSocketReadMaxedOutError" = "読み取り操作が設定された最大長に達しました";
+
+/* No comment provided by engineer. */
+"GCDAsyncSocketReadTimeoutError" = "読み取り操作がタイムアウトしました";
+
+/* No comment provided by engineer. */
+"GCDAsyncSocketWriteTimeoutError" = "書き込み操作がタイムアウトしました";
+

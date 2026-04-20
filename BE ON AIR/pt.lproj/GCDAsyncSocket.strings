@@ -1,0 +1,15 @@
+/* No comment provided by engineer. */
+"GCDAsyncSocketClosedError" = "Socket fechado pelo par remoto";
+
+/* No comment provided by engineer. */
+"GCDAsyncSocketConnectTimeoutError" = "A tentativa de conexão ao host expirou";
+
+/* No comment provided by engineer. */
+"GCDAsyncSocketReadMaxedOutError" = "A operação de leitura atingiu o comprimento máximo definido";
+
+/* No comment provided by engineer. */
+"GCDAsyncSocketReadTimeoutError" = "A operação de leitura expirou";
+
+/* No comment provided by engineer. */
+"GCDAsyncSocketWriteTimeoutError" = "A operação de escrita expirou";
+

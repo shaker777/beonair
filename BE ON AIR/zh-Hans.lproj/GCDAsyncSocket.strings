@@ -1,0 +1,15 @@
+/* No comment provided by engineer. */
+"GCDAsyncSocketClosedError" = "套接字被远程对端关闭";
+
+/* No comment provided by engineer. */
+"GCDAsyncSocketConnectTimeoutError" = "连接主机的尝试超时";
+
+/* No comment provided by engineer. */
+"GCDAsyncSocketReadMaxedOutError" = "读取操作已达到设定的最大长度";
+
+/* No comment provided by engineer. */
+"GCDAsyncSocketReadTimeoutError" = "读取操作超时";
+
+/* No comment provided by engineer. */
+"GCDAsyncSocketWriteTimeoutError" = "写入操作超时";
+

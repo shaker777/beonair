@@ -1,0 +1,9 @@
+/* Bundle display name */
+"CFBundleDisplayName" = "BeONAIR";
+
+/* Bundle name */
+"CFBundleName" = "BeONAIR Corporate Listener - Conference System";
+
+/* Privacy - Microphone Usage Description */
+"NSMicrophoneUsageDescription" = "נדרשת גישה למיקרופון כדי לספק את הפונקציונליות העיקרית של האפליקציה";
+

@@ -1,0 +1,9 @@
+/* Bundle display name */
+"CFBundleDisplayName" = "BeONAIR";
+
+/* Bundle name */
+"CFBundleName" = "BeONAIR Pro - Conference System";
+
+/* Privacy - Microphone Usage Description */
+"NSMicrophoneUsageDescription" = "需要存取麥克風以提供應用程式的主要功能";
+

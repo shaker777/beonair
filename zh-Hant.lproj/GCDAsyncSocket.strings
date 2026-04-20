@@ -1,0 +1,15 @@
+/* No comment provided by engineer. */
+"GCDAsyncSocketClosedError" = "套接字被遠端對等方關閉";
+
+/* No comment provided by engineer. */
+"GCDAsyncSocketConnectTimeoutError" = "連線至主機的嘗試逾時";
+
+/* No comment provided by engineer. */
+"GCDAsyncSocketReadMaxedOutError" = "讀取操作已達到設定的最大長度";
+
+/* No comment provided by engineer. */
+"GCDAsyncSocketReadTimeoutError" = "讀取操作逾時";
+
+/* No comment provided by engineer. */
+"GCDAsyncSocketWriteTimeoutError" = "寫入操作逾時";
+

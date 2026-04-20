@@ -1,0 +1,15 @@
+/* No comment provided by engineer. */
+"GCDAsyncSocketClosedError" = "Сокет закрыт удалённой стороной";
+
+/* No comment provided by engineer. */
+"GCDAsyncSocketConnectTimeoutError" = "Время ожидания подключения к хосту истекло";
+
+/* No comment provided by engineer. */
+"GCDAsyncSocketReadMaxedOutError" = "Операция чтения достигла максимальной длины";
+
+/* No comment provided by engineer. */
+"GCDAsyncSocketReadTimeoutError" = "Время операции чтения истекло";
+
+/* No comment provided by engineer. */
+"GCDAsyncSocketWriteTimeoutError" = "Время операции записи истекло";
+
