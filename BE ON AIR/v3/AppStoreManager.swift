@@ -211,7 +211,7 @@ extension Data {
     @objc public func stateFromKeychain () -> Bool {
         if let receivedData = KeyChain.load(key: "active") {
             let result = receivedData.to(type: Bool.self)
-            print("State From Keychain: \(result)")
+            //print("State From Keychain: \(result)")
             return result
         }
         return false
@@ -313,7 +313,7 @@ extension Data {
     
     // MARK: - SETUP
     func setup () {
-        print("AppStoreManager setup")
+        //print("AppStoreManager setup")
         
         // iTunes URL
         iTunesURL = productionURL
@@ -359,7 +359,7 @@ extension Data {
         //    return}
 
         if (response.products.count > 0) {
-            print("PRODUCTS LIST RECIEVED:")
+            //print("PRODUCTS LIST RECIEVED:")
             self.products = response.products
             self.products.sort {
                 return Float(truncating: $0.price) > Float(truncating: $1.price)
@@ -386,10 +386,10 @@ extension Data {
     @objc public func purchaseProduct(productId: String) {
         if self.canMakePurchases() {
             guard let product = self.products.filter({$0.productIdentifier == productId as String}).first else {
-                print("noProductsAvailable!")
+                //print("noProductsAvailable!")
                 return
             }
-            print("Want buy product: \(product.localizedTitle)");
+            //print("Want buy product: \(product.localizedTitle)");
             
             NotificationCenter.default.post(name: NSNotification.Name(rawValue: IAP_PurchaseBegin), object:nil)
             let payment = SKMutablePayment(product: product)
@@ -421,7 +421,8 @@ extension Data {
                     transactionError.code != SKError.paymentCancelled.rawValue {
                     print("paymentQueue - failed - \(transaction.payment.productIdentifier) - Error:\(String(describing: transaction.error?.localizedDescription))")
                 } else {
-                    print("paymentQueue - canceled - \(transaction.payment.productIdentifier)")                }
+                    print("paymentQueue - canceled - \(transaction.payment.productIdentifier)") 
+                }
                 SKPaymentQueue.default().finishTransaction(transaction)
                 NotificationCenter.default.post(name: NSNotification.Name(rawValue: IAP_PurchaseFailed), object:nil)
             case .restored:
@@ -438,8 +439,6 @@ extension Data {
         
     }
  
-    
-    
     func stopMonitoring() {
         SKPaymentQueue.default().remove(self)
     }
