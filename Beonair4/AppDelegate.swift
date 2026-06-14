@@ -20,10 +20,10 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         
         UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge]) { granted, error in
                 if granted {
-                    print("Notification authorization granted")
+                    //print("Notification authorization granted")
                     UNUserNotificationCenter.current().delegate = self
                 } else {
-                    print("Notification authorization denied")
+                    //print("Notification authorization denied")
                 }
             }
         
