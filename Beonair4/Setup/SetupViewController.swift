@@ -42,7 +42,7 @@ class SetupViewController: UITableViewController, Loadable {
     lazy var okAction: UIAlertAction = {
         let okAction = UIAlertAction(title: "OK", style: .default, handler: {(_) in
             if !self.vm.validatePassword() {
-                print("Password not valid!")
+                //print("Password not valid!")
                 self.showHUD(mode: .failed, autoHide: true, text: String(localized: "Wrong passcode"))
             }
         })
@@ -151,16 +151,16 @@ class SetupViewController: UITableViewController, Loadable {
     }
     
     @IBAction func switchAction(sender:UISwitch) {
-        print("switchAction: \(sender.tag)")
+        //print("switchAction: \(sender.tag)")
         switch sender.tag {
             case 0:
-                print("local recording: \(sender.isOn)")
+                //print("local recording: \(sender.isOn)")
             vm.localRecording = sender.isOn
             case 1:
-                print("forbid recording: \(sender.isOn)")
+                //print("forbid recording: \(sender.isOn)")
                 vm.forbidRecording = sender.isOn
             case 2:
-                print("access by passcode: \(sender.isOn)")
+                //print("access by passcode: \(sender.isOn)")
                 vm.accessByPassccode = sender.isOn
                 tableView.reloadSections(IndexSet(integer: 1), with: .none)
                 updateStartButton()
