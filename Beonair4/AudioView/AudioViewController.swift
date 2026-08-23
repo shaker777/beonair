@@ -91,9 +91,23 @@ class AudioViewController: UIViewController {
             subtitleLabel?.text = vm.fileToPlay?.duration()
         }
         
-        volumeControl = MPVolumeView(frame: volumeViewContainer!.bounds)
+        // MPVolumeView pinned with Auto Layout so it always tracks the container's
+        // real width (fixes the slider overflowing/hitting the edges on larger
+        // screens and Display Zoom, where the container differs from the
+        // storyboard design-time frame). A small horizontal inset keeps the
+        // thumb from touching the left/right edges.
+        volumeControl = MPVolumeView(frame: .zero)
+        volumeControl?.translatesAutoresizingMaskIntoConstraints = false
         volumeControl?.tintColor = TintColors.grayColor
-        volumeViewContainer?.addSubview(volumeControl!)
+        if let volumeControl = volumeControl, let container = volumeViewContainer {
+            volumeViewContainer?.addSubview(volumeControl)
+            NSLayoutConstraint.activate([
+                volumeControl.leadingAnchor.constraint(equalTo: container.leadingAnchor, constant: 6),
+                volumeControl.trailingAnchor.constraint(equalTo: container.trailingAnchor, constant: -6),
+                volumeControl.topAnchor.constraint(equalTo: container.topAnchor),
+                volumeControl.bottomAnchor.constraint(equalTo: container.bottomAnchor)
+            ])
+        }
         
         muteButton?.backgroundColor = TintColors.grayColor
         muteButton?.layer.cornerRadius = 18
