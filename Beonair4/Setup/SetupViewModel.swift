@@ -156,10 +156,12 @@ class SetupViewModel:NSObject {
     }
     
     func start(completion: @escaping (_ subscriptionActive: Bool, _ allowMicrophone: Bool) -> Void) {
+        /*
         if AppStoreManager.sharedInstance.status() == false {
             completion(false, false)
             return
         }
+        */
         self.beonairCore.requestMicrophoneAccess(completionHandler: {granted in
             if granted {
                 if self.mode == .translate {
