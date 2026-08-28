@@ -1090,7 +1090,7 @@
                                     <constraint firstAttribute="width" secondItem="4ut-11-2Os" secondAttribute="height" id="hUV-1D-f6t"/>
                                 </constraints>
                             </imageView>
-                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="fillEqually" translatesAutoresizingMaskIntoConstraints="NO" id="8e7-5j-is9">
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="fillEqually" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="8e7-5j-is9">
                                 <rect key="frame" x="16" y="588" width="361" height="180"/>
                                 <subviews>
                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" id="rB6-vq-9Vw" customClass="PushButton" customModule="Beonair4" customModuleProvider="target">
@@ -1126,6 +1126,9 @@
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
                             <constraint firstItem="8e7-5j-is9" firstAttribute="bottom" secondItem="FEn-qH-Cig" secondAttribute="bottom" constant="-50" id="GhW-PT-AY4"/>
+                            <constraint firstItem="rB6-vq-9Vw" firstAttribute="height" relation="greaterThanOrEqual" constant="60" id="mnu-hMin-Lsn"/>
+                            <constraint firstItem="p0x-6c-LIb" firstAttribute="height" relation="greaterThanOrEqual" constant="60" id="mnu-hMin-Spk"/>
+                            <constraint firstItem="bT0-ts-w8k" firstAttribute="height" relation="greaterThanOrEqual" constant="60" id="mnu-hMin-Trn"/>
                             <constraint firstItem="8e7-5j-is9" firstAttribute="leading" secondItem="FEn-qH-Cig" secondAttribute="leading" constant="16" id="PJE-Te-LlY"/>
                             <constraint firstItem="FEn-qH-Cig" firstAttribute="trailing" secondItem="8e7-5j-is9" secondAttribute="trailing" constant="16" id="Q0c-c7-qkG"/>
                             <constraint firstItem="4ut-11-2Os" firstAttribute="centerX" secondItem="l5O-Ea-8df" secondAttribute="centerX" id="SpT-V9-S7C"/>

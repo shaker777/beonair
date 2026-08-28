@@ -94,16 +94,17 @@ class AudioViewController: UIViewController {
         // MPVolumeView pinned with Auto Layout so it always tracks the container's
         // real width (fixes the slider overflowing/hitting the edges on larger
         // screens and Display Zoom, where the container differs from the
-        // storyboard design-time frame). A small horizontal inset keeps the
-        // thumb from touching the left/right edges.
+        // storyboard design-time frame). A comfortable horizontal inset keeps the
+        // thumb well away from the left/right screen edges (matches the ~15pt
+        // margins used elsewhere on this screen).
         volumeControl = MPVolumeView(frame: .zero)
         volumeControl?.translatesAutoresizingMaskIntoConstraints = false
         volumeControl?.tintColor = TintColors.grayColor
         if let volumeControl = volumeControl, let container = volumeViewContainer {
             volumeViewContainer?.addSubview(volumeControl)
             NSLayoutConstraint.activate([
-                volumeControl.leadingAnchor.constraint(equalTo: container.leadingAnchor, constant: 6),
-                volumeControl.trailingAnchor.constraint(equalTo: container.trailingAnchor, constant: -6),
+                volumeControl.leadingAnchor.constraint(equalTo: container.leadingAnchor, constant: 12),
+                volumeControl.trailingAnchor.constraint(equalTo: container.trailingAnchor, constant: -12),
                 volumeControl.topAnchor.constraint(equalTo: container.topAnchor),
                 volumeControl.bottomAnchor.constraint(equalTo: container.bottomAnchor)
             ])
